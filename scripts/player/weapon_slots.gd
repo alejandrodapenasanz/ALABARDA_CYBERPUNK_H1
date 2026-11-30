@@ -32,6 +32,8 @@ const MOUNT := Transform3D(Basis.IDENTITY, Vector3(0.32, -0.28, -0.55))
 var loadout: Array[StringName] = []
 var weapons: Array = [null, null, null]
 var equipped_slot := UNARMED
+## Selected destination remains valid when its weapon is holstered.
+var selected_slot := INITIAL_SLOT
 var mount: Node3D
 var aim_node: Node3D
 var shooter: Node
@@ -60,6 +62,7 @@ func setup(weapon_mount: Node3D, view: Node3D, owner_node: Node, excluded: Array
             weapons[index] = _spawn(id)
     loadout_changed.emit()
     if start_slot >= 0 and start_slot < SLOT_COUNT and weapons[start_slot] != null:
+        selected_slot = start_slot
         equipped_slot = start_slot
         weapons[start_slot].visible = true
         equipped_changed.emit(equipped_slot, weapons[start_slot])
@@ -92,12 +95,14 @@ func select(slot: int) -> bool:
         if not weapon.holster():
             return false
         weapon.attack_machine.holstered.connect(_on_holstered.bind(weapon), CONNECT_ONE_SHOT)
+        selected_slot = slot
         return true
     var previous := current()
     if previous != null:
         previous.interrupt()
         previous.visible = false
     equipped_slot = slot
+    selected_slot = slot
     var next: Weapon = weapons[slot]
     next.visible = true
     next.draw()

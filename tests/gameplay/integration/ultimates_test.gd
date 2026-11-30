@@ -153,6 +153,79 @@ func _aimbot() -> void:
     assert_bool(player.activate_ultimate()).is_true()
 
 
+func test_mouse_releases_target_then_reacquires_another_without_ending_ultimate() -> void:
+    var first := _dummy(Vector3(0, 0, -10))
+    var second := _dummy(Vector3(5, 0, -10))
+    await _frames(2)
+    _aimbot()
+    player.ultimate.set_physics_process(false)
+    player.ultimate.tick(0.1)
+    assert_object(player.ultimate.locked_head).is_same(first.head_hitbox)
+    var before := player.ultimate.time_left
+    # Several small mouse events must overcome assist even when each one is corrected back.
+    for step in range(10):
+        player.look(Vector2(10, 0))
+        player.ultimate.tick(1.0 / 60.0)
+    assert_object(player.ultimate.locked_head).is_null()
+    assert_bool(player.ultimate.is_active()).is_true()
+    assert_float(player.ultimate.time_left).is_less(before)
+    assert_float(player.energy.energy).is_equal(0.0)
+    var yaw := player.rotation.y
+    player.ultimate.tick(0.1)
+    assert_float(player.rotation.y).is_equal_approx(yaw, 0.00001)
+    # Aim near a different diamond using the actual mouse-look path.
+    var local := player.camera.global_transform.basis.inverse() * (
+            second.head_hitbox.aim_point() - player.camera.global_position).normalized()
+    var yaw_delta := atan2(-local.x, -local.z)
+    var pitch_delta := atan2(local.y, Vector2(local.x, local.z).length())
+    player.look(Vector2(-yaw_delta, -pitch_delta) / player.config.mouse_sensitivity)
+    player.ultimate.tick(0.1)
+    assert_object(player.ultimate.locked_head).is_same(second.head_hitbox)
+    assert_bool(player.ultimate.is_active()).is_true()
+    assert_str(String(player.ultimate.active_id)).is_equal("aimbot")
+
+
+func test_aimbot_tracks_moving_head_and_releases_dead_target() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10))
+    dummy.motion_amplitude_m = 2.0
+    dummy._home_position = dummy.position
+    await _frames(2)
+    _aimbot()
+    var start := dummy.position
+    await _frames(60)
+    assert_float(dummy.position.distance_to(start)).is_greater(0.5)
+    assert_object(player.ultimate.locked_head).is_same(dummy.head_hitbox)
+    var angle := (-player.camera.global_transform.basis.z).angle_to(
+            dummy.head_hitbox.aim_point() - player.camera.global_position)
+    assert_float(angle).is_less(deg_to_rad(3))
+    dummy.health.apply_damage(DamageInfo.create(10000))
+    await _frames(2)
+    assert_object(player.ultimate.locked_head).is_null()
+    assert_int(player.ultimate.visible_heads.size()).is_equal(0)
+
+
+func test_training_motion_respects_world_clock_and_head_shares_health_appearance() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10))
+    dummy.set_physics_process(false)
+    dummy.motion_amplitude_m = 2.0
+    dummy._home_position = dummy.position
+    dummy._physics_process(0.5)
+    var normal := dummy.position
+    dummy._motion_time = 0
+    WorldClock.set_scale(0.5)
+    dummy._physics_process(1.0)
+    assert_vector(dummy.position).is_equal_approx(normal, Vector3.ONE * 0.0001)
+    assert_object(dummy.head_hitbox.health).is_same(dummy.health)
+    assert_object(dummy._head_mesh.material_override).is_same(dummy._mesh.material_override)
+    dummy.health.apply_damage(DamageInfo.create(10000))
+    assert_object(dummy._head_mesh.material_override).is_same(dummy._mesh.material_override)
+    var stopped := dummy.position
+    dummy._physics_process(1.0)
+    assert_vector(dummy.position).is_equal(stopped)
+    dummy.revive()
+    assert_object(dummy._head_mesh.material_override).is_same(dummy._mesh.material_override)
+
+
 func test_aimbot_turns_toward_visible_head_without_firing() -> void:
     var dummy := _dummy(Vector3(2.0, 0, -10))
     await _frames(2)

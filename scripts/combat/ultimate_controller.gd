@@ -28,6 +28,9 @@ const NAMES := {DEAD_EYE: "DEAD EYE", AIMBOT: "AIMBOT", OVERDRIVE: "OVERDRIVE"}
 @export var aimbot_cone_deg := 30.0
 @export var aimbot_range_m := 60.0
 @export var aimbot_turn_rad_per_s := 10.0
+## Provisional: deliberate mouse travel releases the lock; a new head needs closer aim.
+@export var aimbot_release_angle_deg := 12.0
+@export var aimbot_reacquire_cone_deg := 10.0
 @export var overdrive_rate_scale := 1.5
 @export var overdrive_damage_scale := 1.5
 
@@ -38,6 +41,22 @@ var duration := 0.0
 var player: PlayerController
 var config: EnergyConfig
 var visible_heads: Array = []
+var locked_head: Hitbox
+var _released_head: Hitbox
+var _manual_travel := Vector2.ZERO
+var _reacquiring := false
+
+
+## Only actual mouse input counts: automatic tracking never consumes this release threshold.
+func manual_look(angular_delta: Vector2) -> void:
+    if active_id != AIMBOT or not is_instance_valid(locked_head):
+        return
+    _manual_travel += angular_delta
+    if _manual_travel.length() >= deg_to_rad(aimbot_release_angle_deg):
+        _released_head = locked_head
+        locked_head = null
+        _manual_travel = Vector2.ZERO
+        _reacquiring = true
 
 
 func setup(owner_player: PlayerController, energy_config: EnergyConfig) -> void:
@@ -123,6 +142,10 @@ func _apply(id: StringName, enable: bool) -> void:
         OVERDRIVE:
             player.weapon_slots.set_overdrive(enable, overdrive_rate_scale, overdrive_damage_scale)
         AIMBOT:
+            locked_head = null
+            _released_head = null
+            _manual_travel = Vector2.ZERO
+            _reacquiring = false
             if not enable:
                 visible_heads = []
                 aimbot_targets_changed.emit(visible_heads)
@@ -152,12 +175,14 @@ func find_visible_heads() -> Array:
 
 
 ## The visible head closest to the crosshair inside the assist cone, or null.
-func pick_target(heads: Array) -> Hitbox:
+func pick_target(heads: Array, cone_deg: float = aimbot_cone_deg) -> Hitbox:
     var camera := player.camera
     var forward := -camera.global_transform.basis.z
     var best: Hitbox = null
-    var best_angle := deg_to_rad(aimbot_cone_deg) * 0.5
+    var best_angle := deg_to_rad(cone_deg) * 0.5
     for head in heads:
+        if head == _released_head:
+            continue
         var angle := forward.angle_to(head.aim_point() - camera.global_position)
         if angle <= best_angle:
             best_angle = angle
@@ -168,11 +193,18 @@ func pick_target(heads: Array) -> Hitbox:
 func _aimbot_step(delta: float) -> void:
     visible_heads = find_visible_heads()
     aimbot_targets_changed.emit(visible_heads)
-    var target := pick_target(visible_heads)
-    if target == null:
+    if is_instance_valid(_released_head):
+        var away := (-player.camera.global_transform.basis.z).angle_to(
+                _released_head.aim_point() - player.camera.global_position)
+        if away > deg_to_rad(aimbot_cone_deg) * 0.5 or not visible_heads.has(_released_head):
+            _released_head = null
+    if not is_instance_valid(locked_head) or not visible_heads.has(locked_head):
+        locked_head = pick_target(visible_heads, aimbot_reacquire_cone_deg if _reacquiring else aimbot_cone_deg)
+        _manual_travel = Vector2.ZERO
+    if locked_head == null:
         return
     var camera := player.camera
-    var to_target := (target.aim_point() - camera.global_position).normalized()
+    var to_target := (locked_head.aim_point() - camera.global_position).normalized()
     var local := camera.global_transform.basis.inverse() * to_target
     var yaw_error := atan2(-local.x, -local.z)
     var pitch_error := atan2(local.y, Vector2(local.x, local.z).length())

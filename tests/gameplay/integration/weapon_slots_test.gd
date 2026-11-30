@@ -212,3 +212,37 @@ func test_dead_player_cannot_switch_or_reload() -> void:
     assert_bool(player.reload()).is_false()
     assert_bool(player.secondary_fire()).is_false()
     assert_bool(player.cycle_equipped_weapon()).is_false()
+
+
+func test_selected_slot_survives_holster_and_receives_pickup() -> void:
+    assert_bool(player.select_slot(0)).is_true()
+    await _settle()
+    assert_bool(player.select_slot(0)).is_true()
+    await _settle()
+    await _frames(2)
+    assert_object(player.weapon).is_null()
+    assert_int(player.weapon_slots.selected_slot).is_equal(0)
+    assert_bool(player.pick_up_weapon(&"revolver")).is_true()
+    assert_int(player.weapon_slots.equipped_slot).is_equal(0)
+    assert_str(String(player.weapon.data.id)).is_equal("revolver")
+    assert_str(String(player.weapon_slots.loadout[1])).is_equal("pistol_suppressed")
+
+
+func test_pickup_rejects_duplicate_busy_dead_and_wall_without_losing_loadout() -> void:
+    var before := player.weapon_slots.loadout.duplicate()
+    assert_bool(player.pick_up_weapon(&"katana")).is_false()
+    assert_bool(player.weapon_slots.loadout == before).is_true()
+    player.weapon.animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    player.fire()
+    assert_bool(player.pick_up_weapon(&"revolver")).is_false()
+    player.weapon.interrupt()
+    world.add_block(Vector3(0, 1.5, -1.25), Vector3(6, 3, 0.1))
+    await _frames(2)
+    Input.action_press(InputActions.MOVE_FORWARD)
+    await _frames(40)
+    Input.action_release(InputActions.MOVE_FORWARD)
+    await _frames(2)
+    assert_bool(player.pick_up_weapon(&"rifle_suppressed")).is_false()
+    assert_bool(player.weapon_slots.loadout == before).is_true()
+    player.take_damage(1000)
+    assert_bool(player.pick_up_weapon(&"revolver")).is_false()

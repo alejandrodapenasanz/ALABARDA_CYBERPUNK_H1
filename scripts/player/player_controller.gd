@@ -95,6 +95,7 @@ func apply_config() -> void:
     dash.configure(config.dash_duration_s, config.dash_cooldown_s, config.dash_speed_mps)
     double_tap.window_s = config.double_tap_window_s
     interact_ray.target_position = Vector3(0, 0, -config.interact_distance_m)
+    interact_ray.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.PICKUP
     interact_ray.add_exception(self)
 
 
@@ -133,6 +134,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func look(relative: Vector2) -> void:
     var sensitivity := config.mouse_sensitivity * camera.fov / DEFAULT_FOV  # slower while scoped
+    ultimate.manual_look(Vector2(-relative.x, -relative.y) * sensitivity)
     var target_pitch := clampf(pitch - relative.y * sensitivity, -1.45, 1.45)
     wall_guard.turn(-relative.x * sensitivity, target_pitch - pitch)
     pitch = camera.rotation.x
@@ -316,16 +318,22 @@ func select_slot(slot: int) -> bool:
     return weapon_slots.select(slot)
 
 
-## Training-arena armory (until H18): change the weapon of the equipped slot. Same wall rule.
+## Training helper: change the selected slot, including when its weapon is holstered.
 func cycle_equipped_weapon() -> bool:
-    var slot := weapon_slots.equipped_slot
-    if not can_act() or slot == WeaponSlots.UNARMED:
-        return false
+    var slot := weapon_slots.selected_slot
     var next_id := weapon_slots.next_free_id(slot)
-    if next_id == &"":
+    return pick_up_weapon(next_id)
+
+
+## Ground weapons equip the selected slot without bypassing duplicates, busy states or walls.
+func pick_up_weapon(id: StringName) -> bool:
+    var slot := weapon_slots.selected_slot
+    if not can_act() or weapon_slots.is_busy() or not weapon_slots.is_valid_assignment(slot, id):
         return false
+    if weapon_slots.loadout[slot] == id:
+        return true if weapon_slots.equipped_slot == slot else select_slot(slot)
     var probe := Weapon.new()
-    probe.data = WeaponSlots.data_for(next_id)
+    probe.data = WeaponSlots.data_for(id)
     probe.transform = WeaponSlots.MOUNT
     probe.visible = false
     camera.add_child(probe)
@@ -334,7 +342,9 @@ func cycle_equipped_weapon() -> bool:
     if blocked:
         weapon_switch_blocked.emit(slot)
         return false
-    return weapon_slots.assign(slot, next_id)
+    if not weapon_slots.assign(slot, id):
+        return false
+    return true if weapon_slots.equipped_slot == slot else weapon_slots.select(slot)
 
 
 func _on_weapon_equipped(slot: int, equipped: Weapon) -> void:

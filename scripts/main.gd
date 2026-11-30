@@ -12,7 +12,6 @@ const RESTART_AFTER_DEATH_S := 3.0
 
 var player: PlayerController
 var console: InteractableSwitch
-var armory: ActionConsole
 var ultimate_console: ActionConsole
 var hud_ultimate: Label
 var head_markers: Array[Label] = []
@@ -37,15 +36,24 @@ func _ready() -> void:
     add_child(player)
     player.global_position = Vector3(0, 1.0, 10)
     player.dashed.connect(func(action: StringName): _feedback("DASH  %s" % String(action).trim_prefix("move_").to_upper(), 0.6))
-    player.interacted.connect(func(_target: Node): _feedback("INTERACCIÓN (F)", 0.8))
+    player.interacted.connect(func(target: Node):
+        if not (target is ActionConsole or target is WeaponPickup):
+            _feedback("INTERACCIÓN (F)", 0.8))
     player.interaction_focus_changed.connect(_on_focus_changed)
     console = SWITCH_SCRIPT.new()
     add_child(console)
     console.global_position = Vector3(-4, 1.4, 4)
-    armory = _add_console(Vector3(-8, 1.4, 4), "F  ·  ARMERO: cambiar el arma del slot activo",
-            func(actor: Node) -> bool: return actor.cycle_equipped_weapon())
+    _setup_weapon_pickups()
     ultimate_console = _add_console(Vector3(-12, 1.4, 4), "F  ·  ULTIMATES: cambiar la ultimate equipada",
             func(actor: Node) -> bool: return actor.ultimate.cycle_equipped())
+    var selector_label := Label3D.new()
+    selector_label.text = "ULTIMATES\nF · cambiar / Q · activar"
+    selector_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    selector_label.position = Vector3(0, 1.05, 0)
+    ultimate_console.add_child(selector_label)
+    ultimate_console.used.connect(func(success: bool):
+        if not success:
+            _feedback("ESPERA A QUE TERMINE LA ULTIMATE ACTIVA", 1.5))
     _setup_targets_and_hazards()
     _setup_hud()
     player.health.health_changed.connect(_on_health_changed)
@@ -126,7 +134,9 @@ func slots_text() -> String:
     var parts: Array[String] = []
     for slot in range(WeaponSlots.SLOT_COUNT):
         var label := "%d %s" % [slot + 1, player.weapon_slots.display_name(slot)]
-        parts.append("[%s]" % label if slot == player.weapon_slots.equipped_slot else label)
+        if slot == player.weapon_slots.selected_slot:
+            label = "[%s%s]" % [label, " · GUARDADA" if player.weapon == null else ""]
+        parts.append(label)
     return "   ".join(parts)
 
 
@@ -138,6 +148,26 @@ func _add_console(pos: Vector3, prompt: String, action: Callable) -> ActionConso
     add_child(created)
     created.global_position = pos
     return created
+
+
+func _setup_weapon_pickups() -> void:
+    for index in range(WeaponSlots.CATALOG_ORDER.size()):
+        var pickup := WeaponPickup.new()
+        pickup.weapon_id = WeaponSlots.CATALOG_ORDER[index]
+        pickup.position = Vector3(-9 + index * 3, 0, 8)
+        pickup.picked_up.connect(_on_pickup)
+        add_child(pickup)
+
+
+func _on_pickup(id: StringName, success: bool) -> void:
+    if success:
+        _feedback("%s · SLOT %d" % [player.weapon.data.display_name, player.weapon_slots.selected_slot + 1], 1.5)
+    elif player.weapon_slots.loadout.has(id):
+        _feedback("YA TIENES ESA ARMA EN EL SLOT %d" % (player.weapon_slots.loadout.find(id) + 1), 1.5)
+    elif player.weapon_slots.is_busy():
+        _feedback("ESPERA A TERMINAR LA ACCIÓN DEL ARMA", 1.5)
+    else:
+        _feedback("SIN ESPACIO PARA SACAR EL ARMA: APÁRTATE UN POCO", 1.5)
 
 
 func _connect_weapons() -> void:
@@ -204,8 +234,11 @@ func _setup_targets_and_hazards() -> void:
         dummy.armor = spec[2]
         dummy.label = spec[3]
         dummy.respawn_after_s = 3.0
+        dummy.position = spec[0]
+        if spec[0].x >= 0:
+            dummy.motion_amplitude_m = 2.0
+            dummy.motion_period_s = 4.0 if spec[0].x == 0 else 5.0
         add_child(dummy)
-        dummy.global_position = spec[0]
     var zone := Hazards.DamageZone.new(Vector3(3, 1, 3))
     add_child(zone)
     zone.global_position = Vector3(-12, 0.5, 10)
@@ -261,6 +294,7 @@ func _setup_hud() -> void:
     var help := _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
     help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
             + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
+            + "ARMAS EN EL SUELO: F recoger en el slot seleccionado  |  CONSOLA ULTIMATES: F cambiar / Q activar\n" \
             + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"
@@ -279,7 +313,7 @@ func _label(parent: Control, pos: Vector2, font_size: int, color: Color) -> Labe
 
 
 func _on_focus_changed(target: Node) -> void:
-    hud_prompt.text = target.prompt if target is InteractableSwitch else ""
+    hud_prompt.text = target.prompt if target is InteractableSwitch or target is WeaponPickup else ""
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
