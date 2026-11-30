@@ -15,6 +15,9 @@ signal damaged(info: DamageInfo, applied: float)
 signal armor_changed(current: float)
 signal armor_broken
 signal died
+## H08 · Emitted right after `died` with the killing hit. The hit's source, if it implements
+## register_kill(victim, info), is notified once per life (kill attribution for energy).
+signal killed(info: DamageInfo)
 
 @export var config: HealthConfig
 @export var max_health := 100.0
@@ -33,6 +36,8 @@ var health := 100.0
 var time_since_damage := 0.0
 ## Last valid hit (its `source` attributes kills, H08). Kept after death for inspection.
 var last_damage: DamageInfo = null
+## Increments on every reset_full (respawn), so one death = one reward even if signals repeat.
+var life_id := 0
 var _dead := false
 var _regen_pause_sources: Dictionary = {}
 
@@ -56,6 +61,7 @@ func _physics_process(delta: float) -> void:
 
 ## Full health, alive, regeneration eligible. Used on spawn; never called by regeneration itself.
 func reset_full() -> void:
+    life_id += 1
     _dead = false
     health = max_health
     time_since_damage = auto_regen_delay_s
@@ -97,6 +103,10 @@ func apply_damage(info: DamageInfo) -> float:
         health = 0.0
         _dead = true
         died.emit()
+        killed.emit(info)
+        var killer: Object = info.source
+        if killer != null and is_instance_valid(killer) and killer.has_method(&"register_kill"):
+            killer.register_kill(self, info)
     return applied
 
 

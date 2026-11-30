@@ -1,6 +1,10 @@
 class_name BalanceProfile
 extends Resource
 ## H03: datos para futuros sistemas. H1 no consume este Resource.
+## H08 (2026-11-30): LEGADO, ningún sistema vivo lo lee. La configuración vigente está en
+## HealthConfig (resources/combat/player_health.tres), EnergyConfig (player_energy.tres) y WeaponData
+## (resources/weapons/*.tres). Los campos extraction_* quedan SUPERSEDED por D-024/D-027 (sin
+## extracción con F ni energía pasiva); se conservan solo para la regresión histórica de H03.
 
 const APPROVED_RULES := {
     "player_max_hp": 100.0,

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnergyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/energy_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+energy_max = 150.0
+energy_per_kill = 15.0
+manual_heal_hp_per_s = 25.0
+manual_heal_energy_per_s = 25.0
+ultimate_activation_min = 100.0
+ultimate_duration_at_100_s = 6.0
+ultimate_duration_at_150_s = 10.0

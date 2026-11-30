@@ -20,6 +20,8 @@ var hud_feedback: Label
 var feedback_left := 0.0
 var health_bar: ProgressBar
 var health_label: Label
+var energy_bar: ProgressBar
+var energy_label: Label
 var restart_left := -1.0
 
 
@@ -49,16 +51,21 @@ func _ready() -> void:
     player.weapon_switch_blocked.connect(func(_slot: int): _feedback("SIN ESPACIO PARA SACAR EL ARMA", 0.9))
     player.projectile_deflected.connect(func(_p: DamageProjectile): _feedback("BALA DESVIADA", 0.6))
     player.died.connect(_on_player_died)
+    player.energy.energy_changed.connect(_on_energy_changed)
+    player.kill_confirmed.connect(func(_v: HealthComponent, gained: float):
+        _feedback("BAJA CONFIRMADA  +%d ENERGÍA" % roundi(gained), 0.9))
     _on_health_changed(player.health.health, player.health.max_health)
+    _on_energy_changed(player.energy.energy, player.energy.max_energy)
 
 
 func _process(delta: float) -> void:
     feedback_left -= delta
     if feedback_left <= 0.0:
         hud_feedback.text = ""
-    hud_state.text = "DASH %s   |   %s   |   REGENERACIÓN %s" % [
+    hud_state.text = "DASH %s   |   %s   |   %s" % [
             "LISTO" if player.dash.cooldown_left <= 0.0 else "%.1f s" % player.dash.cooldown_left,
-            weapon_status(), "SÍ" if player.health.is_regenerating() else "no"]
+            weapon_status(), "CURANDO (E)" if player.is_healing()
+            else "REGENERACIÓN %s" % ("SÍ" if player.health.is_regenerating() else "no")]
     hud_slots.text = slots_text()
     if restart_left > 0.0:
         restart_left -= delta
@@ -197,12 +204,23 @@ func _setup_hud() -> void:
     health_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(health_bar)
     health_label = _label(root, Vector2(32, 16), 18, Color("ffffff"))
-    hud_state = _label(root, Vector2(24, 50), 18, Color("88dfe7"))
-    hud_prompt = _label(root, Vector2(24, 78), 20, Color("efde99"))
-    hud_feedback = _label(root, Vector2(24, 106), 20, Color("ddfaff"))
-    hud_slots = _label(root, Vector2(24, 134), 18, Color("efde99"))
-    var help := _label(root, Vector2(24, 166), 16, Color("b6c4d6"))
-    help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar\n" \
+    energy_bar = ProgressBar.new()
+    energy_bar.position = Vector2(24, 46)
+    energy_bar.size = Vector2(320, 22)
+    energy_bar.show_percentage = false
+    energy_bar.max_value = 150.0
+    var energy_fill := StyleBoxFlat.new()
+    energy_fill.bg_color = Color("3a7bd6")
+    energy_bar.add_theme_stylebox_override("fill", energy_fill)
+    energy_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    root.add_child(energy_bar)
+    energy_label = _label(root, Vector2(32, 45), 16, Color("ffffff"))
+    hud_state = _label(root, Vector2(24, 76), 18, Color("88dfe7"))
+    hud_prompt = _label(root, Vector2(24, 104), 20, Color("efde99"))
+    hud_feedback = _label(root, Vector2(24, 132), 20, Color("ddfaff"))
+    hud_slots = _label(root, Vector2(24, 160), 18, Color("efde99"))
+    var help := _label(root, Vector2(24, 192), 16, Color("b6c4d6"))
+    help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
             + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar\n" \
             + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
@@ -229,6 +247,12 @@ func _on_health_changed(current: float, maximum: float) -> void:
     health_bar.max_value = maximum
     health_bar.value = current
     health_label.text = "SALUD  %d / %d" % [ceili(current), int(maximum)]
+
+
+func _on_energy_changed(current: float, maximum: float) -> void:
+    energy_bar.max_value = maximum
+    energy_bar.value = current
+    energy_label.text = "ENERGÍA  %d / %d" % [floori(current), int(maximum)]
 
 
 func _on_weapon_fired(result: Dictionary) -> void:

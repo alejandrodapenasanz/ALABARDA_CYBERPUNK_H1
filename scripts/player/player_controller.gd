@@ -9,6 +9,12 @@ extends CharacterBody3D
 ## H07 · WeaponSlots (1/2/3 free slots, no duplicates), R reload, right click per weapon (D-033):
 ## rifle scope while held, shotgun both barrels, katana deflect stance while held (bullets bounce
 ## toward the crosshair). A switch is refused if the new weapon would not fit next to a wall (D-030).
+## H08 · EnergyComponent 0..150 (no passive energy, D-027): +15 per confirmed kill credited to us,
+## elevator interface to 150 without touching HP. Hold E heals 25 HP/s for 25 energy/s (ManualHeal),
+## also next to interactables; F interacts. Frame order (documented in HEALTH_ENERGY_CONTRACT):
+## this node's _physics_process runs first (input, manual heal, regen pause flag), then the
+## HealthComponent child advances auto regen honouring that flag; kill rewards arrive immediately
+## from the damaging event (weapon hit frame or projectile step), never twice per victim life.
 
 signal dashed(direction_action: StringName)
 signal interacted(target: Node)
@@ -18,6 +24,7 @@ signal died
 signal weapon_equipped(slot: int, weapon: Weapon)
 signal projectile_deflected(projectile: DamageProjectile)
 signal weapon_switch_blocked(slot: int)
+signal kill_confirmed(victim: HealthComponent, energy_gained: float)
 
 enum MoveState { GROUNDED, AIRBORNE, DASHING, DISABLED }
 
@@ -46,6 +53,8 @@ var clock: Callable
 @onready var health: HealthComponent = $HealthComponent
 @onready var hitbox: Hitbox = $Hitbox
 @onready var weapon_slots: WeaponSlots = $WeaponSlots
+@onready var energy: EnergyComponent = $EnergyComponent
+var manual_heal: ManualHeal
 
 ## Currently equipped weapon, or null when unarmed.
 var weapon: Weapon:
@@ -66,6 +75,7 @@ func _ready() -> void:
         config = DEFAULT_CONFIG
     apply_config()
     health.died.connect(_on_died)
+    manual_heal = ManualHeal.new(health, energy, energy.config)
     camera.fov = DEFAULT_FOV
     hitbox.deflector = self
     var excluded: Array[RID] = [get_rid(), hitbox.get_rid()]
@@ -152,6 +162,7 @@ func _physics_process(delta: float) -> void:
     if not is_on_floor():
         velocity.y -= config.gravity * delta
     if move_state == MoveState.DISABLED:
+        manual_heal.stop()
         velocity.x = move_toward(velocity.x, 0.0, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, 0.0, config.acceleration * delta)
         move_and_slide()
@@ -183,6 +194,7 @@ func _physics_process(delta: float) -> void:
     set_secondary_held(aiming and Input.is_action_pressed(InputActions.SECONDARY))
     if aiming and Input.is_action_pressed(InputActions.FIRE):
         fire()
+    manual_heal.tick(delta, input_enabled and Input.is_action_pressed(InputActions.HEAL))
 
 
 func _refresh_state() -> void:
@@ -332,7 +344,27 @@ func is_dead() -> bool:
     return health.is_dead()
 
 
+## Called by a victim's HealthComponent when our hit killed it (H08). One reward per victim life.
+func register_kill(victim: HealthComponent, _info: DamageInfo) -> float:
+    if victim == null or victim == health or health.is_dead():
+        return 0.0
+    var gained := energy.reward_kill(victim)
+    kill_confirmed.emit(victim, gained)
+    return gained
+
+
+## Elevator interface for H19 (not built yet): energy to 150, HP untouched.
+func refill_from_elevator() -> float:
+    return energy.refill_from_elevator()
+
+
+func is_healing() -> bool:
+    return manual_heal != null and manual_heal.active
+
+
 func _on_died() -> void:
+    energy.blocked = true
+    manual_heal.stop()
     set_disabled(true)
     weapon_slots.interrupt_current()
     set_secondary_held(false)
