@@ -1,20 +1,20 @@
 # Controles — contrato futuro y estado real
 
-**Revisado 2026-11-28 · D-025/D-026/D-027/D-031; B1 APPROVED, B2 NOT_STARTED.** Controles del laboratorio separados del gameplay. [Curación E](HEALTH_ENERGY_CONTRACT.md).
+**Revisado 2026-11-30 · D-025/D-026/D-027/D-031/D-033; B1 APPROVED, B2 CODE_READY.** Controles del laboratorio separados del gameplay. [Curación E](HEALTH_ENERGY_CONTRACT.md).
 
 | Acción | Decisión futura | Estado real / límite |
 |---|---|---|
 | Mover | WASD | APROBADA; existe en el juego actual |
 | Dash | WW / AA / SS / DD | APROBADA; implementado en el juego normal F5; Q solo en la fixture histórica H1 |
-| Curación | Mantener E, incluso junto a objetos | APROBADA; pendiente de H08, todavía sin implementar |
+| Curación | Mantener E, incluso junto a objetos | APROBADA; implementada en B2 (H08), pendiente de validación |
 | Interacción | F (acción distinta de E, configurable) | APROBADA D-027; implementado y aprobado en el juego normal |
-| Slot 1 | Seleccionar/guardar | APROBADA; slot libre sin categoría (D-027); H07 |
+| Slot 1 | Seleccionar/guardar | APROBADA; slot libre sin categoría (D-027), sin duplicados (D-033); implementado B2 |
 | Slot 2 | Seleccionar/guardar | Igual; H07 |
 | Slot 3 | Seleccionar/guardar | Igual; H07 |
-| Apuntar/disparar | Ratón/clic izquierdo actuales | Conservar compatibilidad; acciones por arma H07 |
+| Apuntar/disparar | Clic izquierdo ataca; clic derecho = secundaria por arma (D-033) | Rifle: mantener = mira. Escopeta: 2 cañones (1 si solo queda uno). Katana: mantener = guardia que rebota balas hacia la mira. Resto: sin efecto |
 | Salto/sprint | Espacio/Shift actuales | Continuidad H1; remapeo futuro |
-| Recargar | Binding pendiente; el arma actual recarga sola al vaciarse | R solo repone blancos en la fixture histórica H1; no es binding de recarga aprobado |
-| Ultimate | Binding pendiente | No asignar Q/F por deducción; H09 |
+| Recargar | R (D-033) + automática al vaciar | R solo repone blancos en la fixture histórica H1; no es binding de recarga aprobado |
+| Ultimate | Q (D-033) | Implementada en B2 (H09); requiere 100 de energía |
 | Menú/pausa/cursor | Escape libera cursor en el juego actual | No pausa actualmente; detalle pendiente H16/H22 |
 | Extracción | No existe | F mantenida para extraer SUPERSEDED; F pasa a interacción (D-027) |
 

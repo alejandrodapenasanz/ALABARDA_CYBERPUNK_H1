@@ -7,7 +7,7 @@
 - Tres armas cualesquiera, sin bloqueos por clase/categoría; selecciones antes del contrato.
 - Ninja: katana, pistola silenciada, rifle silenciado con mira. Tanque: espada-sierra, revólver, escopeta doble cañón. Son identidades recomendadas, no restricciones.
 - Munición de reserva infinita; cargadores y secuencias de recarga. Disparos/ataques se desbloquean por finalización de animación/estado de recuperación, no cadencias independientes sin animación.
-- Escopeta: modo un cañón y modo doble. Katana: desvío automático con arma equipada. Mejoras físicas independientes de perks.
+- Escopeta: modo un cañón (clic izq.) y doble (clic dcho.). Katana: con clic derecho mantenido desvía balas y las rebota hacia la mira (D-033, sustituye el desvío automático). Mejoras físicas independientes de perks.
 
 ## Salud, energía y ultimates
 
@@ -17,7 +17,7 @@ Duración ultimate **6 s a100 / 10 s a150**, interpolación lineal **PROVISIONAL
 
 ## Movimiento e inputs
 
-WASD y dash WW/AA/SS/DD dentro de ventana configurable; cooldown, un dash por par, sin auto-repeat ni parejas mixtas. Disponible en todos los builds. 1/2/3 equipa slot, mismo equipado guarda, otro cambia directo. 1/2/3 son slots libres sin categoría (D-027); duplicados/vacíos P-011. E siempre curación; interacción con F (D-027). Tabla única y casos [CONTROLS](CONTROLS.md). Q dash/R reset quedan únicamente en la fixture histórica `tests/fixtures/h1`; el juego actual en F5 usa doble toque.
+WASD y dash WW/AA/SS/DD dentro de ventana configurable; cooldown, un dash por par, sin auto-repeat ni parejas mixtas. Disponible en todos los builds. 1/2/3 equipa slot, mismo equipado guarda, otro cambia directo. 1/2/3 son slots libres sin categoría (D-027), sin duplicados (D-033); un slot vacío no bloquea. R recarga, Q ultimate, clic derecho secundaria por arma (D-033). E siempre curación; interacción con F (D-027). Tabla única y casos [CONTROLS](CONTROLS.md). Q dash/R reset quedan únicamente en la fixture histórica `tests/fixtures/h1`; el juego actual en F5 usa doble toque.
 
 ## Muerte: presentación futura (D-029)
 

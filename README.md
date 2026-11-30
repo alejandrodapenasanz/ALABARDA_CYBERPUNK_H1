@@ -2,7 +2,7 @@
 
 Abre `project.godot` con **Godot 4.7.2 estándar** y pulsa **F5**. La entrada normal es `scenes/main.tscn`: jugador, movimiento, interacción, salud y combate aprobados de H05/H06, con colisión del arma contra paredes. No hay un juego B1 paralelo.
 
-Controles actuales: WASD, dash WW/AA/SS/DD, Shift, Espacio, ratón/clic, F interactuar y Esc liberar cursor. El arma recarga al vaciarse. E/energía, seis armas/slots y ultimates se implementarán en B2. La arena actual es de entrenamiento; no es el contrato final Yakuza.
+Controles actuales: WASD, dash WW/AA/SS/DD, Shift, Espacio, ratón, clic atacar, clic derecho secundaria por arma, 1/2/3 slots, R recargar, E mantener = curar, Q ultimate, F interactuar y Esc liberar cursor. **B2 (seis armas, energía/curación y ultimates) está en la rama `B2`, pendiente de validación y aprobación.** La arena es de entrenamiento: consolas con F para cambiar arma y ultimate; no es el contrato final Yakuza.
 
 **B1 APPROVED por el creador.** [Decisiones y aprobación](docs/DECISIONS.md), [pruebas del juego integrado](docs/VALIDATION.md). La rama estable es `main`. Para encargar B2 a Claude, copia [next_prompt.md](next_prompt.md); B2 no se ha implementado en este cierre.
 

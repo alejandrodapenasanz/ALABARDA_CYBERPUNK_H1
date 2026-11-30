@@ -1,4 +1,4 @@
-# ARCHITECTURE — implementación H1–H04, núcleo compartido aprobado y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 (CODE_READY) y contratos futuros
 
 **2026-11-28.** H1–H04 APPROVED; B1 APPROVED e integrado en la entrada normal F5; B2–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
@@ -17,6 +17,26 @@
 HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y confirma HP/coste en una operación coherente. H06 prueba su interfaz con dobles, no implementa energía ni E. H08 registra orden de eventos de daño, baja, regeneración de salud y curación y verifica simultaneidad; no existe pasiva energética (D-027). Evento de baja atribuido al jugador idempotente; H10 conecta IA real. Ascensor H19 repone energía150/HPintacto. Contrato detallado y parámetros: [salud/energía](HEALTH_ENERGY_CONTRACT.md), [balance](BALANCE_PROVISIONAL.md), [controles](CONTROLS.md).
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
+
+## B2 (H07/H08/H09) · CODE_READY · 2026-11-30
+
+Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Godot 4.7.2 (`Godot_v4.7.2-stable_win64_console.exe`), así que las suites se ejecutaron de verdad; la validación de Codex y la aprobación del creador siguen pendientes. Amplía el núcleo integrado: no hay jugador ni escena paralelos.
+
+| Contrato | Archivo real | Notas |
+|---|---|---|
+| WeaponData | `scripts/combat/weapon_data.gd`, `resources/weapons/*.tres` | Seis modelos (katana, pistola silenciada, rifle silenciado con mira, espada-sierra, revólver, escopeta doble). Arma de fuego o cuerpo a cuerpo, daño, perdigones/dispersión, cargador, tiempos de animación, secundaria (mira, doble cañón, guardia), viewmodel de cajas primitivas. Valores PROVISIONAL |
+| Weapon (sustituye HitscanWeapon) | `scripts/combat/weapon.gd` | Sin datos = arma B1 aprobada. Hitscan por perdigón con dispersión determinista o abanico de 7 rayos cuerpo a cuerpo (un golpe por objetivo y ataque). Animaciones generadas que solo trasladan `Model:position` |
+| Estados de ataque | `scripts/combat/attack_state_machine.gd` | READY/ATTACK/RECOVERY/RELOAD + DRAW/HOLSTER al final del enum. Coste de munición (2 cañones), `uses_ammo` para cuerpo a cuerpo, `attack_speed` (Overdrive). Recarga parcial; la reserva es infinita; recarga interrumpida no suma |
+| WeaponSlotController | `scripts/player/weapon_slots.gd` (WeaponSlots) | 3 slots libres, iniciales katana/pistola/escopeta, sale con la pistola (slot 2, propuesta). 1/2/3: sacar, misma tecla guarda, otra cambia directo; pulsaciones durante ataque/sacar/guardar se ignoran; slot vacío no bloquea; sin duplicados; munición por arma |
+| Colisión del arma | `scripts/player/weapon_wall_guard.gd` | La envolvente se reconstruye con las mallas y todas las poses del arma equipada; desarmado se desactiva. Un cambio de arma se rechaza si la nueva cruzaría una pared (D-030) |
+| Guardia katana | `player_controller.gd` (`try_deflect`), `hitbox.gd` (`deflector`), `damage_projectile.gd` (`redirect`) | Con katana y clic derecho mantenido, una bala desviable del cono frontal rebota hacia el punto de mira; su daño y sus bajas pasan al jugador |
+| EnergySystem | `scripts/combat/energy_component.gd`, `energy_config.gd`, `resources/combat/player_energy.tres` | 0..150 sin pasiva; +15 por baja atribuida, una por vida (`HealthComponent.life_id`), nada muerto; interfaz de ascensor a 150 sin tocar HP |
+| Curación E | `scripts/combat/manual_heal.gd` (ManualHeal) | 25 HP/s por 25 energía/s, solo HP efectivo; pausa la autoHP solo mientras cura de verdad |
+| Atribución de bajas | `health_component.gd` | Señal `killed(info)` y llamada `register_kill(victim, info)` al origen del golpe final |
+| UltimateController | `scripts/combat/ultimate_controller.gd`, `scripts/core/world_clock.gd` | Q, umbral 100, consume todo, duración 6–10 s por energía previa. Dead Eye = `WorldClock` al 50 % (proyectiles, peligros, torreta, reaparición de blancos) sin tocar `Engine.time_scale`; Aimbot con oclusión y sin disparo; Overdrive solo armas de fuego. Restaura al terminar, morir o salir del árbol |
+| Arena F5 | `scripts/main.gd`, `scripts/interaction/action_console.gd` | Armero y selector de ultimate con F (provisional hasta H18); HUD con barra azul de energía, slots, munición, estado de ultimate y marcas de cabeza de Aimbot |
+
+Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 93 (antes 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 2 casos nuevos en `weapon_wall_test`.
 
 ## Núcleo del juego (H05/H06 aprobados) · integración 2026-11-28
 
