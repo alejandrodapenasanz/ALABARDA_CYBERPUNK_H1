@@ -1,3 +1,7 @@
+# B2 (H07, H08, H09) · INTEGRATION_READY · 2026-11-30
+
+Programado por Claude en la rama `B2`; candidato C `a3622161121e21018c5904c32ec6669526000f79`. En el PC Claude, con **Godot 4.7.2** y sobre un worktree limpio de C: import PASS, `tests/gameplay/unit` **68/68**, `tests/gameplay/integration` **93/93**, arranque F5 PASS, regresión H1/H03/H04 PASS (H1 `passed=34 failed=0 not_run=1`, control negativo detectado). Evidencia con rutas redactadas en [validation/B02](../validation/B02/TEST_RESULTS.md). Pendiente: validación independiente de Codex (intento 02) y pruebas manuales del creador. Resultados históricos posteriores intactos.
+
 # Validación del juego integrado — 2026-11-28
 
 B1 (H05/H06) APPROVED por el creador, incluido el arreglo de paredes (D-031). F5 usa el jugador y combate compartidos. Merge probado **`be3a94fb9118664ebc95919398a020a968b16074`**, publicado en main; rama B1 eliminada local/remota. B2 todavía no está implementado; encargo en [next_prompt.md](../next_prompt.md).
