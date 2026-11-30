@@ -62,7 +62,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
     if _respawn_left > 0.0:
-        _respawn_left -= delta
+        _respawn_left -= WorldClock.world_delta(delta)
         if _respawn_left <= 0.0:
             revive()
 

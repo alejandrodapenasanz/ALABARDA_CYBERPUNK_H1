@@ -15,6 +15,7 @@ extends CharacterBody3D
 ## this node's _physics_process runs first (input, manual heal, regen pause flag), then the
 ## HealthComponent child advances auto regen honouring that flag; kill rewards arrive immediately
 ## from the damaging event (weapon hit frame or projectile step), never twice per victim life.
+## H09 · UltimateController child: Q activates the equipped ultimate (D-033); death ends it.
 
 signal dashed(direction_action: StringName)
 signal interacted(target: Node)
@@ -55,6 +56,7 @@ var clock: Callable
 @onready var weapon_slots: WeaponSlots = $WeaponSlots
 @onready var energy: EnergyComponent = $EnergyComponent
 var manual_heal: ManualHeal
+@onready var ultimate: UltimateController = $UltimateController
 
 ## Currently equipped weapon, or null when unarmed.
 var weapon: Weapon:
@@ -76,6 +78,7 @@ func _ready() -> void:
     apply_config()
     health.died.connect(_on_died)
     manual_heal = ManualHeal.new(health, energy, energy.config)
+    ultimate.setup(self, energy.config)
     camera.fov = DEFAULT_FOV
     hitbox.deflector = self
     var excluded: Array[RID] = [get_rid(), hitbox.get_rid()]
@@ -121,6 +124,9 @@ func _unhandled_input(event: InputEvent) -> void:
     if event.is_action_pressed(InputActions.RELOAD, false):
         reload()
         return
+    if event.is_action_pressed(InputActions.ULTIMATE, false):
+        activate_ultimate()
+        return
     if event.is_action_pressed(InputActions.SECONDARY, false):
         secondary_fire()
 
@@ -130,6 +136,19 @@ func look(relative: Vector2) -> void:
     var target_pitch := clampf(pitch - relative.y * sensitivity, -1.45, 1.45)
     wall_guard.turn(-relative.x * sensitivity, target_pitch - pitch)
     pitch = camera.rotation.x
+
+
+## Aimbot camera assist (H09): same wall guard as mouse look, so it cannot sweep through walls.
+func assist_turn(yaw_delta: float, pitch_delta: float) -> void:
+    var target_pitch := clampf(pitch + pitch_delta, -1.45, 1.45)
+    wall_guard.turn(yaw_delta, target_pitch - pitch)
+    pitch = camera.rotation.x
+
+
+func activate_ultimate() -> bool:
+    if not can_act():
+        return false
+    return ultimate.activate()
 
 
 ## Feeds a direction key press to the double-tap detector. Returns true if a dash started.
@@ -365,6 +384,7 @@ func is_healing() -> bool:
 func _on_died() -> void:
     energy.blocked = true
     manual_heal.stop()
+    ultimate.end()
     set_disabled(true)
     weapon_slots.interrupt_current()
     set_secondary_held(false)

@@ -43,10 +43,11 @@ func _physics_process(delta: float) -> void:
     step(delta)
 
 
-## Moves one step. Public so tests can drive it deterministically.
+## Moves one step of real time; the world clock scales it (Dead Eye, H09). Public for tests.
 func step(delta: float) -> void:
     if finished or not is_finite(delta) or delta <= 0.0:
         return
+    delta = WorldClock.world_delta(delta)
     age += delta
     var from := global_position
     var to := from + direction * speed_mps * delta

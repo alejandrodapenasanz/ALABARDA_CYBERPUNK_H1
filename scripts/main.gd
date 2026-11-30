@@ -13,6 +13,10 @@ const RESTART_AFTER_DEATH_S := 3.0
 var player: PlayerController
 var console: InteractableSwitch
 var armory: ActionConsole
+var ultimate_console: ActionConsole
+var hud_ultimate: Label
+var head_markers: Array[Label] = []
+var marker_layer: Control
 var hud_slots: Label
 var hud_state: Label
 var hud_prompt: Label
@@ -40,6 +44,8 @@ func _ready() -> void:
     console.global_position = Vector3(-4, 1.4, 4)
     armory = _add_console(Vector3(-8, 1.4, 4), "F  ·  ARMERO: cambiar el arma del slot activo",
             func(actor: Node) -> bool: return actor.cycle_equipped_weapon())
+    ultimate_console = _add_console(Vector3(-12, 1.4, 4), "F  ·  ULTIMATES: cambiar la ultimate equipada",
+            func(actor: Node) -> bool: return actor.ultimate.cycle_equipped())
     _setup_targets_and_hazards()
     _setup_hud()
     player.health.health_changed.connect(_on_health_changed)
@@ -51,6 +57,10 @@ func _ready() -> void:
     player.weapon_switch_blocked.connect(func(_slot: int): _feedback("SIN ESPACIO PARA SACAR EL ARMA", 0.9))
     player.projectile_deflected.connect(func(_p: DamageProjectile): _feedback("BALA DESVIADA", 0.6))
     player.died.connect(_on_player_died)
+    player.ultimate.activated.connect(func(id: StringName, seconds: float, _before: float):
+        _feedback("%s ACTIVADA  %.1f s" % [player.ultimate.display_name(id), seconds], 1.0))
+    player.ultimate.ended.connect(func(id: StringName): _feedback("%s TERMINADA" % player.ultimate.display_name(id), 0.8))
+    player.ultimate.equipped_changed.connect(func(id: StringName): _feedback("ULTIMATE: %s" % player.ultimate.display_name(id), 0.8))
     player.energy.energy_changed.connect(_on_energy_changed)
     player.kill_confirmed.connect(func(_v: HealthComponent, gained: float):
         _feedback("BAJA CONFIRMADA  +%d ENERGÍA" % roundi(gained), 0.9))
@@ -67,6 +77,8 @@ func _process(delta: float) -> void:
             weapon_status(), "CURANDO (E)" if player.is_healing()
             else "REGENERACIÓN %s" % ("SÍ" if player.health.is_regenerating() else "no")]
     hud_slots.text = slots_text()
+    hud_ultimate.text = ultimate_text()
+    _update_head_markers()
     if restart_left > 0.0:
         restart_left -= delta
         if restart_left <= 0.0:
@@ -86,6 +98,28 @@ func weapon_status() -> String:
     elif player.is_deflecting():
         extra = "  GUARDIA"
     return "%s %s %s%s" % [equipped.data.display_name, attack_states[machine.state], ammo, extra]
+
+
+func ultimate_text() -> String:
+    var ult := player.ultimate
+    if ult.is_active():
+        return "%s ACTIVA  %.1f s" % [ult.display_name(ult.active_id), ult.time_left]
+    if ult.can_activate():
+        return "Q  ·  %s LISTA" % ult.display_name()
+    return "Q  ·  %s  (necesita 100 de energía)" % ult.display_name()
+
+
+func _update_head_markers() -> void:
+    var heads: Array = player.ultimate.visible_heads if player.ultimate.active_id == UltimateController.AIMBOT else []
+    while head_markers.size() < heads.size():
+        var marker := _label(marker_layer, Vector2.ZERO, 26, Color("ff4fd8"))
+        marker.text = "◇"
+        head_markers.append(marker)
+    for i in range(head_markers.size()):
+        var show := i < heads.size() and not player.camera.is_position_behind(heads[i].aim_point())
+        head_markers[i].visible = show
+        if show:
+            head_markers[i].position = player.camera.unproject_position(heads[i].aim_point()) - Vector2(9, 16)
 
 
 func slots_text() -> String:
@@ -219,9 +253,14 @@ func _setup_hud() -> void:
     hud_prompt = _label(root, Vector2(24, 104), 20, Color("efde99"))
     hud_feedback = _label(root, Vector2(24, 132), 20, Color("ddfaff"))
     hud_slots = _label(root, Vector2(24, 160), 18, Color("efde99"))
-    var help := _label(root, Vector2(24, 192), 16, Color("b6c4d6"))
+    hud_ultimate = _label(root, Vector2(24, 186), 18, Color("ff9fe8"))
+    marker_layer = Control.new()
+    marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    root.add_child(marker_layer)
+    var help := _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
     help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
-            + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar\n" \
+            + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
             + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Training arena hazards using the shared damage pipeline (regen delay/reset, projectiles).
 ## Not enemies (H10): no perception, no AI. Damage values remain provisional.
+## Their timers run on WorldClock (Dead Eye slows them, H09).
 
 
 class DamageZone extends Area3D:
@@ -41,7 +42,7 @@ class DamageZone extends Area3D:
     func _physics_process(delta: float) -> void:
         if _inside == null or not is_instance_valid(_inside):
             return
-        _left -= delta
+        _left -= WorldClock.world_delta(delta)
         if _left <= 0.0:
             _left = interval_s
             _inside.take_damage(damage, DamageInfo.ENVIRONMENT, self)
@@ -70,7 +71,7 @@ class ProjectileTurret extends Node3D:
     func _physics_process(delta: float) -> void:
         if target == null or not is_instance_valid(target) or target.is_dead():
             return
-        _left -= delta
+        _left -= WorldClock.world_delta(delta)
         var aim := target.global_position + Vector3(0, 0.4, 0)
         if _left > 0.0 or global_position.distance_to(aim) > range_m:
             return

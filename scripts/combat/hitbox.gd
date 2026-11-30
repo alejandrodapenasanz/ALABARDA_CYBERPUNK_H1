@@ -29,6 +29,15 @@ func _ready() -> void:
         add_to_group(HEAD_GROUP)
 
 
+## World-space centre of the zone (its first collision shape), e.g. the head the Aimbot aims at.
+## The Area3D node itself may sit at the owner's origin with the shape offset below it.
+func aim_point() -> Vector3:
+    for child in get_children():
+        if child is CollisionShape3D:
+            return (child as CollisionShape3D).global_position
+    return global_position
+
+
 ## Returns HP removed. Disabled or orphan hitboxes absorb nothing.
 func receive_hit(info: DamageInfo, at: Vector3 = Vector3.ZERO) -> float:
     if health == null or info == null or not is_finite(multiplier) or multiplier < 0.0:

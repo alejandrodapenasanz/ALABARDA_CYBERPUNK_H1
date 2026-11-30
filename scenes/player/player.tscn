@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="Resource" path="res://resources/player/movement_default.tres" id="2"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/player/weapon_slots.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/combat/energy_component.gd" id="7"]
 [ext_resource type="Resource" path="res://resources/combat/player_energy.tres" id="8"]
+[ext_resource type="Script" path="res://scripts/combat/ultimate_controller.gd" id="9"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -33,6 +34,9 @@ config = ExtResource("4")
 [node name="EnergyComponent" type="Node" parent="."]
 script = ExtResource("7")
 config = ExtResource("8")
+
+[node name="UltimateController" type="Node" parent="."]
+script = ExtResource("9")
 
 [node name="Hitbox" type="Area3D" parent="."]
 script = ExtResource("5")
