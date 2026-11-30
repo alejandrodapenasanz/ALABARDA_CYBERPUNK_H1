@@ -1,6 +1,6 @@
 # TEST_RESULTS — B2 (H07, H08, H09)
 
-Lote B2 · rama `B2` · SHA esperado C `a3622161121e21018c5904c32ec6669526000f79` · SHA paquete P: comunicado en la entrega.
+Lote B2 · rama `B2` · SHA esperado C `a3622161121e21018c5904c32ec6669526000f79` · SHA paquete P recibido `87b0bfedcfd2ac679548e5c0fed5c00dd4f468bb`.
 
 ## Intento 01 · PC Claude · 2026-11-30 · con Godot
 
@@ -28,17 +28,31 @@ Durante el desarrollo (sobre los commits de checkpoint, no sobre C) las suites r
 
 Todas las automáticas críticas PASS sobre C exacto en el PC Claude. **No equivale a VALIDATED**: falta la confirmación independiente de Codex (intento 02) y las manuales del creador. Estado del lote: `INTEGRATION_READY`.
 
-## Intento 02 · PC Codex (por completar)
+## Intento 02 · PC Codex · 2026-11-30 · PASS automático
 
-SHA realmente probado (si no es C: BLOCKED), árbol limpio, versiones reales, comando/cwd/exit/recuentos por ID y evidencia en `evidence/attempt_02/`. No modificar el intento 01.
+Probado **C = `a3622161121e21018c5904c32ec6669526000f79`** en `C:/dev/ALABARDA_B2_C_a362216`, worktree separado, limpio antes y después. Paquete leído desde **P = `87b0bfedcfd2ac679548e5c0fed5c00dd4f468bb`**, rama B2 del directorio habitual. `validate_manifest.py --ready --candidate` PASS antes de ejecutar; copia registrada del chequeo en [manifest_ready.json](evidence/attempt_02/manifest_ready.json). El código, escenas, recursos, tests y runners de juego/regresión son idénticos entre C y P ([diff vacío](evidence/attempt_02/runtime_diff_c_to_package.stdout.log)).
 
-| ID | Commit | Comando + cwd | Exit | Estado | Evidencia |
+Entorno real: **Windows 11 Home 10.0.26300**, **Godot 4.7.2.stable.official.ed1daf0bf**, proyecto GL Compatibility, ejecución headless, **GdUnit4 6.2.3**, **Python 3.13.15**, gdtoolkit 4.5.0 y jsonschema 4.23.0. Python del entorno externo `C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe`; Godot console localizado en la instalación existente. Sin instalación de dependencias ni cambios del candidato.
+
+Comando principal, cwd = raíz de C: `python -X utf8 tools/gameplay/run_tests.py --godot <GODOT_BIN> --output C:/dev/ALABARDA_B2_EVIDENCE_20261130/attempt_02` → **exit 0**. El estático se ejecutó por separado con `python -X utf8 tools/pipeline/check_godot_static.py` → **exit 0**. Los JSON enlazados conservan argv, cwd, fecha y exit de cada comando, con sustitución de rutas locales descrita abajo.
+
+| ID | Commit | Comando (cwd = C) | Exit | Estado | Evidencia / recuentos |
 |---|---|---|---|---|---|
-| B2-IMPORT | | | | NOT_RUN | |
-| B2-UNIT | | | | NOT_RUN | |
-| B2-INTEGRATION | | | | NOT_RUN | |
-| B2-SMOKE | | | | NOT_RUN | |
-| B2-REGRESSION | | | | NOT_RUN | |
+| B2-STATIC | a3622161… | `python -X utf8 tools/pipeline/check_godot_static.py` | 0 | PASS | [log](evidence/attempt_02/godot_static.stdout.log): 61 scripts, 19 recursos, 0 errores; 20 hallazgos legados aceptados y 9 avisos de estilo |
+| B2-IMPORT | a3622161… | Godot `--headless --path C --editor --import --quit` | 0 | PASS | [comando/log](evidence/attempt_02/import.json), sin errores de motor |
+| B2-UNIT | a3622161… | GdUnit CLI, `-a res://tests/gameplay/unit --ignoreHeadlessMode` | 0 | PASS | **68/68**, 0 fallos/errores/omitidos · [JUnit](evidence/attempt_02/gameplay_unit_reports/report_1/results.xml), [comando](evidence/attempt_02/gameplay_unit.json) |
+| B2-INTEGRATION | a3622161… | GdUnit CLI, `-a res://tests/gameplay/integration --ignoreHeadlessMode` | 0 | PASS | **93/93**, 0 fallos/errores/omitidos · [JUnit](evidence/attempt_02/gameplay_integration_reports/report_1/results.xml), [comando](evidence/attempt_02/gameplay_integration.json) |
+| B2-SMOKE | a3622161… | Godot `--headless --path C --fixed-fps 60 --quit-after 600` | 0 | PASS | F5, 600 frames · [comando/log](evidence/attempt_02/game_smoke.json) |
+| B2-REGRESSION | a3622161… | `python -X utf8 tools/h04/run_tests.py --godot <GODOT_BIN> --output <EVIDENCE_DIR>/regression` | 0 | PASS | [resumen](evidence/attempt_02/regression/summary.json): H03 **8+8**, H04 **4**, H1 **34 PASS / 0 FAIL / 1 NOT_RUN**; control negativo detectado (exit 100 esperado); integridad portable y del kit PASS |
+| M-01…M-05 | No probado | Las realiza el creador | — | NOT_RUN | [CREATOR_CHECKLIST](CREATOR_CHECKLIST.md) |
+
+Auditoría de los JUnit y del SHA posterior: [codex_audit.json](evidence/attempt_02/codex_audit.json), PASS. Pipeline sobre C: [pipeline_candidate/summary.json](evidence/attempt_02/pipeline_candidate/summary.json), PASS/exit 0 (schema, 16 tests del manifest, documentos/integridad portable, estático, whitespace y dependencias). El runner usa timeout de 300 s para integración aunque el manifest admite 600 s; terminó dentro del límite, sin modificar ninguno.
+
+Los originales completos permanecen en `C:/dev/ALABARDA_B2_EVIDENCE_20261130/attempt_02`. La copia versionada sustituye únicamente rutas de máquina por `<CANDIDATE_C>`, `<PACKAGE_P>`, `<EVIDENCE_DIR>`, `<GODOT_BIN>`, `<PYTHON_BIN>` y `<USERPROFILE>`; los XML siguen siendo válidos. [Inventario de hashes originales/publicados](evidence/attempt_02/evidence_inventory.json). Se conservan logs completos, JSON y JUnit; no se copian los informes HTML generados. El intento 01 queda intacto.
+
+Entrega documental: `run_checks.py --output C:/dev/ALABARDA_B2_EVIDENCE_20261130/delivery_checks` PASS/exit 0; integridad portable 3.098 archivos y 691 enlaces. El `git diff --cached --check` completo detectó únicamente una línea final vacía emitida por Godot en `game_smoke.stdout.log` y `regression/regression/startup.stdout.log`. Se conservan ambos logs sin recortarlos; la comprobación de whitespace excluye expresamente esos dos archivos de evidencia y usa `core.whitespace=cr-at-eol` para los finales CRLF del repositorio.
+
+**Veredicto:** automáticas de Codex PASS, sin bugs detectados ni correcciones. Por la instrucción específica de `next_prompt.md`, B2 permanece `INTEGRATION_READY`, con revisión humana pendiente; no se declara `VALIDATED` ni `APPROVED`. No se ejecutaron manuales, gráficos, Blender ni export Windows. El clic físico histórico H1 permanece NOT_RUN en headless. Siguiente paso: creador prueba M-01…M-05 en F5 sobre B2 y comunica OK/KO y SHA.
 
 ## Correcciones y repetición
 

@@ -1,0 +1,16 @@
+{
+  "label": "godot_static",
+  "date": "2026-11-30T18:13:20.260482+01:00",
+  "cwd": "<CANDIDATE_C>",
+  "argv": [
+    "<PYTHON_BIN>",
+    "-X",
+    "utf8",
+    "tools/pipeline/check_godot_static.py"
+  ],
+  "powershell": "& '<PYTHON_BIN>' '-X' 'utf8' 'tools/pipeline/check_godot_static.py'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

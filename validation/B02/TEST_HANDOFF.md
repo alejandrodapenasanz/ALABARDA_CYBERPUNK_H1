@@ -2,6 +2,8 @@
 
 Documento autónomo para validar B2 en el PC Codex y para la revisión del creador. Los IDs coinciden con [TEST_MANIFEST.json](TEST_MANIFEST.json), [TEST_RESULTS.md](TEST_RESULTS.md) y [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md).
 
+**Actualización Codex · 2026-11-30:** intento 02 automático PASS sobre C exacto: estático/importación, 68 unitarias, 93 de integración, arranque F5 y regresiones H1/H03/H04. Paquete recibido P `87b0bfedcfd2ac679548e5c0fed5c00dd4f468bb`; sin correcciones de código. [Resultados y evidencia](TEST_RESULTS.md). M-01…M-05 NOT_RUN, las realiza el creador. Por el encargo específico de `next_prompt.md`, se conserva `INTEGRATION_READY` sin declarar `VALIDATED` ni `APPROVED` hasta la revisión humana. La puerta automática descrita en J se ha satisfecho.
+
 ## A. Identificación
 
 | Campo | Valor |

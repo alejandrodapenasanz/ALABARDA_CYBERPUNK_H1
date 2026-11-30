@@ -1,6 +1,8 @@
 # B2 (H07, H08, H09) · INTEGRATION_READY · 2026-11-30
 
-Programado por Claude en la rama `B2`; candidato C `a3622161121e21018c5904c32ec6669526000f79`. En el PC Claude, con **Godot 4.7.2** y sobre un worktree limpio de C: import PASS, `tests/gameplay/unit` **68/68**, `tests/gameplay/integration` **93/93**, arranque F5 PASS, regresión H1/H03/H04 PASS (H1 `passed=34 failed=0 not_run=1`, control negativo detectado). Evidencia con rutas redactadas en [validation/B02](../validation/B02/TEST_RESULTS.md). Pendiente: validación independiente de Codex (intento 02) y pruebas manuales del creador. Resultados históricos posteriores intactos.
+Programado por Claude en la rama `B2`; candidato C `a3622161121e21018c5904c32ec6669526000f79`, paquete recibido P `87b0bfedcfd2ac679548e5c0fed5c00dd4f468bb`. **Codex confirma las automáticas PASS en el intento 02**, sobre un worktree limpio del mismo C: estático e importación, `tests/gameplay/unit` **68/68**, `tests/gameplay/integration` **93/93**, arranque F5 de 600 frames y regresión H1/H03/H04 (H1 `passed=34 failed=0 not_run=1`, H03 8+8, H04 4, control negativo esperado exit 100). Todos los comandos principales exit 0, JUnit sin fallos/errores/omitidos; candidato limpio al terminar y sin correcciones de código.
+
+Entorno Codex: Windows 11 Home 10.0.26300, Godot **4.7.2.stable.official.ed1daf0bf** headless, GdUnit4 6.2.3, Python **3.13.15**. Manifest listo y pipeline documental PASS. [Comandos, resultados y límites](../validation/B02/TEST_RESULTS.md), [auditoría por SHA](../validation/B02/evidence/attempt_02/codex_audit.json). El intento 01 de Claude y los históricos posteriores permanecen intactos. **M-01…M-05 NOT_RUN: las realiza el creador.** Según el encargo específico de `next_prompt.md`, B2 conserva `INTEGRATION_READY` y no se declara `VALIDATED` ni `APPROVED`; queda la [checklist manual](../validation/B02/CREATOR_CHECKLIST.md). Sin merge a main ni inicio de B3.
 
 # Validación del juego integrado — 2026-11-28
 

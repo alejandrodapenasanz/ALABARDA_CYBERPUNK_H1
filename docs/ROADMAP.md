@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**Actualizado 2026-11-28 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 NOT_STARTED; prompt de encargo preparado en `next_prompt.md`.
+**Actualizado 2026-11-30 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 INTEGRATION_READY: automáticas de Claude y Codex PASS sobre C `a362216`; revisión manual del creador pendiente según `next_prompt.md`.
 
 ## Lotes y dependencias
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | B0 | H03, H04 | Infraestructura y arte | H02 | APPROVED histórico H03/H04 |
 | B1 | H05, H06 | Jugador, interacción, movimiento, salud y daño | B0 | APPROVED por el creador; integración F5 verificada 37+38, D-031 |
-| B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | INTEGRATION_READY (C `a362216`; automáticas PASS en PC Claude con Godot; pendiente Codex y creador) |
+| B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | INTEGRATION_READY (C `a362216`; automáticas PASS en Claude y Codex: 68+93 y regresiones; pendiente creador M-01…M-05) |
 | B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | NOT_STARTED |
 | B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | NOT_STARTED |
 | B5 | H16, H17, H18 | Guarida y equipamiento | B4 | NOT_STARTED |
