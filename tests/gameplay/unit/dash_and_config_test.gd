@@ -76,7 +76,8 @@ func test_input_actions_registered_with_approved_keys() -> void:
     Actions.ensure_registered()
     Actions.ensure_registered()  # idempotent
     var expected := {&"move_forward": KEY_W, &"move_back": KEY_S, &"move_left": KEY_A,
-            &"move_right": KEY_D, &"interact": KEY_F, &"heal": KEY_E, &"sprint": KEY_SHIFT, &"jump": KEY_SPACE}
+            &"move_right": KEY_D, &"interact": KEY_F, &"heal": KEY_E, &"sprint": KEY_SHIFT, &"jump": KEY_SPACE,
+            &"reload": KEY_R, &"ultimate": KEY_Q, &"slot_1": KEY_1, &"slot_2": KEY_2, &"slot_3": KEY_3}
     for action in expected:
         assert_bool(InputMap.has_action(action)).is_true()
         var events := InputMap.action_get_events(action)
@@ -99,7 +100,10 @@ func test_ct06_interact_and_heal_use_different_keys() -> void:
     assert_bool(f.is_action(&"heal")).is_false()
 
 
+## D-033 (2026-11-30) approved R reload, Q ultimate and right click secondary; pause stays pending.
 func test_no_binding_invented_for_pending_actions() -> void:
     Actions.ensure_registered()
-    for action in [&"reload", &"ultimate", &"pause"]:
-        assert_bool(InputMap.has_action(action)).is_false()
+    assert_bool(InputMap.has_action(&"pause")).is_false()
+    var secondary := InputMap.action_get_events(&"secondary")
+    assert_int(secondary.size()).is_equal(1)
+    assert_int((secondary[0] as InputEventMouseButton).button_index).is_equal(MOUSE_BUTTON_RIGHT)

@@ -1,0 +1,214 @@
+extends GdUnitTestSuite
+## H07 · Slots 1/2/3 on the live player (CT-07..CT-10): initial loadout, holster to unarmed, draw,
+## direct switch without forced unarmed state, ignored presses mid-transition, empty slot, no
+## duplicates (D-033), ammo per weapon, interrupted reload, wall-blocked switch (D-030), armory.
+
+const World = preload("res://tests/gameplay/support/test_world.gd")
+const Slots = preload("res://scripts/player/weapon_slots.gd")
+
+var world: World
+var player: PlayerController
+
+
+func before_test() -> void:
+    World.release_all()
+    world = auto_free(World.new())
+    add_child(world)
+    world.add_floor()
+    player = world.spawn_player()
+    await _frames(15)
+
+
+func after_test() -> void:
+    World.release_all()
+
+
+func _frames(count: int) -> void:
+    for i in range(count):
+        await get_tree().physics_frame
+
+
+func _settle() -> void:
+    for frame in range(90):
+        if player.weapon == null or not player.weapon.attack_machine.is_busy():
+            return
+        await get_tree().process_frame
+
+
+func test_ct07_initial_loadout_and_spawn_slot() -> void:
+    var slots := player.weapon_slots
+    assert_bool(slots.loadout == [&"katana", &"pistol_suppressed", &"shotgun_double"]).is_true()
+    assert_int(slots.equipped_slot).is_equal(1)
+    assert_str(String(player.weapon.data.id)).is_equal("pistol_suppressed")
+    assert_bool(player.weapon.visible).is_true()
+    assert_bool(slots.weapons[0].visible).is_false()
+    assert_bool(slots.weapons[2].visible).is_false()
+    assert_vector(player.weapon.position).is_equal_approx(Vector3(0.32, -0.28, -0.55), Vector3.ONE * 0.00001)
+
+
+func test_ct07_same_slot_holsters_then_draws() -> void:
+    var changes := []
+    player.weapon_equipped.connect(func(slot: int, _w: Weapon): changes.append(slot))
+    assert_bool(player.select_slot(1)).is_true()
+    assert_int(player.weapon.attack_machine.state).is_equal(AttackStateMachine.State.HOLSTER)
+    await _settle()
+    await _frames(2)
+    assert_object(player.weapon).is_null()
+    assert_int(player.weapon_slots.equipped_slot).is_equal(-1)
+    assert_bool(player.fire()).is_false()
+    assert_bool(player.reload()).is_false()
+    assert_bool(player.select_slot(0)).is_true()
+    assert_str(String(player.weapon.data.id)).is_equal("katana")
+    assert_int(player.weapon.attack_machine.state).is_equal(AttackStateMachine.State.DRAW)
+    await _settle()
+    assert_int(player.weapon.attack_machine.state).is_equal(AttackStateMachine.State.READY)
+    assert_bool(changes == [-1, 0]).is_true()
+
+
+func test_ct08_direct_switch_has_no_unarmed_step() -> void:
+    var changes := []
+    player.weapon_equipped.connect(func(slot: int, _w: Weapon): changes.append(slot))
+    var pistol := player.weapon
+    assert_bool(player.select_slot(2)).is_true()
+    assert_str(String(player.weapon.data.id)).is_equal("shotgun_double")
+    assert_bool(pistol.visible).is_false()
+    assert_int(pistol.attack_machine.state).is_equal(AttackStateMachine.State.READY)
+    await _settle()
+    assert_bool(player.select_slot(0)).is_true()
+    await _settle()
+    assert_bool(changes == [2, 0]).is_true()
+
+
+func test_ct09_presses_mid_transition_are_ignored() -> void:
+    assert_bool(player.select_slot(2)).is_true()
+    assert_int(player.weapon.attack_machine.state).is_equal(AttackStateMachine.State.DRAW)
+    assert_bool(player.select_slot(0)).is_false()
+    assert_bool(player.select_slot(2)).is_false()
+    assert_str(String(player.weapon.data.id)).is_equal("shotgun_double")
+    await _settle()
+    player.weapon.animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    assert_bool(player.fire()).is_true()
+    assert_bool(player.select_slot(1)).is_false()  # not during ATTACK
+    assert_int(player.weapon_slots.equipped_slot).is_equal(2)
+
+
+func test_ct09_empty_slot_does_not_block() -> void:
+    var mount := Node3D.new()
+    world.add_child(mount)
+    var slots: WeaponSlots = Slots.new()
+    world.add_child(slots)
+    var excluded: Array[RID] = []
+    var loadout: Array[StringName] = [&"katana", &"", &"revolver"]
+    slots.setup(mount, mount, null, excluded, loadout, 0)
+    assert_bool(slots.select(1)).is_false()
+    assert_int(slots.equipped_slot).is_equal(0)
+    assert_str(slots.display_name(1)).is_equal("VACÍO")
+    assert_bool(slots.select(-1)).is_false()
+    assert_bool(slots.select(3)).is_false()
+
+
+func test_duplicates_are_rejected() -> void:
+    var slots := player.weapon_slots
+    assert_bool(slots.assign(0, &"pistol_suppressed")).is_false()
+    assert_bool(slots.assign(2, &"katana")).is_false()
+    assert_bool(slots.assign(1, &"unknown")).is_false()
+    for slot in range(3):
+        var candidate := slots.next_free_id(slot)
+        for other in range(3):
+            if other != slot:
+                assert_str(String(candidate)).is_not_equal(String(slots.loadout[other]))
+    assert_bool(slots.assign(2, &"chainsword")).is_true()
+    assert_str(slots.display_name(2)).is_equal("ESPADA-SIERRA")
+
+
+func test_three_melee_weapons_are_allowed() -> void:
+    var slots := player.weapon_slots
+    assert_bool(slots.assign(2, &"chainsword")).is_true()
+    assert_bool(slots.assign(1, &"rifle_suppressed")).is_true()
+    var mount := Node3D.new()
+    world.add_child(mount)
+    var free_slots: WeaponSlots = Slots.new()
+    world.add_child(free_slots)
+    var excluded: Array[RID] = []
+    var melee: Array[StringName] = [&"katana", &"chainsword", &""]
+    free_slots.setup(mount, mount, null, excluded, melee, 0)
+    assert_bool(free_slots.loadout == [&"katana", &"chainsword", &""]).is_true()
+
+
+func test_ct10_ammo_persists_per_weapon_and_reload_is_cancelled_by_switch() -> void:
+    var pistol := player.weapon
+    pistol.animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    for shot in range(2):
+        player.fire()
+        for step in range(40):
+            pistol.animation_player.advance(1.0 / 120.0)
+        await get_tree().process_frame
+    assert_int(pistol.attack_machine.ammo).is_equal(10)
+    assert_bool(player.reload()).is_true()
+    pistol.animation_player.advance(0.3)
+    assert_bool(player.select_slot(2)).is_true()  # switch mid-reload
+    await _settle()
+    assert_bool(player.select_slot(1)).is_true()
+    await _settle()
+    assert_object(player.weapon).is_same(pistol)
+    assert_int(pistol.attack_machine.ammo).is_equal(10)
+
+
+func test_switch_is_refused_when_longer_weapon_would_cross_wall() -> void:
+    world.add_block(Vector3(0, 1.5, -1.25), Vector3(6, 3, 0.1))
+    await _frames(2)
+    Input.action_press(InputActions.MOVE_FORWARD)
+    await _frames(40)
+    Input.action_release(InputActions.MOVE_FORWARD)
+    await _frames(2)
+    var blocked := []
+    player.weapon_switch_blocked.connect(func(slot: int): blocked.append(slot))
+    assert_bool(player.select_slot(2)).is_false()  # shotgun is longer than the pistol
+    assert_bool(blocked == [2]).is_true()
+    assert_str(String(player.weapon.data.id)).is_equal("pistol_suppressed")
+    Input.action_press(InputActions.MOVE_BACK)
+    await _frames(30)
+    Input.action_release(InputActions.MOVE_BACK)
+    assert_bool(player.select_slot(2)).is_true()
+
+
+func test_armory_cycles_equipped_slot_without_duplicates() -> void:
+    assert_bool(player.cycle_equipped_weapon()).is_true()
+    assert_str(String(player.weapon.data.id)).is_equal("rifle_suppressed")
+    await _settle()
+    assert_bool(player.cycle_equipped_weapon()).is_true()
+    assert_str(String(player.weapon.data.id)).is_equal("chainsword")
+    await _settle()
+    assert_bool(player.cycle_equipped_weapon()).is_true()
+    assert_str(String(player.weapon.data.id)).is_equal("revolver")
+    await _settle()
+    assert_bool(player.cycle_equipped_weapon()).is_true()  # skips shotgun (slot 3) and katana (slot 1)
+    assert_str(String(player.weapon.data.id)).is_equal("pistol_suppressed")
+
+
+func test_rifle_scope_while_held_and_slower_look() -> void:
+    player.weapon_slots.assign(1, &"rifle_suppressed")
+    await _settle()
+    player.set_secondary_held(true)
+    assert_bool(player.is_scoped()).is_true()
+    assert_float(player.camera.fov).is_equal(30.0)
+    var yaw := player.rotation.y
+    player.look(Vector2(100, 0))
+    var scoped_turn := absf(player.rotation.y - yaw)
+    player.set_secondary_held(false)
+    assert_bool(player.is_scoped()).is_false()
+    yaw = player.rotation.y
+    player.look(Vector2(100, 0))
+    assert_float(scoped_turn).is_less(absf(player.rotation.y - yaw))
+    player.weapon.attack_machine.ammo = 2
+    player.reload()
+    player.set_secondary_held(true)
+    assert_bool(player.is_scoped()).is_false()  # no scope while reloading
+
+
+func test_dead_player_cannot_switch_or_reload() -> void:
+    player.take_damage(1000.0)
+    assert_bool(player.select_slot(0)).is_false()
+    assert_bool(player.reload()).is_false()
+    assert_bool(player.secondary_fire()).is_false()
+    assert_bool(player.cycle_equipped_weapon()).is_false()

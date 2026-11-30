@@ -4,6 +4,7 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
+const CONSOLE_SCRIPT := preload("res://scripts/interaction/action_console.gd")
 const Hazards := preload("res://scripts/world/environment_hazards.gd")
 const RESTART_AFTER_DEATH_S := 3.0
 
@@ -11,6 +12,8 @@ const RESTART_AFTER_DEATH_S := 3.0
 
 var player: PlayerController
 var console: InteractableSwitch
+var armory: ActionConsole
+var hud_slots: Label
 var hud_state: Label
 var hud_prompt: Label
 var hud_feedback: Label
@@ -33,11 +36,18 @@ func _ready() -> void:
     console = SWITCH_SCRIPT.new()
     add_child(console)
     console.global_position = Vector3(-4, 1.4, 4)
+    armory = _add_console(Vector3(-8, 1.4, 4), "F  ·  ARMERO: cambiar el arma del slot activo",
+            func(actor: Node) -> bool: return actor.cycle_equipped_weapon())
     _setup_targets_and_hazards()
     _setup_hud()
     player.health.health_changed.connect(_on_health_changed)
     player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAÑO -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
-    player.weapon.fired.connect(_on_weapon_fired)
+    player.weapon_slots.loadout_changed.connect(_connect_weapons)
+    _connect_weapons()
+    player.weapon_equipped.connect(func(_slot: int, equipped: Weapon):
+        _feedback("ARMA: %s" % (equipped.data.display_name if equipped != null else "DESARMADO"), 0.8))
+    player.weapon_switch_blocked.connect(func(_slot: int): _feedback("SIN ESPACIO PARA SACAR EL ARMA", 0.9))
+    player.projectile_deflected.connect(func(_p: DamageProjectile): _feedback("BALA DESVIADA", 0.6))
     player.died.connect(_on_player_died)
     _on_health_changed(player.health.health, player.health.max_health)
 
@@ -46,16 +56,53 @@ func _process(delta: float) -> void:
     feedback_left -= delta
     if feedback_left <= 0.0:
         hud_feedback.text = ""
-    var attack_states := ["LISTA", "ATAQUE", "RECUPERACIÓN", "RECARGA"]
-    var machine := player.weapon.attack_machine
-    hud_state.text = "DASH %s   |   ARMA %s %d/%d   |   REGENERACIÓN %s" % [
+    hud_state.text = "DASH %s   |   %s   |   REGENERACIÓN %s" % [
             "LISTO" if player.dash.cooldown_left <= 0.0 else "%.1f s" % player.dash.cooldown_left,
-            attack_states[machine.state], machine.ammo, machine.magazine_size,
-            "SÍ" if player.health.is_regenerating() else "no"]
+            weapon_status(), "SÍ" if player.health.is_regenerating() else "no"]
+    hud_slots.text = slots_text()
     if restart_left > 0.0:
         restart_left -= delta
         if restart_left <= 0.0:
             get_tree().reload_current_scene()
+
+
+func weapon_status() -> String:
+    var equipped := player.weapon
+    if equipped == null:
+        return "DESARMADO"
+    var attack_states := ["LISTA", "ATAQUE", "RECUPERACIÓN", "RECARGA", "SACANDO", "GUARDANDO"]
+    var machine := equipped.attack_machine
+    var ammo := "%d/%d" % [machine.ammo, machine.magazine_size] if equipped.data.uses_ammo() else "CUERPO A CUERPO"
+    var extra := ""
+    if player.is_scoped():
+        extra = "  MIRA"
+    elif player.is_deflecting():
+        extra = "  GUARDIA"
+    return "%s %s %s%s" % [equipped.data.display_name, attack_states[machine.state], ammo, extra]
+
+
+func slots_text() -> String:
+    var parts: Array[String] = []
+    for slot in range(WeaponSlots.SLOT_COUNT):
+        var label := "%d %s" % [slot + 1, player.weapon_slots.display_name(slot)]
+        parts.append("[%s]" % label if slot == player.weapon_slots.equipped_slot else label)
+    return "   ".join(parts)
+
+
+func _add_console(pos: Vector3, prompt: String, action: Callable) -> ActionConsole:
+    make_block(Vector3(pos.x, 0.4, pos.z), Vector3(1.4, 0.8, 1.0), Color("2b3644"))
+    var created: ActionConsole = CONSOLE_SCRIPT.new()
+    created.prompt = prompt
+    created.action = action
+    add_child(created)
+    created.global_position = pos
+    return created
+
+
+func _connect_weapons() -> void:
+    for slot_weapon in player.weapon_slots.weapons:
+        if slot_weapon != null and not slot_weapon.fired.is_connected(_on_weapon_fired):
+            slot_weapon.fired.connect(_on_weapon_fired)
 
 
 func _setup_environment() -> void:
@@ -153,10 +200,11 @@ func _setup_hud() -> void:
     hud_state = _label(root, Vector2(24, 50), 18, Color("88dfe7"))
     hud_prompt = _label(root, Vector2(24, 78), 20, Color("efde99"))
     hud_feedback = _label(root, Vector2(24, 106), 20, Color("ddfaff"))
-    var help := _label(root, Vector2(24, 142), 16, Color("b6c4d6"))
-    help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar\n" \
-            + "F interactuar  |  RATÓN mirar  |  CLIC disparar (recarga automática)  |  ESC liberar ratón\n" \
-            + "ALABARDA // ZONA DE ENTRENAMIENTO"
+    hud_slots = _label(root, Vector2(24, 134), 18, Color("efde99"))
+    var help := _label(root, Vector2(24, 166), 16, Color("b6c4d6"))
+    help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar\n" \
+            + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar\n" \
+            + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"
     crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

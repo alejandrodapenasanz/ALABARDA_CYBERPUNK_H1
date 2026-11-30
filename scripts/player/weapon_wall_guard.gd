@@ -1,13 +1,17 @@
 extends RefCounted
-## Current HitscanWeapon geometry/poses only: solid animation envelope attached to the player's body.
+## D-030 · Solid animation envelope of the EQUIPPED weapon attached to the player's body.
 ## Keeps the weapon's transform/materials/animations unchanged. Movement uses move_and_slide;
 ## look checks the swept volume so a large mouse delta cannot rotate through a thin wall.
+## H07: rebuilt from the equipped weapon's own meshes and every key pose of all its animations
+## (attack, recovery, reload, draw, holster). Valid because every weapon animation only translates
+## "Model:position" linearly between keys (WeaponData contract); a rig with rotations would need a new
+## envelope. Unarmed: the shape is disabled, the body capsule alone collides.
 
 const ANGLE_STEP := 0.02
 const CONTACT_BACKOFF := 0.001
 
 var body: CharacterBody3D
-var weapon: HitscanWeapon
+var weapon: Weapon
 var camera: Camera3D
 var collider: CollisionShape3D
 var points := PackedVector3Array()
@@ -15,26 +19,36 @@ var sweep := ConvexPolygonShape3D.new()
 var query := PhysicsShapeQueryParameters3D.new()
 
 
-func _init(player: CharacterBody3D, fixture: HitscanWeapon, view: Camera3D) -> void:
+func _init(player: CharacterBody3D, equipped: Weapon, view: Camera3D) -> void:
     body = player
-    weapon = fixture
     camera = view
-    points = _animation_envelope()
-    var shape := ConvexPolygonShape3D.new()
-    shape.points = points
     collider = CollisionShape3D.new()
     collider.name = "WeaponWallShape"
-    collider.shape = shape
     body.add_child(collider)
-    sync_shape()
     query.shape = sweep
     query.collision_mask = body.collision_mask
     query.exclude = [body.get_rid()]
+    set_weapon(equipped)
+
+
+func set_weapon(equipped: Weapon) -> void:
+    weapon = equipped
+    if weapon == null:
+        points = PackedVector3Array()
+        collider.shape = null
+        collider.disabled = true
+        return
+    points = _animation_envelope()
+    var shape := ConvexPolygonShape3D.new()
+    shape.points = points
+    collider.shape = shape
+    collider.disabled = false
+    sync_shape()
 
 
 func _animation_envelope() -> PackedVector3Array:
-    # Fixture animations translate Model along linear segments. The convex hull of all
-    # mesh corners at their key poses contains recoil/recovery/reload between keys too.
+    # Weapon animations translate Model along linear segments. The convex hull of all mesh
+    # corners at their key poses contains every in-between pose too.
     var poses: Array[Vector3] = [Vector3.ZERO]
     for animation_name in weapon.animation_player.get_animation_list():
         var animation := weapon.animation_player.get_animation(animation_name)
@@ -58,6 +72,8 @@ func _animation_envelope() -> PackedVector3Array:
 
 
 func sync_shape() -> void:
+    if weapon == null:
+        return
     collider.transform = body.global_transform.affine_inverse() * weapon.global_transform
 
 
@@ -71,6 +87,9 @@ func _turn_axis(angle: float, yaw: bool) -> void:
     if is_zero_approx(angle):
         return
     var node: Node3D = body if yaw else camera
+    if weapon == null:
+        _rotate(node, angle, yaw)
+        return
     var steps := maxi(1, ceili(absf(angle) / ANGLE_STEP))
     var step := angle / steps
     for part in range(steps):
@@ -117,3 +136,19 @@ func _arc_blocked(start: Transform3D, finish: Transform3D, pivot: Vector3, angle
     # bound: checking just the endpoint would miss a fast rotation across a thin wall.
     query.margin = radius * angle * angle * 0.125 + 0.00001
     return not body.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+## True if the envelope of `candidate` at its current pose would overlap world geometry.
+func would_overlap(candidate: Weapon) -> bool:
+    if candidate == null:
+        return false
+    var saved := weapon
+    set_weapon(candidate)
+    var probe := PhysicsShapeQueryParameters3D.new()
+    probe.shape = collider.shape
+    probe.transform = body.global_transform * collider.transform
+    probe.collision_mask = PhysicsLayers.WORLD
+    probe.exclude = [body.get_rid()]
+    var blocked := not body.get_world_3d().direct_space_state.intersect_shape(probe, 1).is_empty()
+    set_weapon(saved)
+    return blocked

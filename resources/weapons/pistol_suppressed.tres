@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pistol_suppressed"
+display_name = "PISTOLA SILENCIADA"
+kind = 0
+suppressed = true
+damage = 30.0
+range_m = 90.0
+pellets_per_shot = 1
+spread_deg = 0.0
+magazine_size = 12
+attack_anim_s = 0.1
+hit_time_s = 0.03
+recovery_anim_s = 0.13
+reload_anim_s = 0.9
+draw_anim_s = 0.25
+holster_anim_s = 0.2
+melee_reach_m = 2.2
+melee_arc_deg = 60.0
+secondary = 0
+scope_fov = 30.0
+deflect_cone_deg = 120.0
+attack_pose = Vector3(0, 0.03, 0.09)
+reload_pose = Vector3(0, -0.25, 0.05)
+draw_pose = Vector3(0, -0.3, 0.12)
+viewmodel_parts = [{"pos": Vector3(0, -0.04, 0), "size": Vector3(0.22, 0.2, 0.44), "color": Color(0.1255, 0.1608, 0.1961, 1)}, {"pos": Vector3(0, 0.005, -0.26), "size": Vector3(0.1, 0.1, 0.24), "color": Color(0.4588, 0.8392, 0.8745, 1)}, {"pos": Vector3(-0.01, -0.2, 0.08), "size": Vector3(0.11, 0.24, 0.12), "color": Color(0.06667, 0.1059, 0.1412, 1)}]

@@ -31,6 +31,8 @@ signal died
 
 var health := 100.0
 var time_since_damage := 0.0
+## Last valid hit (its `source` attributes kills, H08). Kept after death for inspection.
+var last_damage: DamageInfo = null
 var _dead := false
 var _regen_pause_sources: Dictionary = {}
 
@@ -78,6 +80,7 @@ func apply_damage(info: DamageInfo) -> float:
     if not is_finite(amount) or amount <= 0.0:
         return 0.0  # immune type: not a valid hit, the regen wait is not reset
     time_since_damage = 0.0
+    last_damage = info
     if armor > 0.0 and armor_absorption > 0.0:
         var absorbed := minf(armor, amount * armor_absorption)
         armor -= absorbed

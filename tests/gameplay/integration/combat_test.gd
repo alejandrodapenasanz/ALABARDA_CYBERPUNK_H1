@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 ## and player death/regen integration. Requires Godot (headless). Animations are advanced manually.
 
 const World = preload("res://tests/gameplay/support/test_world.gd")
-const Weapon = preload("res://scripts/combat/hitscan_weapon.gd")
+const WeaponScript = preload("res://scripts/combat/weapon.gd")
 
 var world: World
 
@@ -38,11 +38,11 @@ func _space() -> PhysicsDirectSpaceState3D:
     return world.get_world_3d().direct_space_state
 
 
-func _manual(weapon: HitscanWeapon) -> void:
+func _manual(weapon: Weapon) -> void:
     weapon.animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 
 
-func _advance(weapon: HitscanWeapon, seconds: float) -> void:
+func _advance(weapon: Weapon, seconds: float) -> void:
     var step := 1.0 / 120.0
     var elapsed := 0.0
     while elapsed < seconds - 0.00001:
@@ -126,8 +126,8 @@ func test_projectile_expires_after_lifetime() -> void:
     assert_bool(shot.finished).is_true()
 
 
-func _weapon_at_origin() -> HitscanWeapon:
-    var weapon: HitscanWeapon = Weapon.new()
+func _weapon_at_origin() -> Weapon:
+    var weapon: Weapon = WeaponScript.new()
     world.add_child(weapon)
     weapon.global_position = Vector3(0, 1.0, 0)
     _manual(weapon)

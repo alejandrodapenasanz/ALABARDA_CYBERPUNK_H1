@@ -154,3 +154,49 @@ func test_weapon_local_transform_and_animations_stay_unchanged() -> void:
     animator.seek(player.weapon.reload_anim_s * 0.5, true)
     assert_vector(player.weapon.model.position).is_equal_approx(Vector3(0, -0.25, 0.05), Vector3.ONE * 0.00001)
     animator.stop()
+
+func _equip(id: StringName) -> void:
+    var slots := player.weapon_slots
+    var slot := slots.loadout.find(id)
+    if slot == -1:
+        slot = 1
+        assert_bool(slots.assign(1, id)).is_true()
+    if slots.equipped_slot != slot:
+        assert_bool(player.select_slot(slot)).is_true()
+    for frame in range(90):
+        if not player.weapon.attack_machine.is_busy():
+            break
+        await get_tree().process_frame
+    assert_str(String(player.weapon.data.id)).is_equal(String(id))
+
+
+## H07: the envelope is rebuilt for each of the six weapons and its own draw/attack/reload poses.
+func test_every_weapon_envelope_stops_at_wall() -> void:
+    world.add_block(Vector3(0, 1.5, -4), Vector3(6, 3, 0.1))
+    await _frames(2)
+    for id in [&"katana", &"pistol_suppressed", &"rifle_suppressed", &"chainsword", &"revolver", &"shotgun_double"]:
+        player.global_position = Vector3(0, 0.91, 0)
+        player.velocity = Vector3.ZERO
+        await _frames(2)
+        await _equip(id)
+        var clear := true
+        for attempt in range(3):
+            player.dash.cooldown_left = 0.0
+            player.request_dash(&"move_forward")
+            for frame in range(20):
+                await _frames(1)
+                clear = _meshes_clear() and clear
+        assert_bool(clear).is_true()
+        assert_bool(_animation_poses_clear()).is_true()
+        assert_float(player.global_position.z).is_greater(-4.0)
+
+
+## H07: unarmed, only the body capsule collides (no stale weapon envelope).
+func test_unarmed_disables_weapon_envelope() -> void:
+    assert_bool(player.select_slot(1)).is_true()
+    for frame in range(60):
+        if player.weapon == null:
+            break
+        await get_tree().process_frame
+    assert_object(player.weapon).is_null()
+    assert_bool(player.wall_guard.collider.disabled).is_true()
