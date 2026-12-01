@@ -1,0 +1,21 @@
+[
+  "AGENTS.md",
+  "docs/ARCHITECTURE.md",
+  "docs/ART_BIBLE.md",
+  "docs/ASSET_REGISTRY.md",
+  "docs/BALANCE_PROVISIONAL.md",
+  "docs/CONTROLS.md",
+  "docs/DECISIONS.md",
+  "docs/GAME_DESIGN.md",
+  "docs/HANDOFF.md",
+  "docs/ROADMAP.md",
+  "docs/TEST_STRATEGY.md",
+  "docs/VALIDATION.md",
+  "next_prompt.md",
+  "prompts/H09_TRES_ULTIMATES_INDEPENDIENTES.md",
+  "prompts/H23_PULIDO_ARTISTICO_AUDIO_ANIMACION_Y_RENDIMIENT.md",
+  "validation/B02/CREATOR_CHECKLIST.md",
+  "validation/B02/TEST_HANDOFF.md",
+  "validation/B02/TEST_MANIFEST.json",
+  "validation/B02/TEST_RESULTS.md"
+]

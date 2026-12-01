@@ -235,3 +235,8 @@ Malorian local cargada en perspectiva FPS bajo los permisos del archivo y alcanc
 Dirección expresa del creador: pasar de primera a tercera persona al morir, alejar la cámara y elevarla un poco para ver el cuerpo del protagonista tumbado. Requiere representación de cuerpo completo y revisión humana de transición, lectura y coherencia del protagonista; no se impone técnica de animación/ragdoll ni duración concreta. Es una petición futura documentada, no un asset producido, una implementación B1 o una aprobación visual. Considerarla al planificar H19/H23 con encargo expreso. [Fuente](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/1e30b5c1aa1ed8f949059ead5517e6c095c3d436/validation/B01/evidence/manual_review_20261127/CREATOR_RESULTS.md).
 
 Restricción de la corrección B1 D-030: preservar el posicionamiento y el aspecto actuales del arma al resolver la penetración de paredes. No modificar escala/encuadre ni ocultar el mesh como sustituto de colisión. [BUG-B1-02](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/1e30b5c1aa1ed8f949059ead5517e6c095c3d436/validation/B01/bugs/BUG-B1-02.md).
+
+
+## Recordatorios del creador — D-035 · 2026-12-01
+
+Pendientes: crosshair legible y centrado; rombo de Aimbot más grande. El creador pidió anotarlos, no diseñarlos definitivamente en esta corrección. El `+` y el glifo de rombo actuales son provisionales. No hay especificación final aprobada de animaciones, VFX, audio ni tamaños de las ultimates. Concretarlos con el creador antes del pulido H23; mantener legibilidad moderna y efectos retro opcionales.

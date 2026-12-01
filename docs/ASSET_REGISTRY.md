@@ -111,3 +111,8 @@ Blender no está resuelto en PATH ni en la ubicación habitual inspeccionada. No
 | T-001 | addons/gdUnit4 | Mike Schulze / Godot GdUnit Labs; [v6.2.3](https://github.com/godot-gdunit-labs/gdUnit4/tree/v6.2.3), MIT; LICENSE incluido; ZIP fijado por SHA-256 | Preflight positivo antes de integrar, sin plugin de editor activado |
 
 H02/PRE-H03 no incorporaron packs por Codex. [Registro vacío de entrada](evidence/h03/asset_registry_before.txt). Reglas generales de AGENTS/ART_BIBLE vigentes.
+
+
+## Reutilización de primitivas en la revisión B2 · 2026-12-01
+
+`scripts/interaction/weapon_pickup.gd` instancia el modelo de cajas del catálogo existente `resources/weapons/*.tres` mediante `Weapon`, exclusivamente como vista en el suelo. No incorpora mallas, imágenes, fuentes ni audio externos. Conserva geometría/materiales/transformaciones del arma en mano. `TargetDummy` reutiliza sus cajas y aplica el mismo material de estado a cabeza/cuerpo; movimiento de prueba por código. No descarga recursos ni cambia permisos de assets previos. Presentación provisional, pendiente de revisión humana.

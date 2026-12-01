@@ -7,10 +7,10 @@
     "H08",
     "H09"
   ],
-  "code_commit": "a3622161121e21018c5904c32ec6669526000f79",
+  "code_commit": "66f784b5d5a25b7142e27bb8ec2c61f10d44af95",
   "previous_approved_commit": "823ca3634b1c08be640453ebced21e9a06befece",
   "branch": "B2",
-  "created_at": "2026-11-30T11:26:50+01:00",
+  "created_at": "2026-12-01T06:10:32.689165+00:00",
   "state": "INTEGRATION_READY",
   "environment": {
     "os": "Windows 11",
@@ -62,7 +62,7 @@
         0
       ],
       "depends_on": [],
-      "log_path": "evidence/attempt_01/godot_static.stdout.log",
+      "log_path": "evidence/attempt_03/preflight/static.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -112,7 +112,7 @@
         0
       ],
       "depends_on": [],
-      "log_path": "evidence/attempt_01/import.stdout.log",
+      "log_path": "evidence/attempt_03/import.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -166,17 +166,17 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_01/gameplay_unit.stdout.log",
+      "log_path": "evidence/attempt_03/gameplay_unit.stdout.log",
       "artifacts": [
-        "evidence/attempt_01/gameplay_unit_reports/results.xml"
+        "evidence/attempt_03/gameplay_unit_reports/report_1/results.xml"
       ],
       "initial_status": "NOT_RUN",
       "manual": null
     },
     {
       "id": "B2-INTEGRATION",
-      "name": "Suites de integración (93)",
-      "purpose": "Armas, slots, guardia katana, energía/curación en vivo, ultimates, paredes con las 6 armas y base B1",
+      "name": "Suites de integración (100)",
+      "purpose": "Armas, slots, guardia katana, energía/curación en vivo, ultimates, paredes con las 6 armas y base B1; slot guardado/recogidas F, liberación/readquisición Aimbot, blancos móviles y nombres",
       "milestones": [
         "H07",
         "H08",
@@ -207,13 +207,13 @@
         ]
       },
       "cwd": ".",
-      "expected": "93 tests, 0 fallos/errores/omitidos",
+      "expected": "100 tests, 0 fallos/errores/omitidos",
       "pass_criteria": [
         "Exit 0",
-        "results.xml con exactamente 93 testcase sin failure/error/skipped"
+        "results.xml con exactamente 100 testcase sin failure/error/skipped"
       ],
       "fail_criteria": [
-        "Cualquier fallo o recuento distinto de 93"
+        "Cualquier fallo o recuento distinto de 100"
       ],
       "timeout_seconds": 600,
       "expected_exit_codes": [
@@ -222,9 +222,9 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_01/gameplay_integration.stdout.log",
+      "log_path": "evidence/attempt_03/gameplay_integration.stdout.log",
       "artifacts": [
-        "evidence/attempt_01/gameplay_integration_reports/results.xml"
+        "evidence/attempt_03/gameplay_integration_reports/report_1/results.xml"
       ],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -232,7 +232,7 @@
     {
       "id": "B2-SMOKE",
       "name": "Arranque headless de F5",
-      "purpose": "La escena principal con consolas, HUD de energía y ultimates corre 600 frames sin errores",
+      "purpose": "Escena principal con seis armas en el suelo, selector ULTIMATES, blancos móviles y HUD: 600 frames sin errores",
       "milestones": [
         "H07",
         "H08",
@@ -275,7 +275,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_01/game_smoke.stdout.log",
+      "log_path": "evidence/attempt_03/game_smoke.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -328,14 +328,14 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_01/regression_h1_h03_h04.stdout.log",
+      "log_path": "evidence/attempt_03/regression_h1_h03_h04.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
     },
     {
       "id": "M-01-SLOTS",
-      "name": "Slots 1/2/3 y armero",
+      "name": "Slots persistentes y recogidas con F",
       "purpose": "CT-07..CT-09 y loadout libre en ventana real",
       "milestones": [
         "H07"
@@ -351,7 +351,7 @@
         "B2-IMPORT PASS en el mismo SHA"
       ],
       "cwd": ".",
-      "expected": "Sale con la pistola; 1/2/3 sacan, la misma tecla guarda, otra cambia directo; el armero cambia el arma del slot sin duplicar",
+      "expected": "1/2/3 seleccionan; repetir guarda sin cambiar el slot seleccionado. F recoge y equipa en ese slot, sin duplicados ni atravesar paredes.",
       "pass_criteria": [
         "Cambios fluidos sin quedarse desarmado entre armas",
         "Nunca la misma arma en dos slots"
@@ -363,7 +363,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_02/manual/M-01-SLOTS.md",
+      "log_path": "evidence/attempt_03/manual/M-01-SLOTS.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -371,14 +371,14 @@
         "open": "Abrir project.godot en el editor Godot 4.7.2",
         "run": "F5 (escena principal)",
         "controls": [
-          "1/2/3 equipar/guardar",
-          "F en el armero"
+          "1/2/3 seleccionar/guardar",
+          "F sobre armas del suelo"
         ],
         "initial_state": "Jugador en la arena F5 con katana/pistola/escopeta",
         "steps": [
-          "1. Pulsar 2 dos veces: guarda y vuelve a sacar la pistola",
-          "2. Pulsar 1 y 3: cambio directo",
-          "3. Usar el armero con F varias veces"
+          "1. Seleccionar 1, esperar a sacar y pulsar 1 para guardar; el slot seleccionado sigue siendo 1",
+          "2. F sobre revólver o espada-sierra: equipa en slot 1 sin cambiar los otros",
+          "3. Repetir con 2/3; verificar rechazo de duplicados y de armas que no caben junto a una pared"
         ],
         "repeat": "Detener y volver a pulsar F5; no hay datos persistentes"
       }
@@ -414,7 +414,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_02/manual/M-02-WEAPONS.md",
+      "log_path": "evidence/attempt_03/manual/M-02-WEAPONS.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -425,11 +425,12 @@
           "Clic",
           "Clic derecho",
           "R",
-          "1/2/3"
+          "1/2/3",
+          "F recoger"
         ],
         "initial_state": "Blancos de 60, 80 y tanque 150+100",
         "steps": [
-          "1. Probar cada arma contra los blancos",
+          "1. Recoger/probar las seis armas del suelo; si ya está en otro slot, seleccionarlo. F5 repone recogidas",
           "2. Recargar con R a mitad de cargador",
           "3. Valorar cadencias y daños"
         ],
@@ -466,7 +467,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_02/manual/M-03-KATANA.md",
+      "log_path": "evidence/attempt_03/manual/M-03-KATANA.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -519,7 +520,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_02/manual/M-04-ENERGY.md",
+      "log_path": "evidence/attempt_03/manual/M-04-ENERGY.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -558,7 +559,7 @@
         "B2-IMPORT PASS en el mismo SHA"
       ],
       "cwd": ".",
-      "expected": "Q con 100+ activa la ultimate equipada; Dead Eye ralentiza proyectiles y no al jugador; Aimbot marca cabezas y gira sin disparar; Overdrive acelera solo armas de fuego",
+      "expected": "Q con 100+ activa la ultimate equipada; Dead Eye ralentiza proyectiles y no al jugador; Aimbot marca cabezas y gira sin disparar; Overdrive acelera solo armas de fuego; apartar el ratón libera el objetivo sin terminar Aimbot y acercarse a otro rombo lo fija; seguir blancos móviles",
       "pass_criteria": [
         "Energía a 0 al activar",
         "Duración 6–10 s según energía",
@@ -573,7 +574,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_02/manual/M-05-ULTIMATES.md",
+      "log_path": "evidence/attempt_03/manual/M-05-ULTIMATES.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -588,9 +589,11 @@
         ],
         "initial_state": "Consola de ultimates en (-12, 1.4, 4)",
         "steps": [
-          "1. Reunir 100 de energía con bajas",
-          "2. Probar cada ultimate cambiándola en la consola",
-          "3. Morir con una activa y comprobar que se restablece"
+          "1. Reunir 100 de energía por bajas; F en ULTIMATES cambia equipada, Q activa",
+          "2. Dead Eye ralentiza proyectiles/blancos, jugador normal; Overdrive solo beneficia armas de fuego",
+          "3. Aimbot sigue cabeza móvil; apartar ratón libera sin terminar; acercar mira a otro rombo readquiere sin gasto adicional ni auto-fire",
+          "4. Cabezas ocultas/muertas no marcadas; cabeza/cuerpo comparten salud y color de estado",
+          "5. Esperar fin y repetir muriendo: todo se restablece"
         ],
         "repeat": "Detener y volver a pulsar F5; no hay datos persistentes"
       }

@@ -84,3 +84,10 @@ Dash futuro: ventana, velocidad, duración y cooldown configurables; no asumir a
 [BalanceProfile](../scripts/config/balance_profile.gd) y [provisional.tres](../resources/balance/provisional.tres), esquema1, existen y no están conectados a H1. Conservan `player_max_hp`, tasas antiguas y campos `extraction_*`. Extracción temporal/protección/cap por objetivo **SUPERSEDED** como parámetros de energía; sus fórmulas se retiran de la sección vigente y quedan en el [original histórico](history/pre_pipeline_v2_1/docs/BALANCE_PROVISIONAL.md).
 
 La migración actual no modifica esos archivos ni sus tests. H06 adaptará salud/datos; H08 energía/E; H09 ultimates, con mapeo/migración de claves y actualización explícita de tests obsoletos. No suponer que `health_max` ya existe en el Resource. Tests H03 de schema/clamps siguen evidencia del legado, nunca PASS de las nuevas mecánicas. [Arquitectura](ARCHITECTURE.md) y [pruebas](HEALTH_ENERGY_TEST_CASES.md).
+
+
+## Revisión B2 — 2026-12-01
+
+PROVISIONAL_VALUE / PENDING_PLAYTEST: `aimbot_release_angle_deg=12` (desplazamiento angular neto solicitado por el ratón desde adquirir la cabeza), `aimbot_reacquire_cone_deg=10` (cono total, ±5°). Tras liberar no se recupera instantáneamente la misma cabeza; se puede volver a ella después de apartarse del cono inicial de 30° o perder visibilidad. El giro automático nunca suma al umbral de liberación. Ratón pequeño conserva asistencia; la duración y coste de la ultimate no se reinician al cambiar de objetivo.
+
+Blancos de prueba: amplitud lateral 2 m y periodos 4/5 s, WorldClock; no balance ni IA de enemigos. Ajustar sensación y legibilidad con el creador antes de cerrar B2.

@@ -41,3 +41,8 @@ Paquete: `validation/B08/` con TEST_HANDOFF.md, TEST_MANIFEST.json conforme al e
 Vertical slice visualmente coherente, sin bloqueadores jugables ni licencias pendientes.
 
 Requisitos satisfechos, pruebas técnicas críticas PASS reales sobre mismo commit, sin regresiones críticas, paquete completo y validación manual expresa. Fallos → VALIDATION_FAILED; dependencia crítica ausente → BLOCKED; pendientes sin ejecutar → NOT_RUN, nunca PASS. Entrega final: qué cambió, archivos, comandos/exit/logs/resultados, bugs, decisiones, pasos manuales y siguiente paso. No autoaprobar ni autorizar otro lote.
+
+
+## Recordatorios del creador — D-035
+
+Diseñar/revisar crosshair y rombo de Aimbot más grande. Tamaño, forma, contraste, estados de fijación/liberación y animaciones/VFX/audio de cada ultimate requieren revisión del creador; el cierre funcional de H09 no los aprueba. Conservar selección libre de objetivo por ratón (D-034) y la cámara de muerte futura D-029, sin ejecutar H23 por leer este recordatorio.

@@ -1,6 +1,6 @@
 # Controles — contrato futuro y estado real
 
-**Revisado 2026-11-30 · D-025/D-026/D-027/D-031/D-033; B1 APPROVED, B2 CODE_READY.** Controles del laboratorio separados del gameplay. [Curación E](HEALTH_ENERGY_CONTRACT.md).
+**Revisado 2026-12-01 · D-025/D-026/D-027/D-031/D-033/D-034; B1 APPROVED, B2 INTEGRATION_READY, retest pendiente.** Controles del laboratorio separados del gameplay. [Curación E](HEALTH_ENERGY_CONTRACT.md).
 
 | Acción | Decisión futura | Estado real / límite |
 |---|---|---|
@@ -13,7 +13,7 @@
 | Slot 3 | Seleccionar/guardar | Igual; H07 |
 | Apuntar/disparar | Clic izquierdo ataca; clic derecho = secundaria por arma (D-033) | Rifle: mantener = mira. Escopeta: 2 cañones (1 si solo queda uno). Katana: mantener = guardia que rebota balas hacia la mira. Resto: sin efecto |
 | Salto/sprint | Espacio/Shift actuales | Continuidad H1; remapeo futuro |
-| Recargar | R (D-033) + automática al vaciar | R solo repone blancos en la fixture histórica H1; no es binding de recarga aprobado |
+| Recargar | R (D-033) + automática al vaciar | En el juego actual R recarga (D-033); el reinicio de blancos con R pertenece solo a la fixture histórica H1 |
 | Ultimate | Q (D-033) | Implementada en B2 (H09); requiere 100 de energía |
 | Menú/pausa/cursor | Escape libera cursor en el juego actual | No pausa actualmente; detalle pendiente H16/H22 |
 | Extracción | No existe | F mantenida para extraer SUPERSEDED; F pasa a interacción (D-027) |
@@ -24,7 +24,7 @@ Dos eventos nuevos de la **misma tecla** dentro de una ventana configurable: WW 
 
 ## Slots
 
-Desde sin arma, pulsar 1/2/3 equipa su asignación. Repetir el equipado guarda. Otro slot cambia directamente al destino respetando animación, sin desarmado artificial intermedio. Separar ID de slot y arma asignada. **Tres armas cualesquiera sigue vigente** (D-027): 1/2/3 son slots libres sin categoría, se admite cualquier combinación, incluidas tres armas cuerpo a cuerpo; duplicados/loadout incompleto P-011 pendiente. Un fixture vacío debe ser robusto sin aprobar salir al contrato con menos armas. Resolver inputs rápidos/simultáneos en orden determinista documentado y un único estado final.
+Desde sin arma, pulsar 1/2/3 equipa su asignación. Repetir el equipado guarda. Otro slot cambia directamente al destino respetando animación, sin desarmado artificial intermedio. Separar ID de slot y arma asignada. **Tres armas cualesquiera sigue vigente** (D-027): 1/2/3 son slots libres sin categoría, se admite cualquier combinación, incluidas tres armas cuerpo a cuerpo; duplicados prohibidos por D-033; salir con loadout incompleto sigue pendiente en P-011. Un fixture vacío debe ser robusto sin aprobar salir al contrato con menos armas. Resolver inputs rápidos/simultáneos en orden determinista documentado y un único estado final.
 
 ## Casos y cobertura
 
@@ -44,3 +44,10 @@ CT-01…CT-05 y separación F/E de CT-06 se probaron y aprobaron en B1; la curac
 | CT-10 | Recarga/recuperación y cambio de slot | Estados coherentes, sin disparo indebido | H07 |
 
 Claude prepara tests, escenas y pasos por lote; Codex ejecuta; creador valida sensación/legibilidad. La integración conserva los casos aprobados; sus resultados no se atribuyen a mecánicas futuras.
+
+
+## Recogidas y Aimbot — D-034
+
+Tras pulsar 1 y después 1 para guardar, el slot seleccionado sigue siendo 1 (igual con 2/3). F sobre un arma del suelo la recoge y equipa en ese slot. Si ya está en otro slot, el HUD lo indica y no crea duplicados. F en la consola rotulada ULTIMATES cambia la habilidad equipada mientras no haya otra activa; Q la activa con 100+ energía.
+
+En Aimbot, apartar el ratón libera el objetivo; la ultimate continúa. Acercar la mira a otro rombo vuelve a fijarlo. Parámetros provisionales en BALANCE_PROVISIONAL. Sus pruebas nuevas pasan automáticamente; falta confirmar la sensación en ventana real.

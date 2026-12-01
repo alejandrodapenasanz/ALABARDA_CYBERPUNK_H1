@@ -61,3 +61,28 @@ Ninguna sobre C.
 ## Validación del creador
 
 PENDING_APPROVAL. M-01…M-05 según CREATOR_CHECKLIST; respuesta expresa con fecha y SHA.
+
+
+## Revisión del creador y corrección · 2026-11-30 / 2026-12-01
+
+[Comunicación original y aclaraciones](evidence/manual_review_20261130/CREATOR_RESULTS.md): M-01 incidencia de acceso, M-02 incompleta, M-03 desvío OK, M-04 solo autoHP confirmado, M-05 requiere liberar/cambiar objetivo y mayor claridad. No aprobación B2. Se registran [BUG-B2-01](bugs/BUG-B2-01.md) y [BUG-B2-02](bugs/BUG-B2-02.md); D-034 autoriza los cambios locales y D-035 anota recordatorios. Los intentos 01/02 anteriores quedan intactos.
+
+## Intento 03 · PC Codex · PASS automático sobre corrección
+
+**C `66f784b5d5a25b7142e27bb8ec2c61f10d44af95`**, worktree `C:/dev/ALABARDA_B2_C_66f784b`, limpio antes y después; [identidad](evidence/attempt_03/identity.json). Manifest externo actualizado a 100 casos pasó --ready antes del runner. Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300, headless/Compatibility. Runner ejecutado 2026-11-30; estático/pipeline y entrega completados 2026-12-01. Fechas reales de cada proceso conservadas.
+
+Comando, cwd raíz de C: `python -X utf8 tools/gameplay/run_tests.py --godot <console real> --output C:/dev/ALABARDA_B2_REVIEW_20261130/attempt_03`, exit 0. [Argv/cwd/fechas/exit exactos](evidence/attempt_03/preflight/runner.json); [resultados](evidence/attempt_03/summary.json).
+
+| ID | Exit | Resultado |
+|---|---:|---|
+| B2-STATIC | 0 | PASS, 62 scripts/19 recursos; hallazgos legados/avisos de estilo documentados en [log](evidence/attempt_03/preflight/static.stdout.log) |
+| B2-IMPORT | 0 | PASS, sin errores de motor |
+| B2-UNIT | 0 | PASS 68/68, cero fallos/errores/omitidos |
+| B2-INTEGRATION | 0 | PASS 100/100, cero fallos/errores/omitidos; siete regresiones nuevas |
+| B2-SMOKE | 0 | PASS, F5 600 frames |
+| B2-REGRESSION | 0 | PASS, H03 8+8, H04 4, H1 34/0/1 NOT_RUN headless; control negativo esperado exit 100 |
+| M-01…M-05 en C nuevo | — | NOT_RUN por Codex; retest del creador pendiente |
+
+Pipeline de C PASS ([summary](evidence/attempt_03/pipeline/summary.json)). Logs/JSON/JUnit originales copiados sin HTML/CSS redundantes ni alteración de rutas. No nuevas ejecuciones visuales, manuales, Blender ni export Windows. Estado INTEGRATION_READY, no VALIDATED/APPROVED. La corrección no cambia posición/modelo del arma en mano; no inicia B3 ni fusiona main.
+
+Empaquetado documental: [primera comprobacion](evidence/attempt_03/delivery_checks_01/summary.json) fallo solo por lineas vacias nuevas al final de dos documentos; corregidas sin tocar evidencia previa ni runtime. [Repeticion](evidence/attempt_03/delivery_checks_02/summary.json) PASS en todos los controles.

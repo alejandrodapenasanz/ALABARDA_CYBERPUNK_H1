@@ -51,3 +51,12 @@ Ascensores dejan HP intacto. Bajas del jugador aportan energía una sola vez sin
 Modern PSX / Retro Industrial Cyberpunk, legibilidad y efectos opcionales según [ART_BIBLE](ART_BIBLE.md). D-019/D-020/D-021 son referencia experimental aprobada, no assets finales. HUD salud roja/energía azul con etiquetas y feedback distintos.
 
 Balance, perks, compatibilidades/parry, niveles, economía, controles sin asignar, slots y remates: [DECISIONS](DECISIONS.md). Extracción F SUPERSEDED; no eliminar remates de combate sin decisión P-017. [Documento anterior íntegro](history/pre_pipeline_v2_1/docs/GAME_DESIGN.md) conserva fórmulas antiguas; no son requisitos actuales.
+
+
+## Revisión funcional de B2 — D-034/D-035
+
+El slot seleccionado persiste al guardar el arma. En la arena las seis armas están en el suelo: F equipa la recogida en ese slot; se mantienen rechazo de duplicados, estados ocupados y colisión con paredes. Las recogidas desaparecen tras el éxito; reiniciar F5 las repone. Es un dispositivo de prueba, no el arsenal persistente H18.
+
+Aimbot puede mantener una cabeza visible y seguir su movimiento; apartar el ratón libera esa fijación sin cancelar la duración ni consumir más energía. La mira queda libre para acercarse a otro rombo y adquirir ese objetivo. Sin auto-fire, sin atravesar oclusión, sin obligar a matar al objetivo previo. Dead Eye conserva ralentización global y Overdrive sus efectos en armas de fuego.
+
+Dos blancos de la arena se mueven lateralmente con el reloj de mundo; un tercero permanece fijo. Cabeza y cuerpo comparten HP y color vivo/derribado, no tienen reservas de vida separadas. D-035 deja crosshair y rombo mayor como recordatorios pendientes, junto al diseño visual final de ultimates.

@@ -1,0 +1,122 @@
+{
+  "status": "FAIL",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "commands": [
+    {
+      "name": "schema",
+      "argv": [
+        "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/validate_manifest.py",
+        "validation/_templates/TEST_MANIFEST.json"
+      ],
+      "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+      "timestamp_utc": "2026-12-01T06:11:04.835779+00:00",
+      "elapsed_s": 0.429,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "schema.stdout.log",
+      "stderr": "schema.stderr.log"
+    },
+    {
+      "name": "manifest_tests",
+      "argv": [
+        "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/test_manifest.py"
+      ],
+      "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+      "timestamp_utc": "2026-12-01T06:11:06.954246+00:00",
+      "elapsed_s": 2.118,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "manifest_tests.stdout.log",
+      "stderr": "manifest_tests.stderr.log"
+    },
+    {
+      "name": "documents",
+      "argv": [
+        "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/check_docs.py"
+      ],
+      "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+      "timestamp_utc": "2026-12-01T06:11:08.363955+00:00",
+      "elapsed_s": 1.41,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "documents.stdout.log",
+      "stderr": "documents.stderr.log"
+    },
+    {
+      "name": "godot_static",
+      "argv": [
+        "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/check_godot_static.py"
+      ],
+      "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+      "timestamp_utc": "2026-12-01T06:11:12.047193+00:00",
+      "elapsed_s": 3.683,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "godot_static.stdout.log",
+      "stderr": "godot_static.stderr.log"
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+      "timestamp_utc": "2026-12-01T06:11:12.121403+00:00",
+      "elapsed_s": 0.074,
+      "exit_code": 2,
+      "status": "FAIL",
+      "stdout": "whitespace.stdout.log",
+      "stderr": "whitespace.stderr.log"
+    },
+    {
+      "name": "python_version",
+      "argv": [
+        "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+        "--version"
+      ],
+      "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+      "timestamp_utc": "2026-12-01T06:11:12.151914+00:00",
+      "elapsed_s": 0.03,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "python_version.stdout.log",
+      "stderr": "python_version.stderr.log"
+    },
+    {
+      "name": "dependencies",
+      "argv": [
+        "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+      "timestamp_utc": "2026-12-01T06:11:12.492360+00:00",
+      "elapsed_s": 0.34,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "dependencies.stdout.log",
+      "stderr": "dependencies.stderr.log"
+    }
+  ],
+  "scope": "Documentation/schema/metadata only; no Godot milestone executed",
+  "approval": "PENDING_APPROVAL",
+  "gameplay": "NOT_RUN"
+}

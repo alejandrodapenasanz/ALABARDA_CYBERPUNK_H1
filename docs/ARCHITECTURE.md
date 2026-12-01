@@ -1,6 +1,6 @@
-# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 (CODE_READY) y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 (INTEGRATION_READY; retest pendiente) y contratos futuros
 
-**2026-11-28.** H1–H04 APPROVED; B1 APPROVED e integrado en la entrada normal F5; B2–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
+**2026-12-01.** H1–H04 y B1 APPROVED; B2 implementado y corregido, automáticas 68+100 PASS, revisión humana pendiente; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)
 
@@ -18,9 +18,9 @@ HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y conf
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
 
-## B2 (H07/H08/H09) · CODE_READY · 2026-11-30
+## B2 (H07/H08/H09) · INTEGRATION_READY · revisión 2026-12-01
 
-Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Godot 4.7.2 (`Godot_v4.7.2-stable_win64_console.exe`), así que las suites se ejecutaron de verdad; la validación de Codex y la aprobación del creador siguen pendientes. Amplía el núcleo integrado: no hay jugador ni escena paralelos.
+Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Godot 4.7.2 (`Godot_v4.7.2-stable_win64_console.exe`), así que las suites se ejecutaron de verdad; Codex confirmó las automáticas y aplicó la revisión D-034; la aprobación del creador sigue pendiente. Amplía el núcleo integrado: no hay jugador ni escena paralelos.
 
 | Contrato | Archivo real | Notas |
 |---|---|---|
@@ -34,9 +34,9 @@ Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Go
 | Curación E | `scripts/combat/manual_heal.gd` (ManualHeal) | 25 HP/s por 25 energía/s, solo HP efectivo; pausa la autoHP solo mientras cura de verdad |
 | Atribución de bajas | `health_component.gd` | Señal `killed(info)` y llamada `register_kill(victim, info)` al origen del golpe final |
 | UltimateController | `scripts/combat/ultimate_controller.gd`, `scripts/core/world_clock.gd` | Q, umbral 100, consume todo, duración 6–10 s por energía previa. Dead Eye = `WorldClock` al 50 % (proyectiles, peligros, torreta, reaparición de blancos) sin tocar `Engine.time_scale`; Aimbot con oclusión y sin disparo; Overdrive solo armas de fuego. Restaura al terminar, morir o salir del árbol |
-| Arena F5 | `scripts/main.gd`, `scripts/interaction/action_console.gd` | Armero y selector de ultimate con F (provisional hasta H18); HUD con barra azul de energía, slots, munición, estado de ultimate y marcas de cabeza de Aimbot |
+| Arena F5 | `scripts/main.gd`, `scripts/interaction/action_console.gd` | Seis armas en el suelo con WeaponPickup y F al slot seleccionado, selector ULTIMATES con F (provisional hasta H18); HUD con barra azul de energía, slots, munición, estado de ultimate y marcas de cabeza de Aimbot |
 
-Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 93 (antes 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 2 casos nuevos en `weapon_wall_test`.
+Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 100 (93 antes de D-034; base B1 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 2 casos nuevos en `weapon_wall_test`.
 
 ## Núcleo del juego (H05/H06 aprobados) · integración 2026-11-28
 
@@ -216,3 +216,12 @@ Se conservan los parámetros de H1 sin migrarlos en H02. Son descripción del c�
 Godot probado 4.7.2.stable.official.ed1daf0bf / Compatibility; GdUnit4 6.2.3 MIT vendorizado; Blender4.5.3 solo autoría. Reinstalación fijada por hash en `tools/h03/install_gdunit.py`, evidencia/licencias en ASSET_REGISTRY. Comandos vigentes en [TEST_STRATEGY](TEST_STRATEGY.md).
 
 Carpeta original `h02-audit` sin HEAD, índice histórico protegido. Tree H02 `a876fef52112f952de91a015903026e6f79cce9a`, `refs/h02/baseline`, no commit. Publicación H04 commit `48f972c6ebeac2a4c7e6ab526e7dead43ad2baba` en copia pública separada. Sincronización completa entre PC pendiente del baseline documental aprobado: no usar un tree como commit ni hacer git add . en esta carpeta. [Snapshot de migración](evidence/pipeline_v2_1/before.json).
+
+
+## Interfaces de la corrección D-034
+
+`WeaponSlots.selected_slot` conserva destino tras holster; `equipped_slot=-1` sigue indicando ausencia de arma visible. `PlayerController.pick_up_weapon(id)` aplica duplicados/estado/espacio de pared antes de asignar y sacar. `WeaponPickup` usa capa física 5 PICKUP, solo seleccionable con el rayo F (WORLD | PICKUP), para no bloquear el arma en mano ni el movimiento; las paredes siguen ocluyendo la interacción. La recogida desaparece solo con éxito.
+
+`UltimateController.locked_head`, `manual_look(angular_delta)`, liberación y readquisición en `_aimbot_step`: ninguna energía nueva ni reinicio del temporizador. `_apply` limpia fijación/marcas al terminar; cabeza muerta/oculta no permanece fijada. El selector mantiene el aviso de nombre elegido en vez de sobrescribirlo con «INTERACCIÓN».
+
+`TargetDummy.motion_amplitude_m/motion_period_s` dan movimiento lateral de prueba con WorldClock; no IA. Salud única para cabeza/cuerpo, mismo material de estado. Nuevos tests: 2 slots/recogidas, 3 de liberación/objetivo móvil/reloj y material, 2 de escena principal (F real sobre seis armas y selector/nombres).

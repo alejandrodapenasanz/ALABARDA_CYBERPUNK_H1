@@ -41,3 +41,8 @@ Paquete: `validation/B02/` con TEST_HANDOFF.md, TEST_MANIFEST.json conforme al e
 Tres habilidades diferenciadas y reversibles sin alterar permanentemente gameplay.
 
 Requisitos satisfechos, pruebas técnicas críticas PASS reales sobre mismo commit, sin regresiones críticas, paquete completo y validación manual expresa. Fallos → VALIDATION_FAILED; dependencia crítica ausente → BLOCKED; pendientes sin ejecutar → NOT_RUN, nunca PASS. Entrega final: qué cambió, archivos, comandos/exit/logs/resultados, bugs, decisiones, pasos manuales y siguiente paso. No autoaprobar ni autorizar otro lote.
+
+
+## Continuidad de la revisión B2 — D-034/D-035
+
+Implementado con candidato nuevo y retest pendiente: Aimbot libera la cabeza por movimiento deliberado del ratón, mantiene la ultimate activa y vuelve a fijar otra cabeza al acercarse a su rombo. Seguir blancos móviles, oclusión y no auto-fire son verificaciones funcionales. Dead Eye y Aimbot mantienen sus nombres distintos. Crosshair y rombo mayor son recordatorios del creador para diseño posterior; no confundir cierre funcional con aprobación final de animaciones, VFX o sonido.
