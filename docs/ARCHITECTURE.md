@@ -1,6 +1,6 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 (INTEGRATION_READY; retest pendiente) y contratos futuros
 
-**2026-12-01.** H1–H04 y B1 APPROVED; B2 implementado y corregido, automáticas 68+100 PASS, revisión humana pendiente; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
+**2026-12-02.** H1–H04 y B1 APPROVED; B2 implementado y corregido, automáticas 68+104 PASS, revisión humana pendiente; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)
 
@@ -18,7 +18,7 @@ HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y conf
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
 
-## B2 (H07/H08/H09) · INTEGRATION_READY · revisión 2026-12-01
+## B2 (H07/H08/H09) · INTEGRATION_READY · revisión 2026-12-02
 
 Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Godot 4.7.2 (`Godot_v4.7.2-stable_win64_console.exe`), así que las suites se ejecutaron de verdad; Codex confirmó las automáticas y aplicó la revisión D-034; la aprobación del creador sigue pendiente. Amplía el núcleo integrado: no hay jugador ni escena paralelos.
 
@@ -36,7 +36,7 @@ Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Go
 | UltimateController | `scripts/combat/ultimate_controller.gd`, `scripts/core/world_clock.gd` | Q, umbral 100, consume todo, duración 6–10 s por energía previa. Dead Eye = `WorldClock` al 50 % (proyectiles, peligros, torreta, reaparición de blancos) sin tocar `Engine.time_scale`; Aimbot con oclusión y sin disparo; Overdrive solo armas de fuego. Restaura al terminar, morir o salir del árbol |
 | Arena F5 | `scripts/main.gd`, `scripts/interaction/action_console.gd` | Seis armas en el suelo con WeaponPickup y F al slot seleccionado, selector ULTIMATES con F (provisional hasta H18); HUD con barra azul de energía, slots, munición, estado de ultimate y marcas de cabeza de Aimbot |
 
-Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 100 (93 antes de D-034; base B1 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 2 casos nuevos en `weapon_wall_test`.
+Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 104 (100 tras D-034; 93 antes; base B1 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 6 casos B2 en `weapon_wall_test` (2 de H07 y 4 de D-036).
 
 ## Núcleo del juego (H05/H06 aprobados) · integración 2026-11-28
 
@@ -225,3 +225,10 @@ Carpeta original `h02-audit` sin HEAD, índice histórico protegido. Tree H02 `a
 `UltimateController.locked_head`, `manual_look(angular_delta)`, liberación y readquisición en `_aimbot_step`: ninguna energía nueva ni reinicio del temporizador. `_apply` limpia fijación/marcas al terminar; cabeza muerta/oculta no permanece fijada. El selector mantiene el aviso de nombre elegido en vez de sobrescribirlo con «INTERACCIÓN».
 
 `TargetDummy.motion_amplitude_m/motion_period_s` dan movimiento lateral de prueba con WorldClock; no IA. Salud única para cabeza/cuerpo, mismo material de estado. Nuevos tests: 2 slots/recogidas, 3 de liberación/objetivo móvil/reloj y material, 2 de escena principal (F real sobre seis armas y selector/nombres).
+
+
+## Separación de colisiones D-036 · 2026-12-02
+
+`WeaponWallGuard` mantiene la misma envolvente de animación en un hijo `WeaponWorldBody` (CharacterBody3D, layer 0, mask WORLD); la cápsula de PlayerController mantiene WORLD | ENEMY. Los barridos de giro usan WORLD exclusivamente. `move_and_slide()` del guard conserva la resolución nativa de cápsula y, cuando el arma intercepta el desplazamiento, lo limita/desliza comprobando ambos cuerpos. Separación de contacto de traslación: 0,005 m para evitar penetración por tolerancia del solver al deslizar, sin cambiar el transform del modelo. El helper no participa en rayos de daño/interacción porque no tiene capa.
+
+Cuatro regresiones nuevas prueban las seis armas contra enemigos con cápsula sólida, giro manual/asistido sin bloqueo, paredes con enemigo delante y daño a quemarropa con pistola/katana. Las nueve pruebas anteriores de paredes se conservan. API consultada: [CharacterBody3D](https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html).

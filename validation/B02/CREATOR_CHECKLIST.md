@@ -1,6 +1,6 @@
-# Revisión manual B2 — corrección D-034
+# Revisión manual B2 — correcciones D-034/D-036
 
-Candidato de código **`66f784b5d5a25b7142e27bb8ec2c61f10d44af95`**, rama B2. Abre `project.godot` y pulsa F5. Automáticas: 68 unitarias y 100 integración PASS. Esta revisión la hace el creador; todavía no está aprobada.
+Candidato de código **`e48fad52742c923535ed1c54700f5399d5f01507`**, rama B2. Abre `project.godot` y pulsa F5. Automáticas: 68 unitarias y 104 integración PASS. Esta revisión la hace el creador; todavía no está aprobada.
 
 Controles: WASD, doble toque dash, Shift/Espacio; clic ataca; clic derecho = zoom rifle, dos cañones escopeta o guardia katana; R recarga; E mantenida cura; 1/2/3 seleccionan/guardan; F recoge/interactúa; Q activa ultimate.
 
@@ -29,7 +29,16 @@ AutoHP fue comunicado OK. Falta confirmar explícitamente el conjunto: bajas +15
 2. Dead Eye ralentiza proyectiles y movimiento de blancos; jugador/cámara normales. Aimbot es la asistencia de apuntado. Overdrive beneficia armas de fuego.
 3. En Aimbot, sigue una cabeza móvil; aparta deliberadamente el ratón: debe liberarla sin terminar el contador. Acerca la mira a otro rombo: debe fijar el nuevo blanco sin gastar energía adicional ni disparar solo.
 4. Las marcas corresponden a cabezas vivas visibles durante Aimbot. Cabeza y cuerpo comparten HP/color de estado; al derribar se vuelven grises y el rótulo dice DERRIBADO, después reaparecen.
-5. Comprueba fin por tiempo y por muerte, sin efectos residuales. El crosshair definitivo y el rombo mayor solo están anotados (D-035).
+5. Q con menos de 100 no activa; al activar con 100+ consume toda la energía. Compara una activación cerca de 100 y otra a 150: más energía aumenta solo duración. Comprueba fin por tiempo y por muerte, sin efectos residuales. El crosshair definitivo y el rombo mayor solo están anotados (D-035).
+
+## M-06 · Armas, enemigos y paredes (nuevo)
+
+1. Acércate a un blanco con rifle/escopeta y después katana/espada-sierra. El arma puede entrar en el blanco; tu cuerpo se detiene contra él.
+2. Gira a ambos lados y ataca a quemarropa: el enemigo no frena el arma ni el giro, y los impactos siguen haciendo daño. Comprueba también un blanco móvil.
+3. Avanza, haz dash y gira junto a paredes/esquinas: el arma sigue sin atravesarlas. Si coinciden enemigo y pared, la pared mantiene el bloqueo.
+4. Valora si el combate cercano resulta más cómodo. El cambio puede revertirse si no te convence.
+
+El aspecto final de ultimates, crosshair, rombo mayor y cámara de muerte futura no forman parte de esta aceptación funcional.
 
 ```text
 Revisión B2, SHA probado:
@@ -38,5 +47,6 @@ M-02 Seis armas (incluidas espada-sierra y revólver): OK/KO —
 M-03 Katana: OK/KO —
 M-04 Energía/E/autoHP: OK/KO —
 M-05 Ultimates/cambio de objetivo/blancos móviles: OK/KO —
+M-06 Arma atraviesa enemigos / paredes sólidas: OK/KO —
 ¿Apruebo B2?: SÍ / NO
 ```

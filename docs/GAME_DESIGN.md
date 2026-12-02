@@ -60,3 +60,8 @@ El slot seleccionado persiste al guardar el arma. En la arena las seis armas est
 Aimbot puede mantener una cabeza visible y seguir su movimiento; apartar el ratón libera esa fijación sin cancelar la duración ni consumir más energía. La mira queda libre para acercarse a otro rombo y adquirir ese objetivo. Sin auto-fire, sin atravesar oclusión, sin obligar a matar al objetivo previo. Dead Eye conserva ralentización global y Overdrive sus efectos en armas de fuego.
 
 Dos blancos de la arena se mueven lateralmente con el reloj de mundo; un tercero permanece fijo. Cabeza y cuerpo comparten HP y color vivo/derribado, no tienen reservas de vida separadas. D-035 deja crosshair y rombo mayor como recordatorios pendientes, junto al diseño visual final de ultimates.
+
+
+## Armas frente a enemigos — D-036 · 2026-12-02
+
+Por encargo del creador, el volumen visual del arma puede entrar en enemigos/blancos durante movimiento, giro, ataque y asistencia Aimbot. Su envolvente solo bloquea contra geometría del mundo; la cápsula del jugador sigue chocando con enemigos. Las hitboxes y el daño no cambian: solapar el modelo no da daño gratuito ni atraviesa paredes con disparos. Se conservan posición, escala, materiales y animaciones del arma. Cambio disponible para probar y revisable por el creador, no aprobación del lote.

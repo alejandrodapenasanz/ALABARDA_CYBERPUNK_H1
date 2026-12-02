@@ -240,3 +240,19 @@ Restricción de la corrección B1 D-030: preservar el posicionamiento y el aspec
 ## Recordatorios del creador — D-035 · 2026-12-01
 
 Pendientes: crosshair legible y centrado; rombo de Aimbot más grande. El creador pidió anotarlos, no diseñarlos definitivamente en esta corrección. El `+` y el glifo de rombo actuales son provisionales. No hay especificación final aprobada de animaciones, VFX, audio ni tamaños de las ultimates. Concretarlos con el creador antes del pulido H23; mantener legibilidad moderna y efectos retro opcionales.
+
+
+## Ultimates: decisiones visuales pendientes — 2026-12-02
+
+El creador pide concretar qué falta definir antes de producir las animaciones/efectos. Diseño base ahora y desarrollo posterior; la siguiente lista es PENDIENTE, no un diseño aprobado ni trabajo iniciado de H23.
+
+| Área | Decisión que debe tomar el creador |
+|---|---|
+| Activación común | Activación instantánea o gesto breve del brazo izquierdo; acción concreta, duración y si permite mover/disparar/recargar. Si introduce bloqueo o retraso, es un cambio funcional a validar, no solo arte |
+| Dead Eye | Tinte/desaturación/bordes, intensidad y transición; tratamiento de sonido ralentizado y señal inequívoca de tiempo lento |
+| Aimbot | Tamaño/color del rombo disponible y del fijado, transición/sonido al fijar/soltar/cambiar; crosshair centrado y relación con la mira del rifle; nunca marcar cabezas ocluidas |
+| Overdrive | Señales del brazo/arma/HUD que comuniquen potencia, color, partículas y sonido; mantener encuadre/posición del arma aprobados |
+| Duración y salida | Barra, contador o ambos; aviso de últimos segundos, sonido/animación al agotarse y limpieza al morir |
+| Cámara y lectura | Si habrá FOV, vibración o distorsión y su intensidad; efectos retro que perjudiquen lectura configurables/desactivables según D-017 |
+
+Para cada ultimate se necesita una descripción de activación, estado activo y salida. No hay que aprobar ahora archivos de animación, audio ni valores finales de balance. D-035 sigue pendiente (crosshair y rombo mayor). D-036 solo cambia colisión; no incorpora assets ni cambia su aspecto.

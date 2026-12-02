@@ -564,3 +564,8 @@ Las comprobaciones de entrega posteriores a esta anotación se guardan con nombr
 ## Revisión B2 y nuevo candidato — entrega 2026-12-01
 
 El creador comunicó incidencias y aclaró requisitos D-034; no aprobó B2. C **`66f784b5d5a25b7142e27bb8ec2c61f10d44af95`** corrige recogidas/slot y control de Aimbot, añade blancos móviles y claridad del selector/estado del blanco. Automáticas sobre C limpio: estático 62 scripts/19 recursos, importación, 68 unitarias, 100 integración, F5 600 frames y regresión H1/H03/H04 PASS, todos exit 0. Runner del 2026-11-30; estático/pipeline del 2026-12-01. [Intento 03 completo](../validation/B02/TEST_RESULTS.md), [evidencia](../validation/B02/evidence/attempt_03/summary.json). Versiones Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300. Los resultados anteriores conservan su SHA; no se reemplazan por los nuevos. Retest humano pendiente; D-035 crosshair/rombo mayor solo anotado.
+
+
+## Cambio D-036 — 2026-12-02
+
+C **`e48fad52742c923535ed1c54700f5399d5f01507`**, copia limpia antes/después: armas pueden atravesar enemigos, cápsula sólida y paredes conservadas. Estático 63 scripts/19 recursos PASS (incluye probe histórico versionado; no hay script de runtime nuevo); importación, 68 unitarias, 104 integración, arranque 600 frames y H1/H03/H04 PASS. [Intento 04](../validation/B02/TEST_RESULTS.md), [summary](../validation/B02/evidence/attempt_04/summary.json). Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300. M-01…M-06 pendientes del creador; diseño visual de ultimates pendiente, sin aprobación B2. Intentos anteriores intactos.

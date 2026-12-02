@@ -86,3 +86,24 @@ Comando, cwd raíz de C: `python -X utf8 tools/gameplay/run_tests.py --godot <co
 Pipeline de C PASS ([summary](evidence/attempt_03/pipeline/summary.json)). Logs/JSON/JUnit originales copiados sin HTML/CSS redundantes ni alteración de rutas. No nuevas ejecuciones visuales, manuales, Blender ni export Windows. Estado INTEGRATION_READY, no VALIDATED/APPROVED. La corrección no cambia posición/modelo del arma en mano; no inicia B3 ni fusiona main.
 
 Empaquetado documental: [primera comprobacion](evidence/attempt_03/delivery_checks_01/summary.json) fallo solo por lineas vacias nuevas al final de dos documentos; corregidas sin tocar evidencia previa ni runtime. [Repeticion](evidence/attempt_03/delivery_checks_02/summary.json) PASS en todos los controles.
+
+
+## Intento 04 · D-036 · 2026-12-02 · PASS automático
+
+Encargo del creador: permitir que las armas atraviesen enemigos conservando paredes, revisable si no le gusta. No comunica nuevos OK/KO ni aprueba B2. C **`e48fad52742c923535ed1c54700f5399d5f01507`**, paquete previo a666708, worktree `C:/dev/ALABARDA_B2_C_e48fad5` limpio antes/después. No cambios de modelo/transform/material/animación ni daño. Los intentos 01–03 se conservan completos.
+
+Preparación sobre árbol en edición: focused_01 exit 105 (el test nuevo usaba un nombre de catálogo inexistente; corregido a CATALOG_ORDER); focused_02 exit 100, 13 casos/5 aserciones fallidas (dos de paredes, comparación de yaw equivalente +PI/-PI y dos del test nuevo que cambiaba arma aún ocupada). focused_03 exit 100, solo dos fallos de pared; los probes mostraron tolerancia de contacto durante deslizamiento. Separación de 0,005 m en el movimiento resuelve esas penetraciones; focused_04 exit 0, 13/13, sin fallos/errores/skips/orphans. No se eliminan ni relajan aserciones previas. Estos ensayos preparatorios no se atribuyen al SHA C limpio.
+
+Validación de C: manifest --ready PASS antes del runner. Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300; headless/Compatibility. `python -X utf8 tools/gameplay/run_tests.py --godot <console real> --output C:/dev/ALABARDA_B2_COLLISION_20261202/attempt_04`, cwd C, exit 0. [Argv y fechas exactos](evidence/attempt_04/preflight/runner.json), [summary](evidence/attempt_04/summary.json), [estático](evidence/attempt_04/preflight/static.stdout.log).
+
+| ID | Exit | Resultado |
+|---|---:|---|
+| B2-STATIC | 0 | PASS, 63 scripts/19 recursos, avisos heredados registrados |
+| B2-IMPORT | 0 | PASS |
+| B2-UNIT | 0 | PASS, 68 tests, 0 fallos/errores/omitidos |
+| B2-INTEGRATION | 0 | PASS, 104 tests, 0 fallos/errores/omitidos |
+| B2-SMOKE | 0 | PASS, 600 frames |
+| B2-REGRESSION | 0 | PASS, H03 8+8, H04 4, H1 34/0/1 NOT_RUN headless, control negativo esperado exit 100 |
+| M-01…M-06 | — | NOT_RUN por Codex; las realiza el creador |
+
+Resultado técnico PASS. Sin manuales, aprobación visual, Blender ni export nuevos. Estado INTEGRATION_READY; revisión funcional y diseño visual pendientes del creador. No merge a main ni otro lote. D-036 puede revertirse por petición del creador con nuevo candidato y pruebas.

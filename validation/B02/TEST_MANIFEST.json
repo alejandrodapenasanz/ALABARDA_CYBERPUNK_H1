@@ -7,10 +7,10 @@
     "H08",
     "H09"
   ],
-  "code_commit": "66f784b5d5a25b7142e27bb8ec2c61f10d44af95",
+  "code_commit": "e48fad52742c923535ed1c54700f5399d5f01507",
   "previous_approved_commit": "823ca3634b1c08be640453ebced21e9a06befece",
   "branch": "B2",
-  "created_at": "2026-12-01T06:10:32.689165+00:00",
+  "created_at": "2026-12-02T07:32:42.629660+00:00",
   "state": "INTEGRATION_READY",
   "environment": {
     "os": "Windows 11",
@@ -62,7 +62,7 @@
         0
       ],
       "depends_on": [],
-      "log_path": "evidence/attempt_03/preflight/static.stdout.log",
+      "log_path": "evidence/attempt_04/preflight/static.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -112,7 +112,7 @@
         0
       ],
       "depends_on": [],
-      "log_path": "evidence/attempt_03/import.stdout.log",
+      "log_path": "evidence/attempt_04/import.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -166,17 +166,17 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/gameplay_unit.stdout.log",
+      "log_path": "evidence/attempt_04/gameplay_unit.stdout.log",
       "artifacts": [
-        "evidence/attempt_03/gameplay_unit_reports/report_1/results.xml"
+        "evidence/attempt_04/gameplay_unit_reports/report_1/results.xml"
       ],
       "initial_status": "NOT_RUN",
       "manual": null
     },
     {
       "id": "B2-INTEGRATION",
-      "name": "Suites de integración (100)",
-      "purpose": "Armas, slots, guardia katana, energía/curación en vivo, ultimates, paredes con las 6 armas y base B1; slot guardado/recogidas F, liberación/readquisición Aimbot, blancos móviles y nombres",
+      "name": "Suites de integración (104)",
+      "purpose": "Armas, slots, guardia katana, energía/curación en vivo, ultimates, paredes con las 6 armas y base B1; slot guardado/recogidas F, liberación/readquisición Aimbot, blancos móviles y nombres; D-036: armas atraviesan enemigos, cápsula sólida, paredes conservadas, daño a quemarropa",
       "milestones": [
         "H07",
         "H08",
@@ -207,13 +207,13 @@
         ]
       },
       "cwd": ".",
-      "expected": "100 tests, 0 fallos/errores/omitidos",
+      "expected": "104 tests, 0 fallos/errores/omitidos",
       "pass_criteria": [
         "Exit 0",
-        "results.xml con exactamente 100 testcase sin failure/error/skipped"
+        "results.xml con exactamente 104 testcase sin failure/error/skipped"
       ],
       "fail_criteria": [
-        "Cualquier fallo o recuento distinto de 100"
+        "Cualquier fallo o recuento distinto de 104"
       ],
       "timeout_seconds": 600,
       "expected_exit_codes": [
@@ -222,9 +222,9 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/gameplay_integration.stdout.log",
+      "log_path": "evidence/attempt_04/gameplay_integration.stdout.log",
       "artifacts": [
-        "evidence/attempt_03/gameplay_integration_reports/report_1/results.xml"
+        "evidence/attempt_04/gameplay_integration_reports/report_1/results.xml"
       ],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -275,7 +275,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/game_smoke.stdout.log",
+      "log_path": "evidence/attempt_04/game_smoke.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -328,7 +328,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/regression_h1_h03_h04.stdout.log",
+      "log_path": "evidence/attempt_04/regression_h1_h03_h04.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -363,7 +363,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/manual/M-01-SLOTS.md",
+      "log_path": "evidence/attempt_04/manual/M-01-SLOTS.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -414,7 +414,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/manual/M-02-WEAPONS.md",
+      "log_path": "evidence/attempt_04/manual/M-02-WEAPONS.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -467,7 +467,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/manual/M-03-KATANA.md",
+      "log_path": "evidence/attempt_04/manual/M-03-KATANA.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -520,7 +520,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/manual/M-04-ENERGY.md",
+      "log_path": "evidence/attempt_04/manual/M-04-ENERGY.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -574,7 +574,7 @@
       "depends_on": [
         "B2-IMPORT"
       ],
-      "log_path": "evidence/attempt_03/manual/M-05-ULTIMATES.md",
+      "log_path": "evidence/attempt_04/manual/M-05-ULTIMATES.md",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": {
@@ -594,6 +594,65 @@
           "3. Aimbot sigue cabeza móvil; apartar ratón libera sin terminar; acercar mira a otro rombo readquiere sin gasto adicional ni auto-fire",
           "4. Cabezas ocultas/muertas no marcadas; cabeza/cuerpo comparten salud y color de estado",
           "5. Esperar fin y repetir muriendo: todo se restablece"
+        ],
+        "repeat": "Detener y volver a pulsar F5; no hay datos persistentes"
+      }
+    },
+    {
+      "id": "M-06-COLLISION",
+      "name": "Armas contra enemigos y paredes",
+      "purpose": "Sensación del combate cercano D-036 sin perder D-030",
+      "milestones": [
+        "H07"
+      ],
+      "type": "manual",
+      "critical": true,
+      "owner": "CREATOR",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "B2-IMPORT PASS en el mismo SHA"
+      ],
+      "cwd": ".",
+      "expected": "El arma entra en enemigos y permite girar/atacar; cuerpo conserva colisión; paredes siguen bloqueando el arma sin cambiar encuadre",
+      "pass_criteria": [
+        "Arma atraviesa blanco al acercarse/girar/atacar",
+        "Cuerpo del jugador se detiene contra el blanco",
+        "Arma no atraviesa paredes ni esquinas, tampoco con un blanco junto a ellas",
+        "Daño de disparos y melee funciona a quemarropa"
+      ],
+      "fail_criteria": [
+        "Arma frena contra enemigo",
+        "Arma atraviesa pared",
+        "Cuerpo atraviesa enemigo",
+        "Daño a quemarropa no funciona"
+      ],
+      "timeout_seconds": 600,
+      "depends_on": [
+        "B2-IMPORT"
+      ],
+      "log_path": "evidence/attempt_04/manual/M-06-COLLISION.md",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": {
+        "scene": "scenes/main.tscn",
+        "open": "Abrir project.godot en el editor Godot 4.7.2",
+        "run": "F5 (escena principal)",
+        "controls": [
+          "WASD/doble toque dash",
+          "Ratón",
+          "Clic",
+          "1/2/3",
+          "F recoger"
+        ],
+        "initial_state": "Arena F5, blanco fijo y dos móviles; las seis armas en el suelo",
+        "steps": [
+          "1. Acercarse hasta tocar un blanco con rifle/escopeta y después katana/espada-sierra: el arma entra, el cuerpo se detiene",
+          "2. Girar y atacar a quemarropa junto al blanco: no hay bloqueo por el arma; el daño sigue funcionando",
+          "3. Repetir avance/dash/giro contra paredes y esquinas: el arma sigue sin cruzarlas",
+          "4. Comprobar especialmente al blanco móvil y contactos cerca de una pared; informar si el combate resulta más cómodo"
         ],
         "repeat": "Detener y volver a pulsar F5; no hay datos persistentes"
       }
