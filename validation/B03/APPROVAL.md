@@ -36,3 +36,7 @@ Codex ejecutó independientemente importación, 92/92 unitarias, 136/136 integra
 La aprobación acepta el funcionamiento entregado de B3 y autoriza integrarlo en `main`, retirar la rama B3 local/remota y preparar `next_prompt.md` para B4. Publicación de main dentro de la sincronización del proyecto autorizada previamente. Se conserva `validation/B03/` y la evidencia histórica; no se ha pedido borrar el paquete.
 
 La aceptación del greybox no convierte cifras de IA/ruido/seguridad en balance final ni aprueba assets definitivos. No hay respuesta separada a la lista de propuestas: se acepta la implementación probada como parte de B3; P-001/P-003 siguen abiertos para ajuste y producción del contrato. D-029/D-035/D-038 y remates P-017 siguen futuros. **B4 permanece NOT_STARTED**: su prompt está preparado, no ejecutado.
+
+## Corrección técnica de integración posterior
+
+BUG-B3-01 reveló intermitencia del reloj del ejecutor headless en el primer merge. C2 `a57f41d394afdb37c8279821a14e799ed0c12e75` fija las suites a 60 Hz y pasa 92+136 con importación/smoke. Gameplay, datos y aserciones coinciden con el C aprobado por el creador. Se conserva esa aprobación funcional; no se atribuye al creador un retest adicional. [Fallo, diagnóstico y corrección](bugs/BUG-B3-01.md).

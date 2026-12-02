@@ -2,7 +2,7 @@
 
 Documento autónomo para validar B3 en el PC Codex y para la revisión del creador. Los IDs coinciden con [TEST_MANIFEST.json](TEST_MANIFEST.json), [TEST_RESULTS.md](TEST_RESULTS.md) y [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md).
 
-**Cierre D-041:** B3 está APPROVED. El manifest conserva el estado inicial de transferencia `INTEGRATION_READY` y los `initial_status` originales; la aprobación y los resultados posteriores se registran en este handoff, TEST_RESULTS y APPROVAL.
+**Cierre D-041:** B3 está APPROVED. El manifest apunta al candidato C2 tras BUG-B3-01, conserva el estado de transferencia `INTEGRATION_READY` y los `initial_status` originales; la aprobación y los resultados posteriores se registran en este handoff, TEST_RESULTS y APPROVAL.
 
 ## A. Identificación
 
@@ -12,7 +12,7 @@ Documento autónomo para validar B3 en el PC Codex y para la revisión del cread
 | Fecha / autor | 2026-12-02 · Claude |
 | Rama | `B3`, creada desde `main` |
 | Base (`main`, B2 aprobado) | `2cf0829770f808fcd84fe6e80f8556327c40e262` |
-| **Candidato C** | `3d7885ab1323c0f7711bc75dd320828260747da9` |
+| **Candidato C2 vigente** | `a57f41d394afdb37c8279821a14e799ed0c12e75`: corrección del reloj del runner, gameplay/tests idénticos al C original `3d7885ab1323c0f7711bc75dd320828260747da9` |
 | Paquete P recibido | `1fb74c17d4b393300403988054bec6ec24327707`; cierre/evidencia posteriores no cambian C |
 | Checkpoints | `4bb030d` H10 · `7ae0625` H11 · `853200c` H12 (runtime del juego final) · `0a0433b` documentación y referencia portable · `2bce83e` primer paquete · **`3d7885a` limpieza D-040 (= C)**: una sola carpeta de pruebas y herramientas, sin cambios en el juego |
 | Estado | **APPROVED** (H10–H12), D-041; Codex 92+136 PASS y M-01…M-05 OK; [cierre](APPROVAL.md) |
@@ -117,7 +117,7 @@ La regresión histórica H1/H03/H04 se retiró por D-040; las regresiones útile
   - La IA no esquiva a otros enemigos con avoidance; se apoya en las colisiones.
   - El sector no tiene objetivo ni recompensa al llegar a la meta.
 - Avisos de estilo de gdlint (orden de definiciones, número de métodos públicos): no son errores.
-- Sin bugs abiertos.
+- BUG-B3-01: intermitencia del reloj de tests corregida en C2; [diagnóstico y retest](bugs/BUG-B3-01.md). Sin cambios de gameplay ni aserciones.
 
 ## I. Checklist del creador
 
@@ -125,7 +125,7 @@ M-01…M-05 OK y aprobación expresa comunicados por el creador el 2026-12-02. [
 
 ## J. Aceptación
 
-- **VALIDATED (Codex):** B3-IMPORT, B3-UNIT 92/92, B3-INTEGRATION 136/136, y B3-SMOKE en PASS sobre `3d7885ab…` exacto, sin regresiones.
+- **VALIDATED (Codex):** B3-IMPORT, B3-UNIT 92/92, B3-INTEGRATION 136/136 y B3-SMOKE PASS sobre C2 `a57f41d…` limpio, tras corregir únicamente el reloj del runner; C original mantiene su intento 02 histórico.
 - **APPROVED (creador):** M-01…M-05 aceptados expresamente; decisión sobre las propuestas de la sección H.
 - **Si algo falla:** `VALIDATION_FAILED` con BUG_REPORT en `validation/B03/bugs/`. Los fallos pequeños los corrige Codex en `B3` con un SHA nuevo; los estructurales vuelven a Claude.
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-12-02" name="report_1" tests="6" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="stealth_test" package="tests/integration" timestamp="2026-12-02T17:40:17" hostname="localhost" tests="6" failures="0" errors="0" skipped="0" flaky="0" time="2.726">
+		<testcase name="test_suppressed_pistol_is_heard_close_but_not_far_and_revolver_carries" classname="stealth_test" time="0.465">
+		</testcase>
+		<testcase name="test_wall_attenuates_noise_between_source_and_listener" classname="stealth_test" time="0.193">
+		</testcase>
+		<testcase name="test_walking_is_quiet_and_sprinting_is_heard" classname="stealth_test" time="1.441">
+		</testcase>
+		<testcase name="test_break_contact_behind_cover_then_search_and_conditioned_return" classname="stealth_test" time="0.226">
+		</testcase>
+		<testcase name="test_reacquisition_during_search_and_new_clue_cancels_it" classname="stealth_test" time="0.186">
+		</testcase>
+		<testcase name="test_dead_enemy_stops_listening" classname="stealth_test" time="0.201">
+		</testcase>
+	</testsuite>
+</testsuites>

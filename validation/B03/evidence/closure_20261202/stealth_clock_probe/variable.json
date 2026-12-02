@@ -1,0 +1,37 @@
+{
+  "label": "variable",
+  "date": "2026-12-02T18:40:15.046504+01:00",
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "argv": [
+    "<USER_HOME>/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+    "-s",
+    "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+    "-a",
+    "res://tests/integration/stealth_test.gd",
+    "--ignoreHeadlessMode",
+    "-rd",
+    "C:\\dev\\ALABARDA_B3_CLOSE_20261202\\stealth_clock_probe\\variable_reports"
+  ],
+  "powershell": "& '<USER_HOME>/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe' '--headless' '--path' 'C:\\dev\\ALABARDA_CYBERPUNK_H1' '-s' 'res://addons/gdUnit4/bin/GdUnitCmdTool.gd' '-a' 'res://tests/integration/stealth_test.gd' '--ignoreHeadlessMode' '-rd' 'C:\\dev\\ALABARDA_B3_CLOSE_20261202\\stealth_clock_probe\\variable_reports'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS",
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "names": [
+      "test_suppressed_pistol_is_heard_close_but_not_far_and_revolver_carries",
+      "test_wall_attenuates_noise_between_source_and_listener",
+      "test_walking_is_quiet_and_sprinting_is_heard",
+      "test_break_contact_behind_cover_then_search_and_conditioned_return",
+      "test_reacquisition_during_search_and_new_clue_cancels_it",
+      "test_dead_enemy_stops_listening"
+    ]
+  }
+}

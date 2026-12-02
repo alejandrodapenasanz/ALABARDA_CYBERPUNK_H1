@@ -60,3 +60,13 @@ Comando: `python -X utf8 tools/run_tests.py --godot <GODOT_BIN real> --output C:
 **APPROVED · D-041 · 2026-12-02.** M-01 enemigos, M-02 sigilo, M-03 seguridad, M-04 rutas y M-05 reintento: **PASS manual declarado (OK)**. [Fuente completa y alcance](APPROVAL.md). SHA manual no aportado, asociado por contexto a la entrega P/C indicada. Los NOT_RUN manuales del intento 01 describen su momento; no se reescriben.
 
 Sin bugs abiertos ni correcciones sobre C. La aceptación funcional no fija balance/arte finales. Merge y retirada de B3 autorizados; B4 NOT_STARTED, prompt preparado.
+
+## Primer merge y corrección del reloj de tests · 2026-12-02
+
+La primera repetición sobre main **`5eba36f397bc037cc3ceafa4016c0a82c04c5200`** dio FAIL en integración: **135 casos registrados, 1 fallo**, exit 100, sin errores/omitidos; faltó ejecutar el último caso de stealth por fail-fast. Unitarias 92/92, importación y smoke PASS. [Evidencia fallida conservada](evidence/closure_20261202/main_attempt_01/summary.json). No se publicó main ni se retiró B3 en ese estado.
+
+[BUG-B3-01](bugs/BUG-B3-01.md) aisló una diferencia entre el paso lógico de 60 Hz de los tests y el delta variable que `move_and_slide` toma fuera de física. La misma aserción falla forzando 240 Hz y pasa con 60 Hz. Se fijó `--fixed-fps 60` en el runner; ninguna aserción ni código del juego cambió.
+
+Nuevo candidato **C2 `a57f41d394afdb37c8279821a14e799ed0c12e75`**, limpio antes/después, rama B3: runner normal **PASS, exit 0**, 92/92 unitarias, 136/136 integración, importación y F5 600 frames. [Summary/JUnit](evidence/closure_20261202/clock_fix_c/summary.json), [SHA/cwd/comando](evidence/closure_20261202/clock_fix_audit.json). Mismas versiones del intento 02. La aprobación del creador cubre el gameplay idéntico; no hay una nueva manual atribuida.
+
+El manifest vigente apunta a C2 y sus comandos incluyen el reloj fijo; los intentos 01/02 anteriores siguen referidos al C original. El intento fallido del merge queda como VALIDATION_FAILED histórico, resuelto técnicamente por C2. Verificación final de main pendiente en este punto del registro.
