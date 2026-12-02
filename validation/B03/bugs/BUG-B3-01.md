@@ -1,6 +1,6 @@
 # BUG-B3-01 — reloj variable en el ejecutor headless
 
-**2026-12-02 · corregido técnicamente en `a57f41d394afdb37c8279821a14e799ed0c12e75`.** Afecta reproducibilidad de tests; gameplay y aserciones intactos. Pendiente únicamente la repetición final sobre main al preparar este registro.
+**2026-12-02 · corregido técnicamente en `a57f41d394afdb37c8279821a14e799ed0c12e75`.** Afecta reproducibilidad de tests; gameplay y aserciones intactos. **CERRADO:** repetición final en main `ae7dbad27c5b83985db9a05c8d69c74d90463aff` PASS (92+136, importación y smoke); [evidencia](../evidence/closure_20261202/main_attempt_02/summary.json).
 
 ## Reproducción y evidencia
 

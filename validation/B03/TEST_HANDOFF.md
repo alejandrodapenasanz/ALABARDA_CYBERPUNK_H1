@@ -10,7 +10,7 @@ Documento autónomo para validar B3 en el PC Codex y para la revisión del cread
 |---|---|
 | Lote / hitos | B3 · H10 enemigos base, tres arquetipos y patrullas · H11 sigilo con memoria, búsqueda y retorno · H12 cámaras, alarmas y cadáveres |
 | Fecha / autor | 2026-12-02 · Claude |
-| Rama | `B3`, creada desde `main` |
+| Rama de desarrollo | `B3`, creada desde `main`; integrada y retirada al publicar el cierre. Continuación desde `main` |
 | Base (`main`, B2 aprobado) | `2cf0829770f808fcd84fe6e80f8556327c40e262` |
 | **Candidato C2 vigente** | `a57f41d394afdb37c8279821a14e799ed0c12e75`: corrección del reloj del runner, gameplay/tests idénticos al C original `3d7885ab1323c0f7711bc75dd320828260747da9` |
 | Paquete P recibido | `1fb74c17d4b393300403988054bec6ec24327707`; cierre/evidencia posteriores no cambian C |

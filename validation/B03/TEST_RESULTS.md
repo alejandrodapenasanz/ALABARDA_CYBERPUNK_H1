@@ -1,6 +1,6 @@
 # TEST_RESULTS — B3 (H10, H11, H12)
 
-Lote B3 · rama `B3` · SHA esperado C `3d7885ab1323c0f7711bc75dd320828260747da9` · SHA paquete P: comunicado en la entrega.
+Lote B3 · rama de desarrollo `B3`, integrada en main · C original `3d7885ab1323c0f7711bc75dd320828260747da9`, P recibido `1fb74c17d4b393300403988054bec6ec24327707` · C2 vigente `a57f41d394afdb37c8279821a14e799ed0c12e75` (solo reloj del runner). Resultados separados por SHA e intento.
 
 ## Línea base · main antes de B3 · 2026-12-02
 
@@ -70,3 +70,13 @@ La primera repetición sobre main **`5eba36f397bc037cc3ceafa4016c0a82c04c5200`**
 Nuevo candidato **C2 `a57f41d394afdb37c8279821a14e799ed0c12e75`**, limpio antes/después, rama B3: runner normal **PASS, exit 0**, 92/92 unitarias, 136/136 integración, importación y F5 600 frames. [Summary/JUnit](evidence/closure_20261202/clock_fix_c/summary.json), [SHA/cwd/comando](evidence/closure_20261202/clock_fix_audit.json). Mismas versiones del intento 02. La aprobación del creador cubre el gameplay idéntico; no hay una nueva manual atribuida.
 
 El manifest vigente apunta a C2 y sus comandos incluyen el reloj fijo; los intentos 01/02 anteriores siguen referidos al C original. El intento fallido del merge queda como VALIDATION_FAILED histórico, resuelto técnicamente por C2. Verificación final de main pendiente en este punto del registro.
+
+## Integración final en main · 2026-12-02 · PASS
+
+Primer merge `5eba36f`, seguido de fast-forward con el fix y su paquete a **`ae7dbad27c5b83985db9a05c8d69c74d90463aff`**. Main limpio antes/después, runtime y runner idénticos al C2 validado **`a57f41d394afdb37c8279821a14e799ed0c12e75`**. [Auditoría por SHA](evidence/closure_20261202/main_audit.json).
+
+Comando, desde la raíz: `python -X utf8 tools/run_tests.py --godot <GODOT_BIN real> --output C:/dev/ALABARDA_B3_CLOSE_20261202/main_verification_02`. **Exit 0, PASS: importación, 92/92 unitarias, 136/136 integración, F5 headless 600 frames**; 0 fallos/errores/omitidos. [Summary, argv/cwd, logs y JUnit](evidence/closure_20261202/main_attempt_02/summary.json). Mismas versiones del intento 02. La copia de evidencia redacta únicamente la ruta personal como `<USER_HOME>`; logs/HTML conservan su whitespace original.
+
+BUG-B3-01 cerrado técnicamente. Se conserva el FAIL del primer merge y el control diagnóstico a 240 Hz. La documentación y evidencia posteriores no cambian gameplay ni requieren nuevas manuales. APPROVED por D-041; B4 NOT_STARTED, prompt preparado.
+
+Incidencias documentales conservadas: `--ready` rechazó el estado APPROVED por estar reservado a transferencias INTEGRATION_READY; se conserva ese estado de entrega y se registra aprobación en documentos de cierre ([diagnóstico](evidence/closure_20261202/manifest_lifecycle/explanation.json)). El primer pipeline del paquete C2 falló por hashes documentales aún no actualizados; tras revisar los cambios autorizados y actualizar la referencia, pasó ([FAIL](evidence/closure_20261202/package_checks_01/summary.json), [PASS](evidence/closure_20261202/package_checks_02/summary.json)). Ninguno cambió gameplay ni aserciones.
