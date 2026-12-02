@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**Actualizado 2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) INTEGRATION_READY** en la rama `B3`: C `0a0433b`, automáticas del PC Claude 92+136 y regresiones PASS; falta validación Codex y aprobación del creador. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
+**Actualizado 2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) INTEGRATION_READY** en la rama `B3`: C `3d7885a` (incluye la limpieza D-040), automáticas del PC Claude 92+136 PASS; falta validación Codex y aprobación del creador. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
 
 ## Lotes y dependencias
 
@@ -9,7 +9,7 @@
 | B0 | H03, H04 | Infraestructura y arte | H02 | APPROVED histórico H03/H04 |
 | B1 | H05, H06 | Jugador, interacción, movimiento, salud y daño | B0 | APPROVED por el creador; integración F5 verificada 37+38, D-031 |
 | B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | APPROVED por el creador 2026-12-02, D-039; C `31d788a`, 68+106 y regresiones PASS; integrado en flujo normal |
-| B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | INTEGRATION_READY · rama `B3`, C `0a0433b`, 92+136 y regresiones PASS en PC Claude; [paquete](../validation/B03/TEST_HANDOFF.md); sin VALIDATED ni APPROVED |
+| B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | INTEGRATION_READY · rama `B3`, C `3d7885a`, 92+136 PASS en PC Claude; [paquete](../validation/B03/TEST_HANDOFF.md); sin VALIDATED ni APPROVED |
 | B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | NOT_STARTED |
 | B5 | H16, H17, H18 | Guarida y equipamiento | B4 | NOT_STARTED |
 | B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | NOT_STARTED |

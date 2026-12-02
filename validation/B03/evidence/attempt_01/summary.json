@@ -3,7 +3,7 @@
   "results": [
     {
       "label": "version",
-      "date": "2026-12-02T15:05:37.822151+01:00",
+      "date": "2026-12-02T16:36:02.268304+01:00",
       "cwd": "<CANDIDATE_C>",
       "argv": [
         "<GODOT_BIN>",
@@ -17,7 +17,7 @@
     },
     {
       "label": "import",
-      "date": "2026-12-02T15:05:38.230376+01:00",
+      "date": "2026-12-02T16:36:02.645024+01:00",
       "cwd": "<CANDIDATE_C>",
       "argv": [
         "<GODOT_BIN>",
@@ -35,8 +35,8 @@
       "status": "PASS"
     },
     {
-      "label": "gameplay_unit",
-      "date": "2026-12-02T15:05:49.112917+01:00",
+      "label": "unit",
+      "date": "2026-12-02T16:36:13.566998+01:00",
       "cwd": "<CANDIDATE_C>",
       "argv": [
         "<GODOT_BIN>",
@@ -46,12 +46,12 @@
         "-s",
         "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
         "-a",
-        "res://tests/gameplay/unit",
+        "res://tests/unit",
         "--ignoreHeadlessMode",
         "-rd",
-        "<EVIDENCE_DIR>\\gameplay_unit_reports"
+        "<EVIDENCE_DIR>\\unit_reports"
       ],
-      "powershell": "& '<GODOT_BIN>' '--headless' '--path' '<CANDIDATE_C>' '-s' 'res://addons/gdUnit4/bin/GdUnitCmdTool.gd' '-a' 'res://tests/gameplay/unit' '--ignoreHeadlessMode' '-rd' '<EVIDENCE_DIR>\\gameplay_unit_reports'",
+      "powershell": "& '<GODOT_BIN>' '--headless' '--path' '<CANDIDATE_C>' '-s' 'res://addons/gdUnit4/bin/GdUnitCmdTool.gd' '-a' 'res://tests/unit' '--ignoreHeadlessMode' '-rd' '<EVIDENCE_DIR>\\unit_reports'",
       "exit_code": 0,
       "os": "Windows-11-10.0.26200-SP0",
       "engine_errors": [],
@@ -159,8 +159,8 @@
       "declared_tests": 92
     },
     {
-      "label": "gameplay_integration",
-      "date": "2026-12-02T15:05:54.401627+01:00",
+      "label": "integration",
+      "date": "2026-12-02T16:36:17.202998+01:00",
       "cwd": "<CANDIDATE_C>",
       "argv": [
         "<GODOT_BIN>",
@@ -170,12 +170,12 @@
         "-s",
         "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
         "-a",
-        "res://tests/gameplay/integration",
+        "res://tests/integration",
         "--ignoreHeadlessMode",
         "-rd",
-        "<EVIDENCE_DIR>\\gameplay_integration_reports"
+        "<EVIDENCE_DIR>\\integration_reports"
       ],
-      "powershell": "& '<GODOT_BIN>' '--headless' '--path' '<CANDIDATE_C>' '-s' 'res://addons/gdUnit4/bin/GdUnitCmdTool.gd' '-a' 'res://tests/gameplay/integration' '--ignoreHeadlessMode' '-rd' '<EVIDENCE_DIR>\\gameplay_integration_reports'",
+      "powershell": "& '<GODOT_BIN>' '--headless' '--path' '<CANDIDATE_C>' '-s' 'res://addons/gdUnit4/bin/GdUnitCmdTool.gd' '-a' 'res://tests/integration' '--ignoreHeadlessMode' '-rd' '<EVIDENCE_DIR>\\integration_reports'",
       "exit_code": 0,
       "os": "Windows-11-10.0.26200-SP0",
       "engine_errors": [],
@@ -328,7 +328,7 @@
     },
     {
       "label": "game_smoke",
-      "date": "2026-12-02T15:08:10.849221+01:00",
+      "date": "2026-12-02T16:38:33.587699+01:00",
       "cwd": "<CANDIDATE_C>",
       "argv": [
         "<GODOT_BIN>",
@@ -346,26 +346,6 @@
       "engine_errors": [],
       "status": "PASS",
       "meaning": "Default game scene loads and runs 600 frames headless without script/engine errors; not a gameplay check"
-    },
-    {
-      "label": "regression_h1_h03_h04",
-      "date": "2026-12-02T15:08:12.153267+01:00",
-      "cwd": "<CANDIDATE_C>",
-      "argv": [
-        "<SCRATCH>\\venv\\Scripts\\python.exe",
-        "-X",
-        "utf8",
-        "tools/h04/run_tests.py",
-        "--godot",
-        "<GODOT_BIN>",
-        "--output",
-        "<EVIDENCE_DIR>\\regression"
-      ],
-      "powershell": "& '<SCRATCH>\\venv\\Scripts\\python.exe' '-X' 'utf8' 'tools/h04/run_tests.py' '--godot' '<GODOT_BIN>' '--output' '<EVIDENCE_DIR>\\regression'",
-      "exit_code": 0,
-      "os": "Windows-11-10.0.26200-SP0",
-      "engine_errors": [],
-      "status": "PASS"
     }
   ],
   "limitations": [

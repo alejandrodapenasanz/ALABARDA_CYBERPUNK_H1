@@ -2,8 +2,8 @@
   "status": "PASS",
   "scope": "portable-development-checkout",
   "runtime_only": false,
-  "checked_files": 3615,
-  "active_local_links": 712,
+  "checked_files": 3198,
+  "active_local_links": 700,
   "declared_exclusions": 61,
   "errors": [],
   "note": "Checks the recorded transfer baseline, not approval of future gameplay or current work after edits."

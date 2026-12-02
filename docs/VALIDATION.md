@@ -2,7 +2,7 @@
 
 # B3 (H10, H11, H12) · INTEGRATION_READY · 2026-12-02
 
-Programado por Claude en la rama `B3`, creada desde `main` `2cf0829` (clon recién descargado). Candidato C `0a0433b9a1785777bfe9ff28a161ca2a201a26f0`; el paquete P es el commit siguiente. **Intento 01 en el PC Claude con Godot 4.7.2**, sobre un worktree limpio de C: estático, importación, `tests/gameplay/unit` **92/92**, `tests/gameplay/integration` **136/136**, arranque F5 de 600 frames y regresión H1/H03/H04 (H1 `passed=34 failed=0 not_run=1`, control negativo esperado exit 100, integridad del kit y referencia portable). Todo exit 0; JUnit sin fallos, errores ni omitidos. La línea base sobre main antes de editar también dio PASS (68+106).
+Programado por Claude en la rama `B3`, creada desde `main` `2cf0829` (clon recién descargado). Candidato C `3d7885ab1323c0f7711bc75dd320828260747da9` (incluye la limpieza D-040: una sola carpeta `tests/`, runner `tools/run_tests.py`, sin pruebas H1–H04 ni `validation/B02`); el paquete P es el commit siguiente. **Intento 01 en el PC Claude con Godot 4.7.2**, sobre un worktree limpio de C: estático, importación, `tests/unit` **92/92**, `tests/integration` **136/136** y arranque F5 de 600 frames. La regresión H1/H03/H04 se retiró por D-040 (pasó sobre el candidato anterior `0a0433b`). Todo exit 0; JUnit sin fallos, errores ni omitidos. La línea base sobre main antes de editar también dio PASS (68+106).
 
 [Resultados y evidencia](../validation/B03/TEST_RESULTS.md), [handoff](../validation/B03/TEST_HANDOFF.md). Pendiente: intento 02 independiente de Codex sobre el mismo C, y **M-01…M-05 NOT_RUN** del creador ([checklist](../validation/B03/CREATOR_CHECKLIST.md)). No se declara `VALIDATED` ni `APPROVED`; sin merge a main ni inicio de B4.
 

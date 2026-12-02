@@ -1,8 +1,8 @@
 # HANDOFF — B3 entregado para validación (INTEGRATION_READY)
 
-**2026-12-02 · Claude.** B3 (H10 enemigos/arquetipos/patrullas, H11 sigilo con memoria/búsqueda/retorno, H12 cámaras/alarmas/cadáveres) está programado en la rama **`B3`**, creada desde `main` `2cf0829`. Checkpoints: `4bb030d` H10, `7ae0625` H11, `853200c` H12 y **C `0a0433b9a1785777bfe9ff28a161ca2a201a26f0`** (documentación y referencia portable, mismo runtime que `853200c`). El paquete [validation/B03](../validation/B03/TEST_HANDOFF.md) es el commit P siguiente. Estado: H10–H12 `CODE_READY`, B3 `INTEGRATION_READY`. Nada validado ni aprobado, sin merge a main y sin inicio de B4.
+**2026-12-02 · Claude.** B3 (H10 enemigos/arquetipos/patrullas, H11 sigilo con memoria/búsqueda/retorno, H12 cámaras/alarmas/cadáveres) está programado en la rama **`B3`**, creada desde `main` `2cf0829`. Checkpoints: `4bb030d` H10, `7ae0625` H11, `853200c` H12 `0a0433b` documentación y, tras la limpieza pedida por el creador (D-040), **C `3d7885ab1323c0f7711bc75dd320828260747da9`**: una sola carpeta `tests/` (unit, integration, support), runner `tools/run_tests.py`, herramientas de arte en `tools/art`, sin pruebas H1–H04 ni `validation/B02` (siguen en Git, `main` `2cf0829`); el juego no cambia. El paquete [validation/B03](../validation/B03/TEST_HANDOFF.md) es el commit P siguiente. Estado: H10–H12 `CODE_READY`, B3 `INTEGRATION_READY`. Nada validado ni aprobado, sin merge a main y sin inicio de B4.
 
-Pruebas reales en el PC Claude con Godot 4.7.2 sobre un worktree limpio de C: importación, 92 unitarias, 136 de integración, arranque F5 y regresión H1/H03/H04, todo PASS. [Resultados](../validation/B03/TEST_RESULTS.md).
+Pruebas reales en el PC Claude con Godot 4.7.2 sobre un worktree limpio de C: importación, 92 unitarias, 136 de integración y arranque F5, todo PASS. [Resultados](../validation/B03/TEST_RESULTS.md).
 
 Para jugarlo: en F5, la puerta del muro norte de la arena (a la derecha) lleva al sector de infiltración greybox.
 - **Contenido:** tres rutas, cuatro enemigos de los tres arquetipos, tres cámaras y dos paneles de alarma.

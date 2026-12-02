@@ -16,6 +16,6 @@ test_unsafe_paths_and_colliding_evidence (__main__.ManifestTests.test_unsafe_pat
 test_wrong_schema_and_unknown_field (__main__.ManifestTests.test_wrong_schema_and_unknown_field) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 1.869s
+Ran 16 tests in 1.954s
 
 OK

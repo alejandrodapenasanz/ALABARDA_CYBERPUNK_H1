@@ -10,9 +10,9 @@ Documento autónomo para validar B3 en el PC Codex y para la revisión del cread
 | Fecha / autor | 2026-12-02 · Claude |
 | Rama | `B3`, creada desde `main` |
 | Base (`main`, B2 aprobado) | `2cf0829770f808fcd84fe6e80f8556327c40e262` |
-| **Candidato C** | `0a0433b9a1785777bfe9ff28a161ca2a201a26f0` |
+| **Candidato C** | `3d7885ab1323c0f7711bc75dd320828260747da9` |
 | Paquete P | commit siguiente en `B3` con `validation/B03/`; su SHA va en el mensaje de entrega |
-| Checkpoints | `4bb030d` H10 · `7ae0625` H11 · `853200c` H12 (runtime final) · `0a0433b` documentación y referencia portable (= C, sin cambios de runtime) |
+| Checkpoints | `4bb030d` H10 · `7ae0625` H11 · `853200c` H12 (runtime del juego final) · `0a0433b` documentación y referencia portable · `2bce83e` primer paquete · **`3d7885a` limpieza D-040 (= C)**: una sola carpeta de pruebas y herramientas, sin cambios en el juego |
 | Estado | `INTEGRATION_READY` (H10–H12 `CODE_READY`); nada `VALIDATED` ni `APPROVED` |
 | Entorno | Windows 11 · Godot 4.7.2.stable.official.ed1daf0bf console · GL Compatibility · Python 3.11+ · GdUnit4 6.2.3 · sin Blender |
 | Herramientas reales en el PC Claude | **Godot 4.7.2 disponible**: las automáticas se ejecutaron aquí sobre un worktree limpio de C (intento 01 en TEST_RESULTS). Codex debe repetirlas en su PC |
@@ -37,13 +37,14 @@ Fixture/provisional: todo el greybox del sector, la densidad y la disposición, 
 - **Nuevos:**
   - Scripts en `scripts/ai/`: `enemy.gd`, `enemy_brain.gd`, `enemy_archetype.gd`, `enemy_perception.gd`, `noise_events.gd`, `stealth_config.gd`, `security_config.gd`, `security_camera.gd`, `alarm_panel.gd`, `security_network.gd`. También `scripts/world/infiltration_sector.gd`.
   - Recursos: `resources/enemies/{squishy,ranged,tank}.tres` y `resources/ai/{stealth_default,security_default}.tres`.
-  - Tests: `tests/gameplay/unit/{enemy_ai,stealth_brain,security_rules}_test.gd` y `integration/{enemy,stealth,security}_test.gd`.
+  - Tests: `tests/unit/{enemy_ai,stealth_brain,security_rules}_test.gd` y `tests/integration/{enemy,stealth,security}_test.gd`.
   - Los `.uid` de todos ellos.
 - **Modificados:**
   - Código: `scripts/main.gd` (muro norte con puerta, sector, horneado de navegación, HUD de sigilo/alarma), `scripts/player/player_controller.gd` (señal `noise_emitted` y ruido de armas, pasos, dash y aterrizaje), `scripts/combat/damage_projectile.gd` (`redirect` sustituye las exclusiones), `scripts/combat/health_component.gd` (`credits_kills`).
-  - Tests: `tests/gameplay/support/test_world.gd` (navegación y utilidades de enemigos/seguridad) y `tests/gameplay/integration/main_scene_test.gd` (+3 casos).
+  - Tests: `tests/support/test_world.gd` (navegación y utilidades de enemigos/seguridad) y `tests/integration/main_scene_test.gd` (+3 casos).
   - Documentación y `tools/pipeline/checkout_manifest.json`.
-- **Eliminados:** ninguno.
+- **Reorganización D-040 (encargo del creador):** las suites del juego pasan de `tests/gameplay/*` a `tests/unit`, `tests/integration` y `tests/support`; el runner pasa de `tools/gameplay/run_tests.py` a `tools/run_tests.py`; las herramientas de arte pasan a `tools/art` y la instalación de GdUnit a `tools/gdunit`.
+- **Eliminados (D-040, siguen en Git `main` `2cf0829`):** `tests/h02`, `tests/h03`, `tests/h04`, `tests/fixtures/h1`, `tools/h02`, `tools/h03`, `tools/h04`, `tools/run_tests.ps1` y `validation/B02`.
 - **Assets:** ninguno nuevo; todo son primitivas. No hay licencias que registrar.
 
 ## D. Dependencias
@@ -71,7 +72,7 @@ Decisiones aplicadas: D-002 (todos patrullan), D-003 revisada (alarma general ir
 
 Un comando, en un worktree limpio de C:
 
-`python -X utf8 tools/gameplay/run_tests.py --godot <Godot_v4.7.2-stable_win64_console.exe> --output <carpeta nueva fuera del candidato>`
+`python -X utf8 tools/run_tests.py --godot <Godot_v4.7.2-stable_win64_console.exe> --output <carpeta nueva fuera del candidato>`
 
 | ID | Tipo · crítico | Qué cubre | PASS |
 |---|---|---|---|
@@ -80,9 +81,8 @@ Un comando, en un worktree limpio de C:
 | B3-UNIT | unit · sí | **92**: arquetipos (validación, detección por distancia), cerebro de sigilo (ciclo completo determinista con historial exacto, búsqueda temprana, readquisición rápida, nueva pista cancela, ruido redirige, memoria en combate, vistazo corto frente a sostenido, nivel de alerta acotado, fuzz con semilla sin estados imposibles), ruido/atenuación, alarma general (busca siempre, detección inmediata, muerto ignora), pista de cadáver, config de seguridad, `credits_kills`; base B1/B2 | 92/92 |
 | B3-INTEGRATION | integration · sí | **136**: cuerpos/hitboxes/cabezas legibles, patrulla rodeando muros, cono y oclusión, ruta imposible, armadura del tanque, tirador con telegrafía, esquiva tras congelar puntería, esquiva cuerpo a cuerpo, desvío katana con energía una vez, baja una vez, daño por la espalda, Dead Eye, varios enemigos; ruido de pistola/revólver, pared, andar/correr, romper contacto → búsqueda → retorno condicionado, readquisición y pista nueva, muerto no oye; cámara cono/oclusión/barrido, alarma una vez con alcance local y global, F antes del disparo, cámara destruida sin energía, cadáver una vez + corredor, comunicación entre aliados, tanque no corre, matar al corredor, local reversible frente a general irreversible; escena F5 (tres arquetipos sobre navegación, cámaras ven su zona y paneles alcanzables, alarma no persiste al reintentar); base B1/B2 | 136/136 |
 | B3-SMOKE | integration · sí | F5 600 frames headless | exit 0 sin errores |
-| B3-REGRESSION | regression · sí | H1 fixture, H03, control negativo, H04, integridad del kit y referencia portable | `summary.json` PASS, H1 `passed=34 failed=0 not_run=1` |
 
-Los comandos individuales exactos están en el manifest. El runner exige que el recuento JUnit iguale los `func test_` declarados. Los enemigos, cámaras y paneles se avanzan en los tests con `step(1/60)` (`auto_process` desactivado), así que los resultados no dependen del ritmo de fotogramas.
+La antigua regresión H1/H03/H04 (B3-REGRESSION) se retiró con D-040: sus pruebas ya no están en el árbol y pasó sobre `0a0433b` antes de retirarla (historial de TEST_RESULTS). Los comandos individuales exactos están en el manifest. El runner exige que el recuento JUnit iguale los `func test_` declarados. Los enemigos, cámaras y paneles se avanzan en los tests con `step(1/60)` (`auto_process` desactivado), así que los resultados no dependen del ritmo de fotogramas.
 
 ## F. Pruebas manuales (creador)
 
@@ -96,7 +96,7 @@ B2 aprobado: las 68 unitarias y las 106 de integración anteriores siguen dentro
 - `HealthComponent.credits_kills` vale `true` por defecto, así que su comportamiento no cambia.
 - El muro norte de la arena se partió para abrir la puerta; los tests de la arena siguen PASS.
 
-H1 histórico, H03 y H04 van en B3-REGRESSION.
+La regresión histórica H1/H03/H04 se retiró por D-040; las regresiones útiles de B1/B2 siguen dentro de `tests/unit` y `tests/integration`.
 
 ## H. Problemas conocidos y límites
 
@@ -123,14 +123,13 @@ Ver [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md). Ninguna IA rellena la aceptaci
 
 ## J. Aceptación
 
-- **VALIDATED (Codex):** B3-IMPORT, B3-UNIT 92/92, B3-INTEGRATION 136/136, B3-SMOKE y B3-REGRESSION en PASS sobre `0a0433b9…` exacto, sin regresiones.
+- **VALIDATED (Codex):** B3-IMPORT, B3-UNIT 92/92, B3-INTEGRATION 136/136, y B3-SMOKE en PASS sobre `3d7885ab…` exacto, sin regresiones.
 - **APPROVED (creador):** M-01…M-05 aceptados expresamente; decisión sobre las propuestas de la sección H.
 - **Si algo falla:** `VALIDATION_FAILED` con BUG_REPORT en `validation/B03/bugs/`. Los fallos pequeños los corrige Codex en `B3` con un SHA nuevo; los estructurales vuelven a Claude.
 
 ## K. Recuperación
 
 - **Último aprobado:** `main` `2cf0829`. Para compararlo: `git -c core.longpaths=true worktree add --detach <carpeta> 2cf0829770f808fcd84fe6e80f8556327c40e262`.
-- **Solo las suites del juego:** `--skip-regression` en el runner.
 - **Datos persistentes:** no hay nada que respaldar; la seguridad y la alarma viven en la escena y se pierden al recargarla.
-- **Tras un fix:** commit nuevo en `B3`, evidencia en una carpeta nueva, repetir el test del fallo y la regresión.
+- **Tras un fix:** commit nuevo en `B3`, evidencia en una carpeta nueva, repetir el test del fallo y las suites completas.
 - **Prohibido:** `reset --hard`, `clean` y force-push.

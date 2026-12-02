@@ -7,7 +7,7 @@
     "H11",
     "H12"
   ],
-  "code_commit": "0a0433b9a1785777bfe9ff28a161ca2a201a26f0",
+  "code_commit": "3d7885ab1323c0f7711bc75dd320828260747da9",
   "previous_approved_commit": "2cf0829770f808fcd84fe6e80f8556327c40e262",
   "branch": "B3",
   "created_at": "2026-12-02T15:30:00+01:00",
@@ -144,10 +144,10 @@
           "-s",
           "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
           "-a",
-          "res://tests/gameplay/unit",
+          "res://tests/unit",
           "--ignoreHeadlessMode",
           "-rd",
-          "${EVIDENCE_DIR}/gameplay_unit_reports"
+          "${EVIDENCE_DIR}/unit_reports"
         ]
       },
       "cwd": ".",
@@ -166,7 +166,7 @@
       "depends_on": [
         "B3-IMPORT"
       ],
-      "log_path": "evidence/attempt_01/gameplay_unit.stdout.log",
+      "log_path": "evidence/attempt_01/unit.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -174,7 +174,7 @@
     {
       "id": "B3-INTEGRATION",
       "name": "Integración del juego",
-      "purpose": "Enemigos/patrullas/ataques, sigilo con ruido y memoria, cámaras/alarmas/cadáveres, escena F5 y base B1/B2",
+      "purpose": "Enemigos/patrullas/ataques, sigilo con ruido y memoria, cámaras/alarmas/cadáveres, escena F5 y regresiones B1/B2",
       "milestones": [
         "H10",
         "H11",
@@ -198,10 +198,10 @@
           "-s",
           "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
           "-a",
-          "res://tests/gameplay/integration",
+          "res://tests/integration",
           "--ignoreHeadlessMode",
           "-rd",
-          "${EVIDENCE_DIR}/gameplay_integration_reports"
+          "${EVIDENCE_DIR}/integration_reports"
         ]
       },
       "cwd": ".",
@@ -220,7 +220,7 @@
       "depends_on": [
         "B3-IMPORT"
       ],
-      "log_path": "evidence/attempt_01/gameplay_integration.stdout.log",
+      "log_path": "evidence/attempt_01/integration.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null
@@ -272,59 +272,6 @@
         "B3-IMPORT"
       ],
       "log_path": "evidence/attempt_01/game_smoke.stdout.log",
-      "artifacts": [],
-      "initial_status": "NOT_RUN",
-      "manual": null
-    },
-    {
-      "id": "B3-REGRESSION",
-      "name": "Regresión H1/H03/H04 e integridad",
-      "purpose": "Fixture H1, H03, control negativo, H04, integridad del kit y referencia portable",
-      "milestones": [
-        "H10",
-        "H11",
-        "H12"
-      ],
-      "type": "regression",
-      "critical": true,
-      "owner": "CODEX",
-      "requires": [
-        "godot",
-        "python"
-      ],
-      "preconditions": [
-        "B3-IMPORT PASS en el mismo SHA",
-        "PYTHON_BIN 3.11+"
-      ],
-      "command": {
-        "executable": "${PYTHON_BIN}",
-        "args": [
-          "-X",
-          "utf8",
-          "tools/h04/run_tests.py",
-          "--godot",
-          "${GODOT_BIN}",
-          "--output",
-          "${EVIDENCE_DIR}/regression"
-        ]
-      },
-      "cwd": ".",
-      "expected": "summary.json PASS; H1 RESULT passed=34 failed=0 not_run=1",
-      "pass_criteria": [
-        "Exit 0",
-        "Todas las entradas PASS"
-      ],
-      "fail_criteria": [
-        "Exit distinto de 0 o alguna entrada FAIL"
-      ],
-      "timeout_seconds": 900,
-      "expected_exit_codes": [
-        0
-      ],
-      "depends_on": [
-        "B3-IMPORT"
-      ],
-      "log_path": "evidence/attempt_01/regression_h1_h03_h04.stdout.log",
       "artifacts": [],
       "initial_status": "NOT_RUN",
       "manual": null

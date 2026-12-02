@@ -1,9 +1,9 @@
 {
   "status": "PASS",
-  "gd_files": 80,
-  "text_resources": 24,
+  "gd_files": 68,
+  "text_resources": 23,
   "errors": [],
-  "known_accepted": 20,
+  "known_accepted": 19,
   "lint_warnings": [
     "scripts/art_reference/modern_psx_lab.gd:81: expression is not asigned, and hence it can be removed (expression-not-assigned)",
     "scripts/combat/weapon.gd:26: Definition out of order in global scope (class-definitions-order)",
