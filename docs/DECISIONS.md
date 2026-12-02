@@ -61,7 +61,7 @@ Ultimates conservan D-009: Dead Eye global 50%/jugador normal, Aimbot cabezas vi
 |---|---|---|
 | P-001 | PENDIENTE / PENDING_PLAYTEST | Daño/HP enemigos, curación, regeneración, ultimates, dash, dificultad; las tasas anteriores no son balance final |
 | P-002 | PENDIENTE | Lista/costes/efectos/dependencias de perks, economía; doce nodos y tres ramas siguen propuesta |
-| P-003 | PENDIENTE | Objetivos, densidad, rutas detalladas, patrones boss y parámetros IA |
+| P-003 | PENDIENTE | Objetivos, densidad, rutas detalladas, patrones boss y parámetros IA. B3 implementa una propuesta de Claude, no aprobada: parámetros por arquetipo, ruido y seguridad en [BALANCE_PROVISIONAL](BALANCE_PROVISIONAL.md), alcance de alertas en [GAME_DESIGN](GAME_DESIGN.md), sector greybox de prueba (no el contrato Yakuza H19) |
 | P-004 | PENDIENTE parcialmente | Arte final, licencias individuales, presupuestos, animaciones; D-017 dirección y D-019–D-021 referencia experimental ya aprobadas; pipeline Blender H04 validada |
 | P-005 | PENDIENTE parcialmente | Controles restantes, UX, guardado intermedio/recuperación; E exclusiva resuelta, interacción F (D-027); R recarga, Q ultimate y clic derecho por arma resueltos (D-033); pausa pendiente |
 | P-006 | PENDIENTE parcialmente | Katana resuelta por D-033 (guardia con clic derecho, rebote hacia la mira). Pendiente: cono 120° y qué proyectiles son desviables, bonus Overdrive (x1,5 cadencia/daño propuesto), parámetros Aimbot (cono 30°, 60 m, 10 rad/s propuestos) y compatibilidades específicas por arma |

@@ -1,6 +1,6 @@
-# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039) y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 en validación y contratos futuros
 
-**2026-12-02.** H1–H04 y B1 APPROVED; B2 APPROVED por el creador (D-039), automáticas 68+106 PASS; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
+**2026-12-02.** H1–H04 y B1 APPROVED; B2 APPROVED por el creador (D-039), automáticas 68+106 PASS; B3 (H10–H12) programado en la rama `B3`, INTEGRATION_READY, sin validar ni aprobar; B4–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)
 
@@ -17,6 +17,24 @@
 HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y confirma HP/coste en una operación coherente. H06 prueba su interfaz con dobles, no implementa energía ni E. H08 registra orden de eventos de daño, baja, regeneración de salud y curación y verifica simultaneidad; no existe pasiva energética (D-027). Evento de baja atribuido al jugador idempotente; H10 conecta IA real. Ascensor H19 repone energía150/HPintacto. Contrato detallado y parámetros: [salud/energía](HEALTH_ENERGY_CONTRACT.md), [balance](BALANCE_PROVISIONAL.md), [controles](CONTROLS.md).
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
+
+## B3 (H10/H11/H12) · INTEGRATION_READY · 2026-12-02
+
+Programado por Claude en la rama `B3` desde `main` `2cf0829`, con Godot 4.7.2 disponible en este PC (suites ejecutadas de verdad). Amplía el juego F5: un **sector de infiltración** greybox al norte de la arena (puerta en el muro norte, x 6..10), con tres rutas (corredor oeste, hall central, ruta este) que convergen en una zona meta. No hay escena ni jugador paralelos; primitivas sin assets nuevos.
+
+| Contrato | Archivo real | Notas |
+|---|---|---|
+| EnemyArchetype | `scripts/ai/enemy_archetype.gd`, `resources/enemies/{squishy,ranged,tank}.tres` | Datos editables por arquetipo: salud/armadura, movimiento, percepción, memoria/búsqueda, ataque (MELEE/PROJECTILE/SLAM), telegrafía, alarma. `validation_errors()`. Valores PROVISIONAL |
+| Enemy | `scripts/ai/enemy.gd` (CharacterBody3D, grupo `enemies`) | Un script para los tres. Hitboxes cuerpo/cabeza (cabeza en el grupo Aimbot), armadura del tanque con placas que desaparecen. Navegación con `NavigationServer3D.map_get_path` (ruta OK/PENDING/FAILED, sin atravesar paredes, aviso `route_failed`, detección de atasco). Ataques con telegrafía visible: disco rojo cuerpo a cuerpo, láser del tirador con congelación de puntería antes del disparo (esquivable). `step(delta)` público; todos los tiempos y velocidades con `WorldClock` (Dead Eye). Una baja pasa por `HealthComponent.killed → register_kill` (+15, una por vida) |
+| EnemyBrain | `scripts/ai/enemy_brain.gd` (RefCounted, sin escena) | PATROL, SUSPICIOUS, INVESTIGATE, COMBAT, SEARCH, RETURN, DEAD. Conciencia 0..1 progresiva con caída lenta (sin reinicio instantáneo); memoria de la última posición; búsqueda con patrón determinista; retorno condicionado (nivel de alerta acelera detecciones posteriores); suelo de conciencia durante la búsqueda para readquirir rápido; nuevas pistas (ruido, aliado, cadáver, cámara, alarma) cancelan la búsqueda. `set_general_alarm()` hace la detección inmediata y nunca vuelve a RETURN/PATROL |
+| Percepción | `scripts/ai/enemy_perception.gd` | Cono + alcance + rayo de oclusión solo contra WORLD; puntos de cabeza y pecho del jugador (cobertura parcial) |
+| Ruido | `scripts/ai/noise_events.gd`, `scripts/ai/stealth_config.gd`, `resources/ai/stealth_default.tres` | Radio por arma, pasos (andar silencioso, correr audible), dash y aterrizaje; una pared entre fuente y oyente reduce el radio a la mitad. Oyentes en el grupo `noise_listeners`; el jugador emite `noise_emitted` |
+| Seguridad | `scripts/ai/security_camera.gd`, `scripts/ai/alarm_panel.gd`, `scripts/ai/security_network.gd`, `scripts/ai/security_config.gd`, `resources/ai/security_default.tres` | Cámara con barrido, cono y oclusión, conciencia propia, rastreo, destruible (Hitbox, sin recompensa de energía por `HealthComponent.credits_kills = false`, fuera del grupo Aimbot). Panel de alarma (InteractableSwitch, F): IDLE → ARMING (3 s) → TRIGGERED una vez; F lo neutraliza antes y apaga sus cámaras. SecurityNetwork como nodo de escena (sin estado estático): alertas locales, un corredor de alarma a la vez (tanques nunca), alarma general |
+| Cadáveres | `enemy.gd` (grupo `corpses`) | Un enemigo que no combate busca cada 0,2 s cadáveres no descubiertos en su cono (máx. 12 m, oclusión). Cada cadáver se descubre una vez: pista CORPSE (+1 nivel de alerta), aviso a aliados y posible corredor a la alarma |
+| Sector F5 | `scripts/world/infiltration_sector.gd`, `scripts/main.gd` | Geometría en el grupo `navigation_geometry`; `InfiltrationSector.bake_navigation()` hornea arena + sector al arrancar. 4 enemigos (squishy oeste, tanque en bucle del hall, tirador este, squishy en la meta), 3 cámaras y 2 paneles. HUD: línea de sigilo (OCULTO/SOSPECHA/INVESTIGAN/BÚSQUEDA/COMBATE/PERDIDO) y línea de alarma |
+| Proyectil enemigo | `scripts/combat/damage_projectile.gd` | `redirect()` sustituye las exclusiones: una bala desviada con la katana puede alcanzar a quien la disparó |
+
+Tests nuevos: unitarias `enemy_ai_test` (9), `stealth_brain_test` (10), `security_rules_test` (5); integración `enemy_test` (13), `stealth_test` (6), `security_test` (8) y 3 casos B3 en `main_scene_test`. Total 92 unitarias (antes 68) y 136 integración (antes 106). Soporte: `tests/gameplay/support/test_world.gd` añade navegación, enemigos, red, cámaras y paneles con `auto_process` desactivado.
 
 ## B2 (H07/H08/H09) · APPROVED · cierre 2026-12-02
 

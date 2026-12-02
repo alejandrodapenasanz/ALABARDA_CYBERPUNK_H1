@@ -50,4 +50,6 @@ Claude prepara tests, escenas y pasos por lote; Codex ejecuta; creador valida se
 
 Tras pulsar 1 y después 1 para guardar, el slot seleccionado sigue siendo 1 (igual con 2/3). F sobre un arma del suelo la recoge y equipa en ese slot. Si ya está en otro slot, el HUD lo indica y no crea duplicados. F en la consola rotulada ULTIMATES cambia la habilidad equipada mientras no haya otra activa; Q la activa con 100+ energía.
 
+B3 (sin teclas nuevas): **F** sobre un panel de alarma del sector lo neutraliza mientras no se haya disparado. Correr (Shift) hace pasos audibles a 8 m; andar, a 1,5 m. El dash y los aterrizajes fuertes también hacen ruido (valores en BALANCE_PROVISIONAL).
+
 En Aimbot, apartar el ratón libera el objetivo; la ultimate continúa. Acercar la mira a otro rombo vuelve a fijarlo. Parámetros provisionales en BALANCE_PROVISIONAL. Sus pruebas nuevas pasan automáticamente; falta confirmar la sensación en ventana real.
