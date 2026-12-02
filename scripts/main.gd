@@ -1,6 +1,8 @@
 extends Node3D
 ## Current game entry point. The training arena hosts the shared player/combat systems;
 ## later milestones extend these same systems and scene instead of adding a parallel game.
+## B3 · A door in the north wall (x 6..10) leads to the greybox InfiltrationSector (enemies H10,
+## stealth H11, security H12); one NavigationRegion3D is baked from every level block.
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
@@ -26,6 +28,8 @@ var health_label: Label
 var energy_bar: ProgressBar
 var energy_label: Label
 var restart_left := -1.0
+var sector: InfiltrationSector
+var navigation: NavigationRegion3D
 
 
 func _ready() -> void:
@@ -55,6 +59,10 @@ func _ready() -> void:
         if not success:
             _feedback("ESPERA A QUE TERMINE LA ULTIMATE ACTIVA", 1.5))
     _setup_targets_and_hazards()
+    sector = InfiltrationSector.new()
+    sector.name = "InfiltrationSector"
+    add_child(sector)
+    navigation = InfiltrationSector.bake_navigation(self)
     _setup_hud()
     player.health.health_changed.connect(_on_health_changed)
     player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAÑO -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
@@ -196,6 +204,7 @@ func make_block(pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
     var body := StaticBody3D.new()
     body.collision_layer = PhysicsLayers.WORLD
     body.position = pos
+    body.add_to_group(InfiltrationSector.NAV_GROUP)
     var mesh_instance := MeshInstance3D.new()
     var mesh := BoxMesh.new()
     mesh.size = size
@@ -215,7 +224,9 @@ func make_block(pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
 
 func _setup_range() -> void:
     make_block(Vector3(0, -0.5, 0), Vector3(40, 1, 40), Color("293442"))
-    for wall in [[Vector3(0, 3, -20), Vector3(40, 6, 1)], [Vector3(0, 3, 20), Vector3(40, 6, 1)],
+    # north wall split by the sector door (x 6..10)
+    for wall in [[Vector3(-7, 3, -20), Vector3(26, 6, 1)], [Vector3(15, 3, -20), Vector3(10, 6, 1)],
+            [Vector3(0, 3, 20), Vector3(40, 6, 1)],
             [Vector3(-20, 3, 0), Vector3(1, 6, 40)], [Vector3(20, 3, 0), Vector3(1, 6, 40)]]:
         make_block(wall[0], wall[1], Color("1d2530"))
     # dash lane with a wall at the end (CT-04) and a low step for jumps

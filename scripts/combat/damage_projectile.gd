@@ -68,15 +68,15 @@ func step(delta: float) -> void:
         _finish(null, 0.0)
 
 
-## Katana deflection: new direction, new owner (kills are credited to it) and extra exclusions.
+## Katana deflection: new direction, new owner (kills are credited to it) and its exclusions.
+## B3: the exclusions are REPLACED, so a shot deflected back can hit the enemy that fired it
+## (its RIDs were excluded only while it was the owner).
 func redirect(new_direction: Vector3, new_source: Node, extra_exclude: Array[RID]) -> void:
     if new_direction.length_squared() < 0.0001 or not new_direction.is_finite():
         return
     direction = new_direction.normalized()
     deflected = true
-    for rid in extra_exclude:
-        if not exclude.has(rid):
-            exclude.append(rid)
+    exclude = extra_exclude.duplicate()
     if info != null:
         info.source = new_source
 

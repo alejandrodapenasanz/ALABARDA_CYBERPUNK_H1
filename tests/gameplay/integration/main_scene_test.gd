@@ -111,3 +111,30 @@ func _settle_weapon() -> void:
         if not game.player.weapon_slots.is_busy():
             return
         await get_tree().process_frame
+
+
+func test_b3_sector_three_archetypes_patrol_on_baked_navigation() -> void:
+    assert_object(game.sector).is_not_null()
+    var ids := {}
+    for enemy in game.sector.enemies:
+        ids[enemy.archetype.id] = true
+        assert_int(enemy.state()).is_equal(EnemyBrain.State.PATROL)
+    assert_int(game.sector.enemies.size()).is_equal(4)
+    assert_bool(ids.has(&"squishy") and ids.has(&"ranged") and ids.has(&"tank")).is_true()
+    assert_int(game.navigation.navigation_mesh.get_polygon_count()).is_greater(0)
+    var starts: Array[Vector3] = []
+    for enemy in game.sector.enemies:
+        starts.append(enemy.global_position)
+    var moved := 0
+    for frame in range(300):
+        await get_tree().physics_frame
+        moved = 0
+        for i in range(starts.size()):
+            if game.sector.enemies[i].global_position.distance_to(starts[i]) > 0.75:
+                moved += 1
+        if moved == starts.size():
+            break
+    assert_int(moved).is_equal(starts.size())
+    for enemy in game.sector.enemies:
+        assert_bool(enemy.route_failed_flag).is_false()
+        assert_float(enemy.global_position.z).is_less(-20.0)  # still inside the sector

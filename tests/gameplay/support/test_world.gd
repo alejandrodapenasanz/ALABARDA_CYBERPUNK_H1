@@ -8,6 +8,7 @@ func add_block(pos: Vector3, size: Vector3) -> StaticBody3D:
     var body := StaticBody3D.new()
     body.collision_layer = PhysicsLayers.WORLD
     body.position = pos
+    body.add_to_group(InfiltrationSector.NAV_GROUP)
     var shape := BoxShape3D.new()
     shape.size = size
     var collider := CollisionShape3D.new()
@@ -19,6 +20,37 @@ func add_block(pos: Vector3, size: Vector3) -> StaticBody3D:
 
 func add_floor() -> StaticBody3D:
     return add_block(Vector3(0, -0.5, 0), Vector3(60, 1, 60))
+
+
+## B3 · Bakes a navigation mesh from the blocks of this world (same settings as the F5 level).
+## Await a couple of physics frames afterwards so the navigation map synchronises.
+func bake_navigation() -> NavigationRegion3D:
+    return InfiltrationSector.bake_navigation(self)
+
+
+## Waits until the (asynchronous, Godot 4.4+) navigation map has synchronised the baked region and
+## serves polygons under `probe` (the first iteration can still answer empty paths).
+func await_navigation_sync(probe: Vector3 = Vector3.ZERO, max_frames: int = 240) -> bool:
+    var map := get_world_3d().navigation_map
+    for frame in range(max_frames):
+        if NavigationServer3D.map_get_iteration_id(map) > 0                 and NavigationServer3D.map_get_closest_point_owner(map, probe).is_valid():
+            await get_tree().physics_frame
+            return true
+        await get_tree().physics_frame
+    return false
+
+
+func spawn_enemy(data: EnemyArchetype, pos: Vector3, points: Array = []) -> Enemy:
+    var enemy := Enemy.new()
+    enemy.archetype = data
+    enemy.auto_process = false
+    var typed: Array[Vector3] = []
+    for point in points:
+        typed.append(point)
+    enemy.patrol_points = typed
+    enemy.position = pos
+    add_child(enemy)
+    return enemy
 
 
 func spawn_player(pos: Vector3 = Vector3(0, 1.0, 0)) -> PlayerController:
