@@ -138,3 +138,21 @@ Comprobaciones del paquete: [pipeline documental](evidence/attempt_05/pipeline/s
 **APPROVED** por encargo expreso de cierre/integración/publicación/retirada de B2. [Fuente y alcance](APPROVAL.md). Entrega 86e478a, runtime C 31d788a con 68+106 y regresiones PASS (Intento 05). Aceptación global de la corrección D-037; no se añade un PASS manual desglosado ni se reescriben los NOT_RUN/KO históricos. BUG-B2-03 cerrado. La integración en main se verificará y registrará aparte. Presentación D-029/D-035/D-038 futura; B3 no iniciado.
 
 Preparación del cierre: el validador --ready rechazó poner APPROVED en el manifest (exit 1: «Ready transfer must declare INTEGRATION_READY»). Se conserva el manifest de transferencia original y se registra APPROVED en APPROVAL/HANDOFF/ROADMAP, sin modificar el validador ni el código. Evidencia en evidence/closure_20261202/preflight/ready_approved_state.stdout.log.
+
+## Integración en main · 2026-12-02 · PASS
+
+SHA probado **`0065bba9d64177d38cccb14cf18fbb5f934da49d`**, merge de B2 aprobado sobre main. Árbol limpio antes/después, runtime idéntico a C 31d788a; no se atribuye esta ejecución al paquete documental posterior. Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 10.0.26300, headless/Compatibility.
+
+Cwd `C:/dev/ALABARDA_CYBERPUNK_H1`; `python -X utf8 tools/gameplay/run_tests.py --godot <console real> --output C:/dev/ALABARDA_B2_CLOSE_20261202/main_verification`, exit 0. [Argv y fechas exactas](evidence/closure_20261202/main_checks/runner.json), [summary](evidence/closure_20261202/main/summary.json), [JUnit integración](evidence/closure_20261202/main/gameplay_integration_reports/report_1/results.xml).
+
+| Comprobación | Exit | Resultado |
+|---|---:|---|
+| Estático y pipeline documental | 0 | PASS, 63 scripts/19 recursos; 16 tests del manifest |
+| Importación | 0 | PASS |
+| Unitarias | 0 | PASS 68, 0 fallos/errores/omitidos |
+| Integración | 0 | PASS 106, 0 fallos/errores/omitidos |
+| Arranque F5 headless | 0 | PASS 600 frames |
+| Regresión H1/H03/H04 | 0 | PASS; H1 34/0/1 NOT_RUN headless, H03 8+8, H04 4, control negativo esperado exit 100 |
+| Checkout portable | 0 | PASS, 3106 archivos/705 enlaces |
+
+[Pipeline](evidence/closure_20261202/postmerge_checks/summary.json), [checkout](evidence/closure_20261202/main_checks/checkout.stdout.log), [identidad](evidence/closure_20261202/identity.json). Sin nuevas manuales/Blender/export; aprobación expresa D-039 registrada aparte. Se conservan todos los intentos previos y el rechazo preparatorio del estado APPROVED en el manifest (resuelto manteniendo su contrato INTEGRATION_READY). Evidencia copiada sin alterar bytes.

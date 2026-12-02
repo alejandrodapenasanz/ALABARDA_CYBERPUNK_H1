@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "merge_commit_tested": "0065bba9d64177d38cccb14cf18fbb5f934da49d",
+  "approved_runtime_commit": "31d788a96488f9f314e3c40c609255d17261f91b",
+  "approved_delivery": "86e478ab14678e3c9045a9826f0c6ccc6d0c9e22",
+  "creator_closure_commit": "14b854c",
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "branch": "main",
+  "clean_before_after_tests": true,
+  "runtime_matches_approved_C": true,
+  "recorded_at_utc": "2026-12-02T12:51:42.018237+00:00",
+  "junit_counts": {
+    "gameplay_unit": 68,
+    "gameplay_integration": 106
+  },
+  "manual_new_execution": "NOT_RUN; creator gave global approval D-039, no new per-step checklist",
+  "files_copied_exactly": 103
+}

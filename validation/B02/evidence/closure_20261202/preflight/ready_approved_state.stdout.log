@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "mode": "ready",
+  "commands_executed_from_manifest": 0,
+  "errors": [
+    "Ready transfer must declare INTEGRATION_READY"
+  ]
+}

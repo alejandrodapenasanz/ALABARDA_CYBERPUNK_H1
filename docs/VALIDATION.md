@@ -585,3 +585,7 @@ Verificación documental de D-038: `python -X utf8 tools/pipeline/run_checks.py 
 ## Cierre de B2 por el creador — D-039 · 2026-12-02
 
 [Aprobación expresa](../validation/B02/APPROVAL.md): H07/H08/H09 y correcciones D-034/D-036/D-037 aceptados; integrar en main, publicar todo el proyecto y eliminar B2. Entrega 86e478a, runtime probado 31d788a. M-06 se acepta dentro de la aprobación global; no se fabrican nuevos pasos/resultados manuales. BUG-B2-03 cerrado por el creador. Los estados de retest pendiente anteriores son históricos. D-029/D-035/D-038 y arte/audio final de ultimates siguen futuros; B3 no iniciado.
+
+## Verificación de integración B2 en main · 2026-12-02
+
+Merge `0065bba9d64177d38cccb14cf18fbb5f934da49d`, main limpio al ejecutar y al terminar; runtime idéntico a C aprobado 31d788a. `python -X utf8 tools/gameplay/run_tests.py --godot <console real> --output C:/dev/ALABARDA_B2_CLOSE_20261202/main_verification`, cwd raíz, exit 0: importación, 68 unitarias, 106 integración, arranque 600 frames, H1/H03/H04 PASS. [Comando exacto](../validation/B02/evidence/closure_20261202/main_checks/runner.json), [summary/JUnit](../validation/B02/evidence/closure_20261202/main/summary.json). Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 10.0.26300. Pipeline documental/estático y checkout portable PASS; [pipeline](../validation/B02/evidence/closure_20261202/postmerge_checks/summary.json). Sin nuevas manuales, export ni pruebas visuales. APPROVED por D-039, no por headless; B3 NOT_STARTED.
