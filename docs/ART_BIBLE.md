@@ -244,13 +244,13 @@ Pendientes: crosshair legible y centrado; rombo de Aimbot más grande. El creado
 
 ## Ultimates: decisiones visuales pendientes — 2026-12-02
 
-El creador pide concretar qué falta definir antes de producir las animaciones/efectos. Diseño base ahora y desarrollo posterior; la siguiente lista es PENDIENTE, no un diseño aprobado ni trabajo iniciado de H23.
+El creador pide concretar qué falta definir antes de producir las animaciones/efectos. Diseño base ahora y desarrollo posterior. D-038 define la dirección base de Aimbot (esqueletos visibles y HUD hacker); la tabla recoge los detalles todavía PENDIENTES, sin iniciar H23.
 
 | Área | Decisión que debe tomar el creador |
 |---|---|
 | Activación común | Activación instantánea o gesto breve del brazo izquierdo; acción concreta, duración y si permite mover/disparar/recargar. Si introduce bloqueo o retraso, es un cambio funcional a validar, no solo arte |
 | Dead Eye | Tinte/desaturación/bordes, intensidad y transición; tratamiento de sonido ralentizado y señal inequívoca de tiempo lento |
-| Aimbot | Tamaño/color del rombo disponible y del fijado, transición/sonido al fijar/soltar/cambiar; crosshair centrado y relación con la mira del rifle; nunca marcar cabezas ocluidas |
+| Aimbot | D-038 fija esqueleto sobre enemigos visibles y HUD hacker. Pendientes: paleta, densidad, grosor de trazos, tamaño/color del rombo disponible/fijado, transición/sonido al fijar/soltar/cambiar, crosshair y relación con mira del rifle. Las paredes ocultan esqueleto y marcadores |
 | Overdrive | Señales del brazo/arma/HUD que comuniquen potencia, color, partículas y sonido; mantener encuadre/posición del arma aprobados |
 | Duración y salida | Barra, contador o ambos; aviso de últimos segundos, sonido/animación al agotarse y limpieza al morir |
 | Cámara y lectura | Si habrá FOV, vibración o distorsión y su intensidad; efectos retro que perjudiquen lectura configurables/desactivables según D-017 |
@@ -260,3 +260,26 @@ Para cada ultimate se necesita una descripción de activación, estado activo y 
 ## Adaptación del arma al contacto — D-037 · 2026-12-02
 
 El creador autoriza recoger/inclinar temporalmente el arma para evitar bloqueo de cámara frente a paredes. Excepción explícita a la restricción de pose fija D-030 durante ese contacto; posición normal, escala, geometría y materiales se conservan. Se reutilizan las mismas mallas y clips; no se ocultan ni se dibujan encima de paredes. La presentación concreta de la recogida es provisional y exige retest M-06; la autorización del mecanismo no es aprobación visual del resultado.
+
+## Aimbot: esqueleto y HUD de escaneo — D-038
+
+**2026-12-02 · dirección base APROBADA; producción y acabado pendientes.** Fuente: petición del creador en el chat («cuando se active, se vea el esqueleto de los enemigos, y la hud se vea asi como hackery») y tres imágenes de referencia. Aclaración expresa: «Solo enemigos visibles; las paredes ocultan el esqueleto». Se define ahora para desarrollar posteriormente, siguiendo la planificación visual; no se ha implementado en B2 ni se inicia H23.
+
+Requisitos de diseño:
+
+- Mientras Aimbot está activa, los enemigos visibles muestran un esqueleto superpuesto y la HUD adopta lenguaje de escaneo informático. El esqueleto sigue la pose y el movimiento del enemigo.
+- Las paredes ocultan el esqueleto. En cobertura parcial se ocultan también los segmentos tapados: ver una cabeza no permite dibujar el cuerpo entero a través de una pared. No dejar trazos revelando la posición cuando se pierde visibilidad.
+- Al finalizar Aimbot o morir, retirar su presentación y recuperar la HUD normal. No introduce por sí mismo un gesto que bloquee controles, retraso de activación, visión adicional, disparo automático ni cambios de energía/duración. D-034 conserva libertad para soltar y cambiar objetivo; la fijación sigue exigiendo cabeza visible.
+- Integrar el rombo mayor y el crosshair solicitados en D-035 al producir la interfaz. Preservar lectura del objetivo fijado frente a otros visibles, salud roja/energía azul y claridad de la mira del rifle. Tamaños y representación final aún pendientes.
+
+Lectura de las referencias, como propuesta de aplicación y no copia literal:
+
+| Referencia aportada | Lenguaje a explorar |
+|---|---|
+| Pantalla de radar, fondo oscuro, líneas y códigos multicolor | Trazos finos, identificadores breves y conexiones de seguimiento; no implica añadir radar ni información de enemigos ocultos |
+| Composición gris/negra con recuadros, flechas y texto rojo | Recuadros técnicos y etiquetas de diagnóstico; reducir densidad y grano para mantener lectura durante combate |
+| Personaje con esqueleto amarillo de segmentos y marco | Esqueleto esquemático de cabeza, columna, brazos y piernas alineado con su pose; no huesos anatómicos modelados, panel de trucos ni nuevas barras de salud/armadura |
+
+**Pendiente con el creador:** paleta dominante (las referencias no fijan una), densidad y posición de datos, grosor/opacidad de huesos, diferenciación del objetivo fijado, animación/sonido de entrada, fijación y salida. Un barrido breve al activar es una propuesta para revisar, no una animación aprobada. El ruido/glitch decorativo, si se usa, será configurable o desactivable según D-017. Dead Eye y Overdrive conservan sus pendientes propios.
+
+Producción futura: vincular trazos a la pose de los enemigos que realmente existan; los blancos de B2 son cajas con hitboxes, no rigs humanoides finales. No dibujar esqueletos estáticos desalineados ni declarar el arte terminado por ponerlos en esos fixtures. Preparar revisión de oclusión total/parcial, movimiento, cambio de objetivo, salida/muerte y lectura con mira/varios enemigos. Aspecto y rendimiento se revisarán en ventana real. Referencias y límites de uso documentados en [ASSET_REGISTRY](ASSET_REGISTRY.md).

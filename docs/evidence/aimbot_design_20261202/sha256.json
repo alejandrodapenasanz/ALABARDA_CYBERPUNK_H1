@@ -1,0 +1,20 @@
+{
+  "checks/dependencies.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks/dependencies.stdout.log": "0a7345a3d10fe81e097e1cd8ea89436ce0c45370249178918bc6014adadc8f26",
+  "checks/documents.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks/documents.stdout.log": "fa49a48490ee6a9d36f97d34db07228ba7511184b7285a542d6fe6b9f71a770a",
+  "checks/godot_static.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks/godot_static.stdout.log": "7db47ea2bf57f938bfc1aa86e88f4aa37bf479639f45541af8bfc2f4af30bbb0",
+  "checks/manifest_tests.stderr.log": "060995aa7d4387945b1ccd6399998105d6e22361b9c359b85f0eb373e7adba72",
+  "checks/manifest_tests.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks/python_version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks/python_version.stdout.log": "e01010a8a9c1cd68a0b1f72761644d8604090bec2d68ff9c3cad0d2535726849",
+  "checks/schema.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks/schema.stdout.log": "35100c532bac68de492f7db914a354273663e31fc9d6fa5f7540ac07aaf1dc6b",
+  "checks/summary.json": "628753e2b3cfdf8848ff3c3564bb1460a71e8e474018685aef2e9a4f92542851",
+  "checks/whitespace.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks/whitespace.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verify/checkout.json": "2cb25bf82e90b324b0bc092608f4dcb7916d916c0e95a78ea7c408ce73629873",
+  "verify/checkout.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verify/checkout.stdout.log": "fa49a48490ee6a9d36f97d34db07228ba7511184b7285a542d6fe6b9f71a770a"
+}

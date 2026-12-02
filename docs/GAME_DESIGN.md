@@ -71,3 +71,7 @@ Por encargo del creador, el volumen visual del arma puede entrar en enemigos/bla
 El creador acepta adaptación temporal al contacto tras rechazar que el arma bloquee un giro de 360° con la espalda junto a una pared. La cámara queda libre; el arma puede recogerse/inclinarse de forma temporal para mantener sus mallas y poses de ataque/recarga fuera de la geometría. Recupera exactamente su mount habitual al disponer de espacio. No se modifica escala, material, modelos ni animaciones de ataque, ni se empuja al jugador para girar.
 
 Esta excepción expresa sustituye la parte de D-030 que exigía encuadre fijo durante contacto. Fuera de contacto sigue vigente la pose aprobada; D-036 (arma atraviesa enemigos, cuerpo sólido) permanece. No hay disparo automático ni cambios de daño: el origen/dirección lógica sigue siendo la cámara y las paredes continúan bloqueando disparos. Presentación de la adaptación pendiente de retest del creador.
+
+## Presentación futura de Aimbot — D-038 · 2026-12-02
+
+Dirección expresamente solicitada: esqueleto superpuesto sobre enemigos visibles y HUD de escaneo informático durante Aimbot. Las paredes ocultan los trazos, también en cobertura parcial; no visión a través de obstáculos. Conserva cabeza visible para fijación, disparo manual y libertad de cambiar objetivo D-034. Descripción y pendientes en [ART_BIBLE](ART_BIBLE.md#aimbot-esqueleto-y-hud-de-escaneo--d-038). Se define la base visual para desarrollo posterior; no está implementada ni aprueba B2. Paleta, densidad, animaciones/audio y acabado siguen pendientes.

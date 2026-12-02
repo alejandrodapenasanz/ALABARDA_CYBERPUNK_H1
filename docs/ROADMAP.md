@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**Actualizado 2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 INTEGRATION_READY: revisión D-034/D-036/D-037 aplicada en C `31d788a`, automáticas Codex 68+106 PASS; M-01…M-05 OK sobre e48fad5; retest M-06 pendiente. D-035 queda anotada, no implementada.
+**Actualizado 2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 INTEGRATION_READY: revisión D-034/D-036/D-037 aplicada en C `31d788a`, automáticas Codex 68+106 PASS; M-01…M-05 OK sobre e48fad5; retest M-06 pendiente. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
 
 ## Lotes y dependencias
 

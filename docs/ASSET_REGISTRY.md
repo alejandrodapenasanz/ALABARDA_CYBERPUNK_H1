@@ -120,3 +120,7 @@ H02/PRE-H03 no incorporaron packs por Codex. [Registro vacío de entrada](eviden
 ## D-037 — adaptación por código, 2026-12-02
 
 Se reutilizan los modelos propios del catálogo de seis armas y sus clips existentes. Solo cambia el transform temporal de la instancia equipada durante contacto con geometría; se restaura el mount normal. Sin nuevos assets, descargas, cambios de malla/material/escala ni nuevas licencias. Revisión humana de esta presentación pendiente (M-06).
+
+## Referencias visuales de Aimbot — D-038 · 2026-12-02
+
+El creador adjunta en el chat tres imágenes: radar multicolor sobre fondo oscuro; composición técnica roja sobre gris/negro; personaje con esqueleto amarillo de segmentos. Son referencias de lenguaje visual, descritas en [ART_BIBLE](ART_BIBLE.md#aimbot-esqueleto-y-hud-de-escaneo--d-038), no assets incorporados. Autor, URL oficial y licencia de esas imágenes no facilitados/verificados; no se han descargado ni copiado al repositorio, ni se afirma permiso de redistribución o uso como textura. No hay ficheros locales de referencia que enlazar. La futura HUD/esqueleto tendrá producción propia o recursos con trazabilidad; cero modelos, imágenes, fuentes, shaders o audio nuevos en esta actualización documental.

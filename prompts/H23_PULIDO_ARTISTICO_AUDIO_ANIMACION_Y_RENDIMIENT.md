@@ -46,3 +46,7 @@ Requisitos satisfechos, pruebas técnicas críticas PASS reales sobre mismo comm
 ## Recordatorios del creador — D-035
 
 Diseñar/revisar crosshair y rombo de Aimbot más grande. Tamaño, forma, contraste, estados de fijación/liberación y animaciones/VFX/audio de cada ultimate requieren revisión del creador; el cierre funcional de H09 no los aprueba. Conservar selección libre de objetivo por ratón (D-034) y la cámara de muerte futura D-029, sin ejecutar H23 por leer este recordatorio.
+
+## Continuidad visual de Aimbot — D-038
+
+Dirección base del creador 2026-12-02: esqueleto sobre enemigos visibles y HUD de escaneo informático durante Aimbot. Las paredes ocultan también los segmentos tapados en cobertura parcial; nunca revelar el cuerpo entero por tener la cabeza visible. [ART_BIBLE: especificación, referencias y pendientes](../docs/ART_BIBLE.md#aimbot-esqueleto-y-hud-de-escaneo--d-038). Preservar fijación a cabeza visible, disparo manual y liberación/readquisición D-034; integrar crosshair/rombo mayor D-035. Concretar paleta, densidad, entrada/estados/salida y audio antes de producción final; usar poses reales de enemigos, sin asumir rigs en fixtures B2. Preparar pruebas de oclusión total/parcial, seguimiento de animación, varios enemigos, mira, finalización/muerte y legibilidad/rendimiento en ventana real. Las tres imágenes del chat son referencias, no recursos licenciados incorporados. Este recordatorio no inicia H23 ni convierte la dirección en arte implementado/aprobado.
