@@ -28,7 +28,7 @@ Especificaciones conservadas del núcleo actual:
 - [H05 — Núcleo de jugador, interacción y movimiento](H05_NUCLEO_DE_JUGADOR_INTERACCION_Y_MOVIMIENTO.md)
 - [H06 — Daño, salud, hitzones y estados de ataque](H06_DANO_SALUD_HITZONES_Y_ESTADOS_DE_ATAQUE.md)
 
-Sus regresiones forman parte de `tests/gameplay` y del runner común `tools/gameplay/run_tests.py`.
+Sus regresiones forman parte de `tests/unit` y `tests/integration` y del runner común `tools/run_tests.py`.
 
 ## B2 — Armas, energía y ultimates
 

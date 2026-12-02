@@ -43,27 +43,26 @@ git diff --check
 
 ## Godot y regresiones existentes (no ejecutadas en esta migración)
 
-Godot4.7.2.stable.official.ed1daf0bf, Compatibility, GdUnit4 **6.2.3 MIT** vendorizado, Python3.11+ (observado3.13.15), PowerShell. Blender4.5.3 solo autoría. Detectar ruta/versiones en cada PC; Claude no dispone de los dos motores. Reinstalar addon ausente con `python -X utf8 tools/h03/install_gdunit.py`, URL/SHA fijados, sin plugin de editor. Versiones distintas requieren comprobar compatibilidad; no heredan PASS.
+Godot4.7.2.stable.official.ed1daf0bf, Compatibility, GdUnit4 **6.2.3 MIT** vendorizado, Python3.11+ (observado3.13.15), PowerShell. Blender4.5.3 solo autoría. Detectar ruta/versiones en cada PC; Claude no dispone de los dos motores. Reinstalar addon ausente con `python -X utf8 tools/gdunit/install_gdunit.py`, URL/SHA fijados, sin plugin de editor. Versiones distintas requieren comprobar compatibilidad; no heredan PASS.
 
 Comandos existentes desde raíz, con GODOT_BIN resuelto al console.exe y directorio de evidencia nuevo:
 
 ```powershell
 & $env:GODOT_BIN --version
 & $env:GODOT_BIN --headless --path . --editor --import --quit
-& $env:GODOT_BIN --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/h03/unit --ignoreHeadlessMode
-& $env:GODOT_BIN --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/h03/integration --ignoreHeadlessMode
-& $env:GODOT_BIN --headless --path . --fixed-fps 60 --script res://tests/h02/h1_probe.gd -- --edges
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tests.ps1 -Godot $env:GODOT_BIN -OutputDir <directorio_nuevo>
-python -X utf8 tools/h04/run_tests.py --godot $env:GODOT_BIN --output <directorio_nuevo> --graphics
+& $env:GODOT_BIN --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit --ignoreHeadlessMode
+& $env:GODOT_BIN --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/integration --ignoreHeadlessMode
+& $env:GODOT_BIN --headless --path . --fixed-fps 60 --quit-after 600
+python -X utf8 tools/run_tests.py --godot $env:GODOT_BIN --output <directorio_nuevo>
 ```
 
-No ejecutar literalmente marcadores. Para paquetes C/P, resolver rutas absolutas de logs fuera de C. Suites globales incluyen control negativo aislado (exit100,1 failure esperado,0 errors/skips) y chequean JUnit/logs/conteos. No ejecutar `-a res://tests` indiscriminadamente. Históricos finales H04:20 positivos GdUnit (8 unitarias+8 integración H03+4 H04), H1 probe34 PASS/0 FAIL/1 NOT_RUN de clic físico headless. Ese clic tiene confirmación humana separada, no PASS headless.
+D-040 (2026-12-02) retiró del árbol los tests, fixtures y runners H1/H02/H03/H04 y su control negativo; sus resultados históricos y comandos siguen en Git (`main` `2cf0829`) y en VALIDATION. No ejecutar literalmente marcadores. Para paquetes C/P, resolver rutas absolutas de logs fuera de C. Suites globales incluyen control negativo aislado (exit100,1 failure esperado,0 errors/skips) y chequean JUnit/logs/conteos. No ejecutar `-a res://tests` indiscriminadamente. Históricos finales H04:20 positivos GdUnit (8 unitarias+8 integración H03+4 H04), H1 probe34 PASS/0 FAIL/1 NOT_RUN de clic físico headless. Ese clic tiene confirmación humana separada, no PASS headless.
 
 **Integridad antigua:** runner H03/H04 también comprueba hash de AGENTS contra snapshot anterior. Esta migración lo modifica autorizadamente, pero no altera el log ni las excepciones históricas para hacerlo pasar. Al preparar el baseline documental aprobado para B1, versionar la nueva política de invariantes con referencia al snapshot/diff aprobado; nunca aceptar cambios automáticamente ni borrar checks. Hasta entonces no usar el resultado histórico del runner como PASS de esta edición. La comprobación de conservación propia de v2.1 cubre scripts/escenas/Resources/assets/tests/evidencia e índice. Los futuros refactors autorizados necesitan regresiones de comportamiento y baseline explícito, no restaurar requisitos F por un test legado.
 
 ## Juego integrado · runner común
 
-PC Codex, en un worktree limpio del SHA C: `python -X utf8 tools/gameplay/run_tests.py --godot <console.exe 4.7.2> --output <directorio nuevo>`. Ejecuta versión, importación, `tests/gameplay/unit` y `tests/gameplay/integration` (el recuento JUnit debe igualar los `func test_` declarados), un arranque headless de 600 frames de la escena principal configurada y la regresión completa H1/H03/H04 vía `tools/h04/run_tests.py`. `--skip-regression` solo para bucles rápidos de corrección. B2 tras D-034/D-036/D-037: 68 unitarias y 106 de integración (base B1: 37 y 38). En cada PC comprobar capacidades reales; sin motor, ejecutar estático y dejar Godot NOT_RUN. Con motor, registrar versión y resultados reales.
+PC Codex, en un worktree limpio del SHA C: `python -X utf8 tools/run_tests.py --godot <console.exe 4.7.2> --output <directorio nuevo>`. Ejecuta versión, importación, `tests/unit` y `tests/integration` (el recuento JUnit debe igualar los `func test_` declarados) y un arranque headless de 600 frames de la escena principal configurada. La regresión H1/H03/H04 se retiró por D-040; las suites del juego contienen las regresiones útiles. B3: 92 unitarias y 136 de integración. B2 tras D-034/D-036/D-037: 68 unitarias y 106 de integración (base B1: 37 y 38). En cada PC comprobar capacidades reales; sin motor, ejecutar estático y dejar Godot NOT_RUN. Con motor, registrar versión y resultados reales.
 
 ## Casos futuros y repetición
 

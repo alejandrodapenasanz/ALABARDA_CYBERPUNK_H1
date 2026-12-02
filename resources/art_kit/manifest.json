@@ -2,7 +2,7 @@
   "blender": "4.5.3 LTS",
   "units": "metres",
   "axis": "glTF Y-up",
-  "source_script": "tools/h04/build_kit.py",
+  "source_script": "tools/art/build_kit.py",
   "assets": [
     {
       "name": "service_cabinet",

@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## H05 · First-person player core: separated camera, input actions and movement (sprint, jump,
 ## collisions, double-tap dash) plus a dedicated interaction action on F (D-027).
 ## E is reserved for manual healing (H08) and never triggers interaction, even near objects.
-## Historical H1 is isolated in tests/fixtures/h1; this is the shared live player.
+## The historical H1 prototype is kept only in Git history (main 2cf0829); this is the live player.
 ## H06 · Health (0-100, auto regen), body hitbox and a fixture weapon driven by animation states.
 ## Death is single and final for this player instance: movement, dash, interaction and fire stop.
 ## H07 · WeaponSlots (1/2/3 free slots, no duplicates), R reload, right click per weapon (D-033):

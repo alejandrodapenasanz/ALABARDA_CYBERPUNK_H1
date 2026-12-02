@@ -34,7 +34,7 @@ Programado por Claude en la rama `B3` desde `main` `2cf0829`, con Godot 4.7.2 di
 | Sector F5 | `scripts/world/infiltration_sector.gd`, `scripts/main.gd` | Geometría en el grupo `navigation_geometry`; `InfiltrationSector.bake_navigation()` hornea arena + sector al arrancar. 4 enemigos (squishy oeste, tanque en bucle del hall, tirador este, squishy en la meta), 3 cámaras y 2 paneles. HUD: línea de sigilo (OCULTO/SOSPECHA/INVESTIGAN/BÚSQUEDA/COMBATE/PERDIDO) y línea de alarma |
 | Proyectil enemigo | `scripts/combat/damage_projectile.gd` | `redirect()` sustituye las exclusiones: una bala desviada con la katana puede alcanzar a quien la disparó |
 
-Tests nuevos: unitarias `enemy_ai_test` (9), `stealth_brain_test` (10), `security_rules_test` (5); integración `enemy_test` (13), `stealth_test` (6), `security_test` (8) y 3 casos B3 en `main_scene_test`. Total 92 unitarias (antes 68) y 136 integración (antes 106). Soporte: `tests/gameplay/support/test_world.gd` añade navegación, enemigos, red, cámaras y paneles con `auto_process` desactivado.
+Tests (D-040: carpetas únicas `tests/unit`, `tests/integration`, `tests/support`; runner `tools/run_tests.py`). Nuevos: unitarias `enemy_ai_test` (9), `stealth_brain_test` (10), `security_rules_test` (5); integración `enemy_test` (13), `stealth_test` (6), `security_test` (8) y 3 casos B3 en `main_scene_test`. Total 92 unitarias (antes 68) y 136 integración (antes 106). Soporte: `tests/support/test_world.gd` añade navegación, enemigos, red, cámaras y paneles con `auto_process` desactivado.
 
 ## B2 (H07/H08/H09) · APPROVED · cierre 2026-12-02
 
@@ -81,6 +81,8 @@ Claude sin Godot/Blender prepara archivos/tests; Codex importa y ejecuta; creado
 
 ## Implementación vigente H04 · 2026-11-22
 
+> D-040 · 2026-12-02: los tests, fixtures y runners de este apartado se retiraron del árbol (siguen en Git, `main` `2cf0829`). El laboratorio de arte sigue en `scenes/art_reference` y sus herramientas en `tools/art`; GdUnit se reinstala con `tools/gdunit/install_gdunit.py`.
+
 H04 APPROVED por el creador (D-021), con pruebas técnicas y manuales registradas. Se conserva `scenes/art_reference/modern_psx_lab.tscn`, su API y controles H03. `project.godot`, main.tscn, tres scripts H1 y balance permanecen intactos. El laboratorio sigue sin colisiones, movimiento FPS, combate, IA ni terminal interactivo.
 
 | Componente | Responsabilidad real |
@@ -91,7 +93,7 @@ H04 APPROVED por el creador (D-021), con pruebas técnicas y manuales registrada
 | modern_psx_lab.gd | Mismo layout sin solapes; L/botón recorre atmosférica, neutra y alarma estática. Reset conserva D-019 y elimina estado de alarma. X/B/F/A/M/1–4 siguen disponibles. |
 | resources/art_kit/*.glb | Tres props originales, metros, eje Y-up, origen al suelo, UV, materiales incluidos; ocho instancias en sala. No binarios de Blender requeridos para abrir Godot. |
 | art_sources/h04/*.blend | Fuentes editables producidas por Blender 4.5.3; art_sources/.gdignore evita que el editor intente importarlas. |
-| tools/h04/build_kit.py | Autoría reproducible sin plugins extra; aplica transforms, UV y triangulación al exportar; manifiesto SHA-256 de GLB y blend. Paleta hexadecimal convertida de sRGB a lineal antes del Principled BSDF. |
+| tools/art/build_kit.py | Autoría reproducible sin plugins extra; aplica transforms, UV y triangulación al exportar; manifiesto SHA-256 de GLB y blend. Paleta hexadecimal convertida de sRGB a lineal antes del Principled BSDF. |
 | tests/h04/integration/lookdev_test.gd | Cuatro casos: geometría/UV/pivote/metros; reversibilidad de tres luces; reutilización/aislamiento de materiales; separación de gameplay/UI. |
 | tests/h04/lookdev_probe.gd | Ventana real, tres luces × cuatro cámaras, comparación sin sombras y repetición base; foco, hardware, muestras y PNG originales. |
 | tools/h04/run_tests.py | Ejecuta suite H03/H1 y añade H04. Exige cuatro casos JUnit reales, cero failures/errors/skips, manifiesto intacto y exit de probes. |
@@ -104,7 +106,7 @@ Herramienta: **Blender 4.5.3 LTS portátil**, paquete Windows del [servidor ofic
 
 ```powershell
 # BLENDER_BIN apunta a blender.exe portátil 4.5.3; GODOT_BIN al console.exe 4.7.2.
-& $env:BLENDER_BIN --background --factory-startup --python tools/h04/build_kit.py
+& $env:BLENDER_BIN --background --factory-startup --python tools/art/build_kit.py
 & $env:GODOT_BIN --headless --path . --editor --import --quit
 python -X utf8 tools/h04/run_tests.py --godot $env:GODOT_BIN --output docs/evidence/h04/nueva_ejecucion --graphics
 ```
@@ -120,6 +122,8 @@ Los apartados H03 siguientes son históricos; sus parámetros antiguos no sustit
 
 ## Implementación H03 · 2026-11-21
 
+> D-040 · 2026-12-02: los tests, fixtures y runners de este apartado se retiraron del árbol (siguen en Git, `main` `2cf0829`). El laboratorio de arte sigue en `scenes/art_reference` y sus herramientas en `tools/art`; GdUnit se reinstala con `tools/gdunit/install_gdunit.py`.
+
 Controles en panel lateral, título/leyenda fuera del 3D, fuentes en panel desplegable propio. Render3D1280×720/640×360 con16:9; el tamaño de ventana no cambia esas resoluciones de prueba. Cámara general frontal FOV55°, restantes65°. B compara retro dividido, slider regula intensidad; X conmuta efecto completo.0 restaura D-019 atmosférica/nearest+mips/1280×720/sombras, sin retro/niebla/fuentes. Shader15 pasos, líneas0.10, mezcla0.70 inactiva cuando retro apagado.
 
 `lab_world.gd` carga opcionalmente Malorian local sin preload, solo si existe el FBX importado. Asigna la textura suministrada y adapta transform de una instancia; mantiene fallback propio cuando no existe la carpeta. `.gitignore` y `package_public.py` excluyen `resources/local_experiments/`; integridad comprueba su manifiesto si está presente y declara ausencia opcional en la copia pública. La carpeta local no está aprobada para exportación; antes de futuros exports aplicar una selección explícita. No hay export presets en H03.
@@ -131,7 +135,7 @@ H03 aprobado por el creador. H1 conserva entrada, project.godot, main.tscn y tre
 | Componente real | Función / dependencias |
 |---|---|
 | addons/gdUnit4 | Framework **6.2.3, MIT**, vendorizado sin cambios; no se activa plugin de editor. CLI probada en Godot 4.7.2 Windows. |
-| tools/h03/gdunit.lock.json, tools/h03/install_gdunit.py | URL de tag y SHA-256 del ZIP; reinstalación idempotente, rechaza bytes distintos sin sobrescribir. Solo extrae addon y LICENSE. |
+| tools/gdunit/gdunit.lock.json, tools/gdunit/install_gdunit.py | URL de tag y SHA-256 del ZIP; reinstalación idempotente, rechaza bytes distintos sin sobrescribir. Solo extrae addon y LICENSE. |
 | tools/run_tests.ps1 → tools/h03/run_tests.py | Ejecuta versión/import, unitarias, integración, fallo controlado, arranque, regresión H1 e integridad; opcional gráfico real. Logs separados por ejecución, JUnit y summary.json. |
 | scripts/config/balance_profile.gd | Resource con schema_version, diccionarios separados rules/values, validación y clamps puros de límites aprobados. No implementa energía/curación/ultimate/dificultad. |
 | resources/balance/provisional.tres | Perfil legado H03, anterior al contrato v2.1. H1 **no lo consume**; daño35 no cambia a propuesta30. Migración futura de campos según BALANCE_PROVISIONAL. |
@@ -144,7 +148,7 @@ H03 aprobado por el creador. H1 conserva entrada, project.godot, main.tscn y tre
 | tests/h03/unit, tests/h03/integration | 8 tests de datos y8 de integración después de ampliación de legibilidad. Sin cobertura de mecánicas futuras. |
 | tests/h03/controlled_failure | Una aserción que debe fallar, fuera de los directorios de suite normal. El ejecutor exige el nombre/caso JUnit esperado y exit 100. |
 | tests/h03/graphics_probe.gd | Ventana real, capturas sin edición y wall time entre frame_post_draw, hardware/renderer/config y muestras crudas. Rechaza headless. |
-| tools/h03/audit_assets.py, inspect_samples.gd, verify_integrity.py | Inventario estático completo, inspección runtime y preservación por hash/referencias. No reescriben evidencia H02. |
+| tools/art/audit_assets.py, inspect_samples.gd, verify_integrity.py | Inventario estático completo, inspección runtime y preservación por hash/referencias. No reescriben evidencia H02. |
 
 Motor de la referencia: **4.7.2.stable.official.ed1daf0bf**, estándar x64, Windows11 build26200, Compatibility. Ejecución gráfica histórica OpenGL3.3.0/NVIDIA621.24/RTX4050Laptop. Blender4.5.3 portátil se incorporó en H04 para autoría; no es requisito para abrir Godot.
 
@@ -153,7 +157,7 @@ Motor de la referencia: **4.7.2.stable.official.ed1daf0bf**, estándar x64, Wind
 Requiere Godot estándar **4.7.2**, PowerShell y Python **3.11+** (probado 3.13.15). El addon y muestras ya se entregan. Para reconstruir addon ausente, desde raíz:
 
 ```powershell
-python -X utf8 tools/h03/install_gdunit.py
+python -X utf8 tools/gdunit/install_gdunit.py
 # GODOT_BIN debe apuntar al ejecutable console de tu instalación.
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tests.ps1 -Godot $env:GODOT_BIN
 # Añade medición/capturas en ventana real al final:
@@ -181,6 +185,8 @@ El arte continúa EXPERIMENTAL. No hay export presets/paquete Windows ni objetiv
 - Los tres scripts productivos tienen sidecars `.gd.uid`; rutas y UIDs conservados. La fase correctiva H02 modifica esos tres scripts para resolver los defectos reproducidos y limpiar el feedback al reiniciar.
 
 ## Construcción y dependencias
+
+> Describe el prototipo H1 histórico, que ya no está en el árbol (D-032/D-040).
 
 `main.gd` precarga `player.gd` y `enemy.gd`; no hay ciclos entre ellos. Crea en `_ready`: WorldEnvironment, DirectionalLight3D, bloques de arena, Player, cinco enemigos y CanvasLayer/HUD. Geometría, materiales, arma, colisiones y UI son procedurales con clases de Godot; la escena H1 no usa assets externos; el laboratorio posterior sí usa muestras registradas.
 
@@ -231,7 +237,7 @@ Se conservan los parámetros de H1 sin migrarlos en H02. Son descripción del c�
 
 ## Git y herramientas
 
-Godot probado 4.7.2.stable.official.ed1daf0bf / Compatibility; GdUnit4 6.2.3 MIT vendorizado; Blender4.5.3 solo autoría. Reinstalación fijada por hash en `tools/h03/install_gdunit.py`, evidencia/licencias en ASSET_REGISTRY. Comandos vigentes en [TEST_STRATEGY](TEST_STRATEGY.md).
+Godot probado 4.7.2.stable.official.ed1daf0bf / Compatibility; GdUnit4 6.2.3 MIT vendorizado; Blender4.5.3 solo autoría. Reinstalación fijada por hash en `tools/gdunit/install_gdunit.py`, evidencia/licencias en ASSET_REGISTRY. Comandos vigentes en [TEST_STRATEGY](TEST_STRATEGY.md).
 
 Carpeta original `h02-audit` sin HEAD, índice histórico protegido. Tree H02 `a876fef52112f952de91a015903026e6f79cce9a`, `refs/h02/baseline`, no commit. Publicación H04 commit `48f972c6ebeac2a4c7e6ab526e7dead43ad2baba` en copia pública separada. Sincronización completa entre PC pendiente del baseline documental aprobado: no usar un tree como commit ni hacer git add . en esta carpeta. [Snapshot de migración](evidence/pipeline_v2_1/before.json).
 

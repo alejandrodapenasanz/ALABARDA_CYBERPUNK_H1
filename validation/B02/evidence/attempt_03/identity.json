@@ -1,8 +1,0 @@
-{
-  "code_commit": "66f784b5d5a25b7142e27bb8ec2c61f10d44af95",
-  "base_package": "bd2643d72da743e30651ec90c6a9d6128f575a67",
-  "candidate": "C:/dev/ALABARDA_B2_C_66f784b",
-  "clean_after": true,
-  "recorded_at_utc": "2026-12-01T06:10:32.685510+00:00",
-  "note": "Godot runner executed 2026-11-30; static/pipeline and packaging completed 2026-12-01. Raw dates and paths preserved. No manual gameplay executed by Codex."
-}
