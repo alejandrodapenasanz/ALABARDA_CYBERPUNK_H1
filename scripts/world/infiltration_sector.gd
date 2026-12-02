@@ -6,6 +6,9 @@ extends Node3D
 ##   west corridor (x -20..-12.5) · central hall with pillars (x -12.5..12.5) · east route (x 12.5..20).
 ## Side walls have a middle gap so routes can be switched. Every block joins NAV_GROUP so the level's
 ## NavigationRegion3D bakes walkable space from them. Greybox primitives only, no asset.
+## H12 · Security: a SecurityNetwork node (reset with the scene, never persisted) with two alarm panels
+## (goal area north wall, east route) and three rotating cameras: west corridor and hall corner are
+## linked to panel A, the east route camera to panel B. Every enemy is registered in the network.
 
 const NAV_GROUP := &"navigation_geometry"
 const SQUISHY := preload("res://resources/enemies/squishy.tres")
@@ -16,11 +19,47 @@ const DOOR_MAX_X := 10.0
 const GOAL := Vector3(0, 0, -47)
 
 var enemies: Array[Enemy] = []
+var network: SecurityNetwork
+var cameras: Array[SecurityCamera] = []
+var panels: Array[AlarmPanel] = []
 
 
 func _ready() -> void:
     _build_geometry()
+    network = SecurityNetwork.new()
+    network.name = "SecurityNetwork"
+    add_child(network)
     _spawn_enemies()
+    _spawn_security()
+
+
+func _spawn_security() -> void:
+    var panel_a := add_panel(Vector3(0, 1.2, -49.3), Vector3.BACK)
+    var panel_b := add_panel(Vector3(19.3, 1.2, -32), Vector3.LEFT)
+    add_camera(Vector3(-19.4, 3.2, -34), Vector3.RIGHT, panel_a)
+    add_camera(Vector3(11.9, 3.4, -24.6), Vector3(-1, 0, -1), panel_a)
+    add_camera(Vector3(19.4, 3.2, -44), Vector3.LEFT, panel_b)
+
+
+func add_panel(pos: Vector3, facing: Vector3) -> AlarmPanel:
+    var panel := AlarmPanel.new()
+    panel.facing = facing
+    panel.position = pos
+    add_child(panel)
+    panels.append(panel)
+    network.register_panel(panel)
+    return panel
+
+
+## `look` is the horizontal mount direction; the camera sweeps around it.
+func add_camera(pos: Vector3, look: Vector3, panel: AlarmPanel) -> SecurityCamera:
+    var camera := SecurityCamera.new()
+    camera.base_yaw = atan2(-look.x, -look.z)
+    camera.position = pos
+    add_child(camera)
+    cameras.append(camera)
+    network.register_camera(camera, panel)
+    return camera
 
 
 func _build_geometry() -> void:
@@ -73,6 +112,8 @@ func spawn_enemy(data: EnemyArchetype, points: Array) -> Enemy:
     enemy.position = typed[0] if not typed.is_empty() else Vector3.ZERO
     add_child(enemy)
     enemies.append(enemy)
+    if network != null:
+        network.register_enemy(enemy)
     return enemy
 
 

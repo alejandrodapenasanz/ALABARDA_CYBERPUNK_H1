@@ -138,3 +138,71 @@ func test_b3_sector_three_archetypes_patrol_on_baked_navigation() -> void:
     for enemy in game.sector.enemies:
         assert_bool(enemy.route_failed_flag).is_false()
         assert_float(enemy.global_position.z).is_less(-20.0)  # still inside the sector
+
+
+func test_b3_security_layout_and_alarm_does_not_persist_across_retry() -> void:
+    var network: SecurityNetwork = game.sector.network
+    assert_int(network.cameras.size()).is_equal(3)
+    assert_int(network.panels.size()).is_equal(2)
+    assert_int(network.enemies.size()).is_equal(4)
+    for camera in network.cameras:
+        assert_object(network.camera_links.get(camera)).is_not_null()
+    assert_str(game.stealth_text()).is_equal("SIGILO · OCULTO")
+    var panel: AlarmPanel = network.panels[0]
+    panel.config = panel.config.duplicate()
+    panel.config.alarm_arm_s = 0.05
+    assert_bool(panel.arm(null)).is_true()
+    for frame in range(10):
+        await get_tree().physics_frame
+    assert_bool(network.general_alarm).is_true()
+    assert_str(game.stealth_text()).contains("PERDIDO")
+    for enemy in network.enemies:
+        assert_bool(enemy.brain.general_alarm).is_true()
+    # retry = a new instance of the level scene (what the death restart reloads): clean security state
+    var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+    game.queue_free()
+    await get_tree().process_frame
+    game = auto_free(scene.instantiate())
+    game.capture_mouse_on_start = false
+    add_child(game)
+    for frame in range(5):
+        await get_tree().physics_frame
+    var fresh: SecurityNetwork = game.sector.network
+    assert_bool(fresh.general_alarm).is_false()
+    assert_int(fresh.general_alarm_count).is_equal(0)
+    for p in fresh.panels:
+        assert_int(p.state).is_equal(AlarmPanel.State.IDLE)
+    for camera in fresh.cameras:
+        assert_int(camera.state).is_not_equal(SecurityCamera.State.DISABLED)
+    for enemy in fresh.enemies:
+        assert_bool(enemy.brain.general_alarm).is_false()
+    assert_str(game.stealth_text()).is_equal("SIGILO · OCULTO")
+
+
+func test_b3_sector_cameras_see_their_area_and_panels_are_reachable() -> void:
+    var network: SecurityNetwork = game.sector.network
+    var map := game.get_world_3d().navigation_map
+    for panel in network.panels:
+        var approach := panel.approach_point()
+        var path := NavigationServer3D.map_get_path(map, Vector3(0, 0, -34), approach, true)
+        assert_bool(path.is_empty()).is_false()
+        assert_float(Vector2(path[path.size() - 1].x - approach.x, path[path.size() - 1].z - approach.z).length()) \
+                .is_less(Enemy.ROUTE_TOLERANCE)
+    for camera in network.cameras:
+        camera.auto_process = false
+        camera.yaw_offset = 0.0
+    for camera in network.cameras:
+        var look := Vector3(-sin(camera.base_yaw), 0, -cos(camera.base_yaw))
+        var spot := camera.global_position + look * 6.0
+        game.player.global_position = Vector3(spot.x, 1.0, spot.z)
+        for frame in range(2):
+            await get_tree().physics_frame
+        var seen := false
+        for i in range(180):
+            camera.yaw_offset = 0.0
+            camera.step(1.0 / 60.0)
+            if camera.state == SecurityCamera.State.ALERT:
+                seen = true
+                break
+        assert_bool(seen).override_failure_message("camera at %s does not see its area" % camera.global_position) \
+                .is_true()

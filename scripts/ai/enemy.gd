@@ -19,12 +19,18 @@ signal route_failed(enemy: Enemy)
 signal defeated(enemy: Enemy)
 ## H11 · A noise passed the hearing check (radius × hearing × wall attenuation).
 signal heard(enemy: Enemy, origin: Vector3, kind: StringName)
+## H12 · This enemy saw an undiscovered corpse (each corpse is discovered once).
+signal corpse_found(enemy: Enemy, corpse: Enemy, at: Vector3)
+## H12 · A run to an alarm panel ended: `armed` true when it reached and armed the panel.
+signal alarm_run_ended(enemy: Enemy, armed: bool)
 
 enum AttackPhase { IDLE, WINDUP, COOLDOWN }
 enum Route { OK, PENDING, FAILED }
 
 const GROUP := &"enemies"
+const CORPSE_GROUP := &"corpses"
 const STEALTH_DEFAULT := preload("res://resources/ai/stealth_default.tres")
+const SECURITY_DEFAULT := preload("res://resources/ai/security_default.tres")
 const GRAVITY := 22.0
 const ARRIVE_DISTANCE := 0.6
 const PATH_POINT_DISTANCE := 0.35
@@ -47,6 +53,8 @@ const VISOR_COLORS := {
 @export var auto_process := true
 ## H11 · Noise rules shared with the player (wall attenuation).
 @export var stealth: StealthConfig
+## H12 · Corpse detection range/interval (shared security tunables).
+@export var security_config: SecurityConfig
 
 var brain: EnemyBrain
 var health: HealthComponent
@@ -65,6 +73,10 @@ var telegraph: MeshInstance3D
 var indicator: Label3D
 ## Last projectile fired by a tirador (tests/inspection).
 var last_projectile: DamageProjectile
+## H12 · Panel this enemy is running to (raise the alarm), or null.
+var alarm_target: AlarmPanel = null
+## H12 · As a corpse: already found by some enemy (found once).
+var discovered := false
 
 var _player: PlayerController
 var _path := PackedVector3Array()
@@ -79,6 +91,7 @@ var _home_set := false
 var _visor_material: StandardMaterial3D
 var _body_material: StandardMaterial3D
 var _telegraph_material: StandardMaterial3D
+var _corpse_check_left := 0.0
 
 
 func _ready() -> void:
@@ -90,6 +103,8 @@ func _ready() -> void:
     add_to_group(NoiseEvents.LISTENER_GROUP)
     if stealth == null:
         stealth = STEALTH_DEFAULT
+    if security_config == null:
+        security_config = SECURITY_DEFAULT
     collision_layer = PhysicsLayers.ENEMY
     collision_mask = PhysicsLayers.WORLD | PhysicsLayers.PLAYER | PhysicsLayers.ENEMY
     floor_snap_length = 0.3
@@ -135,6 +150,7 @@ func step(delta: float) -> void:
         home_position = global_position
     var dt := WorldClock.world_delta(delta)
     _perceive(dt)
+    _look_for_corpses(dt)
     _update_attack(dt)
     _update_movement(dt)
     _refresh_look()
@@ -183,26 +199,28 @@ func _perceive(dt: float) -> void:
 # --- Movement -------------------------------------------------------------------------------------
 
 func _update_movement(dt: float) -> void:
-    var speed := 0.0
     var face: Variant = null
-    match brain.state:
-        EnemyBrain.State.PATROL:
-            speed = _patrol_goal(dt)
-        EnemyBrain.State.SUSPICIOUS:
-            _set_goal(global_position, false)
-            face = brain.last_known_position
-        EnemyBrain.State.COMBAT:
-            speed = _combat_goal()
-            face = _player.global_position if brain.sees_player and _player != null else null
-        EnemyBrain.State.RETURN:
-            _set_goal(_nearest_patrol_point(), true)
-            speed = archetype.walk_speed_mps
-        _:
-            speed = _extra_state_goal()
-            if brain.sees_player and _player != null:
-                face = _player.global_position
-            elif brain.state == EnemyBrain.State.INVESTIGATE and brain.looking:
-                rotation.y += archetype.turn_rad_per_s * 0.35 * dt  # slow scan around the clue
+    var speed := _alarm_run_speed()
+    if speed < 0.0:
+        speed = 0.0
+        match brain.state:
+            EnemyBrain.State.PATROL:
+                speed = _patrol_goal(dt)
+            EnemyBrain.State.SUSPICIOUS:
+                _set_goal(global_position, false)
+                face = brain.last_known_position
+            EnemyBrain.State.COMBAT:
+                speed = _combat_goal()
+                face = _player.global_position if brain.sees_player and _player != null else null
+            EnemyBrain.State.RETURN:
+                _set_goal(_nearest_patrol_point(), true)
+                speed = archetype.walk_speed_mps
+            _:
+                speed = _extra_state_goal()
+                if brain.sees_player and _player != null:
+                    face = _player.global_position
+                elif brain.state == EnemyBrain.State.INVESTIGATE and brain.looking:
+                    rotation.y += archetype.turn_rad_per_s * 0.35 * dt  # slow scan around the clue
     var moving := has_goal and speed > 0.0 and _follow_path(dt)
     var planar := Vector3.ZERO
     if moving:
@@ -253,6 +271,71 @@ func hear_noise(origin: Vector3, radius_m: float, kind: StringName, source: Node
     brain.hear(origin)
     heard.emit(self, origin, kind)
     return true
+
+
+# --- H12 · Corpses and alarm runs -------------------------------------------------------------------
+
+## Every `corpse_check_interval_s` a non-fighting enemy looks for undiscovered corpses in its view
+## cone (range capped by `corpse_detect_range_m`, WORLD occlusion). Found once: CORPSE clue.
+func _look_for_corpses(dt: float) -> void:
+    if brain.state == EnemyBrain.State.COMBAT or brain.is_dead():
+        return
+    _corpse_check_left -= dt
+    if _corpse_check_left > 0.0:
+        return
+    _corpse_check_left = security_config.corpse_check_interval_s
+    var space := get_world_3d().direct_space_state
+    var range_m := minf(archetype.vision_range_m, security_config.corpse_detect_range_m)
+    for node in get_tree().get_nodes_in_group(CORPSE_GROUP):
+        var corpse := node as Enemy
+        if corpse == null or corpse == self or corpse.discovered:
+            continue
+        var point := corpse.global_position + Vector3(0, 0.4, 0)
+        if EnemyPerception.can_see(space, eye_position(), forward(), point, archetype.vision_fov_deg, range_m):
+            corpse.discovered = true
+            brain.notify(corpse.global_position, EnemyBrain.Clue.CORPSE)
+            corpse_found.emit(self, corpse, corpse.global_position)
+            return
+
+
+## Sent by the SecurityNetwork: run to `panel` and arm it (no attacks while running).
+func start_alarm_run(panel: AlarmPanel) -> void:
+    if panel == null or health.is_dead():
+        return
+    alarm_target = panel
+    _cancel_attack()
+    _path_goal = Vector3.INF
+
+
+func cancel_alarm_run() -> void:
+    if alarm_target != null:
+        _end_alarm_run(false)
+
+
+func is_running_to_alarm() -> bool:
+    return alarm_target != null
+
+
+## Movement while running to a panel; -1 when not running (normal state movement).
+func _alarm_run_speed() -> float:
+    if alarm_target == null:
+        return -1.0
+    if not is_instance_valid(alarm_target) or alarm_target.state != AlarmPanel.State.IDLE:
+        _end_alarm_run(false)
+        return -1.0
+    var goal := alarm_target.approach_point()
+    if _flat_distance(goal) <= AlarmPanel.REACH_M:
+        _set_goal(global_position, false)
+        _end_alarm_run(alarm_target.arm(self))
+        return 0.0
+    _set_goal(goal, true)
+    return archetype.run_speed_mps
+
+
+func _end_alarm_run(armed: bool) -> void:
+    alarm_target = null
+    _path_goal = Vector3.INF
+    alarm_run_ended.emit(self, armed)
 
 
 func _patrol_goal(dt: float) -> float:
@@ -359,6 +442,8 @@ func _repath() -> int:
 func _arrived() -> void:
     has_goal = false
     _path_goal = Vector3.INF
+    if alarm_target != null:
+        return  # the run checks the panel reach itself
     if brain.state == EnemyBrain.State.PATROL and not patrol_points.is_empty():
         _patrol_index = (_patrol_index + 1) % patrol_points.size()
         _wait_left = archetype.patrol_wait_s
@@ -369,6 +454,9 @@ func _route_failed() -> void:
     route_failed_flag = true
     has_goal = false
     route_failed.emit(self)
+    if alarm_target != null:
+        _end_alarm_run(false)  # no route to the panel: give up the run, normal behaviour resumes
+        return
     if brain.state == EnemyBrain.State.PATROL and not patrol_points.is_empty():
         _patrol_index = (_patrol_index + 1) % patrol_points.size()
         _wait_left = archetype.patrol_wait_s
@@ -434,7 +522,8 @@ func _update_attack(dt: float) -> void:
 
 func _can_start_attack() -> bool:
     var player := _player
-    if brain.state != EnemyBrain.State.COMBAT or not brain.sees_player or player == null or player.is_dead():
+    if brain.state != EnemyBrain.State.COMBAT or not brain.sees_player or player == null or player.is_dead() \
+            or alarm_target != null:
         return false
     if eye_position().distance_to(_player_chest()) > archetype.attack_range_m + 0.35:
         return false
@@ -505,6 +594,8 @@ func _on_damaged(info: DamageInfo, _applied: float) -> void:
 
 func _on_died() -> void:
     remove_from_group(NoiseEvents.LISTENER_GROUP)
+    add_to_group(CORPSE_GROUP)
+    cancel_alarm_run()
     brain.kill()
     _cancel_attack()
     has_goal = false

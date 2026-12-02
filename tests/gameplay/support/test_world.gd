@@ -54,6 +54,34 @@ func spawn_enemy(data: EnemyArchetype, pos: Vector3, points: Array = []) -> Enem
     return enemy
 
 
+## H12 · Security fixtures driven by step(delta) (auto_process off).
+func spawn_network(config: SecurityConfig = null) -> SecurityNetwork:
+    var network := SecurityNetwork.new()
+    network.config = config
+    add_child(network)
+    return network
+
+
+func spawn_camera(pos: Vector3, yaw: float, config: SecurityConfig = null) -> SecurityCamera:
+    var camera := SecurityCamera.new()
+    camera.config = config
+    camera.base_yaw = yaw
+    camera.auto_process = false
+    camera.position = pos
+    add_child(camera)
+    return camera
+
+
+func spawn_panel(pos: Vector3, facing: Vector3 = Vector3.BACK, config: SecurityConfig = null) -> AlarmPanel:
+    var panel := AlarmPanel.new()
+    panel.config = config
+    panel.facing = facing
+    panel.auto_process = false
+    panel.position = pos
+    add_child(panel)
+    return panel
+
+
 func spawn_player(pos: Vector3 = Vector3(0, 1.0, 0)) -> PlayerController:
     var player: PlayerController = PLAYER_SCENE.instantiate()
     player.capture_mouse_on_ready = false

@@ -17,6 +17,7 @@ var console: InteractableSwitch
 var ultimate_console: ActionConsole
 var hud_ultimate: Label
 var hud_stealth: Label
+var hud_alarm: Label
 var head_markers: Array[Label] = []
 var marker_layer: Control
 var hud_slots: Label
@@ -65,6 +66,10 @@ func _ready() -> void:
     add_child(sector)
     navigation = InfiltrationSector.bake_navigation(self)
     _setup_hud()
+    sector.network.general_alarm_raised.connect(func(_origin: Vector3):
+        _feedback("¡ALARMA GENERAL! El sigilo no se recupera en este intento", 3.0))
+    sector.network.runner_assigned.connect(func(_enemy: Enemy, _panel: AlarmPanel):
+        _feedback("UN GUARDIA CORRE A DAR LA ALARMA", 1.5))
     player.health.health_changed.connect(_on_health_changed)
     player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAÑO -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
     player.weapon_slots.loadout_changed.connect(_connect_weapons)
@@ -96,6 +101,7 @@ func _process(delta: float) -> void:
     hud_slots.text = slots_text()
     hud_ultimate.text = ultimate_text()
     hud_stealth.text = stealth_text()
+    hud_alarm.text = sector.network.alarm_text()
     _update_head_markers()
     if restart_left > 0.0:
         restart_left -= delta
@@ -118,20 +124,10 @@ func weapon_status() -> String:
     return "%s %s %s%s" % [equipped.data.display_name, attack_states[machine.state], ammo, extra]
 
 
-## H11 · Worst enemy state of the sector: OCULTO when nobody is alerted (stealth recovered).
+## H11/H12 · Stealth status of the sector: worst enemy state, OCULTO when nobody is alerted (stealth
+## recovered) and PERDIDO for the rest of the attempt after a general alarm (SecurityNetwork).
 func stealth_text() -> String:
-    var worst := -1
-    for state_value in [EnemyBrain.State.COMBAT, EnemyBrain.State.SEARCH, EnemyBrain.State.INVESTIGATE,
-            EnemyBrain.State.SUSPICIOUS]:
-        for enemy in sector.enemies:
-            if is_instance_valid(enemy) and enemy.state() == state_value:
-                worst = state_value
-                break
-        if worst >= 0:
-            break
-    var names := {EnemyBrain.State.COMBAT: "COMBATE", EnemyBrain.State.SEARCH: "BÚSQUEDA",
-            EnemyBrain.State.INVESTIGATE: "INVESTIGAN", EnemyBrain.State.SUSPICIOUS: "SOSPECHA"}
-    return "SIGILO · %s" % names.get(worst, "OCULTO")
+    return sector.network.stealth_text()
 
 
 func ultimate_text() -> String:
@@ -317,6 +313,7 @@ func _setup_hud() -> void:
     hud_slots = _label(root, Vector2(24, 160), 18, Color("efde99"))
     hud_ultimate = _label(root, Vector2(24, 186), 18, Color("ff9fe8"))
     hud_stealth = _label(root, Vector2(900, 16), 22, Color("ffc23d"))
+    hud_alarm = _label(root, Vector2(900, 46), 22, Color("ff4a4a"))
     marker_layer = Control.new()
     marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
