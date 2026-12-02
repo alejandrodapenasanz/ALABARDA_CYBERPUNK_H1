@@ -63,7 +63,7 @@ No ejecutar literalmente marcadores. Para paquetes C/P, resolver rutas absolutas
 
 ## Juego integrado · runner común
 
-PC Codex, en un worktree limpio del SHA C: `python -X utf8 tools/gameplay/run_tests.py --godot <console.exe 4.7.2> --output <directorio nuevo>`. Ejecuta versión, importación, `tests/gameplay/unit` y `tests/gameplay/integration` (el recuento JUnit debe igualar los `func test_` declarados), un arranque headless de 600 frames de la escena principal configurada y la regresión completa H1/H03/H04 vía `tools/h04/run_tests.py`. `--skip-regression` solo para bucles rápidos de corrección. En cada PC comprobar capacidades reales; sin motor, ejecutar estático y dejar Godot NOT_RUN. Con motor, registrar versión y resultados reales.
+PC Codex, en un worktree limpio del SHA C: `python -X utf8 tools/gameplay/run_tests.py --godot <console.exe 4.7.2> --output <directorio nuevo>`. Ejecuta versión, importación, `tests/gameplay/unit` y `tests/gameplay/integration` (el recuento JUnit debe igualar los `func test_` declarados), un arranque headless de 600 frames de la escena principal configurada y la regresión completa H1/H03/H04 vía `tools/h04/run_tests.py`. `--skip-regression` solo para bucles rápidos de corrección. B2 tras D-034/D-036/D-037: 68 unitarias y 106 de integración (base B1: 37 y 38). En cada PC comprobar capacidades reales; sin motor, ejecutar estático y dejar Godot NOT_RUN. Con motor, registrar versión y resultados reales.
 
 ## Casos futuros y repetición
 

@@ -1,0 +1,49 @@
+class_name WeaponPickup
+extends StaticBody3D
+## Training weapons on the ground, reusing the catalog's provisional geometry unchanged.
+
+signal picked_up(weapon_id: StringName, success: bool)
+
+var weapon_id: StringName
+var prompt := ""
+
+
+func _ready() -> void:
+    add_to_group(&"interactable")
+    add_to_group(&"weapon_pickup")
+    collision_layer = PhysicsLayers.PICKUP
+    collision_mask = 0
+    var data := WeaponSlots.data_for(weapon_id)
+    prompt = "F  ·  RECOGER %s EN EL SLOT SELECCIONADO" % data.display_name
+    var preview := Weapon.new()
+    preview.data = data
+    add_child(preview)
+    preview.process_mode = Node.PROCESS_MODE_DISABLED
+    var bounds := AABB()
+    var first := true
+    for part in data.parts():
+        var box := AABB(part.pos - part.size * 0.5, part.size)
+        bounds = box if first else bounds.merge(box)
+        first = false
+    preview.position = Vector3(-bounds.get_center().x, 0.04 - bounds.position.y, -bounds.get_center().z)
+    var shape := BoxShape3D.new()
+    shape.size = bounds.size + Vector3(0.12, 0.12, 0.12)
+    var collider := CollisionShape3D.new()
+    collider.shape = shape
+    collider.position = bounds.get_center() + preview.position
+    add_child(collider)
+    var label := Label3D.new()
+    label.text = "%s\nF · recoger" % data.display_name
+    label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    label.position = Vector3(0, bounds.size.y + 0.45, 0)
+    label.font_size = 30
+    add_child(label)
+
+
+func interact(actor: Node) -> void:
+    var player := actor as PlayerController
+    var success := player != null and player.pick_up_weapon(weapon_id)
+    picked_up.emit(weapon_id, success)
+    if success:
+        collision_layer = 0
+        queue_free()

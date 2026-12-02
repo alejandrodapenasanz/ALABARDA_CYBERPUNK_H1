@@ -1,3 +1,11 @@
+> Estado vigente 2026-12-02: B2 APPROVED por el creador (D-039), entrega 86e478a / runtime C `31d788a96488f9f314e3c40c609255d17261f91b`. Integración en main y retirada de B2 autorizadas. Pruebas y fallos anteriores conservan su fecha y alcance; aprobación al final y en validation/B02/APPROVAL.md.
+
+# B2 (H07, H08, H09) · INTEGRATION_READY · 2026-11-30
+
+Programado por Claude en la rama `B2`; candidato C `a3622161121e21018c5904c32ec6669526000f79`, paquete recibido P `87b0bfedcfd2ac679548e5c0fed5c00dd4f468bb`. **Codex confirma las automáticas PASS en el intento 02**, sobre un worktree limpio del mismo C: estático e importación, `tests/gameplay/unit` **68/68**, `tests/gameplay/integration` **93/93**, arranque F5 de 600 frames y regresión H1/H03/H04 (H1 `passed=34 failed=0 not_run=1`, H03 8+8, H04 4, control negativo esperado exit 100). Todos los comandos principales exit 0, JUnit sin fallos/errores/omitidos; candidato limpio al terminar y sin correcciones de código.
+
+Entorno Codex: Windows 11 Home 10.0.26300, Godot **4.7.2.stable.official.ed1daf0bf** headless, GdUnit4 6.2.3, Python **3.13.15**. Manifest listo y pipeline documental PASS. [Comandos, resultados y límites](../validation/B02/TEST_RESULTS.md), [auditoría por SHA](../validation/B02/evidence/attempt_02/codex_audit.json). El intento 01 de Claude y los históricos posteriores permanecen intactos. **M-01…M-05 NOT_RUN: las realiza el creador.** Según el encargo específico de `next_prompt.md`, B2 conserva `INTEGRATION_READY` y no se declara `VALIDATED` ni `APPROVED`; queda la [checklist manual](../validation/B02/CREATOR_CHECKLIST.md). Sin merge a main ni inicio de B3.
+
 # Validación del juego integrado — 2026-11-28
 
 B1 (H05/H06) APPROVED por el creador, incluido el arreglo de paredes (D-031). F5 usa el jugador y combate compartidos. Merge probado **`be3a94fb9118664ebc95919398a020a968b16074`**, publicado en main; rama B1 eliminada local/remota. B2 todavía no está implementado; encargo en [next_prompt.md](../next_prompt.md).
@@ -551,3 +559,29 @@ Mensaje recibido después de las correcciones y durante PRE-H03:
 Incidencias de herramientas al reanudar, sin cambios del juego: una consulta a memoria auxiliar de la orquestación devolvió TypeError antes de ejecutar procesos; el primer lanzador Python falló por comillas nativas de PowerShell, **exit 1**, antes de crear el registro de integridad. La reproducción conserva `SyntaxError: keyword argument repeated: label`, comando exacto y salida en [diagnóstico](evidence/pre_h03/orchestration_diagnostic.json). Una lectura posterior pidió ese log aún inexistente y emitió PathNotFound; la sesión terminó 0 por el rg que se ejecutó después, no por éxito de la lectura. Se recuperó el comando original desde su JSON y se corrigió el quoting del lanzador, sin modificar herramientas del repo: integridad final exit 0. Estas incidencias no se ocultan ni se confunden con FAIL de gameplay.
 
 Las comprobaciones de entrega posteriores a esta anotación se guardan con nombres delivery_references, delivery_integrity, delivery_whitespace y delivery_git_status en la misma carpeta, con sus comandos/exit codes reales; el inventario actual y el diff de entrega reflejan el estado entregado. Ninguna validación documental implica que se haya comenzado H03.
+
+
+## Revisión B2 y nuevo candidato — entrega 2026-12-01
+
+El creador comunicó incidencias y aclaró requisitos D-034; no aprobó B2. C **`66f784b5d5a25b7142e27bb8ec2c61f10d44af95`** corrige recogidas/slot y control de Aimbot, añade blancos móviles y claridad del selector/estado del blanco. Automáticas sobre C limpio: estático 62 scripts/19 recursos, importación, 68 unitarias, 100 integración, F5 600 frames y regresión H1/H03/H04 PASS, todos exit 0. Runner del 2026-11-30; estático/pipeline del 2026-12-01. [Intento 03 completo](../validation/B02/TEST_RESULTS.md), [evidencia](../validation/B02/evidence/attempt_03/summary.json). Versiones Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300. Los resultados anteriores conservan su SHA; no se reemplazan por los nuevos. Retest humano pendiente; D-035 crosshair/rombo mayor solo anotado.
+
+
+## Cambio D-036 — 2026-12-02
+
+C **`e48fad52742c923535ed1c54700f5399d5f01507`**, copia limpia antes/después: armas pueden atravesar enemigos, cápsula sólida y paredes conservadas. Estático 63 scripts/19 recursos PASS (incluye probe histórico versionado; no hay script de runtime nuevo); importación, 68 unitarias, 104 integración, arranque 600 frames y H1/H03/H04 PASS. [Intento 04](../validation/B02/TEST_RESULTS.md), [summary](../validation/B02/evidence/attempt_04/summary.json). Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300. M-01…M-06 pendientes del creador; diseño visual de ultimates pendiente, sin aprobación B2. Intentos anteriores intactos.
+
+## Revisión humana y corrección D-037 — 2026-12-02
+
+M-01…M-05 PASS comunicados por el creador sobre la entrega anterior (C e48fad5 por contexto), M-06 FAIL por bloqueo del giro junto a pared. [Fuente](../validation/B02/evidence/manual_review_20261202/CREATOR_RESULTS.md). Autoriza adaptación temporal D-037. BUG-B2-01/02 quedan cerrados por sus OK; BUG-B2-03 requiere retest.
+
+Nuevo C `31d788a96488f9f314e3c40c609255d17261f91b`: cámara libre, recogida temporal del arma y restauración del encuadre. Automáticas en worktree limpio: 68 unitarias, 106 integración, estático 63 scripts/19 recursos, importación, arranque 600 frames y regresión H1/H03/H04 PASS, comandos principales exit 0. [Intento 05](../validation/B02/TEST_RESULTS.md). Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300. M-06 nuevo NOT_RUN por Codex; no aprobación visual, de sensaciones ni global B2.
+
+## Dirección visual de Aimbot — D-038 · 2026-12-02
+
+El creador define esqueletos visibles y HUD hacker durante Aimbot; confirma que las paredes ocultan el esqueleto. Se registran especificación, lectura de tres referencias, pendientes de acabado y continuidad H23. Actualización documental: sin cambios de runtime/assets ni pruebas visuales nuevas. C probado sigue siendo `31d788a` y su evidencia 68+106 pertenece a la entrega anterior; no valida esta presentación futura. M-06 y aprobación global B2 continúan pendientes.
+
+Verificación documental de D-038: `python -X utf8 tools/pipeline/run_checks.py --output C:/dev/ALABARDA_AIMBOT_DESIGN_20261202/checks` PASS, exit 0 (incluido estático); `python -X utf8 tools/pipeline/verify_checkout.py` PASS, exit 0 (3105 archivos/704 enlaces). Cwd raíz del proyecto, Python 3.13.15. [Comandos/resultados](evidence/aimbot_design_20261202/checks/summary.json), [checkout](evidence/aimbot_design_20261202/verify/checkout.stdout.log). Solo documentación y trazabilidad; Godot/visuales nuevos NOT_RUN, sin cambio de runtime.
+
+## Cierre de B2 por el creador — D-039 · 2026-12-02
+
+[Aprobación expresa](../validation/B02/APPROVAL.md): H07/H08/H09 y correcciones D-034/D-036/D-037 aceptados; integrar en main, publicar todo el proyecto y eliminar B2. Entrega 86e478a, runtime probado 31d788a. M-06 se acepta dentro de la aprobación global; no se fabrican nuevos pasos/resultados manuales. BUG-B2-03 cerrado por el creador. Los estados de retest pendiente anteriores son históricos. D-029/D-035/D-038 y arte/audio final de ultimates siguen futuros; B3 no iniciado.

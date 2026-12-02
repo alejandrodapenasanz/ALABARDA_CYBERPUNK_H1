@@ -1,0 +1,20 @@
+{
+  "label": "regression_h1_h03_h04",
+  "date": "2026-11-30T18:14:34.373785+01:00",
+  "cwd": "<CANDIDATE_C>",
+  "argv": [
+    "<PYTHON_BIN>",
+    "-X",
+    "utf8",
+    "tools/h04/run_tests.py",
+    "--godot",
+    "<GODOT_BIN>",
+    "--output",
+    "<EVIDENCE_DIR>\\regression"
+  ],
+  "powershell": "& '<PYTHON_BIN>' '-X' 'utf8' 'tools/h04/run_tests.py' '--godot' '<GODOT_BIN>' '--output' '<EVIDENCE_DIR>\\regression'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

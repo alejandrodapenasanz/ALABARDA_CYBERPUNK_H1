@@ -1,0 +1,8 @@
+{
+  "code_commit": "e48fad52742c923535ed1c54700f5399d5f01507",
+  "base_package": "a666708510e88842802b6726c87689205c9ec153",
+  "candidate": "C:\\dev\\ALABARDA_B2_C_e48fad5",
+  "clean_after": true,
+  "recorded_at_utc": "2026-12-02T07:36:42.895123+00:00",
+  "preparation": "focused_01..04 and wall_probe were run on an editing tree before the code commit; runner and static validate clean C."
+}

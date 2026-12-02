@@ -7,7 +7,7 @@
 - Tres armas cualesquiera, sin bloqueos por clase/categoría; selecciones antes del contrato.
 - Ninja: katana, pistola silenciada, rifle silenciado con mira. Tanque: espada-sierra, revólver, escopeta doble cañón. Son identidades recomendadas, no restricciones.
 - Munición de reserva infinita; cargadores y secuencias de recarga. Disparos/ataques se desbloquean por finalización de animación/estado de recuperación, no cadencias independientes sin animación.
-- Escopeta: modo un cañón y modo doble. Katana: desvío automático con arma equipada. Mejoras físicas independientes de perks.
+- Escopeta: modo un cañón (clic izq.) y doble (clic dcho.). Katana: con clic derecho mantenido desvía balas y las rebota hacia la mira (D-033, sustituye el desvío automático). Mejoras físicas independientes de perks.
 
 ## Salud, energía y ultimates
 
@@ -17,7 +17,7 @@ Duración ultimate **6 s a100 / 10 s a150**, interpolación lineal **PROVISIONAL
 
 ## Movimiento e inputs
 
-WASD y dash WW/AA/SS/DD dentro de ventana configurable; cooldown, un dash por par, sin auto-repeat ni parejas mixtas. Disponible en todos los builds. 1/2/3 equipa slot, mismo equipado guarda, otro cambia directo. 1/2/3 son slots libres sin categoría (D-027); duplicados/vacíos P-011. E siempre curación; interacción con F (D-027). Tabla única y casos [CONTROLS](CONTROLS.md). Q dash/R reset quedan únicamente en la fixture histórica `tests/fixtures/h1`; el juego actual en F5 usa doble toque.
+WASD y dash WW/AA/SS/DD dentro de ventana configurable; cooldown, un dash por par, sin auto-repeat ni parejas mixtas. Disponible en todos los builds. 1/2/3 equipa slot, mismo equipado guarda, otro cambia directo. 1/2/3 son slots libres sin categoría (D-027), sin duplicados (D-033); un slot vacío no bloquea. R recarga, Q ultimate, clic derecho secundaria por arma (D-033). E siempre curación; interacción con F (D-027). Tabla única y casos [CONTROLS](CONTROLS.md). Q dash/R reset quedan únicamente en la fixture histórica `tests/fixtures/h1`; el juego actual en F5 usa doble toque.
 
 ## Muerte: presentación futura (D-029)
 
@@ -51,3 +51,27 @@ Ascensores dejan HP intacto. Bajas del jugador aportan energía una sola vez sin
 Modern PSX / Retro Industrial Cyberpunk, legibilidad y efectos opcionales según [ART_BIBLE](ART_BIBLE.md). D-019/D-020/D-021 son referencia experimental aprobada, no assets finales. HUD salud roja/energía azul con etiquetas y feedback distintos.
 
 Balance, perks, compatibilidades/parry, niveles, economía, controles sin asignar, slots y remates: [DECISIONS](DECISIONS.md). Extracción F SUPERSEDED; no eliminar remates de combate sin decisión P-017. [Documento anterior íntegro](history/pre_pipeline_v2_1/docs/GAME_DESIGN.md) conserva fórmulas antiguas; no son requisitos actuales.
+
+
+## Revisión funcional de B2 — D-034/D-035
+
+El slot seleccionado persiste al guardar el arma. En la arena las seis armas están en el suelo: F equipa la recogida en ese slot; se mantienen rechazo de duplicados, estados ocupados y colisión con paredes. Las recogidas desaparecen tras el éxito; reiniciar F5 las repone. Es un dispositivo de prueba, no el arsenal persistente H18.
+
+Aimbot puede mantener una cabeza visible y seguir su movimiento; apartar el ratón libera esa fijación sin cancelar la duración ni consumir más energía. La mira queda libre para acercarse a otro rombo y adquirir ese objetivo. Sin auto-fire, sin atravesar oclusión, sin obligar a matar al objetivo previo. Dead Eye conserva ralentización global y Overdrive sus efectos en armas de fuego.
+
+Dos blancos de la arena se mueven lateralmente con el reloj de mundo; un tercero permanece fijo. Cabeza y cuerpo comparten HP y color vivo/derribado, no tienen reservas de vida separadas. D-035 deja crosshair y rombo mayor como recordatorios pendientes, junto al diseño visual final de ultimates.
+
+
+## Armas frente a enemigos — D-036 · 2026-12-02
+
+Por encargo del creador, el volumen visual del arma puede entrar en enemigos/blancos durante movimiento, giro, ataque y asistencia Aimbot. Su envolvente solo bloquea contra geometría del mundo; la cápsula del jugador sigue chocando con enemigos. Las hitboxes y el daño no cambian: solapar el modelo no da daño gratuito ni atraviesa paredes con disparos. Se conservan posición, escala, materiales y animaciones del arma. Cambio disponible para probar y revisable por el creador, no aprobación del lote.
+
+## Giro junto a paredes — D-037 · 2026-12-02
+
+El creador acepta adaptación temporal al contacto tras rechazar que el arma bloquee un giro de 360° con la espalda junto a una pared. La cámara queda libre; el arma puede recogerse/inclinarse de forma temporal para mantener sus mallas y poses de ataque/recarga fuera de la geometría. Recupera exactamente su mount habitual al disponer de espacio. No se modifica escala, material, modelos ni animaciones de ataque, ni se empuja al jugador para girar.
+
+Esta excepción expresa sustituye la parte de D-030 que exigía encuadre fijo durante contacto. Fuera de contacto sigue vigente la pose aprobada; D-036 (arma atraviesa enemigos, cuerpo sólido) permanece. No hay disparo automático ni cambios de daño: el origen/dirección lógica sigue siendo la cámara y las paredes continúan bloqueando disparos. Presentación de la adaptación pendiente de retest del creador.
+
+## Presentación futura de Aimbot — D-038 · 2026-12-02
+
+Dirección expresamente solicitada: esqueleto superpuesto sobre enemigos visibles y HUD de escaneo informático durante Aimbot. Las paredes ocultan los trazos, también en cobertura parcial; no visión a través de obstáculos. Conserva cabeza visible para fijación, disparo manual y libertad de cambiar objetivo D-034. Descripción y pendientes en [ART_BIBLE](ART_BIBLE.md#aimbot-esqueleto-y-hud-de-escaneo--d-038). Se define la base visual para desarrollo posterior; no está implementada ni aprueba B2. Paleta, densidad, animaciones/audio y acabado siguen pendientes.

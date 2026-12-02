@@ -21,7 +21,24 @@
 | ultimate_duration_at_100_s | 6.0 | PROVISIONAL_VALUE / PENDING_PLAYTEST |
 | ultimate_duration_at_150_s | 10.0 | PROVISIONAL_VALUE / PENDING_PLAYTEST |
 | dash_double_tap_window_s | 0.25 (propuesta H05) | PROVISIONAL_VALUE / PENDING_PLAYTEST; `resources/player/movement_default.tres` |
-| head_hitzone_multiplier | 2.0 (propuesta H06) | PROVISIONAL_VALUE / PENDING_PLAYTEST; `Hitbox.HEAD_MULTIPLIER_PROVISIONAL`; por arma en H07 |
+| head_hitzone_multiplier | 2.0 (propuesta H06) | PROVISIONAL_VALUE / PENDING_PLAYTEST; `Hitbox.HEAD_MULTIPLIER_PROVISIONAL`; igual para todas las armas en B2 |
+| aimbot_cone_deg / range_m / turn_rad_per_s | 30 / 60 / 10 | PROVISIONAL_VALUE / PENDING_PLAYTEST; `UltimateController` (P-006) |
+| overdrive_rate_scale / damage_scale | 1.5 / 1.5 | PROVISIONAL_VALUE / PENDING_PLAYTEST; solo armas de fuego |
+| katana_deflect_cone_deg | 120 | PROVISIONAL_VALUE / PENDING_PLAYTEST; `resources/weapons/katana.tres` |
+| scope_fov (rifle) / camera_fov | 30 / 75 | PROVISIONAL_VALUE / PENDING_PLAYTEST |
+
+## Armas B2 (H07) · todos PROVISIONAL_VALUE / PENDING_PLAYTEST salvo hechos de D-004/D-005
+
+Datos en `resources/weapons/*.tres`. Tiempos en segundos (ataque / impacto / recuperación / recarga); sacar 0,25 y guardar 0,2 en todas.
+
+| Arma | Tipo | Daño | Cargador | Tiempos | Notas |
+|---|---|---:|---:|---|---|
+| Katana | Cuerpo a cuerpo | 35 | — | 0,22 / 0,10 / 0,18 / — | Alcance 2,2 m, arco 70°; guardia con clic derecho |
+| Pistola silenciada | Fuego | 30 | 12 | 0,10 / 0,03 / 0,13 / 0,9 | Aspecto y tiempos del arma B1 |
+| Rifle silenciado | Fuego | 90 | 5 | 0,12 / 0,04 / 0,70 / 1,8 | Alcance 150 m, mira FOV 30 |
+| Espada-sierra | Cuerpo a cuerpo | 60 | — | 0,40 / 0,22 / 0,35 / — | Alcance 2,4 m, arco 60° |
+| Revólver | Fuego | 75 | 6 | 0,12 / 0,04 / 0,38 / 1,6 | |
+| Escopeta doble | Fuego | 12 x 8 perdigones | 2 | 0,14 / 0,04 / 0,55 / 1,2 | Dispersión 6°, alcance 30 m; 2 cañones con clic derecho |
 
 Salud 0–100 y energía 0–150 independientes. Salud automática tras **5 s sin daño** a **5 HP/s**, sin energía; daño reinicia espera, muerto no regenera. E mantenida: **25 HP/s por 25 energía/s**, solo coste de HP recuperado, sin gasto a salud llena, termina al soltar/agotar energía/morir; daño no cancela si sobrevive. Manual activa pausa automática (provisional). **Sin energía pasiva** (D-027): la energía solo sube por bajas confirmadas del jugador, **+15 hasta 150**, y por ascensor; sin curación directa de HP. **Tasas, tiempos y pausa: PROVISIONAL_VALUE / PENDING_PLAYTEST.** F extracción SUPERSEDED. Ascensor: energía 150, HP intacto. Ultimate >=100 energía, consume toda; duración según energía anterior al consumo. [Contrato detallado](HEALTH_ENERGY_CONTRACT.md).
 
@@ -67,3 +84,10 @@ Dash futuro: ventana, velocidad, duración y cooldown configurables; no asumir a
 [BalanceProfile](../scripts/config/balance_profile.gd) y [provisional.tres](../resources/balance/provisional.tres), esquema1, existen y no están conectados a H1. Conservan `player_max_hp`, tasas antiguas y campos `extraction_*`. Extracción temporal/protección/cap por objetivo **SUPERSEDED** como parámetros de energía; sus fórmulas se retiran de la sección vigente y quedan en el [original histórico](history/pre_pipeline_v2_1/docs/BALANCE_PROVISIONAL.md).
 
 La migración actual no modifica esos archivos ni sus tests. H06 adaptará salud/datos; H08 energía/E; H09 ultimates, con mapeo/migración de claves y actualización explícita de tests obsoletos. No suponer que `health_max` ya existe en el Resource. Tests H03 de schema/clamps siguen evidencia del legado, nunca PASS de las nuevas mecánicas. [Arquitectura](ARCHITECTURE.md) y [pruebas](HEALTH_ENERGY_TEST_CASES.md).
+
+
+## Revisión B2 — 2026-12-01
+
+PROVISIONAL_VALUE / PENDING_PLAYTEST: `aimbot_release_angle_deg=12` (desplazamiento angular neto solicitado por el ratón desde adquirir la cabeza), `aimbot_reacquire_cone_deg=10` (cono total, ±5°). Tras liberar no se recupera instantáneamente la misma cabeza; se puede volver a ella después de apartarse del cono inicial de 30° o perder visibilidad. El giro automático nunca suma al umbral de liberación. Ratón pequeño conserva asistencia; la duración y coste de la ultimate no se reinician al cambiar de objetivo.
+
+Blancos de prueba: amplitud lateral 2 m y periodos 4/5 s, WorldClock; no balance ni IA de enemigos. Ajustar sensación y legibilidad con el creador antes de cerrar B2.

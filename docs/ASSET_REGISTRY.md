@@ -111,3 +111,16 @@ Blender no está resuelto en PATH ni en la ubicación habitual inspeccionada. No
 | T-001 | addons/gdUnit4 | Mike Schulze / Godot GdUnit Labs; [v6.2.3](https://github.com/godot-gdunit-labs/gdUnit4/tree/v6.2.3), MIT; LICENSE incluido; ZIP fijado por SHA-256 | Preflight positivo antes de integrar, sin plugin de editor activado |
 
 H02/PRE-H03 no incorporaron packs por Codex. [Registro vacío de entrada](evidence/h03/asset_registry_before.txt). Reglas generales de AGENTS/ART_BIBLE vigentes.
+
+
+## Reutilización de primitivas en la revisión B2 · 2026-12-01
+
+`scripts/interaction/weapon_pickup.gd` instancia el modelo de cajas del catálogo existente `resources/weapons/*.tres` mediante `Weapon`, exclusivamente como vista en el suelo. No incorpora mallas, imágenes, fuentes ni audio externos. Conserva geometría/materiales/transformaciones del arma en mano. `TargetDummy` reutiliza sus cajas y aplica el mismo material de estado a cabeza/cuerpo; movimiento de prueba por código. No descarga recursos ni cambia permisos de assets previos. Presentación provisional, pendiente de revisión humana.
+
+## D-037 — adaptación por código, 2026-12-02
+
+Se reutilizan los modelos propios del catálogo de seis armas y sus clips existentes. Solo cambia el transform temporal de la instancia equipada durante contacto con geometría; se restaura el mount normal. Sin nuevos assets, descargas, cambios de malla/material/escala ni nuevas licencias. La aprobación global de B2 D-039 acepta la adaptación actual; los modelos/clips siguen provisionales, sin ampliar licencias ni aprobación de assets finales.
+
+## Referencias visuales de Aimbot — D-038 · 2026-12-02
+
+El creador adjunta en el chat tres imágenes: radar multicolor sobre fondo oscuro; composición técnica roja sobre gris/negro; personaje con esqueleto amarillo de segmentos. Son referencias de lenguaje visual, descritas en [ART_BIBLE](ART_BIBLE.md#aimbot-esqueleto-y-hud-de-escaneo--d-038), no assets incorporados. Autor, URL oficial y licencia de esas imágenes no facilitados/verificados; no se han descargado ni copiado al repositorio, ni se afirma permiso de redistribución o uso como textura. No hay ficheros locales de referencia que enlazar. La futura HUD/esqueleto tendrá producción propia o recursos con trazabilidad; cero modelos, imágenes, fuentes, shaders o audio nuevos en esta actualización documental.

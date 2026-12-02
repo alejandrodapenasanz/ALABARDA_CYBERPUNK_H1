@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "code_commit": "a3622161121e21018c5904c32ec6669526000f79",
+  "package_commit": "87b0bfedcfd2ac679548e5c0fed5c00dd4f468bb",
+  "date": "2026-11-30T18:16:00.732938+01:00",
+  "candidate": "<CANDIDATE_C>",
+  "original_evidence": "<EVIDENCE_DIR>",
+  "candidate_clean_after": true,
+  "runtime_diff_c_to_package": "",
+  "initial_preflight": "Before the runner: HEAD equalled C, git status --porcelain was empty, manifest --ready PASS; observed in Codex tool transcript.",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable": "<PYTHON_BIN>",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "framework": "GdUnit4 6.2.3 (vendored)",
+  "dependencies": {
+    "gdtoolkit": "4.5.0",
+    "jsonschema": "4.23.0"
+  },
+  "junit_audit": {
+    "gameplay_unit_reports": {
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "gameplay_integration_reports": {
+      "tests": 93,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "regression/integration_reports": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "regression/regression/unit_reports": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "regression/regression/integration_reports": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "regression/regression/negative_control_reports": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "h1": "passed=34 failed=0 not_run=1",
+  "runner_exit_code": 0,
+  "actual_timeouts_seconds": {
+    "import_": 300,
+    "gameplay_unit": 300,
+    "gameplay_integration": 300,
+    "game_smoke": 180,
+    "regression_h1_h03_h04": 900,
+    "godot_static": 120
+  },
+  "timeout_note": "The existing runner uses 300 s for integration; the manifest allows 600 s. No timeout or test definition was changed.",
+  "manual": {
+    "M-01": {
+      "status": "NOT_RUN",
+      "reason": "Las realiza el creador, según next_prompt.md."
+    },
+    "M-02": {
+      "status": "NOT_RUN",
+      "reason": "Las realiza el creador, según next_prompt.md."
+    },
+    "M-03": {
+      "status": "NOT_RUN",
+      "reason": "Las realiza el creador, según next_prompt.md."
+    },
+    "M-04": {
+      "status": "NOT_RUN",
+      "reason": "Las realiza el creador, según next_prompt.md."
+    },
+    "M-05": {
+      "status": "NOT_RUN",
+      "reason": "Las realiza el creador, según next_prompt.md."
+    }
+  },
+  "work_state": "INTEGRATION_READY",
+  "limitation": "Automatic tests only; next_prompt.md reserves VALIDATED/APPROVED until creator review. No graphics, manual gameplay, Blender or Windows export executed.",
+  "redaction": "Published copies replace machine paths with placeholders only; original logs remain outside the repository."
+}

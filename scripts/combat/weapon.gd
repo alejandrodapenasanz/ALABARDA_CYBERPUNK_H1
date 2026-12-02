@@ -1,0 +1,238 @@
+class_name Weapon
+extends Node3D
+## H07 · Data-driven first-person weapon (firearm or melee) on the shared attack state machine.
+## Without `data` it is identical to the approved B1 weapon (look, damage 35, magazine 12, timings).
+## Animations are generated from data and only translate "Model:position" (D-030 envelope).
+## Firearms: hitscan pellets on the hit frame (deterministic spread), magazine + infinite reserve.
+## Melee: a fan of short rays on the hit frame; each target is damaged once per swing.
+## Overdrive (H09) scales attack/recovery playback and damage of firearms only.
+
+signal fired(result: Dictionary)
+
+const MELEE_RAYS := 7
+
+@export var data: WeaponData
+
+var animation_player: AnimationPlayer
+var attack_machine: AttackStateMachine
+var model: Node3D
+## Origin/direction of the shot (the player camera). Falls back to this node.
+var aim_node: Node3D
+var exclude: Array[RID] = []
+var shooter: Node = null
+var damage_scale := 1.0
+var _pending_barrels := 1
+
+var damage: float:
+    get:
+        return data.damage if data != null else 0.0
+var reload_anim_s: float:
+    get:
+        return data.reload_anim_s if data != null else 0.0
+var magazine_size: int:
+    get:
+        return data.magazine_size if data != null else 0
+
+
+func _ready() -> void:
+    if data == null:
+        data = WeaponData.default_data()
+    _build_model()
+    animation_player = AnimationPlayer.new()
+    animation_player.name = "AnimationPlayer"
+    animation_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
+    add_child(animation_player)
+    animation_player.add_animation_library(&"", _build_library())
+    attack_machine = AttackStateMachine.new()
+    attack_machine.name = "AttackStateMachine"
+    attack_machine.uses_ammo = data.uses_ammo()
+    attack_machine.magazine_size = data.magazine_size if data.uses_ammo() else 0
+    attack_machine.animation_player = animation_player
+    add_child(attack_machine)
+    attack_machine.hit_frame.connect(_on_hit_frame)
+
+
+func is_firearm() -> bool:
+    return data.is_firearm()
+
+
+## Primary attack. Firearms with an empty magazine start reloading instead (auto reload).
+func trigger() -> bool:
+    _pending_barrels = 1
+    if data.uses_ammo() and attack_machine.ammo <= 0:
+        attack_machine.request_reload()
+        return false
+    return attack_machine.request_attack(1)
+
+
+## Shotgun right click (D-033): both barrels when 2 shells are loaded, one barrel with 1 shell.
+func secondary_fire() -> bool:
+    if data.secondary != WeaponData.Secondary.DOUBLE_BARREL:
+        return false
+    if attack_machine.ammo <= 0:
+        attack_machine.request_reload()
+        return false
+    _pending_barrels = mini(2, attack_machine.ammo)
+    return attack_machine.request_attack(_pending_barrels)
+
+
+func request_reload() -> bool:
+    return attack_machine.request_reload()
+
+
+func reload_if_empty() -> void:
+    if data.uses_ammo() and attack_machine.ammo <= 0:
+        attack_machine.request_reload()
+
+
+func interrupt() -> void:
+    attack_machine.interrupt()
+    model.position = Vector3.ZERO
+
+
+func draw() -> bool:
+    return attack_machine.request_draw()
+
+
+func holster() -> bool:
+    return attack_machine.request_holster()
+
+
+## Overdrive hook (H09): only firearms are affected; melee keeps 1.0.
+func set_overdrive(active: bool, rate_scale: float, power_scale: float) -> void:
+    var enabled := active and is_firearm()
+    attack_machine.attack_speed = rate_scale if enabled else 1.0
+    damage_scale = power_scale if enabled else 1.0
+
+
+func _on_hit_frame() -> void:
+    var result := _fire_pellets(_pending_barrels) if is_firearm() else _melee_sweep()
+    _pending_barrels = 1
+    fired.emit(result)
+
+
+func _origin() -> Node3D:
+    return aim_node if aim_node != null else self
+
+
+## Deterministic spread: pellet 0 on the crosshair, the rest on a sunflower pattern.
+static func pellet_offsets(count: int, spread_deg: float) -> Array[Vector2]:
+    var offsets: Array[Vector2] = []
+    var golden := PI * (3.0 - sqrt(5.0))
+    for i in range(count):
+        if i == 0 or spread_deg <= 0.0:
+            offsets.append(Vector2.ZERO)
+            continue
+        var radius := deg_to_rad(spread_deg) * sqrt(float(i) / float(count - 1))
+        offsets.append(Vector2(cos(i * golden), sin(i * golden)) * radius)
+    return offsets
+
+
+func _fire_pellets(barrels: int) -> Dictionary:
+    var origin := _origin()
+    var basis := origin.global_transform.basis
+    var from := origin.global_position
+    var count := data.pellets_per_shot * maxi(1, barrels)
+    var result := _empty_result(count)
+    for offset in pellet_offsets(count, data.spread_deg):
+        var direction := (-basis.z).rotated(basis.y, -offset.x).rotated(basis.x, offset.y).normalized()
+        var info := DamageInfo.create(data.damage * damage_scale, DamageInfo.HITSCAN, shooter)
+        _merge(result, Hitscan.fire(get_world_3d().direct_space_state, from, from + direction * data.range_m, info, exclude))
+    return result
+
+
+func _melee_sweep() -> Dictionary:
+    var origin := _origin()
+    var basis := origin.global_transform.basis
+    var from := origin.global_position
+    var result := _empty_result(MELEE_RAYS)
+    var struck := {}
+    var half_arc := deg_to_rad(data.melee_arc_deg) * 0.5
+    var space := get_world_3d().direct_space_state
+    for i in range(MELEE_RAYS):
+        var angle := lerpf(-half_arc, half_arc, float(i) / float(MELEE_RAYS - 1))
+        var direction := (-basis.z).rotated(basis.y, angle).normalized()
+        var query := PhysicsRayQueryParameters3D.create(from, from + direction * data.melee_reach_m, Hitscan.MASK, exclude)
+        query.collide_with_areas = true
+        var hit := space.intersect_ray(query)
+        if hit.is_empty() or not (hit.collider is Hitbox):
+            continue
+        var box: Hitbox = hit.collider
+        if box.health == null or struck.has(box.health.get_instance_id()):
+            continue
+        struck[box.health.get_instance_id()] = true
+        var info := DamageInfo.create(data.damage * damage_scale, DamageInfo.MELEE, shooter)
+        _merge(result, {"hit": true, "collider": box, "position": hit.position, "zone": box.zone,
+                "applied": box.receive_hit(info, hit.position)})
+    return result
+
+
+func _empty_result(count: int) -> Dictionary:
+    return {"hit": false, "collider": null, "position": Vector3.ZERO, "zone": &"", "applied": 0.0,
+            "pellets": count, "hits": 0, "weapon": data.id}
+
+
+func _merge(total: Dictionary, single: Dictionary) -> void:
+    if not single.hit:
+        return
+    if not total.hit:
+        total.collider = single.collider
+        total.position = single.position
+    total.hit = true
+    total.applied += single.applied
+    if single.applied > 0.0:
+        total.hits += 1
+    if single.zone == DamageInfo.ZONE_HEAD or total.zone == &"":
+        total.zone = single.zone
+
+
+func _build_model() -> void:
+    model = Node3D.new()
+    model.name = "Model"
+    add_child(model)
+    for part in data.parts():
+        var mesh_instance := MeshInstance3D.new()
+        var box := BoxMesh.new()
+        box.size = part.size
+        mesh_instance.mesh = box
+        var mat := StandardMaterial3D.new()
+        mat.albedo_color = part.get("color", Color("202932"))
+        mat.metallic = 0.35
+        mesh_instance.material_override = mat
+        mesh_instance.position = part.pos
+        model.add_child(mesh_instance)
+
+
+func _build_library() -> AnimationLibrary:
+    var library := AnimationLibrary.new()
+    var hit_pose := data.attack_pose
+    var attack_keys := [[0.0, Vector3.ZERO], [data.attack_anim_s, hit_pose]]
+    if not data.is_firearm():
+        attack_keys = [[0.0, Vector3.ZERO], [data.hit_time_s, hit_pose], [data.attack_anim_s, hit_pose]]
+    var attack := _pose_animation(data.attack_anim_s, attack_keys)
+    var hit_track := attack.add_track(Animation.TYPE_METHOD)
+    attack.track_set_path(hit_track, NodePath("AttackStateMachine"))
+    attack.track_insert_key(hit_track, data.hit_time_s, {"method": &"anim_hit_event", "args": []})
+    library.add_animation(AttackStateMachine.ANIM_ATTACK, attack)
+    library.add_animation(AttackStateMachine.ANIM_RECOVERY,
+            _pose_animation(data.recovery_anim_s, [[0.0, hit_pose], [data.recovery_anim_s, Vector3.ZERO]]))
+    if data.uses_ammo():
+        library.add_animation(AttackStateMachine.ANIM_RELOAD,
+                _pose_animation(data.reload_anim_s, [[0.0, Vector3.ZERO], [data.reload_anim_s * 0.5, data.reload_pose],
+                        [data.reload_anim_s, Vector3.ZERO]]))
+    library.add_animation(AttackStateMachine.ANIM_DRAW,
+            _pose_animation(data.draw_anim_s, [[0.0, data.draw_pose], [data.draw_anim_s, Vector3.ZERO]]))
+    library.add_animation(AttackStateMachine.ANIM_HOLSTER,
+            _pose_animation(data.holster_anim_s, [[0.0, Vector3.ZERO], [data.holster_anim_s, data.draw_pose]]))
+    return library
+
+
+func _pose_animation(length: float, keys: Array) -> Animation:
+    var animation := Animation.new()
+    animation.length = length
+    animation.loop_mode = Animation.LOOP_NONE
+    var track := animation.add_track(Animation.TYPE_VALUE)
+    animation.track_set_path(track, NodePath("Model:position"))
+    for key in keys:
+        animation.track_insert_key(track, key[0], key[1])
+    return animation

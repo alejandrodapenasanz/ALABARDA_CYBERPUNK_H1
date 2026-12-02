@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**Actualizado 2026-11-28 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 NOT_STARTED; prompt de encargo preparado en `next_prompt.md`.
+**Actualizado 2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas; B3 sigue NOT_STARTED. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
 
 ## Lotes y dependencias
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | B0 | H03, H04 | Infraestructura y arte | H02 | APPROVED histórico H03/H04 |
 | B1 | H05, H06 | Jugador, interacción, movimiento, salud y daño | B0 | APPROVED por el creador; integración F5 verificada 37+38, D-031 |
-| B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | NOT_STARTED |
+| B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | APPROVED por el creador 2026-12-02, D-039; C `31d788a`, 68+106 y regresiones PASS; integrado en flujo normal |
 | B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | NOT_STARTED |
 | B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | NOT_STARTED |
 | B5 | H16, H17, H18 | Guarida y equipamiento | B4 | NOT_STARTED |
@@ -29,9 +29,9 @@ D-029 registra para el futuro la cámara de muerte en tercera persona, elevada y
 | H04 | [Vertical de arte temprano](../prompts/H04_VERTICAL_DE_ARTE_TEMPRANO.md) | B0 | APPROVED histórico | H03 |
 | H05 | [Núcleo de jugador, interacción y movimiento](../prompts/H05_NUCLEO_DE_JUGADOR_INTERACCION_Y_MOVIMIENTO.md) | B1 | APPROVED | H04 |
 | H06 | [Daño, salud, hitzones y estados de ataque](../prompts/H06_DANO_SALUD_HITZONES_Y_ESTADOS_DE_ATAQUE.md) | B1 | APPROVED | H05 |
-| H07 | [Seis armas y loadout libre](../prompts/H07_SEIS_ARMAS_Y_LOADOUT_LIBRE.md) | B2 | NOT_STARTED | H06 |
-| H08 | [Energía por bajas y curación manual con E](../prompts/H08_ENERGIA_CURACION_Y_EXTRACCION_CYBORG.md) | B2 | NOT_STARTED | H07 |
-| H09 | [Tres ultimates independientes](../prompts/H09_TRES_ULTIMATES_INDEPENDIENTES.md) | B2 | NOT_STARTED | H08 |
+| H07 | [Seis armas y loadout libre](../prompts/H07_SEIS_ARMAS_Y_LOADOUT_LIBRE.md) | B2 | APPROVED | H06 |
+| H08 | [Energía por bajas y curación manual con E](../prompts/H08_ENERGIA_CURACION_Y_EXTRACCION_CYBORG.md) | B2 | APPROVED | H07 |
+| H09 | [Tres ultimates independientes](../prompts/H09_TRES_ULTIMATES_INDEPENDIENTES.md) | B2 | APPROVED | H08 |
 | H10 | [Enemigos base: tres arquetipos y patrullas](../prompts/H10_ENEMIGOS_BASE_TRES_ARQUETIPOS_Y_PATRULLAS.md) | B3 | NOT_STARTED | H09 |
 | H11 | [Sigilo: memoria, búsqueda y retorno](../prompts/H11_SIGILO_MEMORIA_BUSQUEDA_Y_RETORNO.md) | B3 | NOT_STARTED | H10 |
 | H12 | [Cámaras, alarmas y cadáveres](../prompts/H12_CAMARAS_ALARMAS_Y_CADAVERES.md) | B3 | NOT_STARTED | H11 |

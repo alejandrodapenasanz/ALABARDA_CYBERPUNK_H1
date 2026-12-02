@@ -10,16 +10,23 @@ signal defeated(dummy: TargetDummy)
 @export var vulnerabilities: Dictionary = {}
 @export var respawn_after_s := 0.0  # 0 = stays down (tests); the sandbox uses 3 s
 @export var label := "BLANCO"
+## Training motion only, not enemy AI. Dead Eye uses the same world clock as projectiles.
+@export var motion_amplitude_m := 0.0
+@export var motion_period_s := 4.0
 
 var health: HealthComponent
 var body_hitbox: Hitbox
 var head_hitbox: Hitbox
 var _mesh: MeshInstance3D
+var _head_mesh: MeshInstance3D
 var _info: Label3D
 var _respawn_left := 0.0
+var _home_position := Vector3.ZERO
+var _motion_time := 0.0
 
 
 func _ready() -> void:
+    _home_position = position
     collision_layer = PhysicsLayers.ENEMY
     collision_mask = 0
     var body_shape := BoxShape3D.new()
@@ -43,12 +50,12 @@ func _ready() -> void:
     _mesh.mesh = box
     _mesh.position = Vector3(0, 0.75, 0)
     add_child(_mesh)
-    var head_mesh := MeshInstance3D.new()
+    _head_mesh = MeshInstance3D.new()
     var head_box := BoxMesh.new()
     head_box.size = head_shape.size
-    head_mesh.mesh = head_box
-    head_mesh.position = Vector3(0, 1.72, 0)
-    add_child(head_mesh)
+    _head_mesh.mesh = head_box
+    _head_mesh.position = Vector3(0, 1.72, 0)
+    add_child(_head_mesh)
     _info = Label3D.new()
     _info.position = Vector3(0, 2.25, 0)
     _info.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -60,9 +67,15 @@ func _ready() -> void:
     _refresh()
 
 
+func _physics_process(delta: float) -> void:
+    if motion_amplitude_m > 0.0 and motion_period_s > 0.0 and not health.is_dead():
+        _motion_time += WorldClock.world_delta(delta)
+        position = _home_position + Vector3.RIGHT * sin(_motion_time * TAU / motion_period_s) * motion_amplitude_m
+
+
 func _process(delta: float) -> void:
     if _respawn_left > 0.0:
-        _respawn_left -= delta
+        _respawn_left -= WorldClock.world_delta(delta)
         if _respawn_left <= 0.0:
             revive()
 
@@ -114,3 +127,4 @@ func _refresh() -> void:
     var mat := StandardMaterial3D.new()
     mat.albedo_color = Color("4a4f57") if dead else (Color("c9a34a") if health.armor > 0.0 else Color("d45b79"))
     _mesh.material_override = mat
+    _head_mesh.material_override = mat

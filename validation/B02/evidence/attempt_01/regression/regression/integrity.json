@@ -1,0 +1,16 @@
+{
+  "label": "integrity",
+  "date": "2026-11-30T11:28:56.124241+01:00",
+  "cwd": "<CANDIDATE_C>",
+  "argv": [
+    "C:\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "tools/h03/verify_integrity.py"
+  ],
+  "powershell": "& 'C:\\Python314\\python.exe' '-X' 'utf8' 'tools/h03/verify_integrity.py'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26200-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

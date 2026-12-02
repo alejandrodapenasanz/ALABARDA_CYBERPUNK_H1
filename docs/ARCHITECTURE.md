@@ -1,6 +1,6 @@
-# ARCHITECTURE — implementación H1–H04, núcleo compartido aprobado y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039) y contratos futuros
 
-**2026-11-28.** H1–H04 APPROVED; B1 APPROVED e integrado en la entrada normal F5; B2–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
+**2026-12-02.** H1–H04 y B1 APPROVED; B2 APPROVED por el creador (D-039), automáticas 68+106 PASS; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)
 
@@ -17,6 +17,26 @@
 HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y confirma HP/coste en una operación coherente. H06 prueba su interfaz con dobles, no implementa energía ni E. H08 registra orden de eventos de daño, baja, regeneración de salud y curación y verifica simultaneidad; no existe pasiva energética (D-027). Evento de baja atribuido al jugador idempotente; H10 conecta IA real. Ascensor H19 repone energía150/HPintacto. Contrato detallado y parámetros: [salud/energía](HEALTH_ENERGY_CONTRACT.md), [balance](BALANCE_PROVISIONAL.md), [controles](CONTROLS.md).
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
+
+## B2 (H07/H08/H09) · APPROVED · cierre 2026-12-02
+
+Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Godot 4.7.2 (`Godot_v4.7.2-stable_win64_console.exe`), así que las suites se ejecutaron de verdad; Codex confirmó las automáticas y aplicó D-034/D-036/D-037; el creador aprueba B2 y autoriza integrarlo en main por D-039. Amplía el núcleo integrado: no hay jugador ni escena paralelos.
+
+| Contrato | Archivo real | Notas |
+|---|---|---|
+| WeaponData | `scripts/combat/weapon_data.gd`, `resources/weapons/*.tres` | Seis modelos (katana, pistola silenciada, rifle silenciado con mira, espada-sierra, revólver, escopeta doble). Arma de fuego o cuerpo a cuerpo, daño, perdigones/dispersión, cargador, tiempos de animación, secundaria (mira, doble cañón, guardia), viewmodel de cajas primitivas. Valores PROVISIONAL |
+| Weapon (sustituye HitscanWeapon) | `scripts/combat/weapon.gd` | Sin datos = arma B1 aprobada. Hitscan por perdigón con dispersión determinista o abanico de 7 rayos cuerpo a cuerpo (un golpe por objetivo y ataque). Animaciones generadas que solo trasladan `Model:position` |
+| Estados de ataque | `scripts/combat/attack_state_machine.gd` | READY/ATTACK/RECOVERY/RELOAD + DRAW/HOLSTER al final del enum. Coste de munición (2 cañones), `uses_ammo` para cuerpo a cuerpo, `attack_speed` (Overdrive). Recarga parcial; la reserva es infinita; recarga interrumpida no suma |
+| WeaponSlotController | `scripts/player/weapon_slots.gd` (WeaponSlots) | 3 slots libres, iniciales katana/pistola/escopeta, sale con la pistola (slot 2, propuesta). 1/2/3: sacar, misma tecla guarda, otra cambia directo; pulsaciones durante ataque/sacar/guardar se ignoran; slot vacío no bloquea; sin duplicados; munición por arma |
+| Colisión del arma | `scripts/player/weapon_wall_guard.gd` | La envolvente se reconstruye con las mallas y todas las poses del arma equipada; desarmado se desactiva. Un cambio de arma se rechaza si la nueva cruzaría una pared (D-030) |
+| Guardia katana | `player_controller.gd` (`try_deflect`), `hitbox.gd` (`deflector`), `damage_projectile.gd` (`redirect`) | Con katana y clic derecho mantenido, una bala desviable del cono frontal rebota hacia el punto de mira; su daño y sus bajas pasan al jugador |
+| EnergySystem | `scripts/combat/energy_component.gd`, `energy_config.gd`, `resources/combat/player_energy.tres` | 0..150 sin pasiva; +15 por baja atribuida, una por vida (`HealthComponent.life_id`), nada muerto; interfaz de ascensor a 150 sin tocar HP |
+| Curación E | `scripts/combat/manual_heal.gd` (ManualHeal) | 25 HP/s por 25 energía/s, solo HP efectivo; pausa la autoHP solo mientras cura de verdad |
+| Atribución de bajas | `health_component.gd` | Señal `killed(info)` y llamada `register_kill(victim, info)` al origen del golpe final |
+| UltimateController | `scripts/combat/ultimate_controller.gd`, `scripts/core/world_clock.gd` | Q, umbral 100, consume todo, duración 6–10 s por energía previa. Dead Eye = `WorldClock` al 50 % (proyectiles, peligros, torreta, reaparición de blancos) sin tocar `Engine.time_scale`; Aimbot con oclusión y sin disparo; Overdrive solo armas de fuego. Restaura al terminar, morir o salir del árbol |
+| Arena F5 | `scripts/main.gd`, `scripts/interaction/action_console.gd` | Seis armas en el suelo con WeaponPickup y F al slot seleccionado, selector ULTIMATES con F (provisional hasta H18); HUD con barra azul de energía, slots, munición, estado de ultimate y marcas de cabeza de Aimbot |
+
+Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 106 (104 tras D-036; 100 tras D-034; 93 antes; base B1 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 8 casos B2 en `weapon_wall_test` (2 de H07, 4 de D-036 y 2 de D-037; otros dos se adaptan al nuevo requisito de giro libre).
 
 ## Núcleo del juego (H05/H06 aprobados) · integración 2026-11-28
 
@@ -196,3 +216,25 @@ Se conservan los parámetros de H1 sin migrarlos en H02. Son descripción del c�
 Godot probado 4.7.2.stable.official.ed1daf0bf / Compatibility; GdUnit4 6.2.3 MIT vendorizado; Blender4.5.3 solo autoría. Reinstalación fijada por hash en `tools/h03/install_gdunit.py`, evidencia/licencias en ASSET_REGISTRY. Comandos vigentes en [TEST_STRATEGY](TEST_STRATEGY.md).
 
 Carpeta original `h02-audit` sin HEAD, índice histórico protegido. Tree H02 `a876fef52112f952de91a015903026e6f79cce9a`, `refs/h02/baseline`, no commit. Publicación H04 commit `48f972c6ebeac2a4c7e6ab526e7dead43ad2baba` en copia pública separada. Sincronización completa entre PC pendiente del baseline documental aprobado: no usar un tree como commit ni hacer git add . en esta carpeta. [Snapshot de migración](evidence/pipeline_v2_1/before.json).
+
+
+## Interfaces de la corrección D-034
+
+`WeaponSlots.selected_slot` conserva destino tras holster; `equipped_slot=-1` sigue indicando ausencia de arma visible. `PlayerController.pick_up_weapon(id)` aplica duplicados/estado/espacio de pared antes de asignar y sacar. `WeaponPickup` usa capa física 5 PICKUP, solo seleccionable con el rayo F (WORLD | PICKUP), para no bloquear el arma en mano ni el movimiento; las paredes siguen ocluyendo la interacción. La recogida desaparece solo con éxito.
+
+`UltimateController.locked_head`, `manual_look(angular_delta)`, liberación y readquisición en `_aimbot_step`: ninguna energía nueva ni reinicio del temporizador. `_apply` limpia fijación/marcas al terminar; cabeza muerta/oculta no permanece fijada. El selector mantiene el aviso de nombre elegido en vez de sobrescribirlo con «INTERACCIÓN».
+
+`TargetDummy.motion_amplitude_m/motion_period_s` dan movimiento lateral de prueba con WorldClock; no IA. Salud única para cabeza/cuerpo, mismo material de estado. Nuevos tests: 2 slots/recogidas, 3 de liberación/objetivo móvil/reloj y material, 2 de escena principal (F real sobre seis armas y selector/nombres).
+
+
+## Separación de colisiones D-036 · 2026-12-02
+
+`WeaponWallGuard` mantiene la misma envolvente de animación en un hijo `WeaponWorldBody` (CharacterBody3D, layer 0, mask WORLD); la cápsula de PlayerController mantiene WORLD | ENEMY. Los barridos de giro usan WORLD exclusivamente. `move_and_slide()` del guard conserva la resolución nativa de cápsula y, cuando el arma intercepta el desplazamiento, lo limita/desliza comprobando ambos cuerpos. Separación de contacto de traslación: 0,005 m para evitar penetración por tolerancia del solver al deslizar, sin cambiar el transform del modelo. El helper no participa en rayos de daño/interacción porque no tiene capa.
+
+Cuatro regresiones nuevas prueban las seis armas contra enemigos con cápsula sólida, giro manual/asistido sin bloqueo, paredes con enemigo delante y daño a quemarropa con pistola/katana. Las nueve pruebas anteriores de paredes se conservan. API consultada: [CharacterBody3D](https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html).
+
+## Pose temporal D-037
+
+`WeaponWallGuard` conserva `resting_pose` al equipar; calcula una pose recogida vertical a partir de la envolvente completa y la zona libre del cuerpo. `_turn_axis` aplica el giro solicitado y `_fit_pose` busca pose normal o recogida, usando `_pose_path_clear` para comprobar el volumen barrido entre poses. Una consulta con hull cacheado rechaza destinos ocupados antes de construir barridos. Si no hay ruta libre, conserva la última pose mundial segura del arma sin limitar la cámara. `sync_shape` reevalúa la restauración y alinea la colisión auxiliar; `would_overlap` consulta otra arma sin cambiar el estado actual. No cambia la cápsula, los rayos de daño ni la pose normal. Coste/render/legibilidad en ventana real no se certifican con headless.
+
+Dos expectativas de tests (yaw bloqueado y pitch bloqueado por techo) quedan sustituidas por cámara libre con mallas y poses de animación fuera de geometría. Dos casos nuevos recorren 360° en ambos sentidos con las seis armas, ratón/asistencia, posición del jugador inmóvil, adaptación real y retorno exacto al mount. Esta es una revisión de requisito D-037, no eliminación de cobertura de paredes.

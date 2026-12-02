@@ -13,6 +13,10 @@ var direction := Vector3.FORWARD
 var exclude: Array[RID] = []
 var age := 0.0
 var finished := false
+## Bullet-type projectiles can be turned back by the katana stance (D-033). Future explosive or
+## energy projectiles set this to false.
+var deflectable := true
+var deflected := false
 
 
 func launch(from: Vector3, toward: Vector3, damage: DamageInfo, excluded: Array[RID] = []) -> void:
@@ -39,10 +43,11 @@ func _physics_process(delta: float) -> void:
     step(delta)
 
 
-## Moves one step. Public so tests can drive it deterministically.
+## Moves one step of real time; the world clock scales it (Dead Eye, H09). Public for tests.
 func step(delta: float) -> void:
     if finished or not is_finite(delta) or delta <= 0.0:
         return
+    delta = WorldClock.world_delta(delta)
     age += delta
     var from := global_position
     var to := from + direction * speed_mps * delta
@@ -52,6 +57,8 @@ func step(delta: float) -> void:
     if not hit.is_empty():
         global_position = hit.position
         var applied := 0.0
+        if hit.collider is Hitbox and deflectable and (hit.collider as Hitbox).deflector != null                 and (hit.collider as Hitbox).deflector.try_deflect(self, hit.position):
+            return  # redirected: keeps flying from the contact point with its new owner/direction
         if hit.collider is Hitbox and info != null:
             applied = (hit.collider as Hitbox).receive_hit(info, hit.position)
         _finish(hit.collider, applied)
@@ -59,6 +66,19 @@ func step(delta: float) -> void:
     global_position = to
     if age >= lifetime_s:
         _finish(null, 0.0)
+
+
+## Katana deflection: new direction, new owner (kills are credited to it) and extra exclusions.
+func redirect(new_direction: Vector3, new_source: Node, extra_exclude: Array[RID]) -> void:
+    if new_direction.length_squared() < 0.0001 or not new_direction.is_finite():
+        return
+    direction = new_direction.normalized()
+    deflected = true
+    for rid in extra_exclude:
+        if not exclude.has(rid):
+            exclude.append(rid)
+    if info != null:
+        info.source = new_source
 
 
 func _finish(collider: Object, applied: float) -> void:

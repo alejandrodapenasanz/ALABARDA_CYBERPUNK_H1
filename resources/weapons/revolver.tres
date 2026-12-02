@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"revolver"
+display_name = "REVÓLVER"
+kind = 0
+suppressed = false
+damage = 75.0
+range_m = 90.0
+pellets_per_shot = 1
+spread_deg = 0.0
+magazine_size = 6
+attack_anim_s = 0.12
+hit_time_s = 0.04
+recovery_anim_s = 0.38
+reload_anim_s = 1.6
+draw_anim_s = 0.25
+holster_anim_s = 0.2
+melee_reach_m = 2.2
+melee_arc_deg = 60.0
+secondary = 0
+scope_fov = 30.0
+deflect_cone_deg = 120.0
+attack_pose = Vector3(0, 0.06, 0.12)
+reload_pose = Vector3(0, -0.25, 0.05)
+draw_pose = Vector3(0, -0.3, 0.12)
+viewmodel_parts = [{"pos": Vector3(0, -0.04, 0), "size": Vector3(0.16, 0.18, 0.34), "color": Color(0.2275, 0.2, 0.1882, 1)}, {"pos": Vector3(0, 0.01, -0.3), "size": Vector3(0.08, 0.08, 0.34), "color": Color(0.1176, 0.1176, 0.1333, 1)}, {"pos": Vector3(0, -0.01, -0.06), "size": Vector3(0.14, 0.14, 0.12), "color": Color(0.5412, 0.4784, 0.3529, 1)}, {"pos": Vector3(-0.01, -0.2, 0.1), "size": Vector3(0.1, 0.24, 0.12), "color": Color(0.2902, 0.1804, 0.1176, 1)}]

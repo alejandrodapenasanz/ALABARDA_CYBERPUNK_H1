@@ -1,6 +1,6 @@
 # Abrir y continuar el proyecto desde otro PC
 
-**2026-11-28 · entrega completa solicitada por el creador.** B1 está aprobado e integrado. GitHub contiene el proyecto Godot completo y la rama estable se llama **main**.
+**2026-12-02 · entrega completa solicitada por el creador.** B1 y B2 están aprobados e integrados (D-031/D-039). GitHub contiene el proyecto Godot completo y la rama estable se llama **main**.
 
 ```powershell
 git clone https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1.git
@@ -27,6 +27,6 @@ Python solo hace falta para los runners y verificaciones, no para abrir Godot. D
 
 No se versionan cachés `.godot`, `__pycache__`, entornos Python, ejecutables instalados ni credenciales. Las muestras locales excluidas por licencia/trazabilidad (Malorian, PSXAmmoBoxes y Electronics no verificadas) mantienen las restricciones de [ASSET_REGISTRY](ASSET_REGISTRY.md); no son dependencias del juego. El laboratorio contiene fallback propio. Todos los recursos necesarios para importar y ejecutar están publicados.
 
-## Empezar B2
+## Continuidad después de B2
 
-Leer [HANDOFF](HANDOFF.md) y entregar [next_prompt.md](../next_prompt.md) a Claude. El prompt crea B2 desde el main actualizado y exige extender el mismo runtime. H07/H08/H09 son el siguiente encargo, no una consecuencia automática de abrir el proyecto. H1 queda solo como fixture de regresión; el paquete cerrado de B1 solo se conserva en el historial Git, según D-032. No recrear carpetas ni manuales del lote cerrado.
+Leer [HANDOFF](HANDOFF.md) y [next_prompt.md](../next_prompt.md). H07/H08/H09 ya forman parte del juego normal. El siguiente lote sería B3 (H10/H11/H12), solo cuando el creador lo encargue expresamente; partirá del main actualizado y ampliará este runtime. H1 queda solo como fixture de regresión; el paquete cerrado de B1 solo se conserva en el historial Git, según D-032. No recrear carpetas ni manuales del lote cerrado.

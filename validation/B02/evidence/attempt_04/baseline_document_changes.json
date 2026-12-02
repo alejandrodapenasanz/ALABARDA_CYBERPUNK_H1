@@ -1,0 +1,16 @@
+[
+  "AGENTS.md",
+  "docs/ARCHITECTURE.md",
+  "docs/ART_BIBLE.md",
+  "docs/DECISIONS.md",
+  "docs/GAME_DESIGN.md",
+  "docs/HANDOFF.md",
+  "docs/ROADMAP.md",
+  "docs/TEST_STRATEGY.md",
+  "docs/VALIDATION.md",
+  "next_prompt.md",
+  "validation/B02/CREATOR_CHECKLIST.md",
+  "validation/B02/TEST_HANDOFF.md",
+  "validation/B02/TEST_MANIFEST.json",
+  "validation/B02/TEST_RESULTS.md"
+]

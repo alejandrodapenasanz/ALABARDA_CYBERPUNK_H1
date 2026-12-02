@@ -62,3 +62,52 @@ func test_default_scene_shot_reaches_target_and_updates_feedback() -> void:
     assert_float(target.health.health).is_equal(target.max_health - game.player.weapon.damage)
     assert_str(game.hud_feedback.text).contains("IMPACTO CUERPO")
     assert_float(game.player.health.health).is_equal(100.0)
+
+
+func test_six_ground_weapons_are_reachable_with_f_and_equip_selected_slot() -> void:
+    var pickups: Array[WeaponPickup] = []
+    for node in game.get_children():
+        if node is WeaponPickup:
+            pickups.append(node)
+    assert_int(pickups.size()).is_equal(6)
+    for pickup in pickups:
+        var id := pickup.weapon_id
+        var existing := game.player.weapon_slots.loadout.find(id)
+        if existing >= 0 and existing != game.player.weapon_slots.equipped_slot:
+            game.player.select_slot(existing)
+        await _settle_weapon()
+        var selected := game.player.weapon_slots.selected_slot
+        game.player.global_position = pickup.global_position + Vector3(0, 0.91, 1.4)
+        game.player.rotation = Vector3.ZERO
+        game.player.camera.rotation = Vector3.ZERO
+        game.player.pitch = 0
+        var to_pickup := pickup.global_position + Vector3(0, 0.18, 0) - game.player.camera.global_position
+        var pitch := atan2(to_pickup.y, Vector2(to_pickup.x, to_pickup.z).length())
+        game.player.look(Vector2(0, -pitch / game.player.config.mouse_sensitivity))
+        for frame in range(3):
+            await get_tree().physics_frame
+        assert_bool(game.player.try_interact()).is_true()
+        assert_int(game.player.weapon_slots.equipped_slot).is_equal(selected)
+        assert_str(String(game.player.weapon.data.id)).is_equal(String(id))
+        await _settle_weapon()
+        await get_tree().process_frame
+        assert_bool(is_instance_valid(pickup)).is_false()
+
+
+func test_ultimate_selector_updates_name_and_prompt_for_each_ability() -> void:
+    for id in UltimateController.ORDER:
+        assert_bool(game.player.ultimate.set_equipped(id)).is_true()
+        assert_str(game.ultimate_text()).contains(UltimateController.NAMES[id])
+    game.player.global_position = Vector3(-12, 0.91, 6)
+    game.player.look(Vector2.ZERO)
+    for frame in range(3):
+        await get_tree().physics_frame
+    assert_bool(game.player.try_interact()).is_true()
+    assert_str(game.hud_feedback.text).contains("DEAD EYE")
+
+
+func _settle_weapon() -> void:
+    for frame in range(120):
+        if not game.player.weapon_slots.is_busy():
+            return
+        await get_tree().process_frame

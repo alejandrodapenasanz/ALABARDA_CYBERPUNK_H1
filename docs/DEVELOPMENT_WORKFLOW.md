@@ -1,6 +1,6 @@
 # Desarrollo por lotes — Claude → Codex → Claude → creador
 
-**v2.1 · 2026-11-22 · migración aprobada por el creador 2026-11-23 (D-028).** Fuente operativa principal, subordinada a [AGENTS](../AGENTS.md) y [DECISIONS](DECISIONS.md). B1 está APPROVED e integrado (D-031); B2 se encarga con next_prompt.md. [Roadmap](ROADMAP.md), [plantillas e índice](PROMPTS_INDEX.md). **Actualización2026-11-23:** el creador encarga publicar toda la versión actual para otro PC; [guía de transferencia](GITHUB_TRANSFER.md). Publicación autorizada, aprobación semántica no inferida.
+**v2.1 · 2026-11-22 · migración aprobada por el creador 2026-11-23 (D-028).** Fuente operativa principal, subordinada a [AGENTS](../AGENTS.md) y [DECISIONS](DECISIONS.md). B1 y B2 están APPROVED (D-031/D-039); next_prompt.md recoge continuidad desde main y el siguiente lote aún no encargado. [Roadmap](ROADMAP.md), [plantillas e índice](PROMPTS_INDEX.md). **Actualización2026-11-23:** el creador encarga publicar toda la versión actual para otro PC; [guía de transferencia](GITHUB_TRANSFER.md). Publicación autorizada, aprobación semántica no inferida.
 
 ## Responsabilidades y capacidad real
 

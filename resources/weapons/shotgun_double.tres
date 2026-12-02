@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shotgun_double"
+display_name = "ESCOPETA DOBLE"
+kind = 0
+suppressed = false
+damage = 12.0
+range_m = 30.0
+pellets_per_shot = 8
+spread_deg = 6.0
+magazine_size = 2
+attack_anim_s = 0.14
+hit_time_s = 0.04
+recovery_anim_s = 0.55
+reload_anim_s = 1.2
+draw_anim_s = 0.25
+holster_anim_s = 0.2
+melee_reach_m = 2.2
+melee_arc_deg = 60.0
+secondary = 2
+scope_fov = 30.0
+deflect_cone_deg = 120.0
+attack_pose = Vector3(0, 0.05, 0.14)
+reload_pose = Vector3(0, -0.25, 0.05)
+draw_pose = Vector3(0, -0.3, 0.12)
+viewmodel_parts = [{"pos": Vector3(0, -0.05, 0.05), "size": Vector3(0.16, 0.14, 0.36), "color": Color(0.2902, 0.2039, 0.149, 1)}, {"pos": Vector3(-0.035, 0, -0.35), "size": Vector3(0.06, 0.06, 0.6), "color": Color(0.1255, 0.1412, 0.1569, 1)}, {"pos": Vector3(0.035, 0, -0.35), "size": Vector3(0.06, 0.06, 0.6), "color": Color(0.1255, 0.1412, 0.1569, 1)}, {"pos": Vector3(-0.01, -0.19, 0.14), "size": Vector3(0.1, 0.22, 0.11), "color": Color(0.1804, 0.1216, 0.08627, 1)}]

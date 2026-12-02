@@ -6,18 +6,33 @@ extends CharacterBody3D
 ## Historical H1 is isolated in tests/fixtures/h1; this is the shared live player.
 ## H06 · Health (0-100, auto regen), body hitbox and a fixture weapon driven by animation states.
 ## Death is single and final for this player instance: movement, dash, interaction and fire stop.
+## H07 · WeaponSlots (1/2/3 free slots, no duplicates), R reload, right click per weapon (D-033):
+## rifle scope while held, shotgun both barrels, katana deflect stance while held (bullets bounce
+## toward the crosshair). A switch is refused if the new weapon would not fit next to a wall (D-030).
+## H08 · EnergyComponent 0..150 (no passive energy, D-027): +15 per confirmed kill credited to us,
+## elevator interface to 150 without touching HP. Hold E heals 25 HP/s for 25 energy/s (ManualHeal),
+## also next to interactables; F interacts. Frame order (documented in HEALTH_ENERGY_CONTRACT):
+## this node's _physics_process runs first (input, manual heal, regen pause flag), then the
+## HealthComponent child advances auto regen honouring that flag; kill rewards arrive immediately
+## from the damaging event (weapon hit frame or projectile step), never twice per victim life.
+## H09 · UltimateController child: Q activates the equipped ultimate (D-033); death ends it.
 
 signal dashed(direction_action: StringName)
 signal interacted(target: Node)
 signal interaction_focus_changed(target: Node)
 signal move_state_changed(state: int)
 signal died
+signal weapon_equipped(slot: int, weapon: Weapon)
+signal projectile_deflected(projectile: DamageProjectile)
+signal weapon_switch_blocked(slot: int)
+signal kill_confirmed(victim: HealthComponent, energy_gained: float)
 
 enum MoveState { GROUNDED, AIRBORNE, DASHING, DISABLED }
 
 const DEFAULT_CONFIG := preload("res://resources/player/movement_default.tres")
 const INTERACTABLE_GROUP := &"interactable"
 const WallGuard = preload("res://scripts/player/weapon_wall_guard.gd")
+const DEFAULT_FOV := 75.0
 
 @export var config: PlayerMovementConfig
 @export var capture_mouse_on_ready := true
@@ -29,6 +44,7 @@ var input_enabled := true
 var focused_interactable: Node = null
 var pitch := 0.0
 var wall_guard: WallGuard
+var secondary_held := false
 ## Injectable clock (seconds) so tests can control the double-tap window deterministically.
 var clock: Callable
 
@@ -37,7 +53,15 @@ var clock: Callable
 @onready var interact_ray: RayCast3D = $Head/Camera3D/InteractRay
 @onready var health: HealthComponent = $HealthComponent
 @onready var hitbox: Hitbox = $Hitbox
-@onready var weapon: HitscanWeapon = $Head/Camera3D/HitscanWeapon
+@onready var weapon_slots: WeaponSlots = $WeaponSlots
+@onready var energy: EnergyComponent = $EnergyComponent
+var manual_heal: ManualHeal
+@onready var ultimate: UltimateController = $UltimateController
+
+## Currently equipped weapon, or null when unarmed.
+var weapon: Weapon:
+    get:
+        return weapon_slots.current() if weapon_slots != null else null
 
 
 func _init() -> void:
@@ -53,11 +77,15 @@ func _ready() -> void:
         config = DEFAULT_CONFIG
     apply_config()
     health.died.connect(_on_died)
-    weapon.aim_node = camera
-    weapon.shooter = self
+    manual_heal = ManualHeal.new(health, energy, energy.config)
+    ultimate.setup(self, energy.config)
+    camera.fov = DEFAULT_FOV
+    hitbox.deflector = self
     var excluded: Array[RID] = [get_rid(), hitbox.get_rid()]
-    weapon.exclude = excluded
-    weapon.attack_machine.state_changed.connect(_on_attack_state_changed)
+    weapon_slots.equipped_changed.connect(_on_weapon_equipped)
+    weapon_slots.loadout_changed.connect(_connect_slot_weapons)
+    weapon_slots.setup(camera, camera, self, excluded)
+    _connect_slot_weapons()
     wall_guard = WallGuard.new(self, weapon, camera)
     if capture_mouse_on_ready:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -67,6 +95,7 @@ func apply_config() -> void:
     dash.configure(config.dash_duration_s, config.dash_cooldown_s, config.dash_speed_mps)
     double_tap.window_s = config.double_tap_window_s
     interact_ray.target_position = Vector3(0, 0, -config.interact_distance_m)
+    interact_ray.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.PICKUP
     interact_ray.add_exception(self)
 
 
@@ -88,12 +117,40 @@ func _unhandled_input(event: InputEvent) -> void:
         return
     if event.is_action_pressed(InputActions.INTERACT, false):
         try_interact()
+        return
+    var slot := InputActions.slot_of(event)
+    if slot >= 0:
+        select_slot(slot)
+        return
+    if event.is_action_pressed(InputActions.RELOAD, false):
+        reload()
+        return
+    if event.is_action_pressed(InputActions.ULTIMATE, false):
+        activate_ultimate()
+        return
+    if event.is_action_pressed(InputActions.SECONDARY, false):
+        secondary_fire()
 
 
 func look(relative: Vector2) -> void:
-    var target_pitch := clampf(pitch - relative.y * config.mouse_sensitivity, -1.45, 1.45)
-    wall_guard.turn(-relative.x * config.mouse_sensitivity, target_pitch - pitch)
+    var sensitivity := config.mouse_sensitivity * camera.fov / DEFAULT_FOV  # slower while scoped
+    ultimate.manual_look(Vector2(-relative.x, -relative.y) * sensitivity)
+    var target_pitch := clampf(pitch - relative.y * sensitivity, -1.45, 1.45)
+    wall_guard.turn(-relative.x * sensitivity, target_pitch - pitch)
     pitch = camera.rotation.x
+
+
+## Aimbot camera assist (H09): same wall guard as mouse look, so it cannot sweep through walls.
+func assist_turn(yaw_delta: float, pitch_delta: float) -> void:
+    var target_pitch := clampf(pitch + pitch_delta, -1.45, 1.45)
+    wall_guard.turn(yaw_delta, target_pitch - pitch)
+    pitch = camera.rotation.x
+
+
+func activate_ultimate() -> bool:
+    if not can_act():
+        return false
+    return ultimate.activate()
 
 
 ## Feeds a direction key press to the double-tap detector. Returns true if a dash started.
@@ -126,9 +183,10 @@ func _physics_process(delta: float) -> void:
     if not is_on_floor():
         velocity.y -= config.gravity * delta
     if move_state == MoveState.DISABLED:
+        manual_heal.stop()
         velocity.x = move_toward(velocity.x, 0.0, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, 0.0, config.acceleration * delta)
-        move_and_slide()
+        wall_guard.move_and_slide()
         return
     if input_enabled and is_on_floor() and Input.is_action_pressed(InputActions.JUMP):
         velocity.y = config.jump_velocity
@@ -148,13 +206,16 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.x = move_toward(velocity.x, direction.x * speed, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, direction.z * speed, config.acceleration * delta)
-    move_and_slide()
+    wall_guard.move_and_slide()
     if dash.is_dashing() and Vector2(velocity.x, velocity.z).length() < config.dash_speed_mps * 0.5:
         dash.cancel()  # blocked by a wall: end the dash instead of pushing into geometry (CT-04)
     _refresh_state()
     _refresh_focus()
-    if input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and Input.is_action_pressed(InputActions.FIRE):
+    var aiming := input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+    set_secondary_held(aiming and Input.is_action_pressed(InputActions.SECONDARY))
+    if aiming and Input.is_action_pressed(InputActions.FIRE):
         fire()
+    manual_heal.tick(delta, input_enabled and Input.is_action_pressed(InputActions.HEAL))
 
 
 func _refresh_state() -> void:
@@ -175,11 +236,132 @@ func _set_state(state: int) -> void:
     move_state_changed.emit(state)
 
 
-## Starts an attack with the fixture weapon if alive and READY. Cadence comes from its animations.
+func can_act() -> bool:
+    return input_enabled and move_state != MoveState.DISABLED and not health.is_dead()
+
+
+## Starts an attack with the equipped weapon if alive and READY. Cadence comes from its animations.
 func fire() -> bool:
-    if not input_enabled or move_state == MoveState.DISABLED or health.is_dead():
+    if not can_act() or weapon == null:
         return false
     return weapon.trigger()
+
+
+func reload() -> bool:
+    if not can_act() or weapon == null:
+        return false
+    return weapon.request_reload()
+
+
+## Right click press: shotgun fires both barrels (one if only one shell). Hold actions use
+## set_secondary_held (scope, katana stance).
+func secondary_fire() -> bool:
+    if not can_act() or weapon == null:
+        return false
+    return weapon.secondary_fire()
+
+
+## Hold state of the right click: rifle scope FOV and katana deflect stance.
+func set_secondary_held(held: bool) -> void:
+    secondary_held = held and can_act() and weapon != null
+    var scoped := false
+    if secondary_held and weapon.data.secondary == WeaponData.Secondary.SCOPE:
+        var state := weapon.attack_machine.state
+        scoped = state != AttackStateMachine.State.RELOAD and state != AttackStateMachine.State.DRAW
+    camera.fov = weapon.data.scope_fov if scoped else DEFAULT_FOV
+
+
+func is_scoped() -> bool:
+    return not is_equal_approx(camera.fov, DEFAULT_FOV)
+
+
+func is_deflecting() -> bool:
+    if not secondary_held or weapon == null or weapon.data.secondary != WeaponData.Secondary.DEFLECT:
+        return false
+    var state := weapon.attack_machine.state
+    return state != AttackStateMachine.State.DRAW and state != AttackStateMachine.State.HOLSTER
+
+
+## Called by our Hitbox when a deflectable projectile reaches us (D-033). Only while the katana
+## stance is held and the bullet comes from the front cone; it then flies toward the crosshair.
+func try_deflect(projectile: DamageProjectile, at: Vector3) -> bool:
+    if not is_deflecting() or projectile == null or projectile.deflected:
+        return false
+    var forward := -camera.global_transform.basis.z
+    var incoming := -projectile.direction
+    if forward.angle_to(incoming) > deg_to_rad(weapon.data.deflect_cone_deg) * 0.5:
+        return false
+    var excluded: Array[RID] = [get_rid(), hitbox.get_rid()]
+    projectile.redirect(aim_point() - at, self, excluded)
+    projectile_deflected.emit(projectile)
+    return true
+
+
+## World point under the crosshair (first world/hitbox hit within max_distance, else the far point).
+func aim_point(max_distance: float = 150.0) -> Vector3:
+    var from := camera.global_position
+    var to := from - camera.global_transform.basis.z * max_distance
+    var excluded: Array[RID] = [get_rid(), hitbox.get_rid()]
+    var query := PhysicsRayQueryParameters3D.create(from, to, Hitscan.MASK, excluded)
+    query.collide_with_areas = true
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    return hit.position if not hit.is_empty() else to
+
+
+## 1/2/3. Refuses to bring out a weapon that would overlap a wall at its current pose (D-030).
+func select_slot(slot: int) -> bool:
+    if not can_act() or slot < 0 or slot >= WeaponSlots.SLOT_COUNT:
+        return false
+    if slot != weapon_slots.equipped_slot and wall_guard.would_overlap(weapon_slots.weapons[slot]):
+        weapon_switch_blocked.emit(slot)
+        return false
+    return weapon_slots.select(slot)
+
+
+## Training helper: change the selected slot, including when its weapon is holstered.
+func cycle_equipped_weapon() -> bool:
+    var slot := weapon_slots.selected_slot
+    var next_id := weapon_slots.next_free_id(slot)
+    return pick_up_weapon(next_id)
+
+
+## Ground weapons equip the selected slot without bypassing duplicates, busy states or walls.
+func pick_up_weapon(id: StringName) -> bool:
+    var slot := weapon_slots.selected_slot
+    if not can_act() or weapon_slots.is_busy() or not weapon_slots.is_valid_assignment(slot, id):
+        return false
+    if weapon_slots.loadout[slot] == id:
+        return true if weapon_slots.equipped_slot == slot else select_slot(slot)
+    var probe := Weapon.new()
+    probe.data = WeaponSlots.data_for(id)
+    probe.transform = WeaponSlots.MOUNT
+    probe.visible = false
+    camera.add_child(probe)
+    var blocked := wall_guard.would_overlap(probe)
+    probe.free()
+    if blocked:
+        weapon_switch_blocked.emit(slot)
+        return false
+    if not weapon_slots.assign(slot, id):
+        return false
+    return true if weapon_slots.equipped_slot == slot else weapon_slots.select(slot)
+
+
+func _on_weapon_equipped(slot: int, equipped: Weapon) -> void:
+    if wall_guard != null:
+        wall_guard.set_weapon(equipped)
+    if camera != null:
+        set_secondary_held(false)
+    weapon_equipped.emit(slot, equipped)
+
+
+func _connect_slot_weapons() -> void:
+    for slot_weapon in weapon_slots.weapons:
+        if slot_weapon == null:
+            continue
+        var callback := _on_attack_state_changed.bind(slot_weapon)
+        if not slot_weapon.attack_machine.state_changed.is_connected(callback):
+            slot_weapon.attack_machine.state_changed.connect(callback)
 
 
 ## Compatibility helper (hazards/tests): applies generic damage through the health component.
@@ -191,15 +373,37 @@ func is_dead() -> bool:
     return health.is_dead()
 
 
+## Called by a victim's HealthComponent when our hit killed it (H08). One reward per victim life.
+func register_kill(victim: HealthComponent, _info: DamageInfo) -> float:
+    if victim == null or victim == health or health.is_dead():
+        return 0.0
+    var gained := energy.reward_kill(victim)
+    kill_confirmed.emit(victim, gained)
+    return gained
+
+
+## Elevator interface for H19 (not built yet): energy to 150, HP untouched.
+func refill_from_elevator() -> float:
+    return energy.refill_from_elevator()
+
+
+func is_healing() -> bool:
+    return manual_heal != null and manual_heal.active
+
+
 func _on_died() -> void:
+    energy.blocked = true
+    manual_heal.stop()
+    ultimate.end()
     set_disabled(true)
-    weapon.interrupt()
+    weapon_slots.interrupt_current()
+    set_secondary_held(false)
     died.emit()
 
 
-func _on_attack_state_changed(state: int) -> void:
-    if state == AttackStateMachine.State.READY and not health.is_dead():
-        weapon.reload_if_empty()
+func _on_attack_state_changed(state: int, source: Weapon) -> void:
+    if state == AttackStateMachine.State.READY and not health.is_dead() and source == weapon:
+        source.reload_if_empty()
 
 
 ## Disables movement, dash and interaction (used on death by H06). Re-enabling restores GROUNDED.

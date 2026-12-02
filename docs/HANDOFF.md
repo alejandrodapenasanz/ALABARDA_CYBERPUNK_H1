@@ -1,23 +1,11 @@
-# HANDOFF — juego integrado; siguiente encargo B2
+# HANDOFF — B2 aprobado; integración en main
 
-**2026-11-28.** B1 (H05/H06) APPROVED por el creador e integrado en main. La rama B1 ya está eliminada local/remota. [Decisiones D-031/D-032](DECISIONS.md), [resultados y evidencia histórica](VALIDATION.md). B2 no se ha implementado.
+**2026-12-02 · D-039.** El creador aprueba B2 (H07/H08/H09) y ordena merge, publicación completa y eliminación de su rama. Se mantiene **main** como estable por su preferencia anterior. [Aprobación literal y alcance](../validation/B02/APPROVAL.md). B1 conserva su aprobación; B3 sigue NOT_STARTED.
 
-## Código que debe ampliar Claude
+Entrega aprobada `86e478ab14678e3c9045a9826f0c6ccc6d0c9e22`, runtime C **`31d788a96488f9f314e3c40c609255d17261f91b`**. Automáticas previas sobre C limpio: 68 unitarias, 106 integración, importación, estático, arranque 600 frames y H1/H03/H04 PASS. [Resultados B2](../validation/B02/TEST_RESULTS.md). La integración en main se verificará y registrará a continuación sin atribuir nuevas pruebas a código no ejecutado.
 
-F5 → `scenes/main.tscn` → `scripts/main.gd`. Jugador compartido: `scenes/player/player.tscn` y `scripts/player/player_controller.gd` (PlayerController). Combate en `scripts/combat/`, interacción en `scripts/interaction/`, peligros de la arena en `scripts/world/`.
+M-01…M-05 OK y M-06 KO anteriores permanecen en su contexto. La aprobación global actual acepta la corrección D-037 y cierra BUG-B2-03; no inventa un nuevo desglose manual ni captura. BUG-B2-01/02 ya estaban cerrados. No quedan incidencias bloqueantes de B2 declaradas por el creador.
 
-Conservar movimiento/dash doble toque, F/E separados, salud/regeneración y colisión del arma aprobados. No cambiar posición/aspecto del arma para esconder penetración. Nuevas armas/animaciones requieren adaptar su volumen de colisión y las pruebas. Ampliar este flujo normal.
+Juego normal: `scenes/main.tscn` (F5), `PlayerController` compartido, seis armas recogibles con F en el slot seleccionado incluso guardado, katana/desvío, energía por bajas, E mantenida para curar y tres ultimates. F en ULTIMATES cambia, Q activa; Aimbot permite liberar/cambiar objetivo. El arma atraviesa enemigos; cuerpo sólido; D-037 permite giro libre junto a pared mediante pose temporal y restauración. Se mantienen `tests/gameplay` y `tools/gameplay/run_tests.py`.
 
-## Estado de la entrega
-
-Merge `be3a94fb9118664ebc95919398a020a968b16074`: 37 unitarias, 38 integración, importación, estático, entrada F5 y regresiones H1/H03/H04 PASS. Suites comunes en `tests/gameplay`, runner `tools/gameplay/run_tests.py`. H1 antiguo solo en `tests/fixtures/h1` como regresión histórica.
-
-D-032 retira del árbol de trabajo 558 archivos en total: el paquete B1 y el manual de raíz, incluidos informes, diagnósticos y ZIP. La evidencia y aprobación se consultan en Git, commit `1e30b5c1aa1ed8f949059ead5517e6c095c3d436`; no recrear sus carpetas ni manuales. Las pruebas comunes siguen siendo necesarias para el juego y B2.
-
-El proyecto completo sigue disponible para importar `project.godot` en otro PC: [GITHUB_TRANSFER](GITHUB_TRANSFER.md). Verificar las herramientas reales; la falta de Godot se declara solo si se comprueba.
-
-## Siguiente encargo
-
-Copiar [next_prompt.md](../next_prompt.md) en Claude: B2 = H07/H08/H09, nueva rama desde main actualizado, checkpoints y paquete propio. Actualizar main y registrar su SHA real. La existencia del prompt no ejecuta el lote.
-
-Pendientes P-001/P-005/P-006/P-011/P-017: bindings, duplicados/vacíos, compatibilidades y balance no se deciden por intuición. D-029 conserva la petición futura de cámara de muerte en tercera persona elevada con el cuerpo tumbado, fuera de B2.
+La aprobación funcional no convierte en arte final los modelos o clips provisionales. D-029 (cámara de muerte), D-035 (crosshair/rombo mayor) y D-038 (esqueletos visibles/HUD hacker con oclusión) siguen futuros; paleta, densidad, animaciones/audio de ultimates por concretar según [ART_BIBLE](ART_BIBLE.md). B3 requiere encargo expreso y rama propia desde main, con plantilla y H10–H12; [next_prompt](../next_prompt.md). No recrear B01/manual retirados ni iniciar otro lote por este cierre.

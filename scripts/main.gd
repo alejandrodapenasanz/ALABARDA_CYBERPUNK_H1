@@ -4,6 +4,7 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
+const CONSOLE_SCRIPT := preload("res://scripts/interaction/action_console.gd")
 const Hazards := preload("res://scripts/world/environment_hazards.gd")
 const RESTART_AFTER_DEATH_S := 3.0
 
@@ -11,12 +12,19 @@ const RESTART_AFTER_DEATH_S := 3.0
 
 var player: PlayerController
 var console: InteractableSwitch
+var ultimate_console: ActionConsole
+var hud_ultimate: Label
+var head_markers: Array[Label] = []
+var marker_layer: Control
+var hud_slots: Label
 var hud_state: Label
 var hud_prompt: Label
 var hud_feedback: Label
 var feedback_left := 0.0
 var health_bar: ProgressBar
 var health_label: Label
+var energy_bar: ProgressBar
+var energy_label: Label
 var restart_left := -1.0
 
 
@@ -28,34 +36,144 @@ func _ready() -> void:
     add_child(player)
     player.global_position = Vector3(0, 1.0, 10)
     player.dashed.connect(func(action: StringName): _feedback("DASH  %s" % String(action).trim_prefix("move_").to_upper(), 0.6))
-    player.interacted.connect(func(_target: Node): _feedback("INTERACCIÓN (F)", 0.8))
+    player.interacted.connect(func(target: Node):
+        if not (target is ActionConsole or target is WeaponPickup):
+            _feedback("INTERACCIÓN (F)", 0.8))
     player.interaction_focus_changed.connect(_on_focus_changed)
     console = SWITCH_SCRIPT.new()
     add_child(console)
     console.global_position = Vector3(-4, 1.4, 4)
+    _setup_weapon_pickups()
+    ultimate_console = _add_console(Vector3(-12, 1.4, 4), "F  ·  ULTIMATES: cambiar la ultimate equipada",
+            func(actor: Node) -> bool: return actor.ultimate.cycle_equipped())
+    var selector_label := Label3D.new()
+    selector_label.text = "ULTIMATES\nF · cambiar / Q · activar"
+    selector_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    selector_label.position = Vector3(0, 1.05, 0)
+    ultimate_console.add_child(selector_label)
+    ultimate_console.used.connect(func(success: bool):
+        if not success:
+            _feedback("ESPERA A QUE TERMINE LA ULTIMATE ACTIVA", 1.5))
     _setup_targets_and_hazards()
     _setup_hud()
     player.health.health_changed.connect(_on_health_changed)
     player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAÑO -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
-    player.weapon.fired.connect(_on_weapon_fired)
+    player.weapon_slots.loadout_changed.connect(_connect_weapons)
+    _connect_weapons()
+    player.weapon_equipped.connect(func(_slot: int, equipped: Weapon):
+        _feedback("ARMA: %s" % (equipped.data.display_name if equipped != null else "DESARMADO"), 0.8))
+    player.weapon_switch_blocked.connect(func(_slot: int): _feedback("SIN ESPACIO PARA SACAR EL ARMA", 0.9))
+    player.projectile_deflected.connect(func(_p: DamageProjectile): _feedback("BALA DESVIADA", 0.6))
     player.died.connect(_on_player_died)
+    player.ultimate.activated.connect(func(id: StringName, seconds: float, _before: float):
+        _feedback("%s ACTIVADA  %.1f s" % [player.ultimate.display_name(id), seconds], 1.0))
+    player.ultimate.ended.connect(func(id: StringName): _feedback("%s TERMINADA" % player.ultimate.display_name(id), 0.8))
+    player.ultimate.equipped_changed.connect(func(id: StringName): _feedback("ULTIMATE: %s" % player.ultimate.display_name(id), 0.8))
+    player.energy.energy_changed.connect(_on_energy_changed)
+    player.kill_confirmed.connect(func(_v: HealthComponent, gained: float):
+        _feedback("BAJA CONFIRMADA  +%d ENERGÍA" % roundi(gained), 0.9))
     _on_health_changed(player.health.health, player.health.max_health)
+    _on_energy_changed(player.energy.energy, player.energy.max_energy)
 
 
 func _process(delta: float) -> void:
     feedback_left -= delta
     if feedback_left <= 0.0:
         hud_feedback.text = ""
-    var attack_states := ["LISTA", "ATAQUE", "RECUPERACIÓN", "RECARGA"]
-    var machine := player.weapon.attack_machine
-    hud_state.text = "DASH %s   |   ARMA %s %d/%d   |   REGENERACIÓN %s" % [
+    hud_state.text = "DASH %s   |   %s   |   %s" % [
             "LISTO" if player.dash.cooldown_left <= 0.0 else "%.1f s" % player.dash.cooldown_left,
-            attack_states[machine.state], machine.ammo, machine.magazine_size,
-            "SÍ" if player.health.is_regenerating() else "no"]
+            weapon_status(), "CURANDO (E)" if player.is_healing()
+            else "REGENERACIÓN %s" % ("SÍ" if player.health.is_regenerating() else "no")]
+    hud_slots.text = slots_text()
+    hud_ultimate.text = ultimate_text()
+    _update_head_markers()
     if restart_left > 0.0:
         restart_left -= delta
         if restart_left <= 0.0:
             get_tree().reload_current_scene()
+
+
+func weapon_status() -> String:
+    var equipped := player.weapon
+    if equipped == null:
+        return "DESARMADO"
+    var attack_states := ["LISTA", "ATAQUE", "RECUPERACIÓN", "RECARGA", "SACANDO", "GUARDANDO"]
+    var machine := equipped.attack_machine
+    var ammo := "%d/%d" % [machine.ammo, machine.magazine_size] if equipped.data.uses_ammo() else "CUERPO A CUERPO"
+    var extra := ""
+    if player.is_scoped():
+        extra = "  MIRA"
+    elif player.is_deflecting():
+        extra = "  GUARDIA"
+    return "%s %s %s%s" % [equipped.data.display_name, attack_states[machine.state], ammo, extra]
+
+
+func ultimate_text() -> String:
+    var ult := player.ultimate
+    if ult.is_active():
+        return "%s ACTIVA  %.1f s" % [ult.display_name(ult.active_id), ult.time_left]
+    if ult.can_activate():
+        return "Q  ·  %s LISTA" % ult.display_name()
+    return "Q  ·  %s  (necesita 100 de energía)" % ult.display_name()
+
+
+func _update_head_markers() -> void:
+    var heads: Array = player.ultimate.visible_heads if player.ultimate.active_id == UltimateController.AIMBOT else []
+    while head_markers.size() < heads.size():
+        var marker := _label(marker_layer, Vector2.ZERO, 26, Color("ff4fd8"))
+        marker.text = "◇"
+        head_markers.append(marker)
+    for i in range(head_markers.size()):
+        var show := i < heads.size() and not player.camera.is_position_behind(heads[i].aim_point())
+        head_markers[i].visible = show
+        if show:
+            head_markers[i].position = player.camera.unproject_position(heads[i].aim_point()) - Vector2(9, 16)
+
+
+func slots_text() -> String:
+    var parts: Array[String] = []
+    for slot in range(WeaponSlots.SLOT_COUNT):
+        var label := "%d %s" % [slot + 1, player.weapon_slots.display_name(slot)]
+        if slot == player.weapon_slots.selected_slot:
+            label = "[%s%s]" % [label, " · GUARDADA" if player.weapon == null else ""]
+        parts.append(label)
+    return "   ".join(parts)
+
+
+func _add_console(pos: Vector3, prompt: String, action: Callable) -> ActionConsole:
+    make_block(Vector3(pos.x, 0.4, pos.z), Vector3(1.4, 0.8, 1.0), Color("2b3644"))
+    var created: ActionConsole = CONSOLE_SCRIPT.new()
+    created.prompt = prompt
+    created.action = action
+    add_child(created)
+    created.global_position = pos
+    return created
+
+
+func _setup_weapon_pickups() -> void:
+    for index in range(WeaponSlots.CATALOG_ORDER.size()):
+        var pickup := WeaponPickup.new()
+        pickup.weapon_id = WeaponSlots.CATALOG_ORDER[index]
+        pickup.position = Vector3(-9 + index * 3, 0, 8)
+        pickup.picked_up.connect(_on_pickup)
+        add_child(pickup)
+
+
+func _on_pickup(id: StringName, success: bool) -> void:
+    if success:
+        _feedback("%s · SLOT %d" % [player.weapon.data.display_name, player.weapon_slots.selected_slot + 1], 1.5)
+    elif player.weapon_slots.loadout.has(id):
+        _feedback("YA TIENES ESA ARMA EN EL SLOT %d" % (player.weapon_slots.loadout.find(id) + 1), 1.5)
+    elif player.weapon_slots.is_busy():
+        _feedback("ESPERA A TERMINAR LA ACCIÓN DEL ARMA", 1.5)
+    else:
+        _feedback("SIN ESPACIO PARA SACAR EL ARMA: APÁRTATE UN POCO", 1.5)
+
+
+func _connect_weapons() -> void:
+    for slot_weapon in player.weapon_slots.weapons:
+        if slot_weapon != null and not slot_weapon.fired.is_connected(_on_weapon_fired):
+            slot_weapon.fired.connect(_on_weapon_fired)
 
 
 func _setup_environment() -> void:
@@ -116,8 +234,11 @@ func _setup_targets_and_hazards() -> void:
         dummy.armor = spec[2]
         dummy.label = spec[3]
         dummy.respawn_after_s = 3.0
+        dummy.position = spec[0]
+        if spec[0].x >= 0:
+            dummy.motion_amplitude_m = 2.0
+            dummy.motion_period_s = 4.0 if spec[0].x == 0 else 5.0
         add_child(dummy)
-        dummy.global_position = spec[0]
     var zone := Hazards.DamageZone.new(Vector3(3, 1, 3))
     add_child(zone)
     zone.global_position = Vector3(-12, 0.5, 10)
@@ -150,13 +271,31 @@ func _setup_hud() -> void:
     health_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(health_bar)
     health_label = _label(root, Vector2(32, 16), 18, Color("ffffff"))
-    hud_state = _label(root, Vector2(24, 50), 18, Color("88dfe7"))
-    hud_prompt = _label(root, Vector2(24, 78), 20, Color("efde99"))
-    hud_feedback = _label(root, Vector2(24, 106), 20, Color("ddfaff"))
-    var help := _label(root, Vector2(24, 142), 16, Color("b6c4d6"))
-    help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar\n" \
-            + "F interactuar  |  RATÓN mirar  |  CLIC disparar (recarga automática)  |  ESC liberar ratón\n" \
-            + "ALABARDA // ZONA DE ENTRENAMIENTO"
+    energy_bar = ProgressBar.new()
+    energy_bar.position = Vector2(24, 46)
+    energy_bar.size = Vector2(320, 22)
+    energy_bar.show_percentage = false
+    energy_bar.max_value = 150.0
+    var energy_fill := StyleBoxFlat.new()
+    energy_fill.bg_color = Color("3a7bd6")
+    energy_bar.add_theme_stylebox_override("fill", energy_fill)
+    energy_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    root.add_child(energy_bar)
+    energy_label = _label(root, Vector2(32, 45), 16, Color("ffffff"))
+    hud_state = _label(root, Vector2(24, 76), 18, Color("88dfe7"))
+    hud_prompt = _label(root, Vector2(24, 104), 20, Color("efde99"))
+    hud_feedback = _label(root, Vector2(24, 132), 20, Color("ddfaff"))
+    hud_slots = _label(root, Vector2(24, 160), 18, Color("efde99"))
+    hud_ultimate = _label(root, Vector2(24, 186), 18, Color("ff9fe8"))
+    marker_layer = Control.new()
+    marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    root.add_child(marker_layer)
+    var help := _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
+    help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
+            + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
+            + "ARMAS EN EL SUELO: F recoger en el slot seleccionado  |  CONSOLA ULTIMATES: F cambiar / Q activar\n" \
+            + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"
     crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -174,13 +313,19 @@ func _label(parent: Control, pos: Vector2, font_size: int, color: Color) -> Labe
 
 
 func _on_focus_changed(target: Node) -> void:
-    hud_prompt.text = target.prompt if target is InteractableSwitch else ""
+    hud_prompt.text = target.prompt if target is InteractableSwitch or target is WeaponPickup else ""
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
     health_bar.max_value = maximum
     health_bar.value = current
     health_label.text = "SALUD  %d / %d" % [ceili(current), int(maximum)]
+
+
+func _on_energy_changed(current: float, maximum: float) -> void:
+    energy_bar.max_value = maximum
+    energy_bar.value = current
+    energy_label.text = "ENERGÍA  %d / %d" % [floori(current), int(maximum)]
 
 
 func _on_weapon_fired(result: Dictionary) -> void:
