@@ -1,0 +1,8 @@
+{
+  "code_commit": "31d788a96488f9f314e3c40c609255d17261f91b",
+  "previous_package": "7743a887d8202ba3439c9fbbfac36b0ea223a21a",
+  "candidate": "C:\\dev\\ALABARDA_B2_C_31d788a",
+  "clean_after": true,
+  "recorded_at_utc": "2026-12-02T12:26:50.204386+00:00",
+  "preparation": "focused_01/02 ran on an editing tree before C; final runner/static tested clean C."
+}

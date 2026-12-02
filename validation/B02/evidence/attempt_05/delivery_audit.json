@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "code_commit": "31d788a96488f9f314e3c40c609255d17261f91b",
+  "candidate_clean": true,
+  "runtime_unchanged_since_C": true,
+  "previous_results_bytes_preserved": 13513,
+  "package_links": 59,
+  "manifest_artifacts": 8,
+  "junit_counts": {
+    "gameplay_unit": 68,
+    "gameplay_integration": 106
+  },
+  "baseline_files": 3105,
+  "pipeline_files_copied_exactly": 21,
+  "prior_evidence_hashes_preserved": 82
+}

@@ -65,3 +65,9 @@ Dos blancos de la arena se mueven lateralmente con el reloj de mundo; un tercero
 ## Armas frente a enemigos — D-036 · 2026-12-02
 
 Por encargo del creador, el volumen visual del arma puede entrar en enemigos/blancos durante movimiento, giro, ataque y asistencia Aimbot. Su envolvente solo bloquea contra geometría del mundo; la cápsula del jugador sigue chocando con enemigos. Las hitboxes y el daño no cambian: solapar el modelo no da daño gratuito ni atraviesa paredes con disparos. Se conservan posición, escala, materiales y animaciones del arma. Cambio disponible para probar y revisable por el creador, no aprobación del lote.
+
+## Giro junto a paredes — D-037 · 2026-12-02
+
+El creador acepta adaptación temporal al contacto tras rechazar que el arma bloquee un giro de 360° con la espalda junto a una pared. La cámara queda libre; el arma puede recogerse/inclinarse de forma temporal para mantener sus mallas y poses de ataque/recarga fuera de la geometría. Recupera exactamente su mount habitual al disponer de espacio. No se modifica escala, material, modelos ni animaciones de ataque, ni se empuja al jugador para girar.
+
+Esta excepción expresa sustituye la parte de D-030 que exigía encuadre fijo durante contacto. Fuera de contacto sigue vigente la pose aprobada; D-036 (arma atraviesa enemigos, cuerpo sólido) permanece. No hay disparo automático ni cambios de daño: el origen/dirección lógica sigue siendo la cámara y las paredes continúan bloqueando disparos. Presentación de la adaptación pendiente de retest del creador.

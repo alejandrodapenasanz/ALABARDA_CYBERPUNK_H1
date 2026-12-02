@@ -1,0 +1,17 @@
+{
+  "label": "runner",
+  "started_at_utc": "2026-12-02T12:18:55.010115+00:00",
+  "ended_at_utc": "2026-12-02T12:21:24.827067+00:00",
+  "cwd": "C:/dev/ALABARDA_B2_C_31d788a",
+  "argv": [
+    "C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "tools/gameplay/run_tests.py",
+    "--godot",
+    "C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe",
+    "--output",
+    "C:/dev/ALABARDA_B2_FREELOOK_20261202/attempt_05"
+  ],
+  "exit_code": 0
+}

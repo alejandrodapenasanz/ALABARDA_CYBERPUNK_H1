@@ -116,3 +116,7 @@ H02/PRE-H03 no incorporaron packs por Codex. [Registro vacío de entrada](eviden
 ## Reutilización de primitivas en la revisión B2 · 2026-12-01
 
 `scripts/interaction/weapon_pickup.gd` instancia el modelo de cajas del catálogo existente `resources/weapons/*.tres` mediante `Weapon`, exclusivamente como vista en el suelo. No incorpora mallas, imágenes, fuentes ni audio externos. Conserva geometría/materiales/transformaciones del arma en mano. `TargetDummy` reutiliza sus cajas y aplica el mismo material de estado a cabeza/cuerpo; movimiento de prueba por código. No descarga recursos ni cambia permisos de assets previos. Presentación provisional, pendiente de revisión humana.
+
+## D-037 — adaptación por código, 2026-12-02
+
+Se reutilizan los modelos propios del catálogo de seis armas y sus clips existentes. Solo cambia el transform temporal de la instancia equipada durante contacto con geometría; se restaura el mount normal. Sin nuevos assets, descargas, cambios de malla/material/escala ni nuevas licencias. Revisión humana de esta presentación pendiente (M-06).

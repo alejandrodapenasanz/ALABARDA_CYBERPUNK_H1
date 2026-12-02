@@ -256,3 +256,7 @@ El creador pide concretar qué falta definir antes de producir las animaciones/e
 | Cámara y lectura | Si habrá FOV, vibración o distorsión y su intensidad; efectos retro que perjudiquen lectura configurables/desactivables según D-017 |
 
 Para cada ultimate se necesita una descripción de activación, estado activo y salida. No hay que aprobar ahora archivos de animación, audio ni valores finales de balance. D-035 sigue pendiente (crosshair y rombo mayor). D-036 solo cambia colisión; no incorpora assets ni cambia su aspecto.
+
+## Adaptación del arma al contacto — D-037 · 2026-12-02
+
+El creador autoriza recoger/inclinar temporalmente el arma para evitar bloqueo de cámara frente a paredes. Excepción explícita a la restricción de pose fija D-030 durante ese contacto; posición normal, escala, geometría y materiales se conservan. Se reutilizan las mismas mallas y clips; no se ocultan ni se dibujan encima de paredes. La presentación concreta de la recogida es provisional y exige retest M-06; la autorización del mecanismo no es aprobación visual del resultado.

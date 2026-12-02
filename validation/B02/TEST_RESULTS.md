@@ -107,3 +107,28 @@ Validación de C: manifest --ready PASS antes del runner. Godot 4.7.2.stable.off
 | M-01…M-06 | — | NOT_RUN por Codex; las realiza el creador |
 
 Resultado técnico PASS. Sin manuales, aprobación visual, Blender ni export nuevos. Estado INTEGRATION_READY; revisión funcional y diseño visual pendientes del creador. No merge a main ni otro lote. D-036 puede revertirse por petición del creador con nuevo candidato y pruebas.
+
+
+## Revisión manual posterior · 2026-12-02
+
+[Respuesta literal y aclaración](evidence/manual_review_20261202/CREATOR_RESULTS.md): M-01, M-02, M-03, M-04 y M-05 **PASS comunicados por el creador**; M-06 **FAIL** por bloqueo de giro contra pared. Asociado por contexto a C e48fad5/P7743a88; el creador no escribió SHA ni aportó captura/log. No aprobación global B2. D-037 autoriza recoger/inclinar temporalmente el arma y restaurarla al separarse. BUG-B2-01/02 cerrados por sus retests; BUG-B2-03 abierto y corregido a continuación.
+
+## Intento 05 · D-037 · 2026-12-02 · PASS automático
+
+C **`31d788a96488f9f314e3c40c609255d17261f91b`**, worktree `C:/dev/ALABARDA_B2_C_31d788a`, limpio antes/después. Manifest --ready PASS antes del runner. Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300, headless/Compatibility. Preparación en árbol en edición: focused_01 exit 105 (tipo float no inferido en un test nuevo); corregido explícitamente. focused_02 exit 0: 15 casos, cero fallos/errores/skips/orphans. Antes de C se añadió rechazo rápido de destinos ocupados con hull cacheado; la ejecución completa siguiente valida ese código final. Ensayos preparatorios no atribuidos a C.
+
+Comando en C: `python -X utf8 tools/gameplay/run_tests.py --godot <console real> --output C:/dev/ALABARDA_B2_FREELOOK_20261202/attempt_05`, exit 0. [Argv/cwd/fechas](evidence/attempt_05/preflight/runner.json), [summary](evidence/attempt_05/summary.json), [estático](evidence/attempt_05/preflight/static.stdout.log).
+
+| ID | Exit | Resultado |
+|---|---:|---|
+| B2-STATIC | 0 | PASS, 63 scripts/19 recursos; avisos heredados registrados |
+| B2-IMPORT | 0 | PASS |
+| B2-UNIT | 0 | PASS 68, 0 fallos/errores/omitidos |
+| B2-INTEGRATION | 0 | PASS 106, 0 fallos/errores/omitidos |
+| B2-SMOKE | 0 | PASS 600 frames |
+| B2-REGRESSION | 0 | PASS H03 8+8, H04 4, H1 34/0/1 NOT_RUN headless; negativo esperado exit 100 |
+| Retest M-06 en C nuevo | — | NOT_RUN; lo realiza el creador |
+
+Dos tests cambian su expectativa angular por decisión D-037: cámara libre en vez de bloqueada, conservando las aserciones de geometría/poses fuera de paredes. Dos casos nuevos: 360° para seis armas en ambos sentidos, ratón/asistencia, jugador inmóvil y adaptación real; restauración exacta del mount y poses de animación. Sin manuales/Blender/export nuevos. INTEGRATION_READY; comodidad/presentación y aprobación B2 pendientes. Los OK M-01…M-05 permanecen en su candidato y no se atribuyen como ejecución nueva. No merge ni inicio de otro lote.
+
+Comprobaciones del paquete: [pipeline documental](evidence/attempt_05/pipeline/summary.json) PASS (esquema, 16 tests del manifest, documentos, estático y whitespace); [checkout portable](evidence/attempt_05/delivery_verify/checkout.stdout.log) PASS, 3105 archivos y 699 enlaces; [manifest ready](evidence/attempt_05/delivery_verify/manifest_ready.stdout.log) PASS sobre C limpio. Los logs previos se conservan byte a byte.

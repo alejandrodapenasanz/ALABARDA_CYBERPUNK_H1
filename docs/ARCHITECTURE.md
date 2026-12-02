@@ -1,6 +1,6 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 (INTEGRATION_READY; retest pendiente) y contratos futuros
 
-**2026-12-02.** H1–H04 y B1 APPROVED; B2 implementado y corregido, automáticas 68+104 PASS, revisión humana pendiente; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
+**2026-12-02.** H1–H04 y B1 APPROVED; B2 implementado y corregido, automáticas 68+106 PASS, revisión humana pendiente; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)
 
@@ -36,7 +36,7 @@ Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Go
 | UltimateController | `scripts/combat/ultimate_controller.gd`, `scripts/core/world_clock.gd` | Q, umbral 100, consume todo, duración 6–10 s por energía previa. Dead Eye = `WorldClock` al 50 % (proyectiles, peligros, torreta, reaparición de blancos) sin tocar `Engine.time_scale`; Aimbot con oclusión y sin disparo; Overdrive solo armas de fuego. Restaura al terminar, morir o salir del árbol |
 | Arena F5 | `scripts/main.gd`, `scripts/interaction/action_console.gd` | Seis armas en el suelo con WeaponPickup y F al slot seleccionado, selector ULTIMATES con F (provisional hasta H18); HUD con barra azul de energía, slots, munición, estado de ultimate y marcas de cabeza de Aimbot |
 
-Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 104 (100 tras D-034; 93 antes; base B1 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 6 casos B2 en `weapon_wall_test` (2 de H07 y 4 de D-036).
+Tests: `tests/gameplay/unit` 68 (antes 37) y `tests/gameplay/integration` 106 (104 tras D-036; 100 tras D-034; 93 antes; base B1 38): `weapon_data_test`, `energy_heal_test`, `ultimate_rules_test`, `weapons_test`, `weapon_slots_test`, `deflect_test`, `energy_heal_test` (integración), `ultimates_test` y 8 casos B2 en `weapon_wall_test` (2 de H07, 4 de D-036 y 2 de D-037; otros dos se adaptan al nuevo requisito de giro libre).
 
 ## Núcleo del juego (H05/H06 aprobados) · integración 2026-11-28
 
@@ -232,3 +232,9 @@ Carpeta original `h02-audit` sin HEAD, índice histórico protegido. Tree H02 `a
 `WeaponWallGuard` mantiene la misma envolvente de animación en un hijo `WeaponWorldBody` (CharacterBody3D, layer 0, mask WORLD); la cápsula de PlayerController mantiene WORLD | ENEMY. Los barridos de giro usan WORLD exclusivamente. `move_and_slide()` del guard conserva la resolución nativa de cápsula y, cuando el arma intercepta el desplazamiento, lo limita/desliza comprobando ambos cuerpos. Separación de contacto de traslación: 0,005 m para evitar penetración por tolerancia del solver al deslizar, sin cambiar el transform del modelo. El helper no participa en rayos de daño/interacción porque no tiene capa.
 
 Cuatro regresiones nuevas prueban las seis armas contra enemigos con cápsula sólida, giro manual/asistido sin bloqueo, paredes con enemigo delante y daño a quemarropa con pistola/katana. Las nueve pruebas anteriores de paredes se conservan. API consultada: [CharacterBody3D](https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html).
+
+## Pose temporal D-037
+
+`WeaponWallGuard` conserva `resting_pose` al equipar; calcula una pose recogida vertical a partir de la envolvente completa y la zona libre del cuerpo. `_turn_axis` aplica el giro solicitado y `_fit_pose` busca pose normal o recogida, usando `_pose_path_clear` para comprobar el volumen barrido entre poses. Una consulta con hull cacheado rechaza destinos ocupados antes de construir barridos. Si no hay ruta libre, conserva la última pose mundial segura del arma sin limitar la cámara. `sync_shape` reevalúa la restauración y alinea la colisión auxiliar; `would_overlap` consulta otra arma sin cambiar el estado actual. No cambia la cápsula, los rayos de daño ni la pose normal. Coste/render/legibilidad en ventana real no se certifican con headless.
+
+Dos expectativas de tests (yaw bloqueado y pitch bloqueado por techo) quedan sustituidas por cámara libre con mallas y poses de animación fuera de geometría. Dos casos nuevos recorren 360° en ambos sentidos con las seis armas, ratón/asistencia, posición del jugador inmóvil, adaptación real y retorno exacto al mount. Esta es una revisión de requisito D-037, no eliminación de cobertura de paredes.

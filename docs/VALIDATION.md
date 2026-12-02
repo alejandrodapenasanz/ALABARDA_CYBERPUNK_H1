@@ -1,4 +1,4 @@
-> Estado vigente 2026-12-01: revisión D-034, C `66f784b5d5a25b7142e27bb8ec2c61f10d44af95`, 68+100 automáticas PASS; retest del creador pendiente. Detalle al final de este historial y en validation/B02/TEST_RESULTS.md.
+> Estado vigente 2026-12-02: C `31d788a96488f9f314e3c40c609255d17261f91b`, D-037, 68+106 automáticas PASS. M-01…M-05 OK del creador sobre e48fad5; M-06 falló allí y exige retest de la corrección. Detalle al final y en validation/B02/TEST_RESULTS.md.
 
 # B2 (H07, H08, H09) · INTEGRATION_READY · 2026-11-30
 
@@ -569,3 +569,9 @@ El creador comunicó incidencias y aclaró requisitos D-034; no aprobó B2. C **
 ## Cambio D-036 — 2026-12-02
 
 C **`e48fad52742c923535ed1c54700f5399d5f01507`**, copia limpia antes/después: armas pueden atravesar enemigos, cápsula sólida y paredes conservadas. Estático 63 scripts/19 recursos PASS (incluye probe histórico versionado; no hay script de runtime nuevo); importación, 68 unitarias, 104 integración, arranque 600 frames y H1/H03/H04 PASS. [Intento 04](../validation/B02/TEST_RESULTS.md), [summary](../validation/B02/evidence/attempt_04/summary.json). Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300. M-01…M-06 pendientes del creador; diseño visual de ultimates pendiente, sin aprobación B2. Intentos anteriores intactos.
+
+## Revisión humana y corrección D-037 — 2026-12-02
+
+M-01…M-05 PASS comunicados por el creador sobre la entrega anterior (C e48fad5 por contexto), M-06 FAIL por bloqueo del giro junto a pared. [Fuente](../validation/B02/evidence/manual_review_20261202/CREATOR_RESULTS.md). Autoriza adaptación temporal D-037. BUG-B2-01/02 quedan cerrados por sus OK; BUG-B2-03 requiere retest.
+
+Nuevo C `31d788a96488f9f314e3c40c609255d17261f91b`: cámara libre, recogida temporal del arma y restauración del encuadre. Automáticas en worktree limpio: 68 unitarias, 106 integración, estático 63 scripts/19 recursos, importación, arranque 600 frames y regresión H1/H03/H04 PASS, comandos principales exit 0. [Intento 05](../validation/B02/TEST_RESULTS.md). Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 Home 10.0.26300. M-06 nuevo NOT_RUN por Codex; no aprobación visual, de sensaciones ni global B2.

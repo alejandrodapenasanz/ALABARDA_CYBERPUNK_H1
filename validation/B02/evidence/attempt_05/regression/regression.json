@@ -1,0 +1,20 @@
+{
+  "label": "regression",
+  "date": "2026-12-02T13:21:11.182479+01:00",
+  "cwd": "C:\\dev\\ALABARDA_B2_C_31d788a",
+  "argv": [
+    "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "tools/h03/run_tests.py",
+    "--godot",
+    "C:\\Users\\aleja\\Downloads\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64_console.exe",
+    "--output",
+    "C:\\dev\\ALABARDA_B2_FREELOOK_20261202\\attempt_05\\regression\\regression"
+  ],
+  "powershell": "& 'C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe' '-X' 'utf8' 'tools/h03/run_tests.py' '--godot' 'C:\\Users\\aleja\\Downloads\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64_console.exe' '--output' 'C:\\dev\\ALABARDA_B2_FREELOOK_20261202\\attempt_05\\regression\\regression'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}
