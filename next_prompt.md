@@ -1,15 +1,13 @@
-# B2 aprobado — siguiente encargo pendiente
+# B3 entregado — validación independiente pendiente
 
-B2/H07-H09 queda APPROVED por D-039 e integrado en main. El proyecto se abre con F5; [HANDOFF](docs/HANDOFF.md) recoge estado y resultados. El siguiente lote es **B3: H10/H11/H12**, todavía NOT_STARTED. Este archivo no lo inicia; cuando decidas encargarlo a Claude, puedes pasarle este texto:
+B3/H10-H12 está `INTEGRATION_READY` en la rama `B3` (candidato C `0a0433b9a1785777bfe9ff28a161ca2a201a26f0`). Las automáticas pasaron en el PC Claude con Godot; falta la validación independiente de Codex y la revisión manual del creador. Este archivo no aprueba nada ni inicia B4. Cuando decidas encargarlo a Codex, puedes pasarle este texto:
 
 ```text
-Encargo B3 de ALABARDA CYBERPUNK: H10 enemigos/arquetipos/patrullas, H11 sigilo/memoria/búsqueda y H12 cámaras/alarmas/cadáveres.
+Validación B3 de ALABARDA CYBERPUNK (H10 enemigos, H11 sigilo, H12 cámaras/alarmas/cadáveres).
 
-Lee AGENTS.md íntegro y su orden, docs/HANDOFF.md, ROADMAP, DECISIONS y prompts/_templates/CLAUDE_IMPLEMENT_BATCH.md. Usa los prompts H10, H11 y H12 enlazados en docs/PROMPTS_INDEX.md como criterios. B1 y B2 están aprobados e integrados en main.
+Lee AGENTS.md íntegro y su orden, docs/HANDOFF.md y validation/B03/TEST_HANDOFF.md (A-K), TEST_MANIFEST.json y TEST_RESULTS.md.
 
-Conserva cambios locales. Actualiza main con fetch y pull --ff-only, registra el SHA real y crea la rama B3 desde ese main. No hay que recuperar una rama B2. Comprueba herramientas reales; si tienes Godot, puedes abrir/importar el proyecto y ejecutar pruebas. Sin motor, registra NOT_RUN, nunca PASS inventado.
+Haz fetch de la rama B3. Crea un worktree limpio en el C exacto 0a0433b9a1785777bfe9ff28a161ca2a201a26f0 (git -c core.longpaths=true worktree add --detach) y comprueba HEAD y git status vacío. Ejecuta en él python -X utf8 tools/gameplay/run_tests.py --godot <Godot 4.7.2 console> --output <carpeta nueva fuera del candidato>, run_checks.py y validate_manifest.py validation/B03/TEST_MANIFEST.json --ready --candidate <worktree>. Registra el intento 02 en TEST_RESULTS.md (SHA, versiones, comando/cwd/exit/recuentos 92 y 136 por ID) con evidencia en validation/B03/evidence/attempt_02, sin tocar el intento 01.
 
-Amplía scenes/main.tscn y el runtime compartido: seis armas/slots, desvío, energía por bajas, curación E, Dead Eye/Aimbot/Overdrive, arma atraviesa enemigos y adaptación temporal a paredes. Mantén las regresiones útiles. No crees un juego paralelo por lote ni recrees B01. D-029/D-035/D-038 son presentación futura: conservar su continuidad sin adelantar arte final/H23. D-038 exige que las paredes oculten los esqueletos, también parcialmente.
-
-Trabaja solo H10-H12 con checkpoint por hito, candidatos exactos y paquete validation/B03 según plantilla. Ejecuta check_godot_static.py y las pruebas disponibles, preserva evidencia y entrega bugs/pendientes humanos. No autoaprobar, mergear main ni iniciar B4.
+Si todo pasa: B3 queda listo para las manuales del creador (validation/B03/CREATOR_CHECKLIST.md, M-01…M-05). Si algo falla: VALIDATION_FAILED con BUG_REPORT en validation/B03/bugs/. Corrige solo fallos pequeños/locales con un commit nuevo en B3 y repite; devuelve los estructurales a Claude. No apruebes B3, no mergees a main y no inicies B4.
 ```

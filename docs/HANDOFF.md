@@ -1,4 +1,24 @@
-# HANDOFF — B2 aprobado; integración en main
+# HANDOFF — B3 entregado para validación (INTEGRATION_READY)
+
+**2026-12-02 · Claude.** B3 (H10 enemigos/arquetipos/patrullas, H11 sigilo con memoria/búsqueda/retorno, H12 cámaras/alarmas/cadáveres) está programado en la rama **`B3`**, creada desde `main` `2cf0829`. Checkpoints: `4bb030d` H10, `7ae0625` H11, `853200c` H12 y **C `0a0433b9a1785777bfe9ff28a161ca2a201a26f0`** (documentación y referencia portable, mismo runtime que `853200c`). El paquete [validation/B03](../validation/B03/TEST_HANDOFF.md) es el commit P siguiente. Estado: H10–H12 `CODE_READY`, B3 `INTEGRATION_READY`. Nada validado ni aprobado, sin merge a main y sin inicio de B4.
+
+Pruebas reales en el PC Claude con Godot 4.7.2 sobre un worktree limpio de C: importación, 92 unitarias, 136 de integración, arranque F5 y regresión H1/H03/H04, todo PASS. [Resultados](../validation/B03/TEST_RESULTS.md).
+
+Para jugarlo: en F5, la puerta del muro norte de la arena (a la derecha) lleva al sector de infiltración greybox.
+- **Contenido:** tres rutas, cuatro enemigos de los tres arquetipos, tres cámaras y dos paneles de alarma.
+- **HUD:** línea de sigilo y línea de alarma.
+- **Controles:** no hay teclas nuevas; F también neutraliza paneles.
+
+Arquitectura en [ARCHITECTURE](ARCHITECTURE.md#b3-h10h11h12--integration_ready--2026-12-02), valores provisionales en [BALANCE_PROVISIONAL](BALANCE_PROVISIONAL.md) y alcance de alertas (propuesta) en [GAME_DESIGN](GAME_DESIGN.md).
+
+**Siguiente paso** ([next_prompt](../next_prompt.md)):
+1. Codex valida de forma independiente el mismo C (intento 02).
+2. El creador hace M-01…M-05 y decide sobre las propuestas (alcance de alertas, quién da la alarma, cámaras destruidas, valores).
+3. Solo el creador puede aprobar B3 y autorizar su integración en main.
+
+D-029, D-035 y D-038 siguen como presentación futura, sin implementar. No recrear B01 ni iniciar B4.
+
+## Estado anterior · B2 aprobado
 
 **2026-12-02 · D-039.** El creador aprueba B2 (H07/H08/H09) y ordena merge, publicación completa y eliminación de su rama. Se mantiene **main** como estable por su preferencia anterior. [Aprobación literal y alcance](../validation/B02/APPROVAL.md). B1 conserva su aprobación; B3 sigue NOT_STARTED.
 

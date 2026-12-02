@@ -1,5 +1,11 @@
 > Estado vigente 2026-12-02: B2 APPROVED por el creador (D-039), entrega 86e478a / runtime C `31d788a96488f9f314e3c40c609255d17261f91b`. Integración en main y retirada de B2 autorizadas. Pruebas y fallos anteriores conservan su fecha y alcance; aprobación al final y en validation/B02/APPROVAL.md.
 
+# B3 (H10, H11, H12) · INTEGRATION_READY · 2026-12-02
+
+Programado por Claude en la rama `B3`, creada desde `main` `2cf0829` (clon recién descargado). Candidato C `0a0433b9a1785777bfe9ff28a161ca2a201a26f0`; el paquete P es el commit siguiente. **Intento 01 en el PC Claude con Godot 4.7.2**, sobre un worktree limpio de C: estático, importación, `tests/gameplay/unit` **92/92**, `tests/gameplay/integration` **136/136**, arranque F5 de 600 frames y regresión H1/H03/H04 (H1 `passed=34 failed=0 not_run=1`, control negativo esperado exit 100, integridad del kit y referencia portable). Todo exit 0; JUnit sin fallos, errores ni omitidos. La línea base sobre main antes de editar también dio PASS (68+106).
+
+[Resultados y evidencia](../validation/B03/TEST_RESULTS.md), [handoff](../validation/B03/TEST_HANDOFF.md). Pendiente: intento 02 independiente de Codex sobre el mismo C, y **M-01…M-05 NOT_RUN** del creador ([checklist](../validation/B03/CREATOR_CHECKLIST.md)). No se declara `VALIDATED` ni `APPROVED`; sin merge a main ni inicio de B4.
+
 # B2 (H07, H08, H09) · INTEGRATION_READY · 2026-11-30
 
 Programado por Claude en la rama `B2`; candidato C `a3622161121e21018c5904c32ec6669526000f79`, paquete recibido P `87b0bfedcfd2ac679548e5c0fed5c00dd4f468bb`. **Codex confirma las automáticas PASS en el intento 02**, sobre un worktree limpio del mismo C: estático e importación, `tests/gameplay/unit` **68/68**, `tests/gameplay/integration` **93/93**, arranque F5 de 600 frames y regresión H1/H03/H04 (H1 `passed=34 failed=0 not_run=1`, H03 8+8, H04 4, control negativo esperado exit 100). Todos los comandos principales exit 0, JUnit sin fallos/errores/omitidos; candidato limpio al terminar y sin correcciones de código.

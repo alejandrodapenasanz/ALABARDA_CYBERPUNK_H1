@@ -1,0 +1,16 @@
+{
+  "label": "integrity",
+  "date": "2026-12-02T14:06:22.543309+01:00",
+  "cwd": "<REPO>",
+  "argv": [
+    "C:\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "tools/h03/verify_integrity.py"
+  ],
+  "powershell": "& 'C:\\Python314\\python.exe' '-X' 'utf8' 'tools/h03/verify_integrity.py'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26200-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

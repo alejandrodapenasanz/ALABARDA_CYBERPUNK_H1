@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "gd_files": 80,
+  "text_resources": 24,
+  "errors": [],
+  "known_accepted": 20,
+  "lint_warnings": [
+    "scripts/art_reference/modern_psx_lab.gd:81: expression is not asigned, and hence it can be removed (expression-not-assigned)",
+    "scripts/combat/weapon.gd:26: Definition out of order in global scope (class-definitions-order)",
+    "scripts/combat/weapon.gd:29: Definition out of order in global scope (class-definitions-order)",
+    "scripts/combat/weapon.gd:32: Definition out of order in global scope (class-definitions-order)",
+    "scripts/combat/weapon_data.gd:36: Definition out of order in global scope (class-definitions-order)",
+    "scripts/player/player_controller.gd:1: \"Class global scope\" has more than 20 public methods (functions) (max-public-methods)",
+    "scripts/player/player_controller.gd:140: Function \"_unhandled_input\" has more than 6 return statements (max-returns)",
+    "scripts/player/player_controller.gd:57: Definition out of order in global scope (class-definitions-order)",
+    "scripts/player/player_controller.gd:66: Definition out of order in global scope (class-definitions-order)",
+    "scripts/player/player_controller.gd:70: Definition out of order in global scope (class-definitions-order)"
+  ],
+  "scope": "Static only, no Godot. PASS never implies import/test/VALIDATED."
+}

@@ -1,0 +1,18 @@
+{
+  "label": "startup",
+  "date": "2026-12-02T14:06:20.147739+01:00",
+  "cwd": "<REPO>",
+  "argv": [
+    "<USER_HOME>\\Downloads\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "<REPO>",
+    "--quit-after",
+    "120"
+  ],
+  "powershell": "& '<USER_HOME>\\Downloads\\Godot_v4.7.2-stable_win64_console.exe' '--headless' '--path' '<REPO>' '--quit-after' '120'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26200-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

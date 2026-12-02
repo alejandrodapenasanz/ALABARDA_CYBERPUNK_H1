@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "commands": [
+    {
+      "name": "schema",
+      "argv": [
+        "<SCRATCH>\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/validate_manifest.py",
+        "validation/_templates/TEST_MANIFEST.json"
+      ],
+      "cwd": "<REPO>",
+      "timestamp_utc": "2026-12-02T14:04:51.926191+00:00",
+      "elapsed_s": 0.46,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "schema.stdout.log",
+      "stderr": "schema.stderr.log"
+    },
+    {
+      "name": "manifest_tests",
+      "argv": [
+        "<SCRATCH>\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/test_manifest.py"
+      ],
+      "cwd": "<REPO>",
+      "timestamp_utc": "2026-12-02T14:04:54.178263+00:00",
+      "elapsed_s": 2.252,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "manifest_tests.stdout.log",
+      "stderr": "manifest_tests.stderr.log"
+    },
+    {
+      "name": "documents",
+      "argv": [
+        "<SCRATCH>\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/check_docs.py"
+      ],
+      "cwd": "<REPO>",
+      "timestamp_utc": "2026-12-02T14:04:56.826065+00:00",
+      "elapsed_s": 2.648,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "documents.stdout.log",
+      "stderr": "documents.stderr.log"
+    },
+    {
+      "name": "godot_static",
+      "argv": [
+        "<SCRATCH>\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/check_godot_static.py"
+      ],
+      "cwd": "<REPO>",
+      "timestamp_utc": "2026-12-02T14:05:02.940012+00:00",
+      "elapsed_s": 6.114,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "godot_static.stdout.log",
+      "stderr": "godot_static.stderr.log"
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "cwd": "<REPO>",
+      "timestamp_utc": "2026-12-02T14:05:03.068044+00:00",
+      "elapsed_s": 0.128,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "whitespace.stdout.log",
+      "stderr": "whitespace.stderr.log"
+    },
+    {
+      "name": "python_version",
+      "argv": [
+        "<SCRATCH>\\venv\\Scripts\\python.exe",
+        "--version"
+      ],
+      "cwd": "<REPO>",
+      "timestamp_utc": "2026-12-02T14:05:03.155497+00:00",
+      "elapsed_s": 0.087,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "python_version.stdout.log",
+      "stderr": "python_version.stderr.log"
+    },
+    {
+      "name": "dependencies",
+      "argv": [
+        "<SCRATCH>\\venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "cwd": "<REPO>",
+      "timestamp_utc": "2026-12-02T14:05:03.714116+00:00",
+      "elapsed_s": 0.559,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "dependencies.stdout.log",
+      "stderr": "dependencies.stderr.log"
+    }
+  ],
+  "scope": "Documentation/schema/metadata only; no Godot milestone executed",
+  "approval": "PENDING_APPROVAL",
+  "gameplay": "NOT_RUN"
+}
