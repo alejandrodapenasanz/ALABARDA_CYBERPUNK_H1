@@ -132,3 +132,9 @@ Comando en C: `python -X utf8 tools/gameplay/run_tests.py --godot <console real>
 Dos tests cambian su expectativa angular por decisión D-037: cámara libre en vez de bloqueada, conservando las aserciones de geometría/poses fuera de paredes. Dos casos nuevos: 360° para seis armas en ambos sentidos, ratón/asistencia, jugador inmóvil y adaptación real; restauración exacta del mount y poses de animación. Sin manuales/Blender/export nuevos. INTEGRATION_READY; comodidad/presentación y aprobación B2 pendientes. Los OK M-01…M-05 permanecen en su candidato y no se atribuyen como ejecución nueva. No merge ni inicio de otro lote.
 
 Comprobaciones del paquete: [pipeline documental](evidence/attempt_05/pipeline/summary.json) PASS (esquema, 16 tests del manifest, documentos, estático y whitespace); [checkout portable](evidence/attempt_05/delivery_verify/checkout.stdout.log) PASS, 3105 archivos y 699 enlaces; [manifest ready](evidence/attempt_05/delivery_verify/manifest_ready.stdout.log) PASS sobre C limpio. Los logs previos se conservan byte a byte.
+
+## Aprobación del creador — D-039 · 2026-12-02
+
+**APPROVED** por encargo expreso de cierre/integración/publicación/retirada de B2. [Fuente y alcance](APPROVAL.md). Entrega 86e478a, runtime C 31d788a con 68+106 y regresiones PASS (Intento 05). Aceptación global de la corrección D-037; no se añade un PASS manual desglosado ni se reescriben los NOT_RUN/KO históricos. BUG-B2-03 cerrado. La integración en main se verificará y registrará aparte. Presentación D-029/D-035/D-038 futura; B3 no iniciado.
+
+Preparación del cierre: el validador --ready rechazó poner APPROVED en el manifest (exit 1: «Ready transfer must declare INTEGRATION_READY»). Se conserva el manifest de transferencia original y se registra APPROVED en APPROVAL/HANDOFF/ROADMAP, sin modificar el validador ni el código. Evidencia en evidence/closure_20261202/preflight/ready_approved_state.stdout.log.

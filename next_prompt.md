@@ -1,11 +1,15 @@
-# Continuación de B2 — retest de giro junto a paredes
+# B2 aprobado — siguiente encargo pendiente
 
-C probado **`31d788a96488f9f314e3c40c609255d17261f91b`**, 68 unitarias + 106 integración, importación, arranque y regresiones PASS. M-01…M-05 ya tienen OK del creador sobre la entrega anterior. Falta [M-06](validation/B02/CREATOR_CHECKLIST.md): adaptación temporal del arma para girar junto a paredes.
+B2/H07-H09 queda APPROVED por D-039 e integrado en main. El proyecto se abre con F5; [HANDOFF](docs/HANDOFF.md) recoge estado y resultados. El siguiente lote es **B3: H10/H11/H12**, todavía NOT_STARTED. Este archivo no lo inicia; cuando decidas encargarlo a Claude, puedes pasarle este texto:
 
 ```text
-Continúa B2 de ALABARDA CYBERPUNK en su rama B2. Lee AGENTS.md íntegro y su orden, docs/HANDOFF.md, DECISIONS D-034…D-038 y validation/B02/TEST_HANDOFF.md, TEST_MANIFEST.json y TEST_RESULTS.md. Conserva cambios locales y registra SHA real.
+Encargo B3 de ALABARDA CYBERPUNK: H10 enemigos/arquetipos/patrullas, H11 sigilo/memoria/búsqueda y H12 cámaras/alarmas/cadáveres.
 
-C probado: 31d788a96488f9f314e3c40c609255d17261f91b. D-037 permite recoger/inclinar temporalmente el arma al contacto con paredes, liberar cámara y restaurar pose normal. 68+106 y regresiones PASS. M-01…M-05 OK humanos conservados sobre e48fad5; M-06 falló allí y necesita retest de esta corrección. Registrar resultados adjuntos con alcance exacto; no inventar aprobación ni repetir toda la lista anterior sin motivo.
+Lee AGENTS.md íntegro y su orden, docs/HANDOFF.md, ROADMAP, DECISIONS y prompts/_templates/CLAUDE_IMPLEMENT_BATCH.md. Usa los prompts H10, H11 y H12 enlazados en docs/PROMPTS_INDEX.md como criterios. B1 y B2 están aprobados e integrados en main.
 
-Si quedan incidencias, corregir dentro de B2, probar y entregar nuevo C/P. No hay autorización automática para fusionar main, retirar B2 o empezar B3. No recrear B01 ni runtime por lote. D-038 define la dirección visual futura de Aimbot: esqueletos solo sobre enemigos visibles, ocultados por paredes, y HUD hacker según las referencias descritas en ART_BIBLE. Definido para desarrollo posterior, no implementado ni nuevo encargo de producción. D-035 crosshair/rombo mayor, paleta/densidad, animaciones y audio siguen pendientes; consultar ART_BIBLE. D-029 cámara de muerte sigue futura.
+Conserva cambios locales. Actualiza main con fetch y pull --ff-only, registra el SHA real y crea la rama B3 desde ese main. No hay que recuperar una rama B2. Comprueba herramientas reales; si tienes Godot, puedes abrir/importar el proyecto y ejecutar pruebas. Sin motor, registra NOT_RUN, nunca PASS inventado.
+
+Amplía scenes/main.tscn y el runtime compartido: seis armas/slots, desvío, energía por bajas, curación E, Dead Eye/Aimbot/Overdrive, arma atraviesa enemigos y adaptación temporal a paredes. Mantén las regresiones útiles. No crees un juego paralelo por lote ni recrees B01. D-029/D-035/D-038 son presentación futura: conservar su continuidad sin adelantar arte final/H23. D-038 exige que las paredes oculten los esqueletos, también parcialmente.
+
+Trabaja solo H10-H12 con checkpoint por hito, candidatos exactos y paquete validation/B03 según plantilla. Ejecuta check_godot_static.py y las pruebas disponibles, preserva evidencia y entrega bugs/pendientes humanos. No autoaprobar, mergear main ni iniciar B4.
 ```

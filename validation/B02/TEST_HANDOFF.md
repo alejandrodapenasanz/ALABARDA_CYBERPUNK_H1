@@ -1,8 +1,8 @@
-# TEST_HANDOFF — B2, corrección D-037
+# TEST_HANDOFF — B2 aprobado, historial de transferencia
 
 ## A. Identidad y estado
 
-2026-12-02, B2. C **`31d788a96488f9f314e3c40c609255d17261f91b`**, base main `823ca3634b1c08be640453ebced21e9a06befece`, paquete anterior 7743a88. INTEGRATION_READY: automáticas PASS, M-06 pendiente; sin VALIDATED/APPROVED ni merge.
+2026-12-02, B2. C **`31d788a96488f9f314e3c40c609255d17261f91b`**, base main `823ca3634b1c08be640453ebced21e9a06befece`, paquete anterior 7743a88. APPROVED por el creador (D-039), entrega 86e478a con este runtime: [fuente](APPROVAL.md). Integración/publicación en main y retirada de B2 autorizadas; los apartados de reproducción inferiores conservan el handoff previo.
 
 ## B. Alcance
 
@@ -32,15 +32,15 @@ Se mantienen no penetración en paredes, techo, esquinas y poses animadas; dash/
 
 ## H. Bugs y límites
 
-[BUG-B2-03](bugs/BUG-B2-03.md): corrección técnica PASS, retest pendiente. BUG-B2-01/02 cerrados por M-01/M-02/M-05 humanos. Headless no acredita aspecto, comodidad ni rendimiento gráfico; pose recogida provisional. Los OK previos no son aprobación anticipada de esta adaptación.
+[BUG-B2-03](bugs/BUG-B2-03.md): corrección técnica PASS y cierre por aprobación global D-039, sin nuevo desglose manual. BUG-B2-01/02 cerrados por M-01/M-02/M-05 humanos. Headless no acredita aspecto, comodidad ni rendimiento gráfico; pose recogida provisional. Los OK previos conservan su candidato; la aceptación de esta adaptación procede de D-039.
 
 ## I. Revisión del creador
 
-F5, M-06 según checklist. No repetir M-01…M-05 íntegros por defecto; sí comprobación de apuntado/acciones junto a pared porque comparten arma/cámara. Comunicar OK/KO, SHA y aprobación o incidencias.
+El creador concede aprobación global D-039 tras la entrega de la corrección. El checklist se conserva para reproducción/regresión; no exige reabrir el lote ni acredita nuevos pasos manuales ejecutados por Codex.
 
 ## J. Aceptación
 
-Automáticas críticas PASS y retest M-06 aceptado, después aprobación expresa del creador para cerrar B2. Sin merge ni B3 por iniciativa del agente. D-035/presentación final de ultimates y D-029 quedan futuros.
+Automáticas críticas PASS; aprobación expresa del creador D-039 y merge/publicación/retirada de rama autorizados. D-029/D-035/D-038 y presentación final de ultimates quedan futuros. B3 requiere encargo propio.
 
 ## K. Recuperación
 

@@ -1,6 +1,6 @@
 # Retest B2 — M-06: giro libre y contacto temporal
 
-Candidato **`31d788a96488f9f314e3c40c609255d17261f91b`**, rama B2. Abre `project.godot` y pulsa F5. Automáticas: 68 unitarias y 106 integración PASS. Falta aceptar esta adaptación en ventana real.
+Candidato **`31d788a96488f9f314e3c40c609255d17261f91b`**, rama B2. Abre `project.godot` y pulsa F5. Automáticas: 68 unitarias y 106 integración PASS. El creador aprobó globalmente B2 después de esta entrega (D-039, [fuente](APPROVAL.md)). Checklist conservado para reproducción/regresión; no es una nueva solicitud de retest ni un registro de pasos ejecutados.
 
 ## Resultados ya comunicados
 

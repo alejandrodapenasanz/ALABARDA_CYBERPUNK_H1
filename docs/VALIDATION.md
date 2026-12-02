@@ -1,4 +1,4 @@
-> Estado vigente 2026-12-02: C `31d788a96488f9f314e3c40c609255d17261f91b`, D-037, 68+106 automáticas PASS. M-01…M-05 OK del creador sobre e48fad5; M-06 falló allí y exige retest de la corrección. Detalle al final y en validation/B02/TEST_RESULTS.md.
+> Estado vigente 2026-12-02: B2 APPROVED por el creador (D-039), entrega 86e478a / runtime C `31d788a96488f9f314e3c40c609255d17261f91b`. Integración en main y retirada de B2 autorizadas. Pruebas y fallos anteriores conservan su fecha y alcance; aprobación al final y en validation/B02/APPROVAL.md.
 
 # B2 (H07, H08, H09) · INTEGRATION_READY · 2026-11-30
 
@@ -581,3 +581,7 @@ Nuevo C `31d788a96488f9f314e3c40c609255d17261f91b`: cámara libre, recogida temp
 El creador define esqueletos visibles y HUD hacker durante Aimbot; confirma que las paredes ocultan el esqueleto. Se registran especificación, lectura de tres referencias, pendientes de acabado y continuidad H23. Actualización documental: sin cambios de runtime/assets ni pruebas visuales nuevas. C probado sigue siendo `31d788a` y su evidencia 68+106 pertenece a la entrega anterior; no valida esta presentación futura. M-06 y aprobación global B2 continúan pendientes.
 
 Verificación documental de D-038: `python -X utf8 tools/pipeline/run_checks.py --output C:/dev/ALABARDA_AIMBOT_DESIGN_20261202/checks` PASS, exit 0 (incluido estático); `python -X utf8 tools/pipeline/verify_checkout.py` PASS, exit 0 (3105 archivos/704 enlaces). Cwd raíz del proyecto, Python 3.13.15. [Comandos/resultados](evidence/aimbot_design_20261202/checks/summary.json), [checkout](evidence/aimbot_design_20261202/verify/checkout.stdout.log). Solo documentación y trazabilidad; Godot/visuales nuevos NOT_RUN, sin cambio de runtime.
+
+## Cierre de B2 por el creador — D-039 · 2026-12-02
+
+[Aprobación expresa](../validation/B02/APPROVAL.md): H07/H08/H09 y correcciones D-034/D-036/D-037 aceptados; integrar en main, publicar todo el proyecto y eliminar B2. Entrega 86e478a, runtime probado 31d788a. M-06 se acepta dentro de la aprobación global; no se fabrican nuevos pasos/resultados manuales. BUG-B2-03 cerrado por el creador. Los estados de retest pendiente anteriores son históricos. D-029/D-035/D-038 y arte/audio final de ultimates siguen futuros; B3 no iniciado.

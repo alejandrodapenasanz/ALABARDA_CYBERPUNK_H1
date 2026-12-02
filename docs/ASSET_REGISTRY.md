@@ -119,7 +119,7 @@ H02/PRE-H03 no incorporaron packs por Codex. [Registro vacío de entrada](eviden
 
 ## D-037 — adaptación por código, 2026-12-02
 
-Se reutilizan los modelos propios del catálogo de seis armas y sus clips existentes. Solo cambia el transform temporal de la instancia equipada durante contacto con geometría; se restaura el mount normal. Sin nuevos assets, descargas, cambios de malla/material/escala ni nuevas licencias. Revisión humana de esta presentación pendiente (M-06).
+Se reutilizan los modelos propios del catálogo de seis armas y sus clips existentes. Solo cambia el transform temporal de la instancia equipada durante contacto con geometría; se restaura el mount normal. Sin nuevos assets, descargas, cambios de malla/material/escala ni nuevas licencias. La aprobación global de B2 D-039 acepta la adaptación actual; los modelos/clips siguen provisionales, sin ampliar licencias ni aprobación de assets finales.
 
 ## Referencias visuales de Aimbot — D-038 · 2026-12-02
 

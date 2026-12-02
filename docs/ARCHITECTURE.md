@@ -1,6 +1,6 @@
-# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 (INTEGRATION_READY; retest pendiente) y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039) y contratos futuros
 
-**2026-12-02.** H1–H04 y B1 APPROVED; B2 implementado y corregido, automáticas 68+106 PASS, revisión humana pendiente; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
+**2026-12-02.** H1–H04 y B1 APPROVED; B2 APPROVED por el creador (D-039), automáticas 68+106 PASS; B3–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)
 
@@ -18,9 +18,9 @@ HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y conf
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
 
-## B2 (H07/H08/H09) · INTEGRATION_READY · revisión 2026-12-02
+## B2 (H07/H08/H09) · APPROVED · cierre 2026-12-02
 
-Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Godot 4.7.2 (`Godot_v4.7.2-stable_win64_console.exe`), así que las suites se ejecutaron de verdad; Codex confirmó las automáticas y aplicó la revisión D-034; la aprobación del creador sigue pendiente. Amplía el núcleo integrado: no hay jugador ni escena paralelos.
+Programado por Claude en la rama `B2` desde `main` `823ca363`. En este PC hay Godot 4.7.2 (`Godot_v4.7.2-stable_win64_console.exe`), así que las suites se ejecutaron de verdad; Codex confirmó las automáticas y aplicó D-034/D-036/D-037; el creador aprueba B2 y autoriza integrarlo en main por D-039. Amplía el núcleo integrado: no hay jugador ni escena paralelos.
 
 | Contrato | Archivo real | Notas |
 |---|---|---|

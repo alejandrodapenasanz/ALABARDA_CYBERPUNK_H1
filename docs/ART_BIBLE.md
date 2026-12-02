@@ -259,7 +259,7 @@ Para cada ultimate se necesita una descripción de activación, estado activo y 
 
 ## Adaptación del arma al contacto — D-037 · 2026-12-02
 
-El creador autoriza recoger/inclinar temporalmente el arma para evitar bloqueo de cámara frente a paredes. Excepción explícita a la restricción de pose fija D-030 durante ese contacto; posición normal, escala, geometría y materiales se conservan. Se reutilizan las mismas mallas y clips; no se ocultan ni se dibujan encima de paredes. La presentación concreta de la recogida es provisional y exige retest M-06; la autorización del mecanismo no es aprobación visual del resultado.
+El creador autoriza recoger/inclinar temporalmente el arma para evitar bloqueo de cámara frente a paredes. Excepción explícita a la restricción de pose fija D-030 durante ese contacto; posición normal, escala, geometría y materiales se conservan. Se reutilizan las mismas mallas y clips; no se ocultan ni se dibujan encima de paredes. La aprobación global posterior de B2 (D-039) acepta esta corrección en la entrega actual. No equivale a aprobación de modelos/animaciones finales ni a una nueva ejecución manual desglosada; fuente en validation/B02/APPROVAL.md.
 
 ## Aimbot: esqueleto y HUD de escaneo — D-038
 
