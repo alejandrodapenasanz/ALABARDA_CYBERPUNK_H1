@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="StealthConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/stealth_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_radius_m = {
+&"chainsword": 12.0,
+&"katana": 3.0,
+&"pistol_suppressed": 6.0,
+&"revolver": 35.0,
+&"rifle_suppressed": 9.0,
+&"shotgun_double": 40.0
+}
+default_weapon_radius_m = 20.0
+walk_step_radius_m = 1.5
+sprint_step_radius_m = 8.0
+walk_step_interval_s = 0.5
+sprint_step_interval_s = 0.35
+dash_radius_m = 6.0
+land_radius_m = 5.0
+land_min_speed_mps = 7.0
+wall_attenuation = 0.5

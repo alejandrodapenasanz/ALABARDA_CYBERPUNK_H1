@@ -28,11 +28,11 @@ Especificaciones conservadas del núcleo actual:
 - [H05 — Núcleo de jugador, interacción y movimiento](H05_NUCLEO_DE_JUGADOR_INTERACCION_Y_MOVIMIENTO.md)
 - [H06 — Daño, salud, hitzones y estados de ataque](H06_DANO_SALUD_HITZONES_Y_ESTADOS_DE_ATAQUE.md)
 
-Sus regresiones forman parte de `tests/gameplay` y del runner común `tools/gameplay/run_tests.py`.
+Sus regresiones forman parte de `tests/unit` y `tests/integration` y del runner común `tools/run_tests.py`.
 
 ## B2 — Armas, energía y ultimates
 
-Estado: NOT_STARTED; requiere aprobación de migración y encargo propio. Dependencia: B1. Paquete al implementar: `validation/B02/`.
+Estado: APPROVED por el creador (D-039); instrucciones conservadas como referencia, no reabrir el lote. Dependencia: B1. Paquete al implementar: `validation/B02/`.
 
 Prompt para usar **solo tras autorización**:
 
@@ -48,7 +48,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B3 — Enemigos, percepción y sigilo
 
-Estado: NOT_STARTED; requiere aprobación de migración y encargo propio. Dependencia: B2. Paquete al implementar: `validation/B03/`.
+Estado: APPROVED por el creador (D-041); instrucciones conservadas como referencia, no reabrir el lote. Dependencia: B2. Paquete al implementar: `validation/B03/`.
 
 Prompt para usar **solo tras autorización**:
 

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SecurityConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/security_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+camera_range_m = 16.0
+camera_fov_deg = 60.0
+camera_sweep_deg = 90.0
+camera_sweep_speed_deg_s = 20.0
+camera_track_speed_deg_s = 45.0
+camera_track_extra_deg = 30.0
+camera_pitch_deg = -25.0
+camera_detect_time_near_s = 0.8
+camera_detect_time_far_s = 2.0
+camera_decay_per_s = 0.5
+camera_health = 30.0
+alarm_arm_s = 3.0
+local_alert_radius_m = 14.0
+runner_max_distance_m = 40.0
+corpse_detect_range_m = 12.0
+corpse_check_interval_s = 0.2

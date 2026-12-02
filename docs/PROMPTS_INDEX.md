@@ -1,6 +1,6 @@
 # Índice de prompts — v2.1
 
-**2026-11-22.** Exactamente23 prompts H02–H24, mismos IDs/rutas. H08 conserva EXTRACCION en el nombre por compatibilidad; su contenido vigente es energía por bajas/E. No existe PROMPTS_TODOS.md recibido; [BATCH_PROMPTS](../prompts/BATCH_PROMPTS.md) agrupa por enlaces, sin una segunda copia contradictoria. B1 no iniciado.
+**2026-11-22.** Exactamente23 prompts H02–H24, mismos IDs/rutas. H08 conserva EXTRACCION en el nombre por compatibilidad; su contenido vigente es energía por bajas/E. No existe PROMPTS_TODOS.md recibido; [BATCH_PROMPTS](../prompts/BATCH_PROMPTS.md) agrupa por enlaces, sin una segunda copia contradictoria. B1–B3 APPROVED; B4 NOT_STARTED y prompt preparado en [next_prompt](../next_prompt.md).
 
 ## Operación
 

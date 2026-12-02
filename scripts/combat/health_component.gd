@@ -31,6 +31,9 @@ signal killed(info: DamageInfo)
 @export var auto_regen_hp_per_s := 5.0
 ## When false the owner (or a test) drives time with advance(delta).
 @export var auto_process := true
+## H12 · False for objects whose destruction is not a kill (security cameras): the hit source is not
+## notified, so no energy is granted.
+@export var credits_kills := true
 
 var health := 100.0
 var time_since_damage := 0.0
@@ -105,7 +108,7 @@ func apply_damage(info: DamageInfo) -> float:
         died.emit()
         killed.emit(info)
         var killer: Object = info.source
-        if killer != null and is_instance_valid(killer) and killer.has_method(&"register_kill"):
+        if credits_kills and killer != null and is_instance_valid(killer) and killer.has_method(&"register_kill"):
             killer.register_kill(self, info)
     return applied
 

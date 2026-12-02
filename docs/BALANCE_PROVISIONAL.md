@@ -42,6 +42,27 @@ Datos en `resources/weapons/*.tres`. Tiempos en segundos (ataque / impacto / rec
 
 Salud 0–100 y energía 0–150 independientes. Salud automática tras **5 s sin daño** a **5 HP/s**, sin energía; daño reinicia espera, muerto no regenera. E mantenida: **25 HP/s por 25 energía/s**, solo coste de HP recuperado, sin gasto a salud llena, termina al soltar/agotar energía/morir; daño no cancela si sobrevive. Manual activa pausa automática (provisional). **Sin energía pasiva** (D-027): la energía solo sube por bajas confirmadas del jugador, **+15 hasta 150**, y por ascensor; sin curación directa de HP. **Tasas, tiempos y pausa: PROVISIONAL_VALUE / PENDING_PLAYTEST.** F extracción SUPERSEDED. Ascensor: energía 150, HP intacto. Ultimate >=100 energía, consume toda; duración según energía anterior al consumo. [Contrato detallado](HEALTH_ENERGY_CONTRACT.md).
 
+## Enemigos, sigilo y seguridad B3 (H10–H12) · todos PROVISIONAL_VALUE / PENDING_PLAYTEST
+
+Propuesta de Claude para que el greybox sea jugable; no es balance aprobado (P-001/P-003). Se editan en los Resources indicados.
+
+| Parámetro | Squishy | Tirador | Tanque |
+|---|---|---|---|
+| Salud / armadura | 60 / 0 | 80 / 0 | 150 / 100 |
+| Andar / correr (m/s) | 2,2 / 5,2 | 2,0 / 4,2 | 1,6 / 3,4 |
+| Visión alcance / cono | 18 m / 100° | 22 m / 90° | 15 m / 110° |
+| Detección cerca / lejos (s) | 0,35 / 2,2 | 0,4 / 2,4 | 0,5 / 2,6 |
+| Caída de conciencia (/s) · oído | 0,35 · ×1,0 | 0,3 · ×0,9 | 0,3 · ×0,8 |
+| Memoria / búsqueda / radio | 4 s / 10 s / 5 m | 4,5 s / 10 s / 6 m | 5 s / 12 s / 4 m |
+| Ataque | cuerpo a cuerpo 15, 1,8 m, aviso 0,55 s, cada 1 s | bala 12, 20 m, aviso 0,8 s (puntería fija los últimos 0,3 s), 16 m/s, cada 1,4 s, distancia preferida 9 m | golpe 30, 2,6 m, aviso 1 s, cada 1,8 s |
+| Puede dar la alarma · radio de aviso | sí · 12 m | sí · 12 m | no · 12 m |
+
+Común: alerta +50 % de velocidad de detección por nivel (máx. 3), suelo de conciencia 0,5 durante la búsqueda, investigar tras 1,2–1,5 s de sospecha, mirar alrededor 3–3,5 s.
+
+Ruido (`resources/ai/stealth_default.tres`, radio en m): katana 3, pistola silenciada 6, rifle silenciado 9, espada-sierra 12, revólver 35, escopeta doble 40, otra arma 20; pasos andando 1,5 (cada 0,5 s), corriendo 8 (cada 0,35 s); dash 6; aterrizaje 5 si cae a 7 m/s o más; una pared entre medias deja el radio en ×0,5.
+
+Seguridad (`resources/ai/security_default.tres`): cámara 16 m, cono 60°, barrido 90° a 20°/s, rastreo 45°/s (hasta 30° más allá del barrido), inclinación −25°, detección 0,8–2 s, caída 0,5/s, 30 de vida; panel 3 s; aviso local 14 m; corredor solo a paneles a 40 m o menos; cadáveres a 12 m, revisión cada 0,2 s.
+
 ## Relaciones para los tests futuros
 
 - Manual: `hp_real = min(hp_faltante, tasa_hp*dt, energia_disponible*tasa_hp/tasa_energia)`; coste `hp_real*tasa_energia/tasa_hp`. Tasas inválidas/no finitas se rechazan en configuración. Sin redondeo que regale salud, negativos ni consumo con HP lleno. Aislar fuentes de energía en unitarias; integrar simultaneidad en H08.

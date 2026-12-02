@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/enemy_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ranged"
+display_name = "TIRADOR"
+max_health = 80.0
+armor = 0.0
+walk_speed_mps = 2.0
+run_speed_mps = 4.2
+turn_rad_per_s = 5.0
+patrol_wait_s = 1.5
+body_radius_m = 0.4
+body_height_m = 1.8
+vision_range_m = 22.0
+vision_fov_deg = 90.0
+detect_time_near_s = 0.4
+detect_time_far_s = 2.4
+awareness_decay_per_s = 0.3
+hearing_multiplier = 0.9
+suspicious_investigate_after_s = 1.4
+memory_s = 4.5
+investigate_look_s = 3.0
+search_s = 10.0
+search_radius_m = 6.0
+alert_detect_bonus = 0.5
+max_alert_level = 3
+attack = 1
+attack_damage = 12.0
+attack_range_m = 20.0
+windup_s = 0.8
+cooldown_s = 1.4
+preferred_distance_m = 9.0
+aim_freeze_s = 0.3
+projectile_speed_mps = 16.0
+strike_cone_deg = 100.0
+can_raise_alarm = true
+comm_radius_m = 12.0
+body_color = Color(0.29, 0.42, 0.33, 1)
+accent_color = Color(1, 0.54, 0.24, 1)

@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## H05 · First-person player core: separated camera, input actions and movement (sprint, jump,
 ## collisions, double-tap dash) plus a dedicated interaction action on F (D-027).
 ## E is reserved for manual healing (H08) and never triggers interaction, even near objects.
-## Historical H1 is isolated in tests/fixtures/h1; this is the shared live player.
+## The historical H1 prototype is kept only in Git history (main 2cf0829); this is the live player.
 ## H06 · Health (0-100, auto regen), body hitbox and a fixture weapon driven by animation states.
 ## Death is single and final for this player instance: movement, dash, interaction and fire stop.
 ## H07 · WeaponSlots (1/2/3 free slots, no duplicates), R reload, right click per weapon (D-033):
@@ -16,6 +16,9 @@ extends CharacterBody3D
 ## HealthComponent child advances auto regen honouring that flag; kill rewards arrive immediately
 ## from the damaging event (weapon hit frame or projectile step), never twice per victim life.
 ## H09 · UltimateController child: Q activates the equipped ultimate (D-033); death ends it.
+## H11 · Noise for stealth (StealthConfig, provisional): every weapon attack by its id (suppressed
+## quiet, revolver/shotgun loud), footsteps (walking quiet, sprinting loud), dash and hard landings.
+## Delivered with NoiseEvents to listeners (enemies), which apply hearing and wall attenuation.
 
 signal dashed(direction_action: StringName)
 signal interacted(target: Node)
@@ -26,6 +29,7 @@ signal weapon_equipped(slot: int, weapon: Weapon)
 signal projectile_deflected(projectile: DamageProjectile)
 signal weapon_switch_blocked(slot: int)
 signal kill_confirmed(victim: HealthComponent, energy_gained: float)
+signal noise_emitted(origin: Vector3, radius_m: float, kind: StringName)
 
 enum MoveState { GROUNDED, AIRBORNE, DASHING, DISABLED }
 
@@ -33,9 +37,11 @@ const DEFAULT_CONFIG := preload("res://resources/player/movement_default.tres")
 const INTERACTABLE_GROUP := &"interactable"
 const WallGuard = preload("res://scripts/player/weapon_wall_guard.gd")
 const DEFAULT_FOV := 75.0
+const STEALTH_DEFAULT := preload("res://resources/ai/stealth_default.tres")
 
 @export var config: PlayerMovementConfig
 @export var capture_mouse_on_ready := true
+@export var stealth: StealthConfig
 
 var move_state: int = MoveState.GROUNDED
 var dash := DashController.new()
@@ -45,6 +51,8 @@ var focused_interactable: Node = null
 var pitch := 0.0
 var wall_guard: WallGuard
 var secondary_held := false
+var _step_left := 0.0
+var _fall_speed := 0.0
 ## Injectable clock (seconds) so tests can control the double-tap window deterministically.
 var clock: Callable
 
@@ -76,6 +84,8 @@ func _ready() -> void:
             push_warning("PlayerController: invalid movement config, using default: %s" % ", ".join(config.validation_errors()))
         config = DEFAULT_CONFIG
     apply_config()
+    if stealth == null or not stealth.validation_errors().is_empty():
+        stealth = STEALTH_DEFAULT
     health.died.connect(_on_died)
     manual_heal = ManualHeal.new(health, energy, energy.config)
     ultimate.setup(self, energy.config)
@@ -165,6 +175,7 @@ func request_dash(action: StringName) -> bool:
     var local := InputActions.local_direction(action)
     var world := global_transform.basis * Vector3(local.x, 0.0, local.y)
     if dash.try_start(world, can_dash()):
+        make_noise(stealth.dash_radius_m, NoiseEvents.DASH)
         dashed.emit(action)
         _set_state(MoveState.DASHING)
         return true
@@ -206,7 +217,10 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.x = move_toward(velocity.x, direction.x * speed, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, direction.z * speed, config.acceleration * delta)
+    var was_airborne := not is_on_floor()
+    _fall_speed = maxf(_fall_speed, -velocity.y) if was_airborne else 0.0
     wall_guard.move_and_slide()
+    _footstep_noise(delta, direction != Vector3.ZERO and speed > config.walk_speed_mps, was_airborne)
     if dash.is_dashing() and Vector2(velocity.x, velocity.z).length() < config.dash_speed_mps * 0.5:
         dash.cancel()  # blocked by a wall: end the dash instead of pushing into geometry (CT-04)
     _refresh_state()
@@ -216,6 +230,34 @@ func _physics_process(delta: float) -> void:
     if aiming and Input.is_action_pressed(InputActions.FIRE):
         fire()
     manual_heal.tick(delta, input_enabled and Input.is_action_pressed(InputActions.HEAL))
+
+
+## Emits a noise of `radius_m` at the player (H11). Returns how many listeners were notified.
+func make_noise(radius_m: float, kind: StringName) -> int:
+    if health.is_dead() or not is_inside_tree() or not is_finite(radius_m) or radius_m <= 0.0:
+        return 0
+    noise_emitted.emit(global_position, radius_m, kind)
+    return NoiseEvents.broadcast(get_tree(), global_position, radius_m, kind, self)
+
+
+func _footstep_noise(delta: float, sprinting: bool, was_airborne: bool) -> void:
+    if not is_on_floor():
+        return
+    if was_airborne and _fall_speed >= stealth.land_min_speed_mps:
+        make_noise(stealth.land_radius_m, NoiseEvents.LAND)
+    _fall_speed = 0.0
+    if Vector2(velocity.x, velocity.z).length() < 1.0:
+        _step_left = 0.0
+        return
+    _step_left -= delta
+    if _step_left > 0.0:
+        return
+    _step_left = stealth.sprint_step_interval_s if sprinting else stealth.walk_step_interval_s
+    make_noise(stealth.sprint_step_radius_m if sprinting else stealth.walk_step_radius_m, NoiseEvents.STEP)
+
+
+func _on_weapon_noise(result: Dictionary) -> void:
+    make_noise(stealth.weapon_radius(result.get("weapon", &"")), NoiseEvents.WEAPON)
 
 
 func _refresh_state() -> void:
@@ -362,6 +404,8 @@ func _connect_slot_weapons() -> void:
         var callback := _on_attack_state_changed.bind(slot_weapon)
         if not slot_weapon.attack_machine.state_changed.is_connected(callback):
             slot_weapon.attack_machine.state_changed.connect(callback)
+        if not slot_weapon.fired.is_connected(_on_weapon_noise):
+            slot_weapon.fired.connect(_on_weapon_noise)
 
 
 ## Compatibility helper (hazards/tests): applies generic damage through the health component.

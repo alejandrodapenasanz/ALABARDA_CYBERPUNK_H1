@@ -1,0 +1,20 @@
+{
+  "label": "regression",
+  "date": "2026-12-02T14:05:51.459029+01:00",
+  "cwd": "<REPO>",
+  "argv": [
+    "C:\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "tools/h03/run_tests.py",
+    "--godot",
+    "<USER_HOME>\\Downloads\\Godot_v4.7.2-stable_win64_console.exe",
+    "--output",
+    "<EVIDENCE_DIR>\\regression\\regression"
+  ],
+  "powershell": "& 'C:\\Python314\\python.exe' '-X' 'utf8' 'tools/h03/run_tests.py' '--godot' '<USER_HOME>\\Downloads\\Godot_v4.7.2-stable_win64_console.exe' '--output' '<EVIDENCE_DIR>\\regression\\regression'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26200-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

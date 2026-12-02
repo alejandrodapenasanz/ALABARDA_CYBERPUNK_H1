@@ -35,6 +35,13 @@ Conservar posición, escala, encuadre y aspecto del arma; cuando toque la pared 
 - Cámaras, alarmas y detección de cadáveres. Jefe Yakuza dos fases, shurikens, cambia patrón.
 - Excepción D-003 revisada: una alarma general impide recuperar el sigilo durante el resto de ese intento. Antes de alarma general se conserva el retorno tras perder contacto.
 
+### Alcance de alertas implementado en B3 (aceptación funcional D-041; valores provisionales)
+
+- **Local (reversible):** una cámara que detecta del todo al jugador avisa a los enemigos a 14 m o menos de la cámara; un enemigo que entra en combate avisa a sus aliados a 12 m o menos; quien encuentra un cadáver avisa a sus aliados en ese radio. Los avisados investigan; si no encuentran nada, buscan y vuelven a patrullar con el nivel de alerta subido.
+- **Alarma física:** la cámara arma su panel vinculado, o un guardia que puede dar la alarma (squishy o tirador; el tanque nunca) corre al panel libre más cercano tras entrar en combate o encontrar un cadáver. Un solo corredor a la vez; matarlo o bloquear su ruta evita la alarma. El panel tarda 3 s en dispararse y **F** lo neutraliza durante ese tiempo (también antes de que lo armen), apagando sus cámaras.
+- **General (irreversible en el intento):** al dispararse el panel, todos los enemigos del sector saben dónde estaba el jugador, la detección pasa a ser inmediata y nunca vuelven a patrullar. El HUD muestra SIGILO · PERDIDO. Nada de esto se guarda: reintentar empieza con la seguridad limpia.
+- Cámaras destruidas o neutralizadas no avisan; destruir una cámara no da energía y hace el ruido del arma usada.
+
 ## Progresión [APROBADO]
 
 - Créditos única moneda, contrato Yakuza repetible con pago base y bonus por objetivos variados de sigilo/combate.
