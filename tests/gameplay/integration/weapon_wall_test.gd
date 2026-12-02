@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## D-030: real walls must stop the visible weapon without changing its framing.
+## D-030/D-036/D-037: solid walls, pass-through enemies and free look with temporary contact pose.
 
 const World = preload("res://tests/gameplay/support/test_world.gd")
 
@@ -90,24 +90,24 @@ func test_strafe_stops_weapon_but_can_slide_and_back_away() -> void:
     assert_float(player.global_position.x).is_less(contact.x - 0.5)
 
 
-func test_fast_yaw_cannot_sweep_weapon_through_thin_wall() -> void:
-    # Initial and requested final orientations are clear; the intervening arc hits the wall.
+func test_fast_yaw_folds_weapon_instead_of_locking_camera_at_thin_wall() -> void:
+    # D-037 supersedes the old expectation that the camera stops; geometry must stay clear.
     world.add_block(Vector3(0.7, 1.5, 0), Vector3(0.02, 3, 8))
     await _frames(2)
     player.look(Vector2(PI / player.config.mouse_sensitivity, 0))
-    assert_float(absf(player.rotation.y)).is_less(PI / 2.0)
+    assert_float(absf(player.rotation.y)).is_equal_approx(PI, 0.001)
     assert_bool(_animation_poses_clear()).is_true()
-    var blocked_yaw := player.rotation.y
+    var before := player.global_basis
     player.look(Vector2(-0.25 / player.config.mouse_sensitivity, 0))
-    assert_float(player.rotation.y).is_greater(blocked_yaw + 0.1)
+    assert_bool(player.global_basis.is_equal_approx(before)).is_false()
     assert_bool(_meshes_clear()).is_true()
 
 
-func test_pitch_stops_weapon_at_ceiling_and_can_turn_away() -> void:
+func test_pitch_folds_weapon_at_ceiling_without_limiting_camera() -> void:
     world.add_block(Vector3(0, 2.2, 0), Vector3(6, 0.05, 6))
     await _frames(2)
     player.look(Vector2(0, -10000))
-    assert_float(player.pitch).is_less(1.4)
+    assert_float(player.pitch).is_equal_approx(1.45, 0.001)
     assert_bool(_animation_poses_clear()).is_true()
     player.look(Vector2(0, player.pitch / player.config.mouse_sensitivity))
     assert_float(player.pitch).is_equal_approx(0.0, 0.001)
@@ -279,3 +279,42 @@ func test_point_blank_damage_still_works_with_weapon_inside_enemy() -> void:
         assert_float(target.health.health).is_less(health_before)
         while player.weapon.attack_machine.is_busy():
             await get_tree().process_frame
+
+
+func test_all_weapons_allow_full_turn_with_back_against_wall() -> void:
+    world.add_block(Vector3(0, 1.5, 0.4), Vector3(12, 3, 0.1))
+    await _frames(2)
+    for id in WeaponSlots.CATALOG_ORDER:
+        await _equip(id)
+        var adapted := false
+        var start_position := player.global_position
+        for direction in [-1.0, 1.0]:
+            for step in range(1, 73):
+                var angle: float = direction * TAU / 72.0
+                if direction < 0:
+                    player.look(Vector2(-angle / player.config.mouse_sensitivity, 0))
+                else:
+                    player.assist_turn(angle, 0.0)
+                var expected := Basis(Vector3.UP, angle * step) * Vector3.FORWARD
+                assert_vector(-player.camera.global_basis.z).is_equal_approx(expected, Vector3.ONE * 0.002)
+                assert_bool(_meshes_clear()).is_true()
+                adapted = adapted or not player.weapon.transform.is_equal_approx(WeaponSlots.MOUNT)
+                await _frames(1)
+        assert_bool(adapted).is_true()
+        assert_bool(_animation_poses_clear()).is_true()
+        assert_vector(player.global_position).is_equal_approx(start_position, Vector3.ONE * 0.002)
+
+
+func test_contact_pose_restores_mount_and_keeps_animation_envelope_clear() -> void:
+    world.add_block(Vector3(0, 1.5, 0.4), Vector3(12, 3, 0.1))
+    await _frames(2)
+    await _equip(&"rifle_suppressed")
+    player.look(Vector2(PI / player.config.mouse_sensitivity, 0))
+    assert_bool(player.weapon.transform.is_equal_approx(WeaponSlots.MOUNT)).is_false()
+    assert_bool(_animation_poses_clear()).is_true()
+    player.global_position.z = -3.0
+    player.velocity = Vector3.ZERO
+    await _frames(3)
+    assert_bool(player.weapon.transform.is_equal_approx(WeaponSlots.MOUNT)).is_true()
+    assert_vector(player.weapon.scale).is_equal_approx(Vector3.ONE, Vector3.ONE * 0.00001)
+    assert_bool(_animation_poses_clear()).is_true()

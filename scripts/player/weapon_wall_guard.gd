@@ -1,15 +1,15 @@
 extends RefCounted
 ## D-030/D-036 · World-only envelope of the EQUIPPED weapon, separate from the body capsule.
-## Keeps the weapon's transform/materials/animations unchanged. Movement uses move_and_slide;
-## look checks the swept volume so a large mouse delta cannot rotate through a thin wall.
+## D-037: camera turns freely; contact temporarily folds the weapon toward the chest.
+## Its normal mount, geometry/materials and attack animations are preserved and restored.
 ## H07: rebuilt from the equipped weapon's own meshes and every key pose of all its animations
 ## (attack, recovery, reload, draw, holster). Valid because every weapon animation only translates
 ## "Model:position" linearly between keys (WeaponData contract); a rig with rotations would need a new
 ## envelope. Unarmed: the shape is disabled, the body capsule alone collides.
 
 const ANGLE_STEP := 0.02
-const CONTACT_BACKOFF := 0.001
 const TRANSLATION_CLEARANCE := 0.005
+const POSE_ANGLE_STEP := 0.08
 
 var body: CharacterBody3D
 var weapon: Weapon
@@ -19,6 +19,9 @@ var world_body: CharacterBody3D
 var points := PackedVector3Array()
 var sweep := ConvexPolygonShape3D.new()
 var query := PhysicsShapeQueryParameters3D.new()
+var pose_query := PhysicsShapeQueryParameters3D.new()
+var resting_pose := Transform3D.IDENTITY
+var folded_pose := Transform3D.IDENTITY
 
 
 func _init(player: CharacterBody3D, equipped: Weapon, view: Camera3D) -> void:
@@ -35,30 +38,42 @@ func _init(player: CharacterBody3D, equipped: Weapon, view: Camera3D) -> void:
     query.shape = sweep
     query.collision_mask = PhysicsLayers.WORLD
     query.exclude = [body.get_rid()]
+    pose_query.collision_mask = PhysicsLayers.WORLD
+    pose_query.exclude = [body.get_rid()]
+    pose_query.margin = 0.00001
     set_weapon(equipped)
 
 
 func set_weapon(equipped: Weapon) -> void:
+    if is_instance_valid(weapon):
+        weapon.transform = resting_pose
     weapon = equipped
     if weapon == null:
         points = PackedVector3Array()
         collider.shape = null
         collider.disabled = true
         return
-    points = _animation_envelope()
+    resting_pose = weapon.transform
+    points = _animation_envelope(weapon)
+    var folded_basis := Basis(Vector3.RIGHT, PI * 0.5)
+    var bounds := AABB(folded_basis * points[0], Vector3.ZERO)
+    for point in points:
+        bounds = bounds.expand(folded_basis * point)
+    folded_pose = Transform3D(folded_basis, Vector3(0.10, -0.05, -0.02) - bounds.get_center())
     var shape := ConvexPolygonShape3D.new()
     shape.points = points
     collider.shape = shape
+    pose_query.shape = shape
     collider.disabled = false
     sync_shape()
 
 
-func _animation_envelope() -> PackedVector3Array:
+func _animation_envelope(source: Weapon) -> PackedVector3Array:
     # Weapon animations translate Model along linear segments. The convex hull of all mesh
     # corners at their key poses contains every in-between pose too.
     var poses: Array[Vector3] = [Vector3.ZERO]
-    for animation_name in weapon.animation_player.get_animation_list():
-        var animation := weapon.animation_player.get_animation(animation_name)
+    for animation_name in source.animation_player.get_animation_list():
+        var animation := source.animation_player.get_animation(animation_name)
         for track in range(animation.get_track_count()):
             if animation.track_get_type(track) != Animation.TYPE_VALUE \
                     or animation.track_get_path(track) != NodePath("Model:position"):
@@ -68,7 +83,7 @@ func _animation_envelope() -> PackedVector3Array:
                 if not poses.has(pose):
                     poses.append(pose)
     var vertices := PackedVector3Array()
-    for child in weapon.model.get_children():
+    for child in source.model.get_children():
         var mesh := child as MeshInstance3D
         if mesh == null:
             continue
@@ -81,6 +96,7 @@ func _animation_envelope() -> PackedVector3Array:
 func sync_shape() -> void:
     if weapon == null:
         return
+    _fit_pose(weapon.global_transform)
     collider.transform = body.global_transform.affine_inverse() * weapon.global_transform
 
 
@@ -136,26 +152,42 @@ func _turn_axis(angle: float, yaw: bool) -> void:
     var steps := maxi(1, ceili(absf(angle) / ANGLE_STEP))
     var step := angle / steps
     for part in range(steps):
-        var before := node.transform
         var start := weapon.global_transform
-        var pivot := node.global_position
         _rotate(node, step, yaw)
-        if not _arc_blocked(start, weapon.global_transform, pivot, step):
-            continue
-        var low := 0.0
-        var high := 1.0
-        for search in range(8):
-            var middle := (low + high) * 0.5
-            node.transform = before
-            _rotate(node, step * middle, yaw)
-            if _arc_blocked(start, weapon.global_transform, pivot, step * middle):
-                high = middle
-            else:
-                low = middle
-        node.transform = before
-        # Leave a small angular clearance so the next input can freely turn away.
-        _rotate(node, signf(step) * maxf(0.0, absf(step) * low - CONTACT_BACKOFF), yaw)
-        break
+        _fit_pose(start)
+
+
+## Try the original mount first, then progressively tuck the same model into the player's
+## free body space. The swept animation envelope must be clear throughout the transition.
+## If geometry leaves no route, hold the last safe world pose; never lock the camera.
+func _fit_pose(start: Transform3D) -> void:
+    var normal := camera.global_transform * resting_pose
+    if _pose_path_clear(start, normal):
+        weapon.global_transform = normal
+        return
+    var tucked := body.global_transform * folded_pose
+    for amount in range(1, 11):
+        var candidate := normal.interpolate_with(tucked, amount / 10.0)
+        if _pose_path_clear(start, candidate):
+            weapon.global_transform = candidate
+            return
+    weapon.global_transform = start
+
+
+func _pose_path_clear(start: Transform3D, finish: Transform3D) -> bool:
+    # Reject occupied destinations with the cached hull before building any swept hulls.
+    pose_query.transform = finish
+    if not body.get_world_3d().direct_space_state.intersect_shape(pose_query, 1).is_empty():
+        return false
+    var angle := start.basis.get_rotation_quaternion().angle_to(finish.basis.get_rotation_quaternion())
+    var steps := maxi(1, ceili(angle / POSE_ANGLE_STEP))
+    var previous := start
+    for part in range(1, steps + 1):
+        var next := start.interpolate_with(finish, float(part) / steps)
+        if _arc_blocked(previous, next, previous.origin, angle / steps):
+            return false
+        previous = next
+    return true
 
 
 func _rotate(node: Node3D, angle: float, yaw: bool) -> void:
@@ -185,13 +217,12 @@ func _arc_blocked(start: Transform3D, finish: Transform3D, pivot: Vector3, angle
 func would_overlap(candidate: Weapon) -> bool:
     if candidate == null:
         return false
-    var saved := weapon
-    set_weapon(candidate)
     var probe := PhysicsShapeQueryParameters3D.new()
-    probe.shape = collider.shape
-    probe.transform = body.global_transform * collider.transform
+    var shape := ConvexPolygonShape3D.new()
+    shape.points = _animation_envelope(candidate)
+    probe.shape = shape
+    probe.transform = candidate.global_transform
     probe.collision_mask = PhysicsLayers.WORLD
     probe.exclude = [body.get_rid()]
     var blocked := not body.get_world_3d().direct_space_state.intersect_shape(probe, 1).is_empty()
-    set_weapon(saved)
     return blocked
