@@ -25,10 +25,10 @@ func _frames(count: int) -> void:
         await get_tree().physics_frame
 
 
-func _meshes_clear() -> bool:
+func _meshes_clear(mask: int = PhysicsLayers.WORLD) -> bool:
     # Query the visible meshes, independently of the implementation's collision envelope.
     var query := PhysicsShapeQueryParameters3D.new()
-    query.collision_mask = PhysicsLayers.WORLD
+    query.collision_mask = mask
     query.exclude = [player.get_rid()]
     for child in player.weapon.model.get_children():
         var mesh := child as MeshInstance3D
@@ -200,3 +200,82 @@ func test_unarmed_disables_weapon_envelope() -> void:
         await get_tree().process_frame
     assert_object(player.weapon).is_null()
     assert_bool(player.wall_guard.collider.disabled).is_true()
+
+
+## D-036: all six visible weapons can overlap an enemy; the player's capsule still stops.
+func test_weapons_pass_into_enemy_while_body_still_collides() -> void:
+    var target := TargetDummy.new()
+    target.position = Vector3(0, 0, -3)
+    world.add_child(target)
+    await _frames(2)
+    for id in WeaponSlots.CATALOG_ORDER:
+        World.release_all()
+        player.global_position = Vector3(0, 0.91, 0)
+        player.velocity = Vector3.ZERO
+        await _frames(2)
+        await _equip(id)
+        player.dash.cooldown_left = 0.0
+        player.request_dash(&"move_forward")
+        Input.action_press(InputActions.MOVE_FORWARD)
+        await _frames(35)
+        assert_float(player.global_position.z).is_between(-2.42, -2.35)
+        assert_bool(_meshes_clear(PhysicsLayers.ENEMY)).is_false()
+        assert_bool(player.is_on_floor()).is_true()
+        assert_bool(player.dash.is_dashing()).is_false()
+
+
+func test_enemy_does_not_block_mouse_or_assisted_turn() -> void:
+    var enemy := world.add_block(Vector3(0.7, 1.5, 0), Vector3(0.02, 3, 8))
+    enemy.collision_layer = PhysicsLayers.ENEMY
+    await _frames(2)
+    player.look(Vector2(PI / player.config.mouse_sensitivity, 0))
+    assert_float(absf(player.rotation.y)).is_equal_approx(PI, 0.001)
+    player.assist_turn(PI, 0.0)
+    assert_float(player.rotation.y).is_equal_approx(0.0, 0.001)
+
+
+func test_enemy_overlap_never_disables_wall_blocking() -> void:
+    var target := TargetDummy.new()
+    target.position = Vector3(0, 0, -3)
+    world.add_child(target)
+    world.add_block(Vector3(0, 1.5, -3.35), Vector3(6, 3, 0.1))
+    await _frames(2)
+    for id in WeaponSlots.CATALOG_ORDER:
+        player.global_position = Vector3(0, 0.91, 0)
+        player.velocity = Vector3.ZERO
+        await _frames(2)
+        await _equip(id)
+        player.dash.cooldown_left = 0.0
+        player.request_dash(&"move_forward")
+        for frame in range(25):
+            await _frames(1)
+            assert_bool(_meshes_clear()).is_true()
+        assert_bool(_animation_poses_clear()).is_true()
+        assert_float(player.global_position.z).is_greater(-2.42)
+
+
+func test_point_blank_damage_still_works_with_weapon_inside_enemy() -> void:
+    var target := TargetDummy.new()
+    target.max_health = 10000.0
+    target.position = Vector3(0, 0, -3)
+    world.add_child(target)
+    await _frames(2)
+    for id in [&"pistol_suppressed", &"katana"]:
+        World.release_all()
+        player.global_position = Vector3(0, 0.91, 0)
+        player.velocity = Vector3.ZERO
+        await _frames(2)
+        await _equip(id)
+        Input.action_press(InputActions.MOVE_FORWARD)
+        await _frames(40)
+        World.release_all()
+        assert_bool(_meshes_clear(PhysicsLayers.ENEMY)).is_false()
+        var health_before := target.health.health
+        assert_bool(player.fire()).is_true()
+        for frame in range(90):
+            if target.health.health < health_before:
+                break
+            await get_tree().process_frame
+        assert_float(target.health.health).is_less(health_before)
+        while player.weapon.attack_machine.is_busy():
+            await get_tree().process_frame

@@ -186,7 +186,7 @@ func _physics_process(delta: float) -> void:
         manual_heal.stop()
         velocity.x = move_toward(velocity.x, 0.0, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, 0.0, config.acceleration * delta)
-        move_and_slide()
+        wall_guard.move_and_slide()
         return
     if input_enabled and is_on_floor() and Input.is_action_pressed(InputActions.JUMP):
         velocity.y = config.jump_velocity
@@ -206,7 +206,7 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.x = move_toward(velocity.x, direction.x * speed, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, direction.z * speed, config.acceleration * delta)
-    move_and_slide()
+    wall_guard.move_and_slide()
     if dash.is_dashing() and Vector2(velocity.x, velocity.z).length() < config.dash_speed_mps * 0.5:
         dash.cancel()  # blocked by a wall: end the dash instead of pushing into geometry (CT-04)
     _refresh_state()
