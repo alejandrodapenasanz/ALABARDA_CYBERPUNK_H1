@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02T17:30:43.078979+00:00",
+  "code_commit": "3d7885ab1323c0f7711bc75dd320828260747da9",
+  "package_commit": "1fb74c17d4b393300403988054bec6ec24327707",
+  "candidate_path": "C:\\dev\\ALABARDA_B3_C_3d7885a",
+  "candidate_status_before": "",
+  "candidate_status_after": "",
+  "package_runtime_matches_candidate": true,
+  "compared_paths": [
+    "project.godot",
+    "scripts",
+    "scenes",
+    "resources",
+    "addons",
+    "tests",
+    "art_sources",
+    "tools/run_tests.py"
+  ],
+  "runner_exit_code": 0,
+  "runner_cwd": "C:\\dev\\ALABARDA_B3_C_3d7885a",
+  "runner_argv": [
+    "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-X",
+    "utf8",
+    "tools/run_tests.py",
+    "--godot",
+    "<USER_HOME>/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe",
+    "--output",
+    "C:\\dev\\ALABARDA_B3_CLOSE_20261202\\attempt_02"
+  ],
+  "manifest_argv": [
+    "C:\\dev\\tools\\alabarda-pipeline-v21-venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "tools/pipeline/validate_manifest.py",
+    "validation/B03/TEST_MANIFEST.json",
+    "--ready",
+    "--candidate",
+    "C:\\dev\\ALABARDA_B3_C_3d7885a"
+  ],
+  "manifest_cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "manifest_exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "result": "PASS",
+  "manual_source": "Creator message on 2026-12-02; M-01 through M-05 OK; B3 approved",
+  "limits": "No new graphics/performance/export tests. Creator did not supply manual SHA; associated with current package by context."
+}

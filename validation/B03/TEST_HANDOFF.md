@@ -2,6 +2,8 @@
 
 Documento autónomo para validar B3 en el PC Codex y para la revisión del creador. Los IDs coinciden con [TEST_MANIFEST.json](TEST_MANIFEST.json), [TEST_RESULTS.md](TEST_RESULTS.md) y [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md).
 
+**Cierre D-041:** B3 está APPROVED. El manifest conserva el estado inicial de transferencia `INTEGRATION_READY` y los `initial_status` originales; la aprobación y los resultados posteriores se registran en este handoff, TEST_RESULTS y APPROVAL.
+
 ## A. Identificación
 
 | Campo | Valor |
@@ -11,11 +13,11 @@ Documento autónomo para validar B3 en el PC Codex y para la revisión del cread
 | Rama | `B3`, creada desde `main` |
 | Base (`main`, B2 aprobado) | `2cf0829770f808fcd84fe6e80f8556327c40e262` |
 | **Candidato C** | `3d7885ab1323c0f7711bc75dd320828260747da9` |
-| Paquete P | commit siguiente en `B3` con `validation/B03/`; su SHA va en el mensaje de entrega |
+| Paquete P recibido | `1fb74c17d4b393300403988054bec6ec24327707`; cierre/evidencia posteriores no cambian C |
 | Checkpoints | `4bb030d` H10 · `7ae0625` H11 · `853200c` H12 (runtime del juego final) · `0a0433b` documentación y referencia portable · `2bce83e` primer paquete · **`3d7885a` limpieza D-040 (= C)**: una sola carpeta de pruebas y herramientas, sin cambios en el juego |
-| Estado | `INTEGRATION_READY` (H10–H12 `CODE_READY`); nada `VALIDATED` ni `APPROVED` |
+| Estado | **APPROVED** (H10–H12), D-041; Codex 92+136 PASS y M-01…M-05 OK; [cierre](APPROVAL.md) |
 | Entorno | Windows 11 · Godot 4.7.2.stable.official.ed1daf0bf console · GL Compatibility · Python 3.11+ · GdUnit4 6.2.3 · sin Blender |
-| Herramientas reales en el PC Claude | **Godot 4.7.2 disponible**: las automáticas se ejecutaron aquí sobre un worktree limpio de C (intento 01 en TEST_RESULTS). Codex debe repetirlas en su PC |
+| Herramientas reales en el PC Claude | **Godot 4.7.2 disponible**: las automáticas se ejecutaron aquí sobre un worktree limpio de C (intento 01 en TEST_RESULTS). Codex las repitió: intento 02 PASS |
 
 ## B. Funcionalidad entregada
 
@@ -106,7 +108,7 @@ La regresión histórica H1/H03/H04 se retiró por D-040; las regresiones útile
   - Varios tests muestreaban en momentos incorrectos (espera de patrulla, transformaciones de hitbox sin refrescar) y se corrigieron sin cambiar el comportamiento del juego.
   - Dos tests de sigilo esperaban comportamientos que no eran los diseñados (búsqueda temprana al alcanzar la última posición; readquisición medida tras cancelar la búsqueda) y se reescribieron para medir lo especificado.
 - **Comprobación por mutación** (rotura a propósito, después restaurada): se desactivaron por separado el "sin energía al destruir cámara", el grupo de cadáveres y la regla de alarma general irreversible. Las suites detectaron las tres.
-- **Propuestas de Claude, no aprobadas:** todos los números de [BALANCE_PROVISIONAL](../../docs/BALANCE_PROVISIONAL.md) para B3, el alcance de alertas (14 m cámara, 12 m aliados), que solo squishy y tirador den la alarma, el corredor único, los 3 s del panel, que F neutralice también un panel en espera, que destruir una cámara no avise, la disposición del sector, y que los cadáveres los descubran solo los enemigos (las cámaras no).
+- **Propuestas originales, aceptadas funcionalmente en B3 por D-041; balance y producción final pendientes:** todos los números de [BALANCE_PROVISIONAL](../../docs/BALANCE_PROVISIONAL.md) para B3, el alcance de alertas (14 m cámara, 12 m aliados), que solo squishy y tirador den la alarma, el corredor único, los 3 s del panel, que F neutralice también un panel en espera, que destruir una cámara no avise, la disposición del sector, y que los cadáveres los descubran solo los enemigos (las cámaras no).
 - **Límites:**
   - Las cámaras no detectan cadáveres.
   - Los cadáveres no se pueden mover ni esconder.
@@ -119,7 +121,7 @@ La regresión histórica H1/H03/H04 se retiró por D-040; las regresiones útile
 
 ## I. Checklist del creador
 
-Ver [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md). Ninguna IA rellena la aceptación.
+M-01…M-05 OK y aprobación expresa comunicados por el creador el 2026-12-02. [Fuente](APPROVAL.md). [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md) conserva los pasos originales; Codex registra la respuesta, no la sustituye.
 
 ## J. Aceptación
 
@@ -129,7 +131,7 @@ Ver [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md). Ninguna IA rellena la aceptaci
 
 ## K. Recuperación
 
-- **Último aprobado:** `main` `2cf0829`. Para compararlo: `git -c core.longpaths=true worktree add --detach <carpeta> 2cf0829770f808fcd84fe6e80f8556327c40e262`.
+- **Base aprobada anterior a B3:** `main` `2cf0829`. B3/C `3d7885a` también está aprobado por D-041. Para comparar la base anterior: `git -c core.longpaths=true worktree add --detach <carpeta> 2cf0829770f808fcd84fe6e80f8556327c40e262`.
 - **Datos persistentes:** no hay nada que respaldar; la seguridad y la alarma viven en la escena y se pierden al recargarla.
 - **Tras un fix:** commit nuevo en `B3`, evidencia en una carpeta nueva, repetir el test del fallo y las suites completas.
 - **Prohibido:** `reset --hard`, `clean` y force-push.

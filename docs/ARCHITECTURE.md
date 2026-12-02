@@ -1,6 +1,6 @@
-# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 en validación y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041) y contratos futuros
 
-**2026-12-02.** H1–H04 y B1 APPROVED; B2 APPROVED por el creador (D-039), automáticas 68+106 PASS; B3 (H10–H12) programado en la rama `B3`, INTEGRATION_READY, sin validar ni aprobar; B4–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
+**2026-12-02.** H1–H04 y B1 APPROVED; B2 APPROVED por el creador (D-039), automáticas 68+106 PASS; B3 (H10–H12) APPROVED por D-041, con validación Codex 92+136 PASS sobre C `3d7885a` y M-01…M-05 OK; B4–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)
 
@@ -18,7 +18,7 @@ HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y conf
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
 
-## B3 (H10/H11/H12) · INTEGRATION_READY · 2026-12-02
+## B3 (H10/H11/H12) · APPROVED · 2026-12-02
 
 Programado por Claude en la rama `B3` desde `main` `2cf0829`, con Godot 4.7.2 disponible en este PC (suites ejecutadas de verdad). Amplía el juego F5: un **sector de infiltración** greybox al norte de la arena (puerta en el muro norte, x 6..10), con tres rutas (corredor oeste, hall central, ruta este) que convergen en una zona meta. No hay escena ni jugador paralelos; primitivas sin assets nuevos.
 

@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**Actualizado 2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) INTEGRATION_READY** en la rama `B3`: C `3d7885a` (incluye la limpieza D-040), automáticas del PC Claude 92+136 PASS; falta validación Codex y aprobación del creador. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
+**Actualizado 2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) APPROVED** por el creador (D-041): C `3d7885a` (incluye D-040), automáticas Codex 92+136 PASS y M-01…M-05 OK; merge en main y retirada de B3 autorizados. Prompt B4 preparado; B4 NOT_STARTED. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
 
 ## Lotes y dependencias
 
@@ -9,7 +9,7 @@
 | B0 | H03, H04 | Infraestructura y arte | H02 | APPROVED histórico H03/H04 |
 | B1 | H05, H06 | Jugador, interacción, movimiento, salud y daño | B0 | APPROVED por el creador; integración F5 verificada 37+38, D-031 |
 | B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | APPROVED por el creador 2026-12-02, D-039; C `31d788a`, 68+106 y regresiones PASS; integrado en flujo normal |
-| B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | INTEGRATION_READY · rama `B3`, C `3d7885a`, 92+136 PASS en PC Claude; [paquete](../validation/B03/TEST_HANDOFF.md); sin VALIDATED ni APPROVED |
+| B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | APPROVED · D-041, C `3d7885a`, 92+136 PASS Codex, M-01…M-05 OK; [aprobación](../validation/B03/APPROVAL.md) |
 | B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | NOT_STARTED |
 | B5 | H16, H17, H18 | Guarida y equipamiento | B4 | NOT_STARTED |
 | B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | NOT_STARTED |
@@ -32,9 +32,9 @@ D-029 registra para el futuro la cámara de muerte en tercera persona, elevada y
 | H07 | [Seis armas y loadout libre](../prompts/H07_SEIS_ARMAS_Y_LOADOUT_LIBRE.md) | B2 | APPROVED | H06 |
 | H08 | [Energía por bajas y curación manual con E](../prompts/H08_ENERGIA_CURACION_Y_EXTRACCION_CYBORG.md) | B2 | APPROVED | H07 |
 | H09 | [Tres ultimates independientes](../prompts/H09_TRES_ULTIMATES_INDEPENDIENTES.md) | B2 | APPROVED | H08 |
-| H10 | [Enemigos base: tres arquetipos y patrullas](../prompts/H10_ENEMIGOS_BASE_TRES_ARQUETIPOS_Y_PATRULLAS.md) | B3 | CODE_READY | H09 |
-| H11 | [Sigilo: memoria, búsqueda y retorno](../prompts/H11_SIGILO_MEMORIA_BUSQUEDA_Y_RETORNO.md) | B3 | CODE_READY | H10 |
-| H12 | [Cámaras, alarmas y cadáveres](../prompts/H12_CAMARAS_ALARMAS_Y_CADAVERES.md) | B3 | CODE_READY | H11 |
+| H10 | [Enemigos base: tres arquetipos y patrullas](../prompts/H10_ENEMIGOS_BASE_TRES_ARQUETIPOS_Y_PATRULLAS.md) | B3 | APPROVED | H09 |
+| H11 | [Sigilo: memoria, búsqueda y retorno](../prompts/H11_SIGILO_MEMORIA_BUSQUEDA_Y_RETORNO.md) | B3 | APPROVED | H10 |
+| H12 | [Cámaras, alarmas y cadáveres](../prompts/H12_CAMARAS_ALARMAS_Y_CADAVERES.md) | B3 | APPROVED | H11 |
 | H13 | [Persistencia, inventario, créditos y dificultades](../prompts/H13_PERSISTENCIA_INVENTARIO_CREDITOS_Y_DIFICULTAD.md) | B4 | NOT_STARTED | H12 |
 | H14 | [Firmware árbol de perks y respec](../prompts/H14_FIRMWARE_ARBOL_DE_PERKS_Y_RESPEC.md) | B4 | NOT_STARTED | H13 |
 | H15 | [Mejoras físicas de armas y catálogo comercial](../prompts/H15_MEJORAS_FISICAS_DE_ARMAS_Y_CATALOGO_COMERCIAL.md) | B4 | NOT_STARTED | H14 |

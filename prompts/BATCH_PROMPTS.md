@@ -32,7 +32,7 @@ Sus regresiones forman parte de `tests/unit` y `tests/integration` y del runner 
 
 ## B2 — Armas, energía y ultimates
 
-Estado: NOT_STARTED; requiere aprobación de migración y encargo propio. Dependencia: B1. Paquete al implementar: `validation/B02/`.
+Estado: APPROVED por el creador (D-039); instrucciones conservadas como referencia, no reabrir el lote. Dependencia: B1. Paquete al implementar: `validation/B02/`.
 
 Prompt para usar **solo tras autorización**:
 
@@ -48,7 +48,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B3 — Enemigos, percepción y sigilo
 
-Estado: NOT_STARTED; requiere aprobación de migración y encargo propio. Dependencia: B2. Paquete al implementar: `validation/B03/`.
+Estado: APPROVED por el creador (D-041); instrucciones conservadas como referencia, no reabrir el lote. Dependencia: B2. Paquete al implementar: `validation/B03/`.
 
 Prompt para usar **solo tras autorización**:
 

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-02",
+  "attempted_state": "APPROVED",
+  "ready_check_exit": 1,
+  "reason": "--ready accepts INTEGRATION_READY only. The original delivery manifest was restored unchanged; approval is recorded in APPROVAL.md and TEST_RESULTS.md.",
+  "repeat_ready_exit": 0,
+  "repeat_ready_status": "PASS",
+  "runtime_changes": false
+}

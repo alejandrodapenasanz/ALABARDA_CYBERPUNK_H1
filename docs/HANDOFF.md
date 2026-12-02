@@ -1,22 +1,14 @@
-# HANDOFF — B3 entregado para validación (INTEGRATION_READY)
+# HANDOFF — B3 aprobado; siguiente encargo preparado: B4
 
-**2026-12-02 · Claude.** B3 (H10 enemigos/arquetipos/patrullas, H11 sigilo con memoria/búsqueda/retorno, H12 cámaras/alarmas/cadáveres) está programado en la rama **`B3`**, creada desde `main` `2cf0829`. Checkpoints: `4bb030d` H10, `7ae0625` H11, `853200c` H12 `0a0433b` documentación y, tras la limpieza pedida por el creador (D-040), **C `3d7885ab1323c0f7711bc75dd320828260747da9`**: una sola carpeta `tests/` (unit, integration, support), runner `tools/run_tests.py`, herramientas de arte en `tools/art`, sin pruebas H1–H04 ni `validation/B02` (siguen en Git, `main` `2cf0829`); el juego no cambia. El paquete [validation/B03](../validation/B03/TEST_HANDOFF.md) es el commit P siguiente. Estado: H10–H12 `CODE_READY`, B3 `INTEGRATION_READY`. Nada validado ni aprobado, sin merge a main y sin inicio de B4.
+**2026-12-02 · Codex · D-041.** El creador comunica M-01…M-05 OK y aprueba B3/H10–H12. Autoriza merge a `main`, retirada de B3 y preparación del prompt B4. [Aprobación y alcance](../validation/B03/APPROVAL.md).
 
-Pruebas reales en el PC Claude con Godot 4.7.2 sobre un worktree limpio de C: importación, 92 unitarias, 136 de integración y arranque F5, todo PASS. [Resultados](../validation/B03/TEST_RESULTS.md).
+Candidato **C `3d7885ab1323c0f7711bc75dd320828260747da9`**, paquete recibido **P `1fb74c17d4b393300403988054bec6ec24327707`**. Validación independiente Codex (intento 02), worktree limpio antes/después: importación, **92 unitarias + 136 integración**, F5 headless 600 frames, estático, pipeline y manifest PASS, sin correcciones de código. Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15. [Resultados](../validation/B03/TEST_RESULTS.md), [auditoría](../validation/B03/evidence/attempt_02/codex_audit.json). La verificación del merge se registrará en el mismo paquete antes de publicar main.
 
-Para jugarlo: en F5, la puerta del muro norte de la arena (a la derecha) lleva al sector de infiltración greybox.
-- **Contenido:** tres rutas, cuatro enemigos de los tres arquetipos, tres cámaras y dos paneles de alarma.
-- **HUD:** línea de sigilo y línea de alarma.
-- **Controles:** no hay teclas nuevas; F también neutraliza paneles.
+F5 conserva el jugador y combate compartidos. La puerta del muro norte, a la derecha, lleva al sector greybox: tres rutas, cuatro enemigos de tres arquetipos, tres cámaras y dos paneles; F neutraliza paneles. Sigilo local reversible y alarma general irreversible durante el intento; reintento limpio. [Arquitectura](ARCHITECTURE.md#b3-h10h11h12--approved--2026-12-02).
 
-Arquitectura en [ARCHITECTURE](ARCHITECTURE.md#b3-h10h11h12--integration_ready--2026-12-02), valores provisionales en [BALANCE_PROVISIONAL](BALANCE_PROVISIONAL.md) y alcance de alertas (propuesta) en [GAME_DESIGN](GAME_DESIGN.md).
+**Continuación:** [next_prompt.md](../next_prompt.md) contiene el prompt para Claude de B4/H13–H15 (persistencia, firmware y catálogo/mejoras). **B4 NOT_STARTED**, sin rama creada ni implementación. Cuando el creador lo encargue, crear B4 desde main actualizado y registrar su SHA. P-002 exige aprobar lista/efectos de perks antes de implementarlos; economía y P-005 siguen pendientes. Los números B3 son provisionales y el greybox no es el contrato Yakuza H19.
 
-**Siguiente paso** ([next_prompt](../next_prompt.md)):
-1. Codex valida de forma independiente el mismo C (intento 02).
-2. El creador hace M-01…M-05 y decide sobre las propuestas (alcance de alertas, quién da la alarma, cámaras destruidas, valores).
-3. Solo el creador puede aprobar B3 y autorizar su integración en main.
-
-D-029, D-035 y D-038 siguen como presentación futura, sin implementar. No recrear B01 ni iniciar B4.
+Se conservan `validation/B03/` y sus evidencias; D-040 mantiene las regresiones útiles en `tests/unit`, `tests/integration`, `tests/support` y `tools/run_tests.py`. No recrear B01/B02 ni pruebas H1–H04 retiradas. D-029/D-035/D-038 y P-017 siguen futuros. Todos los documentos obligatorios para este cierre estaban presentes; no se modificaron assets, escenas, código ni tests.
 
 ## Estado anterior · B2 aprobado
 

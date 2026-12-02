@@ -1,10 +1,10 @@
-> Estado vigente 2026-12-02: B2 APPROVED por el creador (D-039), entrega 86e478a / runtime C `31d788a96488f9f314e3c40c609255d17261f91b`. Integración en main y retirada de B2 autorizadas. Pruebas y fallos anteriores conservan su fecha y alcance; aprobación al final y en validation/B02/APPROVAL.md.
+> Estado vigente 2026-12-02: B1–B3 APPROVED. B3 aprobado expresamente por el creador (D-041), cinco manuales OK. Los registros anteriores conservan fecha, SHA y alcance.
 
-# B3 (H10, H11, H12) · INTEGRATION_READY · 2026-12-02
+# B3 (H10, H11, H12) · APPROVED · 2026-12-02
 
-Programado por Claude en la rama `B3`, creada desde `main` `2cf0829` (clon recién descargado). Candidato C `3d7885ab1323c0f7711bc75dd320828260747da9` (incluye la limpieza D-040: una sola carpeta `tests/`, runner `tools/run_tests.py`, sin pruebas H1–H04 ni `validation/B02`); el paquete P es el commit siguiente. **Intento 01 en el PC Claude con Godot 4.7.2**, sobre un worktree limpio de C: estático, importación, `tests/unit` **92/92**, `tests/integration` **136/136** y arranque F5 de 600 frames. La regresión H1/H03/H04 se retiró por D-040 (pasó sobre el candidato anterior `0a0433b`). Todo exit 0; JUnit sin fallos, errores ni omitidos. La línea base sobre main antes de editar también dio PASS (68+106).
+C **`3d7885ab1323c0f7711bc75dd320828260747da9`**, P recibido **`1fb74c17d4b393300403988054bec6ec24327707`**. El intento 01 de Claude y la línea base anterior permanecen en [TEST_RESULTS](../validation/B03/TEST_RESULTS.md). Codex ejecutó el intento 02 sobre C limpio antes/después: **92/92 unitarias, 136/136 integración**, importación, F5 headless 600 frames, estático, pipeline y manifest **PASS**, exit 0; sin errores/fallos/omitidos ni correcciones de código. Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 10.0.26300. [Evidencia](../validation/B03/evidence/attempt_02/summary.json), [auditoría C/P y comandos](../validation/B03/evidence/attempt_02/codex_audit.json).
 
-[Resultados y evidencia](../validation/B03/TEST_RESULTS.md), [handoff](../validation/B03/TEST_HANDOFF.md). Pendiente: intento 02 independiente de Codex sobre el mismo C, y **M-01…M-05 NOT_RUN** del creador ([checklist](../validation/B03/CREATOR_CHECKLIST.md)). No se declara `VALIDATED` ni `APPROVED`; sin merge a main ni inicio de B4.
+El creador comunica **M-01 enemigos OK, M-02 sigilo OK, M-03 seguridad OK, M-04 rutas OK y M-05 reintento OK**, aprueba B3 y encarga preparar el prompt B4, merge en main y retirada de B3. [Aprobación literal y límites](../validation/B03/APPROVAL.md). SHA manual asociado por contexto, no aportado explícitamente. No nuevas capturas, export ni mediciones gráficas. Balance y arte final siguen pendientes; **B4 NOT_STARTED**. D-040 retiró la regresión histórica H1–H04; las suites actuales mantienen las regresiones útiles.
 
 # B2 (H07, H08, H09) · INTEGRATION_READY · 2026-11-30
 

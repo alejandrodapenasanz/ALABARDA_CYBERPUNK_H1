@@ -1,3 +1,5 @@
+> Cierre 2026-12-02: M-01…M-05 OK y B3 APPROVED por el creador (D-041). [Respuesta y alcance](APPROVAL.md). Los pasos siguientes se conservan como checklist original.
+
 # Pruebas manuales B3 — para el creador
 
 Hazlas cuando Codex confirme que las automáticas pasan. Con la rama `B3` actualizada, abre `project.godot` en Godot 4.7.2 y pulsa **F5**.
