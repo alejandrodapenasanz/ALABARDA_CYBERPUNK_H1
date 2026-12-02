@@ -5,7 +5,9 @@ Usage (PowerShell or bash, cwd = repository root of the candidate commit):
 
 Every step keeps stdout/stderr/json in --output. A suite only passes if exit 0, no engine errors in the log
 and the JUnit test count equals the number of `func test_` declared in its folder (catches suites that
-failed to load). Does not grant VALIDATED or APPROVED. The historical H1/H03/H04 regression was retired by
+failed to load). Suites use fixed 60 Hz frames to match their manual step(1/60) simulation: move_and_slide
+uses the process-frame delta when tests call it outside a physics callback. Does not grant VALIDATED or
+APPROVED. The historical H1/H03/H04 regression was retired by
 D-040 (still available in Git history at main 2cf0829).
 """
 import argparse
@@ -78,7 +80,7 @@ def main():
     if imported['status'] == 'PASS':
         for label, folder in SUITES:
             reports = out / (label + '_reports')
-            record, _ = execute(out, label, [godot, '--headless', '--path', str(ROOT), '-s',
+            record, _ = execute(out, label, [godot, '--headless', '--path', str(ROOT), '--fixed-fps', '60', '-s',
                                              'res://addons/gdUnit4/bin/GdUnitCmdTool.gd', '-a', 'res://' + folder,
                                              '--ignoreHeadlessMode', '-rd', str(reports)], 600)
             counts = xml_results(reports)
