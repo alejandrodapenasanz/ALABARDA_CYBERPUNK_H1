@@ -39,6 +39,9 @@ enum Attack { MELEE, PROJECTILE, SLAM }
 @export var investigate_look_s := 3.0
 @export var search_s := 10.0
 @export var search_radius_m := 5.0
+## While searching the enemy stays primed: awareness never decays below this, so seeing the player
+## again during the search reacquires faster than a first contact.
+@export_range(0.0, 1.0) var search_awareness_floor := 0.5
 ## Each search that ends without contact raises the alert level: faster detection on later patrols.
 @export var alert_detect_bonus := 0.5
 @export var max_alert_level := 3
@@ -89,6 +92,8 @@ func validation_errors() -> Array[String]:
         errors.append("run_speed_mps must be >= walk_speed_mps")
     if aim_freeze_s > windup_s:
         errors.append("aim_freeze_s must be <= windup_s")
+    if not is_finite(search_awareness_floor) or search_awareness_floor < 0.0 or search_awareness_floor >= 1.0:
+        errors.append("search_awareness_floor must be within 0..1 (1 excluded)")
     if max_alert_level < 0:
         errors.append("max_alert_level must be >= 0")
     return errors

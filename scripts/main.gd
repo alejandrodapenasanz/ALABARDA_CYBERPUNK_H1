@@ -16,6 +16,7 @@ var player: PlayerController
 var console: InteractableSwitch
 var ultimate_console: ActionConsole
 var hud_ultimate: Label
+var hud_stealth: Label
 var head_markers: Array[Label] = []
 var marker_layer: Control
 var hud_slots: Label
@@ -94,6 +95,7 @@ func _process(delta: float) -> void:
             else "REGENERACIÓN %s" % ("SÍ" if player.health.is_regenerating() else "no")]
     hud_slots.text = slots_text()
     hud_ultimate.text = ultimate_text()
+    hud_stealth.text = stealth_text()
     _update_head_markers()
     if restart_left > 0.0:
         restart_left -= delta
@@ -114,6 +116,22 @@ func weapon_status() -> String:
     elif player.is_deflecting():
         extra = "  GUARDIA"
     return "%s %s %s%s" % [equipped.data.display_name, attack_states[machine.state], ammo, extra]
+
+
+## H11 · Worst enemy state of the sector: OCULTO when nobody is alerted (stealth recovered).
+func stealth_text() -> String:
+    var worst := -1
+    for state_value in [EnemyBrain.State.COMBAT, EnemyBrain.State.SEARCH, EnemyBrain.State.INVESTIGATE,
+            EnemyBrain.State.SUSPICIOUS]:
+        for enemy in sector.enemies:
+            if is_instance_valid(enemy) and enemy.state() == state_value:
+                worst = state_value
+                break
+        if worst >= 0:
+            break
+    var names := {EnemyBrain.State.COMBAT: "COMBATE", EnemyBrain.State.SEARCH: "BÚSQUEDA",
+            EnemyBrain.State.INVESTIGATE: "INVESTIGAN", EnemyBrain.State.SUSPICIOUS: "SOSPECHA"}
+    return "SIGILO · %s" % names.get(worst, "OCULTO")
 
 
 func ultimate_text() -> String:
@@ -298,6 +316,7 @@ func _setup_hud() -> void:
     hud_feedback = _label(root, Vector2(24, 132), 20, Color("ddfaff"))
     hud_slots = _label(root, Vector2(24, 160), 18, Color("efde99"))
     hud_ultimate = _label(root, Vector2(24, 186), 18, Color("ff9fe8"))
+    hud_stealth = _label(root, Vector2(900, 16), 22, Color("ffc23d"))
     marker_layer = Control.new()
     marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

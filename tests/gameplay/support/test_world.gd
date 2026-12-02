@@ -33,7 +33,8 @@ func bake_navigation() -> NavigationRegion3D:
 func await_navigation_sync(probe: Vector3 = Vector3.ZERO, max_frames: int = 240) -> bool:
     var map := get_world_3d().navigation_map
     for frame in range(max_frames):
-        if NavigationServer3D.map_get_iteration_id(map) > 0                 and NavigationServer3D.map_get_closest_point_owner(map, probe).is_valid():
+        if NavigationServer3D.map_get_iteration_id(map) > 0 \
+                and NavigationServer3D.map_get_closest_point_owner(map, probe).is_valid():
             await get_tree().physics_frame
             return true
         await get_tree().physics_frame

@@ -17,11 +17,14 @@ signal attack_telegraphed(enemy: Enemy)
 signal attacked(enemy: Enemy, hit: bool)
 signal route_failed(enemy: Enemy)
 signal defeated(enemy: Enemy)
+## H11 · A noise passed the hearing check (radius × hearing × wall attenuation).
+signal heard(enemy: Enemy, origin: Vector3, kind: StringName)
 
 enum AttackPhase { IDLE, WINDUP, COOLDOWN }
 enum Route { OK, PENDING, FAILED }
 
 const GROUP := &"enemies"
+const STEALTH_DEFAULT := preload("res://resources/ai/stealth_default.tres")
 const GRAVITY := 22.0
 const ARRIVE_DISTANCE := 0.6
 const PATH_POINT_DISTANCE := 0.35
@@ -42,6 +45,8 @@ const VISOR_COLORS := {
 @export var patrol_points: Array[Vector3] = []
 ## When false the owner/test drives the AI with step(delta) (deterministic integration tests).
 @export var auto_process := true
+## H11 · Noise rules shared with the player (wall attenuation).
+@export var stealth: StealthConfig
 
 var brain: EnemyBrain
 var health: HealthComponent
@@ -82,6 +87,9 @@ func _ready() -> void:
     elif not archetype.validation_errors().is_empty():
         push_warning("Enemy: invalid archetype %s: %s" % [archetype.id, ", ".join(archetype.validation_errors())])
     add_to_group(GROUP)
+    add_to_group(NoiseEvents.LISTENER_GROUP)
+    if stealth == null:
+        stealth = STEALTH_DEFAULT
     collision_layer = PhysicsLayers.ENEMY
     collision_mask = PhysicsLayers.WORLD | PhysicsLayers.PLAYER | PhysicsLayers.ENEMY
     floor_snap_length = 0.3
@@ -191,6 +199,10 @@ func _update_movement(dt: float) -> void:
             speed = archetype.walk_speed_mps
         _:
             speed = _extra_state_goal()
+            if brain.sees_player and _player != null:
+                face = _player.global_position
+            elif brain.state == EnemyBrain.State.INVESTIGATE and brain.looking:
+                rotation.y += archetype.turn_rad_per_s * 0.35 * dt  # slow scan around the clue
     var moving := has_goal and speed > 0.0 and _follow_path(dt)
     var planar := Vector3.ZERO
     if moving:
@@ -211,10 +223,36 @@ func _update_movement(dt: float) -> void:
     _check_stuck(moving, before, dt)
 
 
-## Hook for states added by later milestones (H11 investigate/search). H10: stand still.
+## H11 · INVESTIGATE walks to the clue and then looks around; SEARCH walks the search pattern.
 func _extra_state_goal() -> float:
+    match brain.state:
+        EnemyBrain.State.INVESTIGATE:
+            if brain.looking:
+                _set_goal(global_position, false)
+                return 0.0
+            _set_goal(brain.investigate_target, true)
+            return minf(archetype.walk_speed_mps * 1.4, archetype.run_speed_mps)
+        EnemyBrain.State.SEARCH:
+            _set_goal(brain.search_point(), true)
+            return minf(archetype.walk_speed_mps * 1.6, archetype.run_speed_mps)
     _set_goal(global_position, false)
     return 0.0
+
+
+## H11 · Listener contract (NoiseEvents): radius scaled by hearing, attenuated by walls in between.
+func hear_noise(origin: Vector3, radius_m: float, kind: StringName, source: Node = null) -> bool:
+    if health == null or health.is_dead() or source == self or not origin.is_finite():
+        return false
+    var ears := eye_position()
+    var distance := ears.distance_to(origin)
+    if distance > NoiseEvents.effective_radius(radius_m, archetype.hearing_multiplier, false, 1.0):
+        return false
+    var occluded := not EnemyPerception.has_line_of_sight(get_world_3d().direct_space_state, ears, origin)
+    if not NoiseEvents.can_hear(distance, radius_m, archetype.hearing_multiplier, occluded, stealth.wall_attenuation):
+        return false
+    brain.hear(origin)
+    heard.emit(self, origin, kind)
+    return true
 
 
 func _patrol_goal(dt: float) -> float:
@@ -305,7 +343,9 @@ func _repath() -> int:
     if NavigationServer3D.map_get_regions(map).is_empty():
         _path = PackedVector3Array([global_position, current_goal])
         return Route.OK
-    if NavigationServer3D.map_get_iteration_id(map) == 0             or not NavigationServer3D.map_get_closest_point_owner(map, global_position).is_valid()             or NavigationServer3D.map_get_closest_point(map, global_position).distance_to(global_position) > 1.5:
+    if NavigationServer3D.map_get_iteration_id(map) == 0 \
+            or not NavigationServer3D.map_get_closest_point_owner(map, global_position).is_valid() \
+            or NavigationServer3D.map_get_closest_point(map, global_position).distance_to(global_position) > 1.5:
         _path_goal = Vector3.INF
         return Route.PENDING
     var path := NavigationServer3D.map_get_path(map, global_position, current_goal, true)
@@ -464,6 +504,7 @@ func _on_damaged(info: DamageInfo, _applied: float) -> void:
 
 
 func _on_died() -> void:
+    remove_from_group(NoiseEvents.LISTENER_GROUP)
     brain.kill()
     _cancel_attack()
     has_goal = false
