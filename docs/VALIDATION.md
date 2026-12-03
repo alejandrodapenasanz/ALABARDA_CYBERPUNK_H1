@@ -2,7 +2,7 @@
 
 # B5 (H16, H17, H18) · INTEGRATION_READY · 2026-12-03
 
-Programado por Claude en la rama `B4-B5` sobre B4 aprobado (`7ca6a09`). Mismo PC, Godot 4.7.2.stable.official.ed1daf0bf (console, headless), GdUnit4 6.2.3 y Python 3.14. Antes de cada checkpoint: `python -X utf8 tools/pipeline/check_godot_static.py` (PASS); después, `python -X utf8 tools/run_tests.py --godot <GODOT_BIN> --output <carpeta nueva>`. Los checkpoints se ejecutaron en el árbol de trabajo. La validación del paquete se hace sobre un worktree limpio del candidato C: validation/B05 (`validation/B05/TEST_RESULTS.md`).
+Programado por Claude en la rama `B4-B5` sobre B4 aprobado (`7ca6a09`). Mismo PC, Godot 4.7.2.stable.official.ed1daf0bf (console, headless), GdUnit4 6.2.3 y Python 3.14. Antes de cada checkpoint: `python -X utf8 tools/pipeline/check_godot_static.py` (PASS); después, `python -X utf8 tools/run_tests.py --godot <GODOT_BIN> --output <carpeta nueva>`. Los checkpoints se ejecutaron en el árbol de trabajo. La validación del paquete se hace sobre un worktree limpio del candidato C: [validation/B05](../validation/B05/TEST_RESULTS.md).
 
 | Checkpoint | Commit | Importación · arranque F5 600 frames | Unitarias | Integración |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Fallos encontrados y corregidos durante el desarrollo, antes de cada checkpoint:
 - Un test de B4 esperaba «PENDIENTE DE ENTREGA»; ahora la terminal muestra la etapa («EN CAMINO»).
 - Un error de inferencia de tipos en `arsenal_game_test` se corrigió con tipos explícitos.
 
-Las pruebas manuales del creador (M-01…M-07 de B5) siguen NOT_RUN.
+**Intento 01 sobre C `2fca6785d70a008ecc2e34c4a2b193a48de04eeb` limpio:** importación, 170/170 unitarias, 181/181 integración, F5 headless, `run_checks.py` y `validate_manifest.py --ready` PASS. Las pruebas manuales del creador (M-01…M-07 de B5) siguen NOT_RUN.
 
 > 2026-12-03 (anterior): B1–B4 APPROVED. B4 aprobado expresamente por el creador (D-043); paquetes B03/B04 retirados del árbol y conservados en Git.
 

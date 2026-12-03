@@ -11,7 +11,7 @@
 | B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | APPROVED por el creador 2026-12-02, D-039; C `31d788a`, 68+106 y regresiones PASS; integrado en flujo normal |
 | B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | APPROVED · D-041, C `3d7885a`, 92+136 PASS Codex, M-01…M-05 OK; [aprobación](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/ba72feac72b5b43945a54c9e1482f0ebcdbed6a9/validation/B03/APPROVAL.md) |
 | B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | APPROVED · D-043 · 2026-12-03, C `6e43603`, 147+153 PASS sobre C limpio (Claude), M-01…M-06 OK; en la rama `B4-B5`, sin fusionar en main |
-| B5 | H16, H17, H18 | Guarida y equipamiento | B4 | INTEGRATION_READY · 2026-12-03, rama `B4-B5`, 170+181 PASS sobre C limpio (Claude); falta intento Codex y M-01…M-07 del creador (paquete (`validation/B05/TEST_HANDOFF.md`)) |
+| B5 | H16, H17, H18 | Guarida y equipamiento | B4 | INTEGRATION_READY · 2026-12-03, rama `B4-B5`, C `2fca678`, 170+181 PASS sobre C limpio (Claude); falta intento Codex y M-01…M-07 del creador ([paquete](../validation/B05/TEST_HANDOFF.md)) |
 | B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | NOT_STARTED |
 | B7 | H22 | Integración y UX | B6 | NOT_STARTED |
 | B8 | H23, H24 | Pulido y publicación Windows | B7 | NOT_STARTED |

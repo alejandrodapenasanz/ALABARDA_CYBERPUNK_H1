@@ -1,0 +1,713 @@
+{
+ "schema_version": "1.0.0",
+ "is_template": false,
+ "batch_id": "B5",
+ "milestones": [
+  "H16",
+  "H17",
+  "H18"
+ ],
+ "code_commit": "2fca6785d70a008ecc2e34c4a2b193a48de04eeb",
+ "previous_approved_commit": "7ca6a09194c394d6a2a7045064c93578b131b25e",
+ "branch": "B4-B5",
+ "created_at": "2026-12-03T14:10:00+01:00",
+ "state": "INTEGRATION_READY",
+ "environment": {
+  "os": "Windows 11",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "python": ">=3.11",
+  "framework": "GdUnit4 6.2.3",
+  "blender": null,
+  "renderer": "GL Compatibility"
+ },
+ "tests": [
+  {
+   "id": "B5-STATIC",
+   "name": "Análisis estático GDScript y escenas",
+   "purpose": "Sintaxis, class_name duplicados y referencias res:// sin Godot",
+   "milestones": [
+    "H16",
+    "H17",
+    "H18"
+   ],
+   "type": "static",
+   "critical": false,
+   "owner": "CLAUDE",
+   "requires": [
+    "python"
+   ],
+   "preconditions": [
+    "Candidato limpio en code_commit",
+    "Entorno con tools/pipeline/requirements.txt"
+   ],
+   "command": {
+    "executable": "${PYTHON_BIN}",
+    "args": [
+     "-X",
+     "utf8",
+     "tools/pipeline/check_godot_static.py"
+    ]
+   },
+   "cwd": ".",
+   "expected": "status PASS sin errores nuevos",
+   "pass_criteria": [
+    "Exit 0",
+    "errors vacío"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error nuevo"
+   ],
+   "timeout_seconds": 120,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/pipeline_checks/godot_static.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B5-IMPORT",
+   "name": "Importación headless",
+   "purpose": "Godot importa los scripts y Resources de B5 (guarida, bahía de entregas, paquetes, arsenal, trofeos) sin errores",
+   "milestones": [
+    "H16",
+    "H17",
+    "H18"
+   ],
+   "type": "import",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "Worktree limpio en code_commit",
+    "GODOT_BIN = Godot 4.7.2 console",
+    "EVIDENCE_DIR nuevo fuera del candidato"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--editor",
+     "--import",
+     "--quit"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Sin SCRIPT ERROR, Parse Error ni recursos ausentes",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin errores de motor en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, timeout o error de motor"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/import.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B5-UNIT",
+   "name": "Unitarias del juego",
+   "purpose": "Cola de entregas (esquema 2, migración 1→2, orden, capacidad de la puerta, mesa única, pasos, USB, bloqueos, reconciliación de guardados manipulados, guardado fallido sin cambios, sin doble cobro), loadout y ultimate guardados (slots libres, vacíos, sin duplicados, solo armas montadas, saneado), firmware instalado, datos de la vitrina; base B1–B4",
+   "milestones": [
+    "H16",
+    "H17",
+    "H18"
+   ],
+   "type": "unit",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/unit",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/unit_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "170 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 170 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B5-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/unit.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B5-INTEGRATION",
+   "name": "Integración del juego",
+   "purpose": "Juego real: guarida accesible y fuera del alcance de la torreta, estaciones con F, ordenador con teclado y ratón, entrada bloqueada al mundo, compra → timbre → paquete → mesa → montaje por pasos, cancelación al alejarse, USB y mejora con reinicio, reaparición en la guarida, arsenal (asignar, rechazar, aplicar al jugador, ultimate), vitrina; regresiones B1–B4",
+   "milestones": [
+    "H16",
+    "H17",
+    "H18"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/integration",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/integration_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "181 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 181 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 900,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B5-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/integration.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B5-SMOKE",
+   "name": "Arranque F5 headless",
+   "purpose": "La escena principal (arena + guarida + sector) corre 600 frames",
+   "milestones": [
+    "H16",
+    "H17",
+    "H18"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "--quit-after",
+     "600"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Exit 0 sin errores de motor",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin SCRIPT ERROR/ERROR: en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error de motor"
+   ],
+   "timeout_seconds": 180,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B5-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/game_smoke.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "M-01-HIDEOUT",
+   "name": "Recorrer la guarida y leerla",
+   "purpose": "H16: la guarida se encuentra desde la arena, se entiende de un vistazo y está a salvo de la torreta",
+   "milestones": [
+    "H16"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Desde la arena se llega por la puerta GUARIDA de la pared oeste; dentro se distinguen ORDENADOR, ARSENAL, VITRINA, MESA y la zona de ENTREGAS, cada uno con su aviso F",
+   "pass_criteria": [
+    "La puerta y su cartel se ven desde la arena",
+    "Cada estación muestra su aviso F al mirarla de cerca",
+    "Dentro no llegan disparos de la torreta",
+    "No se atraviesan paredes ni se queda atascado; la salida devuelve a la arena"
+   ],
+   "fail_criteria": [
+    "No se encuentra la entrada, estaciones ilegibles o sin aviso, daño de la torreta dentro, atascos o paredes atravesables"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "B5-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-01-HIDEOUT.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5 o línea de comandos con la ranura manual_b5)",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b5 (ranura de pruebas: no toca el guardado normal progress.json). Alternativa: F5 en el editor, que usa progress.json",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "F interactuar / recoger / dejar",
+     "E curar (solo cura)"
+    ],
+    "initial_state": "Partida nueva: HUD `CRÉDITOS 2000 | DIFICULTAD NORMAL`; jugador en la arena",
+    "steps": [
+     "1. Desde el inicio, caminar hacia la pared izquierda (oeste), más allá de las consolas DIFICULTAD/ULTIMATES, hasta la abertura con el cartel GUARIDA ←",
+     "2. Entrar: el ORDENADOR queda a la derecha, el ARSENAL a la izquierda, la MESA DE MONTAJE y la VITRINA en la pared del fondo; los carteles ENTREGAS/PUERTA y SALIDA están junto a la entrada",
+     "3. Mirar cada estación de cerca y comprobar el aviso F (ORDENADOR, ARSENAL, VITRINA DE TROFEOS, MESA DE MONTAJE)",
+     "4. Quedarse 30 s dentro: la vida no baja (la torreta no alcanza)",
+     "5. Recorrer los bordes de la sala y salir por la misma puerta a la arena"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-02-PC",
+   "name": "Ordenador: entrar, usar con teclado y ratón, salir y comprar",
+   "purpose": "H16: el ordenador sustituye a la terminal de la arena; ratón y teclado; compras que generan entregas",
+   "milestones": [
+    "H16",
+    "H17"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "F abre el ordenador con el cursor visible; pestañas FIRMWARE, ARMAS, MEJORAS, ENTREGAS y CONTRATOS; comprar cobra una vez y crea una entrega EN CAMINO; ESC devuelve el control FPS",
+   "pass_criteria": [
+    "El cursor aparece al abrir y desaparece al cerrar; la cámara no gira mientras está abierto",
+    "Clic en pestaña la abre; clic en fila la elige y segundo clic confirma; teclado igual que en B4",
+    "Comprar REVÓLVER, CARGADOR RÁPIDO y A1 deja 350 créditos y tres líneas en ENTREGAS",
+    "CONTRATOS informa de que el contrato llega en B6",
+    "Ya no hay terminal ni estación USB en la arena"
+   ],
+   "fail_criteria": [
+    "Cursor que no aparece o no desaparece, ratón que gira la cámara con el panel abierto, cobro doble, compra sin entrega o entrada que llega al mundo"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "M-01-HIDEOUT"
+   ],
+   "log_path": "evidence/manual/M-02-PC.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5 o línea de comandos con la ranura manual_b5)",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b5 (ranura de pruebas: no toca el guardado normal progress.json). Alternativa: F5 en el editor, que usa progress.json",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "F interactuar / recoger / dejar",
+     "E curar (solo cura)",
+     "F abrir ordenador/arsenal",
+     "↑/↓ o W/S elegir",
+     "←/→ o A/D pestaña",
+     "F o Intro confirmar",
+     "ESC o TAB cerrar",
+     "ratón: clic en pestaña la abre; clic en fila la elige, segundo clic confirma; rueda desplaza"
+    ],
+    "initial_state": "Partida nueva, jugador dentro de la guarida",
+    "steps": [
+     "1. F en el ORDENADOR: aparece el panel y el cursor del ratón",
+     "2. Con el ratón, clic en la pestaña ARMAS; clic en REVÓLVER (1000) para elegirlo y otro clic para comprar → créditos 1000, estado EN CAMINO",
+     "3. Con el teclado (→) ir a MEJORAS y comprar CARGADOR RÁPIDO del revólver (350) → créditos 650",
+     "4. Ir a FIRMWARE y comprar A1 RECARGA RÁPIDA (300) → créditos 350",
+     "5. Pestaña ENTREGAS: las tres compras en orden, con EN CAMINO / EN LA PUERTA según pase el tiempo; pestaña CONTRATOS: YAKUZA NO DISPONIBLE · llega en B6",
+     "6. ESC: el cursor desaparece y el ratón vuelve a mover la cámara",
+     "7. Salir a la arena: en la pared este ya no están la TERMINAL DE COMPRAS ni la ESTACIÓN USB"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-03-DELIVERY",
+   "name": "Timbre, transporte y montaje de un arma",
+   "purpose": "H17: entrega física, llevar el paquete, mesa, montaje por pasos y cancelación al alejarse",
+   "milestones": [
+    "H17"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Suena el timbre y aparece el paquete en la puerta; F lo recoge y F lo deja en la mesa; cuatro pasos montan el revólver; alejarse cancela solo el paso en curso; una mejora sin su arma no se puede montar",
+   "pass_criteria": [
+    "Timbre audible, aviso DING-DONG y caja junto a la entrada",
+    "Con el paquete en las manos no se dispara ni se cambia de arma; E sí cura",
+    "CARGADOR RÁPIDO en la mesa antes del arma: aviso «monta antes el arma REVÓLVER» y F lo retira",
+    "MONTAJE CANCELADO conserva los pasos completados",
+    "Al cerrar y reabrir el juego a mitad de montaje, el paquete sigue en la mesa con los mismos pasos",
+    "Tras el paso 4: REVÓLVER MONTADA · disponible en el ARSENAL"
+   ],
+   "fail_criteria": [
+    "Sin timbre o sin paquete, paquete que desaparece, montaje que avanza sin estar en la mesa, pasos perdidos, cobro o arma duplicados"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "M-02-PC"
+   ],
+   "log_path": "evidence/manual/M-03-DELIVERY.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5 o línea de comandos con la ranura manual_b5)",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b5 (ranura de pruebas: no toca el guardado normal progress.json). Alternativa: F5 en el editor, que usa progress.json",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "F interactuar / recoger / dejar",
+     "E curar (solo cura)",
+     "clic izquierdo disparar (bloqueado con paquete)",
+     "1/2/3 slots (bloqueados con paquete)"
+    ],
+    "initial_state": "Estado final de M-02-PC (tres entregas compradas)",
+    "steps": [
+     "1. Esperar el timbre (unos segundos tras cada compra): aviso ♪ DING-DONG y cajas junto a la entrada (hasta 3)",
+     "2. F sobre CARGADOR RÁPIDO para recogerlo; intentar disparar y pulsar 2: no ocurre nada; E sí cura",
+     "3. F mirando la MESA: «… EN LA MESA · monta antes el arma REVÓLVER». F en la mesa → lo retira a las manos; F mirando al suelo lo suelta",
+     "4. Recoger REVÓLVER y dejarlo en la mesa. F → paso 1/4 (ABRIR LA CAJA); quedarse cerca hasta «PASO 1/4 COMPLETADO»",
+     "5. F para el paso 2 y alejarse más de 3 m antes de terminar → MONTAJE CANCELADO · pasos completados 1/4",
+     "6. Cerrar el juego (ventana) y relanzarlo: el revólver sigue en la mesa; el aviso de la mesa indica el paso siguiente",
+     "7. Terminar los pasos restantes → REVÓLVER MONTADA · disponible en el ARSENAL; en la pared del arsenal pasa a EN PROPIEDAD"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-04-INSTALL",
+   "name": "Montar mejora e instalar USB de firmware",
+   "purpose": "H17: la mejora y el firmware se aplican al instalarse en la mesa, con reinicio del intento",
+   "milestones": [
+    "H17"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "La mejora se monta en tres pasos y el USB en uno (barra de progreso); cada instalación reinicia el intento en la guarida y aplica su efecto",
+   "pass_criteria": [
+    "Tras CARGADOR RÁPIDO, la recarga del revólver es más corta",
+    "Tras USB A1, la recarga de armas de fuego es más corta",
+    "Tras cada reinicio se aparece en la entrada de la guarida",
+    "Créditos sin cambios"
+   ],
+   "fail_criteria": [
+    "Efecto que no se aplica, que se aplica sin instalar, reinicio fuera de la guarida o cobro"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "M-03-DELIVERY"
+   ],
+   "log_path": "evidence/manual/M-04-INSTALL.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5 o línea de comandos con la ranura manual_b5)",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b5 (ranura de pruebas: no toca el guardado normal progress.json). Alternativa: F5 en el editor, que usa progress.json",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "F interactuar / recoger / dejar",
+     "E curar (solo cura)",
+     "R recargar"
+    ],
+    "initial_state": "Estado final de M-03-DELIVERY",
+    "steps": [
+     "1. F en el ARSENAL → SLOT 3 → REVÓLVER; ESC. Con la tecla 3, disparar 2–3 veces, pulsar R y anotar la duración de la recarga; hacer lo mismo con la pistola (2)",
+     "2. Llevar CARGADOR RÁPIDO a la mesa y terminar sus 3 pasos → «CARGADOR RÁPIDO INSTALADA · reiniciando intento»; se reaparece en la entrada de la guarida",
+     "3. Llevar el USB A1 a la mesa; F → barra «> mount /dev/usb0 · install firmware [####------] …%»; al 100 %: FIRMWARE A1 INSTALADO · reiniciando intento",
+     "4. Comparar recargas: más cortas. Créditos siguen en 350"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-05-INTERRUPT",
+   "name": "Interrupciones: morir con el paquete, cerrar el juego y reintentar",
+   "purpose": "H17: los paquetes y el montaje sobreviven a la muerte, al reinicio y al cierre sin cobros ni pérdidas",
+   "milestones": [
+    "H17"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Morir con un paquete en las manos lo devuelve a la puerta; cerrar y reabrir conserva los paquetes en la puerta; el USB se instala después con normalidad",
+   "pass_criteria": [
+    "Tras morir, el paquete USB R1 está otra vez junto a la entrada",
+    "Tras cerrar y reabrir, sigue ahí y ENTREGAS lo marca EN LA PUERTA",
+    "Créditos 50 en todo momento tras comprar R1"
+   ],
+   "fail_criteria": [
+    "Paquete perdido o duplicado, créditos cambiados o guardado dañado"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "M-04-INSTALL"
+   ],
+   "log_path": "evidence/manual/M-05-INTERRUPT.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5 o línea de comandos con la ranura manual_b5)",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b5 (ranura de pruebas: no toca el guardado normal progress.json). Alternativa: F5 en el editor, que usa progress.json",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "F interactuar / recoger / dejar",
+     "E curar (solo cura)"
+    ],
+    "initial_state": "Estado final de M-04-INSTALL (350 créditos)",
+    "steps": [
+     "1. Ordenador → FIRMWARE: comprar R1 PASOS DE SEDA (300) → créditos 50; esperar el timbre",
+     "2. Recoger el USB R1 y salir con él a la arena, hacia la torreta naranja (esquina derecha de atrás); dejar que te mate (unos 25 s)",
+     "3. Tras reaparecer, volver a la guarida: el USB R1 está junto a la entrada",
+     "4. Cerrar el juego, relanzarlo y comprobar ENTREGAS (EN LA PUERTA) y créditos 50",
+     "5. Instalar R1 en la mesa → reinicio en la guarida; FIRMWARE del arsenal muestra A1 y R1"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-06-ARSENAL",
+   "name": "Arsenal: tres armas, ultimate y firmware instalado",
+   "purpose": "H18: slots libres sin duplicados, solo armas montadas, ultimate guardada y consulta del firmware",
+   "milestones": [
+    "H18"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "El arsenal asigna cualquier arma montada a cualquier slot o lo vacía, rechaza duplicados y armas no montadas, guarda la ultimate y lista el firmware instalado; todo persiste al reiniciar y al reabrir",
+   "pass_criteria": [
+    "REVÓLVER en SLOT 3 se aplica al cerrar (tecla 3)",
+    "REVÓLVER en un segundo slot: «ya está en otro slot»",
+    "RIFLE SILENCIADO: NO COMPRADA, rechazada",
+    "Slot vaciado se mantiene vacío",
+    "ULTIMATE Aimbot activa con Q tras cerrar",
+    "Tras reiniciar y tras reabrir el juego se conserva todo"
+   ],
+   "fail_criteria": [
+    "Duplicados, armas no montadas equipables, cambios que no se aplican o que se pierden"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "M-04-INSTALL"
+   ],
+   "log_path": "evidence/manual/M-06-ARSENAL.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5 o línea de comandos con la ranura manual_b5)",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b5 (ranura de pruebas: no toca el guardado normal progress.json). Alternativa: F5 en el editor, que usa progress.json",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "F interactuar / recoger / dejar",
+     "E curar (solo cura)",
+     "F abrir ordenador/arsenal",
+     "↑/↓ o W/S elegir",
+     "←/→ o A/D pestaña",
+     "F o Intro confirmar",
+     "ESC o TAB cerrar",
+     "ratón: clic en pestaña la abre; clic en fila la elige, segundo clic confirma; rueda desplaza",
+     "1/2/3 slots",
+     "Q ultimate"
+    ],
+    "initial_state": "Estado final de M-05-INTERRUPT (revólver montado y en SLOT 3 desde M-04)",
+    "steps": [
+     "1. F en la pared ARSENAL: pestañas SLOT 1/2/3, ULTIMATE, FIRMWARE",
+     "2. SLOT 3 muestra «ahora: REVÓLVER» (puesto en M-04). Pestaña SLOT 1: elegir REVÓLVER → «ya está en otro slot (sin duplicados)»",
+     "3. Pestaña SLOT 2: elegir RIFLE SILENCIADO (NO COMPRADA) → «no la tienes: cómprala en el ORDENADOR»",
+     "4. SLOT 2: — VACÍO — → el slot queda vacío; el pie indica 2/3 y P-011 pendiente",
+     "5. ULTIMATE: elegir Aimbot → ULTIMATE EQUIPADA. FIRMWARE: solo consulta",
+     "6. ESC: tecla 3 = revólver, tecla 2 no saca arma; Q con 100 de energía activa Aimbot",
+     "7. Morir o cambiar dificultad, y luego cerrar y reabrir: loadout y ultimate se conservan. Dejar SLOT 2 con PISTOLA SILENCIADA al terminar"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-07-SHOWCASE",
+   "name": "Vitrina y vuelta al juego",
+   "purpose": "H18 y regresión: vitrina desde datos y juego de la arena/sector sin cambios",
+   "milestones": [
+    "H16",
+    "H18"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B5-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "La vitrina muestra los dos trofeos BLOQUEADOS y los shurikens bloqueados; al salir, la arena, la consola de dificultad, las armas del suelo y el sector funcionan como en B4",
+   "pass_criteria": [
+    "F en la VITRINA: SELLO DEL CONTRATO YAKUZA y TROFEO DEL JEFE YAKUZA BLOQUEADOS, SHURIKENS BLOQUEADO",
+    "Pedestales apagados",
+    "Consola DIFICULTAD, armas del suelo (F) y sector norte se comportan como en B4",
+    "F interactúa y E solo cura en todo momento"
+   ],
+   "fail_criteria": [
+    "Trofeo marcado como conseguido sin serlo, shuriken jugable, o regresión en la arena/sector"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "M-01-HIDEOUT"
+   ],
+   "log_path": "evidence/manual/M-07-SHOWCASE.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5 o línea de comandos con la ranura manual_b5)",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b5 (ranura de pruebas: no toca el guardado normal progress.json). Alternativa: F5 en el editor, que usa progress.json",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "F interactuar / recoger / dejar",
+     "E curar (solo cura)",
+     "clic izquierdo disparar"
+    ],
+    "initial_state": "Cualquier partida",
+    "steps": [
+     "1. F en la VITRINA: el aviso lista los trofeos BLOQUEADOS con su pista y SHURIKENS (arma futura) BLOQUEADO",
+     "2. Salir a la arena; F en DIFICULTAD (cambia y reinicia; volver a NORMAL)",
+     "3. Recoger un arma del suelo con F; entrar al sector norte y comprobar enemigos y sigilo como en B4",
+     "4. Comprobar que E cura y no interactúa en ningún punto"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  }
+ ]
+}
