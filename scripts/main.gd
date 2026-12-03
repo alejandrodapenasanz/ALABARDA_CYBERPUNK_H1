@@ -3,6 +3,9 @@ extends Node3D
 ## later milestones extend these same systems and scene instead of adding a parallel game.
 ## B3 · A door in the north wall (x 6..10) leads to the greybox InfiltrationSector (enemies H10,
 ## stealth H11, security H12); one NavigationRegion3D is baked from every level block.
+## B4 · Persistent progress: every attempt (scene load) opens GameState from disk and freezes a RunState
+## (difficulty + installed firmware/upgrades as ProgressEffects) applied once to player and sector.
+## Death/retry reloads the scene: attempt state restarts, purchases/firmware/credits are kept.
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
@@ -11,6 +14,13 @@ const Hazards := preload("res://scripts/world/environment_hazards.gd")
 const RESTART_AFTER_DEATH_S := 3.0
 
 @export var capture_mouse_on_start := true
+## B4 · Save file of this game ("" = user://saves/progress.json or --save-slot). Tests set an isolated path.
+@export var save_path := ""
+
+var game_state: GameState
+var run_state: RunState
+var difficulty_console: ActionConsole
+var hud_progress: Label
 
 var player: PlayerController
 var console: InteractableSwitch
@@ -35,10 +45,13 @@ var navigation: NavigationRegion3D
 
 
 func _ready() -> void:
+    game_state = GameState.open(save_path)
+    run_state = RunState.start(game_state)
     _setup_environment()
     _setup_range()
     player = PLAYER_SCENE.instantiate()
     player.capture_mouse_on_ready = capture_mouse_on_start
+    player.effects = run_state.effects
     add_child(player)
     player.global_position = Vector3(0, 1.0, 10)
     player.dashed.connect(func(action: StringName): _feedback("DASH  %s" % String(action).trim_prefix("move_").to_upper(), 0.6))
@@ -61,8 +74,16 @@ func _ready() -> void:
         if not success:
             _feedback("ESPERA A QUE TERMINE LA ULTIMATE ACTIVA", 1.5))
     _setup_targets_and_hazards()
+    difficulty_console = _add_console(Vector3(-16, 1.4, 4), "F  ·  DIFICULTAD: cambiar (reinicia el intento)",
+            _on_difficulty_console)
+    var difficulty_label := Label3D.new()
+    difficulty_label.text = "DIFICULTAD\nF · cambiar"
+    difficulty_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    difficulty_label.position = Vector3(0, 1.05, 0)
+    difficulty_console.add_child(difficulty_label)
     sector = InfiltrationSector.new()
     sector.name = "InfiltrationSector"
+    sector.effects = run_state.effects
     add_child(sector)
     navigation = InfiltrationSector.bake_navigation(self)
     _setup_hud()
@@ -88,6 +109,28 @@ func _ready() -> void:
         _feedback("BAJA CONFIRMADA  +%d ENERGÍA" % roundi(gained), 0.9))
     _on_health_changed(player.health.health, player.health.max_health)
     _on_energy_changed(player.energy.energy, player.energy.max_energy)
+    if not game_state.notices.is_empty():
+        _feedback("GUARDADO · " + " · ".join(game_state.notices), 8.0)
+
+
+## B4 · F on the difficulty console: next profile, saved as a setting (progress untouched); the attempt
+## restarts so the whole sector uses it (difficulty applies per attempt, never mid-attempt).
+func _on_difficulty_console(_actor: Node) -> bool:
+    var target := game_state.next_difficulty()
+    var result := game_state.set_difficulty(target)
+    if not result.ok:
+        _feedback("NO SE PUDO CAMBIAR LA DIFICULTAD (%s)" % result.code, 2.0)
+        return false
+    _feedback("DIFICULTAD %s · reiniciando intento" % DifficultyProfile.load_profile(target).display_name, 2.0)
+    restart_left = 1.5
+    return true
+
+
+func progress_text() -> String:
+    var pending := game_state.data.difficulty != run_state.difficulty_id
+    return "CRÉDITOS %d   |   DIFICULTAD %s%s" % [game_state.credits(),
+            DifficultyProfile.load_profile(run_state.difficulty_id).display_name,
+            " → %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name if pending else ""]
 
 
 func _process(delta: float) -> void:
@@ -102,6 +145,7 @@ func _process(delta: float) -> void:
     hud_ultimate.text = ultimate_text()
     hud_stealth.text = stealth_text()
     hud_alarm.text = sector.network.alarm_text()
+    hud_progress.text = progress_text()
     _update_head_markers()
     if restart_left > 0.0:
         restart_left -= delta
@@ -314,6 +358,7 @@ func _setup_hud() -> void:
     hud_ultimate = _label(root, Vector2(24, 186), 18, Color("ff9fe8"))
     hud_stealth = _label(root, Vector2(900, 16), 22, Color("ffc23d"))
     hud_alarm = _label(root, Vector2(900, 46), 22, Color("ff4a4a"))
+    hud_progress = _label(root, Vector2(900, 76), 18, Color("9fe8b0"))
     marker_layer = Control.new()
     marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -322,6 +367,7 @@ func _setup_hud() -> void:
     help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
             + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
             + "ARMAS EN EL SUELO: F recoger en el slot seleccionado  |  CONSOLA ULTIMATES: F cambiar / Q activar\n" \
+            + "CONSOLA DIFICULTAD: F cambiar (reinicia el intento)\n" \
             + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"

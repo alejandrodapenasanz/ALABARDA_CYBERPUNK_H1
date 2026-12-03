@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/difficulty_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hard"
+display_name = "DIFÍCIL"
+enemy_health_scale = 1.25
+enemy_damage_scale = 1.4
+enemy_detect_time_scale = 0.75
+camera_detect_time_scale = 0.75

@@ -28,6 +28,8 @@ enum Secondary { NONE, SCOPE, DOUBLE_BARREL, DEFLECT }
 @export var secondary: Secondary = Secondary.NONE
 @export var scope_fov := 30.0
 @export var deflect_cone_deg := 120.0
+## B4 · Multiplier of the damage this weapon deals to an armor pool (firmware A3). 1.0 = B3 behaviour.
+@export var armor_damage_scale := 1.0
 @export var attack_pose := Vector3(0, 0.03, 0.09)
 @export var reload_pose := Vector3(0, -0.25, 0.05)
 @export var draw_pose := Vector3(0, -0.3, 0.12)

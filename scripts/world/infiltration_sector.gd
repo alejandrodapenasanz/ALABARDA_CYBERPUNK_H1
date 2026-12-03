@@ -22,12 +22,20 @@ var enemies: Array[Enemy] = []
 var network: SecurityNetwork
 var cameras: Array[SecurityCamera] = []
 var panels: Array[AlarmPanel] = []
+## B4 · Difficulty + installed progress of this attempt. Set before adding the sector to the tree:
+## enemies, cameras, panels and the network then use scaled DUPLICATES of the base Resources.
+var effects: ProgressEffects
+var security_config: SecurityConfig
 
 
 func _ready() -> void:
     _build_geometry()
+    security_config = SecurityNetwork.DEFAULT_CONFIG
+    if effects != null:
+        security_config = effects.security(security_config)
     network = SecurityNetwork.new()
     network.name = "SecurityNetwork"
+    network.config = security_config
     add_child(network)
     _spawn_enemies()
     _spawn_security()
@@ -43,6 +51,7 @@ func _spawn_security() -> void:
 
 func add_panel(pos: Vector3, facing: Vector3) -> AlarmPanel:
     var panel := AlarmPanel.new()
+    panel.config = security_config
     panel.facing = facing
     panel.position = pos
     add_child(panel)
@@ -54,6 +63,7 @@ func add_panel(pos: Vector3, facing: Vector3) -> AlarmPanel:
 ## `look` is the horizontal mount direction; the camera sweeps around it.
 func add_camera(pos: Vector3, look: Vector3, panel: AlarmPanel) -> SecurityCamera:
     var camera := SecurityCamera.new()
+    camera.config = security_config
     camera.base_yaw = atan2(-look.x, -look.z)
     camera.position = pos
     add_child(camera)
@@ -104,7 +114,8 @@ func _spawn_enemies() -> void:
 
 func spawn_enemy(data: EnemyArchetype, points: Array) -> Enemy:
     var enemy := Enemy.new()
-    enemy.archetype = data
+    enemy.archetype = effects.archetype(data) if effects != null else data
+    enemy.security_config = security_config
     var typed: Array[Vector3] = []
     for point in points:
         typed.append(point)

@@ -3,15 +3,20 @@ extends GdUnitTestSuite
 
 const World = preload("res://tests/support/test_world.gd")
 const Main = preload("res://scripts/main.gd")
+const Fixture = preload("res://tests/support/save_fixture.gd")
 
 var game: Main
+## B4 · Every instance uses an isolated save folder (never the real user://saves/progress.json).
+var save_dir := ""
 
 
 func before_test() -> void:
     World.release_all()
+    save_dir = Fixture.new_dir("main_scene")
     var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
     game = auto_free(scene.instantiate())
     game.capture_mouse_on_start = false
+    game.save_path = Fixture.path_in(save_dir)
     add_child(game)
     for frame in range(15):
         await get_tree().physics_frame
@@ -19,6 +24,7 @@ func before_test() -> void:
 
 func after_test() -> void:
     World.release_all()
+    Fixture.cleanup(save_dir)
 
 
 func test_default_scene_uses_shared_player_and_interaction() -> void:
@@ -164,6 +170,7 @@ func test_b3_security_layout_and_alarm_does_not_persist_across_retry() -> void:
     await get_tree().process_frame
     game = auto_free(scene.instantiate())
     game.capture_mouse_on_start = false
+    game.save_path = Fixture.path_in(save_dir)
     add_child(game)
     for frame in range(5):
         await get_tree().physics_frame

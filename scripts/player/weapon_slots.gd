@@ -39,6 +39,9 @@ var aim_node: Node3D
 var shooter: Node
 var exclude: Array[RID] = []
 var overdrive := {"active": false, "rate": 1.0, "power": 1.0}
+## B4 · Optional `func(base: WeaponData) -> WeaponData` (ProgressEffects.weapon_data): installed
+## firmware/upgrades produce a modified copy for every spawned weapon. Unset = catalog data.
+var data_provider: Callable
 
 
 static func data_for(id: StringName) -> WeaponData:
@@ -158,7 +161,7 @@ func display_name(slot: int) -> String:
 func _spawn(id: StringName) -> Weapon:
     var weapon := Weapon.new()
     weapon.name = "Weapon_%s" % String(id)
-    weapon.data = data_for(id)
+    weapon.data = data_provider.call(data_for(id)) if data_provider.is_valid() else data_for(id)
     weapon.transform = MOUNT
     weapon.visible = false
     weapon.aim_node = aim_node
