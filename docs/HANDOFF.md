@@ -1,4 +1,16 @@
-# HANDOFF — B4 aprobado e integrado; B5 preparado
+# HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
+
+**2026-12-03 · Claude · B5 (H16/H17/H18).** Por encargo del creador («Antes de poner la rama B4-B5 en main quiero que hagas esto: [prompt B5]») se implementó B5 en la rama `B4-B5`, sobre B4 aprobado (`7ca6a09`, D-043). **Nada está fusionado en main** (local y `origin/main` siguen en `ba72fea`). La rama remota `origin/B4-B5` no tiene aún los commits B5: publicar requiere confirmación del creador. El creador dijo que la rama tendrá «avances de B5 y de B6», pero B6 no se ha empezado: necesita su propio encargo y prompt.
+
+- **Corrección:** los textos de D-043 que decían que B4 estaba «integrado en main» o «fusionado en main local» eran incorrectos. B4 está aprobado en la rama `B4-B5`.
+- **H16:** guarida al oeste de la arena (puerta en la pared oeste, cartel GUARIDA) con ORDENADOR, ARSENAL, VITRINA y MESA. La terminal y la estación USB de la arena (B4) se retiran: la limitación de D-043 (al alcance de la torreta) queda resuelta. El PC usa teclado y ratón.
+- **H17:** cada compra genera un paquete persistente (esquema de guardado 2). Llega a la puerta con timbre; se lleva con F a la mesa; el montaje es por pasos (arma 4, mejora 3, USB 1) y se cancela al alejarse. Las mejoras y el firmware se aplican reiniciando el intento. La cola se reconcilia al abrir la partida.
+- **H18:** el arsenal asigna cualquier arma montada a cualquier slot (o lo deja vacío; sin duplicados), guarda la ultimate y muestra el firmware instalado. La vitrina lee los trofeos desde datos; los trofeos llegan con B6.
+- **Pruebas:** checkpoints H16 `bb0c40e` (147+165), H17 `2145813` (160+172) y H18 `a720b38` (170+181), todos PASS. El candidato C y el intento 01 sobre C limpio están en validation/B05 (`validation/B05/TEST_RESULTS.md`); los pasos del creador, en CREATOR_CHECKLIST (`validation/B05/CREATOR_CHECKLIST.md`).
+- **Propuestas pendientes de aprobación:** P-018 (recuperación de entregas), P-019 (llevar y soltar con F), P-020 (el mundo no se pausa con el PC abierto) y P-021 (tiempos). P-011 sigue abierta: salir al contrato con menos de tres armas.
+- **Siguiente paso:** Codex repite las automáticas sobre C exacto (intento 02) y el creador hace M-01…M-07. Si lo aprueba, el creador decide la fusión de `B4-B5` en main y la publicación.
+
+## Estado anterior · B4 aprobado (D-043)
 
 **2026-12-03 · Claude · D-043.** El creador comunica «B4 funciona todo» y aprueba B4/H13–H15. No hubo intento 02 de Codex: la validación automática registrada es el intento 01 sobre C `6e436031876145a82ab5b36b11cdba4d4d694338` limpio (147 unitarias, 153 de integración, importación, F5, pipeline y manifest PASS). [Paquete en Git](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/c864395d05e1d20d49a6914910ee437e1ab2c4d2/validation/B04/TEST_HANDOFF.md).
 

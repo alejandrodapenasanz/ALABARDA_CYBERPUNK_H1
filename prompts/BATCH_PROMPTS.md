@@ -80,7 +80,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B5 — Guarida y equipamiento
 
-Estado: NOT_STARTED; requiere encargo propio desde main con B4 integrado. Dependencia: B4. Paquete al implementar: `validation/B05/`.
+Estado: INTEGRATION_READY · 2026-12-03, rama `B4-B5` (encargo del creador sobre B4 aprobado, sin fusionar en main). Dependencia: B4. Paquete: `validation/B05/`.
 
 Prompt para usar **solo tras autorización**:
 

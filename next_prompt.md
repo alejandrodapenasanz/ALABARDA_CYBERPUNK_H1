@@ -2,11 +2,13 @@ Lee primero `AGENTS.md` íntegro desde la raíz Godot y cumple su orden de lectu
 
 # Próximo encargo — B5
 
-B4/H13–H15 aprobado por el creador el **2026-12-03** (D-043) e integrado en main; candidato funcional C `6e436031876145a82ab5b36b11cdba4d4d694338`, 147 unitarias + 153 de integración. Arquitectura en [ARCHITECTURE](docs/ARCHITECTURE.md#b4-h13h14h15--approved--2026-12-03) y estado en [HANDOFF](docs/HANDOFF.md). **B5 NOT_STARTED:** este prompt se entrega a Claude por encargo expreso del creador; guardarlo no inicia el lote. No ejecutar B6 al terminar B5.
+> **Estado 2026-12-03:** este prompt ya se ejecutó en la rama `B4-B5`. B5 está INTEGRATION_READY (paquete (`validation/B05/TEST_HANDOFF.md`)) y pendiente de validación Codex y aprobación del creador. Se conserva como referencia; no se ha preparado el prompt B6.
+
+B4/H13–H15 aprobado por el creador el **2026-12-03** (D-043) en la rama `B4-B5` (no fusionado en main; ver ROADMAP); candidato funcional C `6e436031876145a82ab5b36b11cdba4d4d694338`, 147 unitarias + 153 de integración. Arquitectura en [ARCHITECTURE](docs/ARCHITECTURE.md#b4-h13h14h15--approved--2026-12-03) y estado en [HANDOFF](docs/HANDOFF.md). **B5 NOT_STARTED:** este prompt se entrega a Claude por encargo expreso del creador; guardarlo no inicia el lote. No ejecutar B6 al terminar B5.
 
 ## Prompt B5 — H16–H18: guarida, entregas y equipamiento
 
-Usar tras el encargo expreso del creador. B4 está aprobado (D-043) e integrado en main; resuelve sus APIs y su SHA desde el código y la documentación reales, no desde este prompt.
+Usar tras el encargo expreso del creador. B4 está aprobado (D-043) en la rama `B4-B5`; resuelve sus APIs y su SHA desde el código y la documentación reales, no desde este prompt.
 
 ```text
 Lee primero AGENTS.md íntegro desde la raíz Godot y cumple su orden de lectura.

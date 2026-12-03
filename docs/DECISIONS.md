@@ -73,13 +73,17 @@ Ultimates conservan D-009: Dead Eye global 50%/jugador normal, Aimbot cabezas vi
 | P-008 | RESUELTA APROBADA | Firmware solo después de instalar USB, D-006 |
 | P-009 | RESUELTA APROBADA | Alarma general bloquea sigilo resto del intento, D-003 |
 | P-010 | RESUELTA APROBADA | Dead Eye global con cualquier arma; compatibilidad solo bonus, D-009 |
-| P-011 | RESUELTA parcialmente | Sin duplicados del mismo modelo (D-033). Un slot vacío no bloquea al jugador. Pendiente H18: si se puede salir al contrato con menos de tres armas |
+| P-011 | RESUELTA parcialmente | Sin duplicados del mismo modelo (D-033). Un slot vacío no bloquea al jugador. B5/H18 permite guardar slots vacíos en el arsenal pero **no decide** si se puede salir al contrato con menos de tres armas: sigue pendiente para el creador (salida al contrato en B6) |
 | P-012 | RESUELTA | Matriz de tres dificultades a partir de H13; H05/H10 usan perfiles existentes |
 | P-013 | RESUELTA parcialmente / PENDIENTE | Ascensor NO cambia HP (D-024); retorno entre plantas sigue pendiente H19 |
 | P-014 | SUPERSEDED para extracción | Liberar F/mínimo/energía temporal ya no son requisito H08. Tiempos/disparador de remates pasan a P-017 |
 | P-015 | RESUELTA APROBADA · 2026-11-23 | Interacción con F, distinta de E (D-027). Antes: pendiente, sin asignar R/F por intuición |
 | P-016 | RESUELTA APROBADA · 2026-11-23 | 1/2/3 son slots libres sin categoría; etiquetas melee/primaria/secundaria retiradas (D-027) |
 | P-017 | PENDIENTE / PENDING_APPROVAL | Adaptar remates de D-007 sin extracción: disparador, tiempos, protección y estados; no borrarlos ni implementarlos automáticamente |
+| P-018 | PROPUESTA B5 / PENDING_APPROVAL | Recuperación de entregas: un paquete en la puerta o en la mesa persiste entre sesiones y reinicios; el montaje conserva los pasos completados y pierde solo el paso en curso; al abrir, la cola se reconcilia (huérfanos fuera, compras sin paquete encoladas, un solo paquete en la mesa) sin cobrar ni devolver créditos. Implementado así en B5 |
+| P-019 | PROPUESTA B5 / PENDING_APPROVAL | Paquetes con F: F recoge, F deja en la mesa si la mira, si no F suelta delante; mientras se lleva no se ataca, recarga, cambia de arma ni usa la ultimate; E sigue curando (D-027). Implementado así en B5 |
+| P-020 | PROPUESTA B5 / PENDING_APPROVAL | Con el ordenador o el arsenal abiertos el mundo no se pausa: el jugador no recibe entrada y la guarida está fuera de la línea de tiro de la torreta. Implementado así; pausar el mundo sería un cambio aparte |
+| P-021 | PROPUESTA B5 / PENDING_APPROVAL | Tiempos de entrega y montaje (llegada 4 s, paso 1,2 s, USB 2,5 s, cancelación a 3 m, 3 paquetes en la puerta) y que instalar mejora o firmware reinicie el intento a los 1,5 s. Valores provisionales en BALANCE_PROVISIONAL |
 
 ## Trazabilidad histórica
 

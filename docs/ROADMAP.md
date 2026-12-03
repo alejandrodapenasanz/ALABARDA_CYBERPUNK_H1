@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**Actualizado 2026-12-03 · B4 (H13–H15) APPROVED por el creador (D-043) e integrado en main; B5 NOT_STARTED.** **2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) APPROVED** por el creador (D-041): C `3d7885a` (incluye D-040), automáticas Codex 92+136 PASS y M-01…M-05 OK; integrado en main (`ae7dbad`), con reloj del runner corregido en C2 `a57f41d` y retest 92+136 PASS; retirada de B3 autorizada. Prompts B4 y B5 preparados en next_prompt.md (encargo documental del 2026-12-03); ambos NOT_STARTED, B5 después de aprobar e integrar B4. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
+**Actualizado 2026-12-03 · B5 (H16–H18) INTEGRATION_READY en la rama `B4-B5`, pendiente de validación Codex y pruebas del creador. B4 (H13–H15) APPROVED por el creador (D-043) en la misma rama; ninguno de los dos está fusionado en main.** **Corrección 2026-12-03 (B5):** B4 está aprobado (D-043) en la rama `B4-B5`, publicada en `origin/B4-B5`; **no está fusionado en `main`** (local y remoto siguen en `ba72fea`). Los textos anteriores que decían «integrado en main» eran incorrectos. **2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) APPROVED** por el creador (D-041): C `3d7885a` (incluye D-040), automáticas Codex 92+136 PASS y M-01…M-05 OK; integrado en main (`ae7dbad`), con reloj del runner corregido en C2 `a57f41d` y retest 92+136 PASS; retirada de B3 autorizada. Prompts B4 y B5 preparados en next_prompt.md (encargo documental del 2026-12-03); ambos NOT_STARTED, B5 después de aprobar e integrar B4. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
 
 ## Lotes y dependencias
 
@@ -10,8 +10,8 @@
 | B1 | H05, H06 | Jugador, interacción, movimiento, salud y daño | B0 | APPROVED por el creador; integración F5 verificada 37+38, D-031 |
 | B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | APPROVED por el creador 2026-12-02, D-039; C `31d788a`, 68+106 y regresiones PASS; integrado en flujo normal |
 | B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | APPROVED · D-041, C `3d7885a`, 92+136 PASS Codex, M-01…M-05 OK; [aprobación](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/ba72feac72b5b43945a54c9e1482f0ebcdbed6a9/validation/B03/APPROVAL.md) |
-| B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | APPROVED · D-043 · 2026-12-03, C `6e43603`, 147+153 PASS sobre C limpio (Claude), M-01…M-06 OK; integrado en main |
-| B5 | H16, H17, H18 | Guarida y equipamiento | B4 | NOT_STARTED · requiere encargo propio desde main con B4 integrado ([next_prompt](../next_prompt.md)) |
+| B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | APPROVED · D-043 · 2026-12-03, C `6e43603`, 147+153 PASS sobre C limpio (Claude), M-01…M-06 OK; en la rama `B4-B5`, sin fusionar en main |
+| B5 | H16, H17, H18 | Guarida y equipamiento | B4 | INTEGRATION_READY · 2026-12-03, rama `B4-B5`, 170+181 PASS sobre C limpio (Claude); falta intento Codex y M-01…M-07 del creador (paquete (`validation/B05/TEST_HANDOFF.md`)) |
 | B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | NOT_STARTED |
 | B7 | H22 | Integración y UX | B6 | NOT_STARTED |
 | B8 | H23, H24 | Pulido y publicación Windows | B7 | NOT_STARTED |
@@ -38,9 +38,9 @@ D-029 registra para el futuro la cámara de muerte en tercera persona, elevada y
 | H13 | [Persistencia, inventario, créditos y dificultades](../prompts/H13_PERSISTENCIA_INVENTARIO_CREDITOS_Y_DIFICULTAD.md) | B4 | APPROVED | H12 |
 | H14 | [Firmware árbol de perks y respec](../prompts/H14_FIRMWARE_ARBOL_DE_PERKS_Y_RESPEC.md) | B4 | APPROVED | H13 |
 | H15 | [Mejoras físicas de armas y catálogo comercial](../prompts/H15_MEJORAS_FISICAS_DE_ARMAS_Y_CATALOGO_COMERCIAL.md) | B4 | APPROVED | H14 |
-| H16 | [Guarida y ordenador/terminal](../prompts/H16_GUARIDA_Y_ORDENADOR_TERMINAL.md) | B5 | NOT_STARTED | H15 |
-| H17 | [Entregas físicas, montaje y USB](../prompts/H17_ENTREGAS_FISICAS_MONTAJE_Y_USB.md) | B5 | NOT_STARTED | H16 |
-| H18 | [Arsenal, selección de 3 armas y vitrina](../prompts/H18_ARSENAL_SELECCION_DE_3_ARMAS_Y_VITRINA.md) | B5 | NOT_STARTED | H17 |
+| H16 | [Guarida y ordenador/terminal](../prompts/H16_GUARIDA_Y_ORDENADOR_TERMINAL.md) | B5 | INTEGRATION_READY | H15 |
+| H17 | [Entregas físicas, montaje y USB](../prompts/H17_ENTREGAS_FISICAS_MONTAJE_Y_USB.md) | B5 | INTEGRATION_READY | H16 |
+| H18 | [Arsenal, selección de 3 armas y vitrina](../prompts/H18_ARSENAL_SELECCION_DE_3_ARMAS_Y_VITRINA.md) | B5 | INTEGRATION_READY | H17 |
 | H19 | [Contrato Yakuza: tres plantas + ascensores](../prompts/H19_CONTRATO_YAKUZA_TRES_PLANTAS_ASCENSORES.md) | B6 | NOT_STARTED | H18 |
 | H20 | [Jefe Yakuza: dos fases y recompensa](../prompts/H20_JEFE_YAKUZA_DOS_FASES_Y_RECOMPENSA.md) | B6 | NOT_STARTED | H19 |
 | H21 | [Economía de contratos y objetivos secundarios](../prompts/H21_ECONOMIA_DE_CONTRATOS_Y_OBJETIVOS_SECUNDARIOS.md) | B6 | NOT_STARTED | H20 |

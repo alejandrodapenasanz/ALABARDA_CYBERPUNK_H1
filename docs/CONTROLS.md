@@ -57,3 +57,14 @@ En Aimbot, apartar el ratón libera el objetivo; la ultimate continúa. Acercar 
 ## Consolas y terminal provisional — B4
 
 Sin teclas nuevas en el mundo: **F** sobre las consolas de la arena. **DIFICULTAD** (oeste, junto a ULTIMATES) pasa al perfil siguiente (FÁCIL → NORMAL → DIFÍCIL), lo guarda y reinicia el intento. **TERMINAL DE COMPRAS** y **ESTACIÓN USB** (pared este) abren la terminal provisional. Dentro de la terminal, solo teclado: ↑/↓ o W/S eligen, ←/→ o A/D cambian de pestaña (FIRMWARE, ARMAS, MEJORAS), F o Intro confirman, R dos veces hace el respec completo (pestaña FIRMWARE), ESC o TAB cierran. Mientras está abierta, ni las teclas ni el ratón llegan al mundo (E no cura, 1/2/3 no cambian de arma). Todo es provisional hasta la guarida H16 y el USB físico H17.
+
+## Guarida, ordenador, entregas y arsenal — B5
+
+Sin teclas nuevas: todo usa **F** (interactuar) y **E** solo cura. La terminal de compras y la estación USB de la arena se retiran; la consola de DIFICULTAD sigue en la arena.
+
+- **Entrar:** la puerta de la pared oeste de la arena (cartel GUARIDA) lleva a la guarida. Dentro: ORDENADOR, ARSENAL (pared de armas), VITRINA DE TROFEOS y MESA DE TRABAJO, cada uno con su aviso F.
+- **Ordenador y arsenal:** F abre. Teclado como en B4 (↑/↓ o W/S eligen, ←/→ o A/D cambian de pestaña, F o Intro confirman, R dos veces = respec en FIRMWARE, ESC o TAB cierran). **Ratón:** el cursor aparece al abrir; clic en una pestaña la abre; clic en una fila la elige y un segundo clic sobre ella la confirma; la rueda desplaza. Al cerrar vuelve el control FPS. El mundo no se pausa, pero el jugador no recibe entrada.
+- **Paquetes:** al llegar uno suena el timbre junto a la puerta. F sobre el paquete lo recoge. Con él en las manos no se ataca, recarga, cambia de slot ni usa la ultimate; E sí cura. F mirando la MESA lo deja en ella; F mirando a otro sitio lo suelta delante.
+- **Montaje:** F en la mesa empieza el paso siguiente (arma 4 pasos, mejora 3, USB 1). Alejarse más de 3 m, abrir una terminal o morir cancela solo ese paso. Un paquete bloqueado (mejora sin su arma montada, USB sin sus prerrequisitos) se retira de la mesa con F. Instalar una mejora o un USB reinicia el intento al momento para aplicarlo.
+- **Arsenal:** SLOT 1/2/3 asignan cualquier arma montada a cualquier slot o lo vacían (sin duplicados); ULTIMATE elige la equipada (Q la activa); FIRMWARE solo muestra lo instalado. El cambio se aplica al momento y se guarda.
+- **Reiniciar dentro de la guarida** reaparece en su entrada.

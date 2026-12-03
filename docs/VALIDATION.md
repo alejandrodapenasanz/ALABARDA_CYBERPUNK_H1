@@ -1,8 +1,30 @@
-> Estado vigente 2026-12-03: B1–B4 APPROVED. B4 aprobado expresamente por el creador (D-043); paquetes B03/B04 retirados del árbol y conservados en Git. B5 NOT_STARTED. Los registros anteriores conservan fecha, SHA y alcance.
+> Estado vigente 2026-12-03: B1–B4 APPROVED; B4 en la rama `B4-B5`, sin fusionar en main (corrige el texto anterior). B5 INTEGRATION_READY en la misma rama. Los registros anteriores conservan fecha, SHA y alcance.
+
+# B5 (H16, H17, H18) · INTEGRATION_READY · 2026-12-03
+
+Programado por Claude en la rama `B4-B5` sobre B4 aprobado (`7ca6a09`). Mismo PC, Godot 4.7.2.stable.official.ed1daf0bf (console, headless), GdUnit4 6.2.3 y Python 3.14. Antes de cada checkpoint: `python -X utf8 tools/pipeline/check_godot_static.py` (PASS); después, `python -X utf8 tools/run_tests.py --godot <GODOT_BIN> --output <carpeta nueva>`. Los checkpoints se ejecutaron en el árbol de trabajo. La validación del paquete se hace sobre un worktree limpio del candidato C: validation/B05 (`validation/B05/TEST_RESULTS.md`).
+
+| Checkpoint | Commit | Importación · arranque F5 600 frames | Unitarias | Integración |
+|---|---|---|---|---|
+| Línea base (B4 aprobado) | `7ca6a09` | PASS | 147/147 | 153/153 |
+| H16 guarida y ordenador | `bb0c40e` | PASS | 147/147 | 165/165 |
+| H17 entregas, montaje y USB | `2145813` | PASS | 160/160 | 172/172 |
+| H18 arsenal, ultimate y vitrina | `a720b38` | PASS | 170/170 | 181/181 |
+
+Fallos encontrados y corregidos durante el desarrollo, antes de cada checkpoint:
+- Clic en pestañas: la fila de pestañas aún no estaba colocada; el test espera un fotograma.
+- `prompt_of` recibía objetos liberados: el parámetro pasa a `Variant` con `is_instance_valid`.
+- El aviso de instalación quedaba tapado por el de `main`: ahora lo da solo la bahía, con «reiniciando intento».
+- Un test de B4 esperaba «PENDIENTE DE ENTREGA»; ahora la terminal muestra la etapa («EN CAMINO»).
+- Un error de inferencia de tipos en `arsenal_game_test` se corrigió con tipos explícitos.
+
+Las pruebas manuales del creador (M-01…M-07 de B5) siguen NOT_RUN.
+
+> 2026-12-03 (anterior): B1–B4 APPROVED. B4 aprobado expresamente por el creador (D-043); paquetes B03/B04 retirados del árbol y conservados en Git.
 
 # B4 (H13, H14, H15) · APPROVED · 2026-12-03
 
-**Cierre D-043:** el creador declara «B4 funciona todo» (M-01…M-06 OK, sin desglose) y aprueba B4. No hubo intento 02 de Codex: la evidencia automática es el intento 01 de Claude sobre C `6e436031876145a82ab5b36b11cdba4d4d694338` limpio. [Paquete en Git](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/c864395d05e1d20d49a6914910ee437e1ab2c4d2/validation/B04/TEST_HANDOFF.md). Integración en main verificada con el runner completo (sección siguiente de HANDOFF).
+**Cierre D-043:** el creador declara «B4 funciona todo» (M-01…M-06 OK, sin desglose) y aprueba B4. No hubo intento 02 de Codex: la evidencia automática es el intento 01 de Claude sobre C `6e436031876145a82ab5b36b11cdba4d4d694338` limpio. [Paquete en Git](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/c864395d05e1d20d49a6914910ee437e1ab2c4d2/validation/B04/TEST_HANDOFF.md). (Corrección B5: B4 no se fusionó en main; está en la rama `B4-B5`.)
 
 Programado por Claude en la rama `B4-B5` desde main `ba72feac72b5b43945a54c9e1482f0ebcdbed6a9`. PC Claude con **Godot 4.7.2.stable.official.ed1daf0bf** (console, headless), GdUnit4 6.2.3 y Python 3.14.7; sin Blender. Comando de cada checkpoint: `python -X utf8 tools/run_tests.py --godot <GODOT_BIN> --output <carpeta nueva>` y antes `python -X utf8 tools/pipeline/check_godot_static.py` (PASS, sin errores). Resultados reales en el árbol de trabajo de cada checkpoint; no sustituyen la validación del paquete sobre C limpio ([validation/B04](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/c864395d05e1d20d49a6914910ee437e1ab2c4d2/validation/B04/TEST_RESULTS.md)). **Intento 01 sobre C `6e436031876145a82ab5b36b11cdba4d4d694338` limpio:** importación, 147/147 unitarias, 153/153 integración, F5 headless, `run_checks.py` y `validate_manifest.py --ready` PASS.
 

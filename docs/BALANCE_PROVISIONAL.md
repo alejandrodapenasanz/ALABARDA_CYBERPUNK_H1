@@ -107,6 +107,20 @@ Aprobados por el creador como datos de partida (D-042), no como balance final. S
 
 Con los 2000 créditos iniciales se puede comprar una sola arma y poco más, o varios nodos de firmware; las armas iniciales siempre permiten jugar. Los ingresos por contrato llegan en H21.
 
+## Guarida y entregas B5 (H16–H18) · todos PROVISIONAL_VALUE / PENDING_PLAYTEST
+
+Propuestos por Claude (P-021), sin aprobar. No cambian precios, perks ni balance B4. Se editan en las propiedades exportadas de `DeliveryBay` (`scripts/world/delivery_bay.gd`) y en `GameState.DOOR_CAPACITY` / `SaveData.ASSEMBLY_STEPS`.
+
+| Valor | Dato |
+|---|---|
+| Llegada de cada paquete tras comprar o liberar sitio | 4 s (`delivery_delay_s`) |
+| Paquetes a la vez en la puerta | 3 (`DOOR_CAPACITY`) |
+| Pasos de montaje | arma 4 · mejora 3 · firmware 1 (USB) |
+| Duración de un paso de montaje | 1,2 s (`step_s`) |
+| Instalación de USB | 2,5 s (`usb_install_s`) |
+| Distancia que cancela el paso | 3 m (`cancel_distance_m`) |
+| Reinicio del intento tras instalar mejora o firmware | 1,5 s |
+
 ## Relaciones para los tests futuros
 
 - Manual: `hp_real = min(hp_faltante, tasa_hp*dt, energia_disponible*tasa_hp/tasa_energia)`; coste `hp_real*tasa_energia/tasa_hp`. Tasas inválidas/no finitas se rechazan en configuración. Sin redondeo que regale salud, negativos ni consumo con HP lleno. Aislar fuentes de energía en unitarias; integrar simultaneidad en H08.
