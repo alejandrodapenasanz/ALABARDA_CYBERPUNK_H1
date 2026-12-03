@@ -4,7 +4,7 @@ Lee primero `AGENTS.md` íntegro desde la raíz Godot y cumple su orden de lectu
 
 B3/H10–H12 aprobado por el creador el **2026-12-02** (D-041), con M-01…M-05 OK. Base funcional: C `3d7885ab1323c0f7711bc75dd320828260747da9`; [aprobación](validation/B03/APPROVAL.md), [validación](validation/B03/TEST_RESULTS.md). B4 partirá del `main` actualizado que contiene el cierre de B3.
 
-**Actualizado 2026-12-03 por petición del creador.** **Estado 2026-12-03: B4 ejecutado y CODE_READY en la rama `B4-B5`; B5 BLOCKED (no se ejecuta hasta aprobar e integrar B4).** Este archivo contiene dos prompts listos para entregar a Claude por separado. Guardarlos no inicia los lotes. Orden normal: B4 → validación Codex → aprobación del creador → integración y verificación en main → encargo B5 desde ese main. No ejecutar B5 automáticamente al terminar B4.
+**Actualizado 2026-12-03 por petición del creador.** **Estado 2026-12-03: B4 ejecutado e INTEGRATION_READY en la rama `B4-B5` ([paquete](validation/B04/TEST_HANDOFF.md)); B5 BLOCKED (no se ejecuta hasta aprobar e integrar B4).** Este archivo contiene dos prompts listos para entregar a Claude por separado. Guardarlos no inicia los lotes. Orden normal: B4 → validación Codex → aprobación del creador → integración y verificación en main → encargo B5 desde ese main. No ejecutar B5 automáticamente al terminar B4.
 
 ## Prompt B4 — H13–H15: persistencia, firmware y economía
 

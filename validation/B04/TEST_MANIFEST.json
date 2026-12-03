@@ -1,0 +1,644 @@
+{
+ "schema_version": "1.0.0",
+ "is_template": false,
+ "batch_id": "B4",
+ "milestones": [
+  "H13",
+  "H14",
+  "H15"
+ ],
+ "code_commit": "6e436031876145a82ab5b36b11cdba4d4d694338",
+ "previous_approved_commit": "ba72feac72b5b43945a54c9e1482f0ebcdbed6a9",
+ "branch": "B4-B5",
+ "created_at": "2026-12-03T11:30:00+01:00",
+ "state": "INTEGRATION_READY",
+ "environment": {
+  "os": "Windows 11",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "python": ">=3.11",
+  "framework": "GdUnit4 6.2.3",
+  "blender": null,
+  "renderer": "GL Compatibility"
+ },
+ "tests": [
+  {
+   "id": "B4-STATIC",
+   "name": "Análisis estático GDScript y escenas",
+   "purpose": "Sintaxis, class_name duplicados y referencias res:// sin Godot",
+   "milestones": [
+    "H13",
+    "H14",
+    "H15"
+   ],
+   "type": "static",
+   "critical": false,
+   "owner": "CLAUDE",
+   "requires": [
+    "python"
+   ],
+   "preconditions": [
+    "Candidato limpio en code_commit",
+    "Entorno con tools/pipeline/requirements.txt"
+   ],
+   "command": {
+    "executable": "${PYTHON_BIN}",
+    "args": [
+     "-X",
+     "utf8",
+     "tools/pipeline/check_godot_static.py"
+    ]
+   },
+   "cwd": ".",
+   "expected": "status PASS sin errores nuevos",
+   "pass_criteria": [
+    "Exit 0",
+    "errors vacío"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error nuevo"
+   ],
+   "timeout_seconds": 120,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/pipeline_checks/godot_static.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B4-IMPORT",
+   "name": "Importación headless",
+   "purpose": "Godot importa scripts, escenas y Resources de B4 (progreso, firmware, catálogo, dificultad) sin errores",
+   "milestones": [
+    "H13",
+    "H14",
+    "H15"
+   ],
+   "type": "import",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "Worktree limpio en code_commit",
+    "GODOT_BIN = Godot 4.7.2 console",
+    "EVIDENCE_DIR nuevo fuera del candidato"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--editor",
+     "--import",
+     "--quit"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Sin SCRIPT ERROR, Parse Error ni recursos ausentes",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin errores de motor en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, timeout o error de motor"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/import.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B4-UNIT",
+   "name": "Unitarias del juego",
+   "purpose": "Guardado (roundtrip, migración, ausente, corrupto, escritura interrumpida, versión futura), transacciones idempotentes, créditos no negativos, tres dificultades sin tocar el progreso, efectos sin huérfanos, árbol de firmware (DAG, compra sin activar, instalación única, respec exacto), catálogo (compras únicas, mejoras sin duplicar, dependencia de propiedad, iniciales jugables) y base B1–B3",
+   "milestones": [
+    "H13",
+    "H14",
+    "H15"
+   ],
+   "type": "unit",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/unit",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/unit_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "147 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 147 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/unit.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B4-INTEGRATION",
+   "name": "Integración del juego",
+   "purpose": "Progreso en el juego real: IA/sigilo/recompensa en los tres perfiles, reintento conserva el progreso, consola de dificultad, perks instalados en armas/ruido/seguridad, recarga táctica, perforante, fantasma de red, terminal y USB provisionales, pestañas ARMAS/MEJORAS, armas del suelo libres; regresiones B1–B3",
+   "milestones": [
+    "H13",
+    "H14",
+    "H15"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/integration",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/integration_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "153 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 153 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 900,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/integration.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B4-SMOKE",
+   "name": "Arranque F5 headless",
+   "purpose": "La escena principal (arena con consolas B4 + sector) corre 600 frames",
+   "milestones": [
+    "H13",
+    "H14",
+    "H15"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "--quit-after",
+     "600"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Exit 0 sin errores de motor",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin SCRIPT ERROR/ERROR: en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error de motor"
+   ],
+   "timeout_seconds": 180,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/game_smoke.stdout.log",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "M-01-BUY",
+   "name": "Comprar en la terminal: firmware, arma y mejora",
+   "purpose": "H14/H15: precio, propiedad y disponibilidad coherentes; compras sin doble cobro y sin entrega directa",
+   "milestones": [
+    "H14",
+    "H15"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Cada compra descuenta su precio una vez y deja el producto COMPRADO · USB PENDIENTE o PENDIENTE DE ENTREGA; repetir no cobra; nada aparece en los slots",
+   "pass_criteria": [
+    "Créditos 2000 → 1700 (R1) → 700 (revólver) → 350 (Cargador rápido), sin saltos",
+    "Segunda F sobre lo comprado muestra YA COMPRADO sin cobrar",
+    "Mejoras de armas no compradas muestran NECESITA EL ARMA y no se compran",
+    "Al cerrar, el loadout sigue siendo katana/pistola/escopeta y no reinicia el intento"
+   ],
+   "fail_criteria": [
+    "Cobro doble, créditos negativos, producto entregado/equipado al comprar o estado incoherente entre pestañas"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-01-BUY.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn lanzado por línea de comandos con la ranura manual_b4",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b4 (ranura de pruebas: no toca el guardado normal progress.json)",
+    "controls": [
+     "WASD mover",
+     "F abrir consola/terminal",
+     "↑/↓ o W/S elegir",
+     "←/→ o A/D pestaña",
+     "F o Intro confirmar",
+     "R dos veces respec (pestaña FIRMWARE)",
+     "ESC o TAB cerrar"
+    ],
+    "initial_state": "Partida nueva (sin manual_b4.json): HUD `CRÉDITOS 2000 | DIFICULTAD NORMAL`; jugador en la arena",
+    "steps": [
+     "1. Ir a la pared este de la arena y pulsar F en TERMINAL DE COMPRAS",
+     "2. Pestaña FIRMWARE: con R1 seleccionado pulsar F → mensaje R1 COMPRADO; créditos 1700; R2 pasa de BLOQUEADO a DISPONIBLE",
+     "3. Pulsar F otra vez sobre R1 → YA COMPRADO, créditos siguen en 1700",
+     "4. → hasta ARMAS: las tres iniciales aparecen EN PROPIEDAD y no seleccionables; bajar a REVÓLVER (1000 cr) y pulsar F → PENDIENTE DE ENTREGA, créditos 700; F otra vez → YA COMPRADO",
+     "5. → hasta MEJORAS: las del rifle y la espada-sierra indican NECESITA EL ARMA; F sobre una de ellas → NECESITAS EL ARMA, sin cobro",
+     "6. Comprar CARGADOR RÁPIDO del revólver (350) → créditos 350; intentar CAÑÓN PESADO (450) → CRÉDITOS INSUFICIENTES",
+     "7. ESC: el jugador vuelve a moverse, el intento no se reinicia, 1/2/3 siguen siendo katana/pistola/escopeta y el HUD muestra CRÉDITOS 350"
+    ],
+    "repeat": "Cerrar el juego y borrar a mano %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/manual_b4.json (y sus .bak/.tmp/.corrupt-N); al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-02-USB",
+   "name": "Instalar firmware en la estación USB y aplicarlo",
+   "purpose": "H14: comprar no activa; instalar activa desde el reinicio del intento; prerrequisitos instalados antes",
+   "milestones": [
+    "H14"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Solo el firmware instalado cambia el juego, a partir del reinicio que se produce al cerrar la estación",
+   "pass_criteria": [
+    "Antes de instalar, la recarga de la pistola dura lo mismo que siempre",
+    "Tras instalar A1 y cerrar, el intento se reinicia y la recarga de armas de fuego es claramente más corta",
+    "A2 no se puede instalar antes que A1 (instala antes A1)"
+   ],
+   "fail_criteria": [
+    "Efecto activo solo por comprar, efecto que no aparece tras instalar o instalación fuera de orden"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-02-USB.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn lanzado por línea de comandos con la ranura manual_b4",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b4 (ranura de pruebas: no toca el guardado normal progress.json)",
+    "controls": [
+     "WASD mover",
+     "R recargar",
+     "clic izquierdo disparar",
+     "2 pistola",
+     "F abrir consola/terminal",
+     "↑/↓ o W/S elegir",
+     "←/→ o A/D pestaña",
+     "F o Intro confirmar",
+     "R dos veces respec (pestaña FIRMWARE)",
+     "ESC o TAB cerrar"
+    ],
+    "initial_state": "Partida nueva (sin manual_b4.json): HUD `CRÉDITOS 2000 | DIFICULTAD NORMAL`; jugador en la arena",
+    "steps": [
+     "1. Pistola (2): vaciar unos disparos y pulsar R; fijarse en la duración de la recarga",
+     "2. TERMINAL DE COMPRAS → FIRMWARE: comprar A1 y A2 (300 + 500). ESC: el intento no se reinicia y la recarga sigue igual",
+     "3. F en ESTACIÓN USB (pared este, junto a la terminal): aparecen A1 (F · INSTALAR) y A2 (instala antes A1)",
+     "4. F sobre A2 → INSTALA ANTES SUS REQUISITOS; F sobre A1 → A1 INSTALADO",
+     "5. ESC: mensaje FIRMWARE ACTUALIZADO y el intento se reinicia (~1 s)",
+     "6. Repetir la recarga de la pistola: más corta (×0,8); con la escopeta, menos dispersión solo cuando A2 también esté instalado (repetir 3–5 instalando A2)"
+    ],
+    "repeat": "Cerrar el juego y borrar a mano %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/manual_b4.json (y sus .bak/.tmp/.corrupt-N); al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-03-RESPEC",
+   "name": "Respec completo con reembolso exacto",
+   "purpose": "H14: el respec retira todo el firmware, devuelve exactamente lo pagado y elimina el efecto",
+   "milestones": [
+    "H14"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Tras R dos veces, los créditos suben exactamente lo pagado por todo el firmware y el efecto desaparece tras el reinicio",
+   "pass_criteria": [
+    "La primera R solo avisa con el importe",
+    "La segunda R reembolsa y deja todo el firmware DISPONIBLE/BLOQUEADO",
+    "Tras cerrar, el intento se reinicia y la recarga vuelve a su duración base",
+    "Un segundo respec indica NADA QUE REEMBOLSAR"
+   ],
+   "fail_criteria": [
+    "Reembolso distinto de lo pagado, efecto que persiste o créditos negativos"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "M-02-USB"
+   ],
+   "log_path": "evidence/manual/M-03-RESPEC.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn lanzado por línea de comandos con la ranura manual_b4",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b4 (ranura de pruebas: no toca el guardado normal progress.json)",
+    "controls": [
+     "WASD mover",
+     "R recargar",
+     "F abrir consola/terminal",
+     "↑/↓ o W/S elegir",
+     "←/→ o A/D pestaña",
+     "F o Intro confirmar",
+     "R dos veces respec (pestaña FIRMWARE)",
+     "ESC o TAB cerrar"
+    ],
+    "initial_state": "Estado final de M-02-USB (A1 y A2 comprados, al menos A1 instalado)",
+    "steps": [
+     "1. Anotar los créditos del HUD",
+     "2. TERMINAL DE COMPRAS → pestaña FIRMWARE → pulsar R: aviso RESPEC con el importe (800 si A1+A2)",
+     "3. Pulsar R otra vez: RESPEC COMPLETO · +800 cr; créditos = anotados + 800",
+     "4. ESC: el intento se reinicia; la recarga de la pistola vuelve a la duración inicial",
+     "5. Abrir otra vez y pulsar R dos veces: NADA QUE REEMBOLSAR"
+    ],
+    "repeat": "Cerrar el juego y borrar a mano %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/manual_b4.json (y sus .bak/.tmp/.corrupt-N); al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-04-PERSIST",
+   "name": "Cerrar y reabrir; guardado dañado",
+   "purpose": "H13: el progreso persiste entre sesiones; un guardado dañado se recupera sin borrarse",
+   "milestones": [
+    "H13"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Al reabrir se conservan créditos, compras, firmware y dificultad; un archivo dañado se conserva como .corrupt-N y se avisa en el HUD",
+   "pass_criteria": [
+    "Tras reabrir, el HUD y la terminal muestran los mismos créditos y estados",
+    "Con manual_b4.json estropeado, el juego arranca, avisa en el HUD y recupera la copia .bak (estado de la compra anterior)",
+    "El archivo estropeado sigue en la carpeta como manual_b4.json.corrupt-1"
+   ],
+   "fail_criteria": [
+    "Progreso perdido, cuelgue o error al arrancar, o archivo dañado borrado"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-04-PERSIST.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn lanzado por línea de comandos con la ranura manual_b4",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b4 (ranura de pruebas: no toca el guardado normal progress.json)",
+    "controls": [
+     "F abrir terminal",
+     "ESC cerrar",
+     "Alt+F4 o cerrar ventana"
+    ],
+    "initial_state": "Partida nueva (sin manual_b4.json): HUD `CRÉDITOS 2000 | DIFICULTAD NORMAL`; jugador en la arena",
+    "steps": [
+     "1. Comprar R1 y luego S1 en la terminal; anotar créditos (1400)",
+     "2. Cerrar el juego y relanzarlo con el mismo comando: CRÉDITOS 1400, R1 y S1 COMPRADO · USB PENDIENTE",
+     "3. Cerrar el juego. Abrir %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/, editar manual_b4.json y sustituir su contenido por texto cualquiera; guardar",
+     "4. Relanzar: el HUD muestra unos segundos ARCHIVO DAÑADO CONSERVADO y GUARDADO RECUPERADO DESDE BAK; créditos 1700 (copia .bak de antes de comprar S1)",
+     "5. Comprobar en la carpeta que existe manual_b4.json.corrupt-1 con el texto escrito"
+    ],
+    "repeat": "Cerrar el juego y borrar a mano %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/manual_b4.json (y sus .bak/.tmp/.corrupt-N); al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-05-DIFFICULTY",
+   "name": "Cambiar dificultad",
+   "purpose": "H13: tres perfiles por configuración; cambiar dificultad nunca toca créditos ni inventario",
+   "milestones": [
+    "H13"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "La consola recorre FÁCIL → NORMAL → DIFÍCIL, reinicia el intento y los enemigos cambian; créditos y compras intactos",
+   "pass_criteria": [
+    "El HUD muestra la dificultad nueva tras el reinicio",
+    "En DIFÍCIL los enemigos aguantan más y detectan antes; en FÁCIL lo contrario",
+    "Créditos y compras no cambian"
+   ],
+   "fail_criteria": [
+    "Créditos o compras alterados, perfil que no se aplica o que se pierde al reabrir"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-05-DIFFICULTY.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn lanzado por línea de comandos con la ranura manual_b4",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b4 (ranura de pruebas: no toca el guardado normal progress.json)",
+    "controls": [
+     "WASD mover",
+     "F consola",
+     "clic izquierdo disparar"
+    ],
+    "initial_state": "Partida nueva (sin manual_b4.json): HUD `CRÉDITOS 2000 | DIFICULTAD NORMAL`; jugador en la arena",
+    "steps": [
+     "1. Anotar créditos",
+     "2. F en la consola DIFICULTAD (oeste, junto a ULTIMATES): DIFICULTAD → DIFÍCIL y reinicio del intento",
+     "3. Entrar al sector norte: un squishy necesita más disparos de pistola (60 → 75 de vida) y detecta antes",
+     "4. Volver y pulsar F dos veces más (FÁCIL y otra vez NORMAL), comprobando el HUD tras cada reinicio",
+     "5. Cerrar y reabrir: se conserva la última dificultad; los créditos no cambiaron en ningún momento"
+    ],
+    "repeat": "Cerrar el juego y borrar a mano %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/manual_b4.json (y sus .bak/.tmp/.corrupt-N); al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-06-RETRY",
+   "name": "Morir y reintentar",
+   "purpose": "H13: el progreso permanente sobrevive a la muerte; el estado del intento se reinicia",
+   "milestones": [
+    "H13",
+    "H14",
+    "H15"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B4-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Tras morir, la escena se recarga con los mismos créditos, compras y firmware instalado; enemigos, cadáveres, alarmas y sigilo vuelven a empezar",
+   "pass_criteria": [
+    "Créditos y estados de la terminal iguales tras morir",
+    "El firmware instalado sigue activo",
+    "Enemigos vivos, sin alarma general ni cadáveres"
+   ],
+   "fail_criteria": [
+    "Compras o créditos perdidos, firmware desinstalado o alarma/cadáveres que persisten"
+   ],
+   "timeout_seconds": 900,
+   "depends_on": [
+    "B4-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-06-RETRY.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn lanzado por línea de comandos con la ranura manual_b4",
+    "run": "Desde una consola con cwd en la raíz del candidato: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b4 (ranura de pruebas: no toca el guardado normal progress.json)",
+    "controls": [
+     "WASD mover",
+     "clic izquierdo disparar",
+     "F abrir consola/terminal",
+     "↑/↓ o W/S elegir",
+     "←/→ o A/D pestaña",
+     "F o Intro confirmar",
+     "R dos veces respec (pestaña FIRMWARE)",
+     "ESC o TAB cerrar"
+    ],
+    "initial_state": "Partida con al menos una compra y un firmware instalado (por ejemplo, estado final de M-02-USB)",
+    "steps": [
+     "1. Anotar créditos y estados de la terminal",
+     "2. Entrar al sector norte, matar a un enemigo y provocar la alarma general",
+     "3. Dejarse matar",
+     "4. Tras la recarga: mismos créditos y estados; firmware activo; enemigos vivos, sin alarma ni cadáveres (HUD `SIGILO · OCULTO`)"
+    ],
+    "repeat": "Cerrar el juego y borrar a mano %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/manual_b4.json (y sus .bak/.tmp/.corrupt-N); al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**Actualizado 2026-12-03 · B4 (H13–H15, D-042) CODE_READY en la rama `B4-B5`; B5 BLOCKED hasta aprobar e integrar B4.** **2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) APPROVED** por el creador (D-041): C `3d7885a` (incluye D-040), automáticas Codex 92+136 PASS y M-01…M-05 OK; integrado en main (`ae7dbad`), con reloj del runner corregido en C2 `a57f41d` y retest 92+136 PASS; retirada de B3 autorizada. Prompts B4 y B5 preparados en next_prompt.md (encargo documental del 2026-12-03); ambos NOT_STARTED, B5 después de aprobar e integrar B4. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
+**Actualizado 2026-12-03 · B4 (H13–H15, D-042) INTEGRATION_READY en la rama `B4-B5`; B5 BLOCKED hasta aprobar e integrar B4.** **2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) APPROVED** por el creador (D-041): C `3d7885a` (incluye D-040), automáticas Codex 92+136 PASS y M-01…M-05 OK; integrado en main (`ae7dbad`), con reloj del runner corregido en C2 `a57f41d` y retest 92+136 PASS; retirada de B3 autorizada. Prompts B4 y B5 preparados en next_prompt.md (encargo documental del 2026-12-03); ambos NOT_STARTED, B5 después de aprobar e integrar B4. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.
 
 ## Lotes y dependencias
 
@@ -10,7 +10,7 @@
 | B1 | H05, H06 | Jugador, interacción, movimiento, salud y daño | B0 | APPROVED por el creador; integración F5 verificada 37+38, D-031 |
 | B2 | H07, H08, H09 | Armas, energía y ultimates | B1 | APPROVED por el creador 2026-12-02, D-039; C `31d788a`, 68+106 y regresiones PASS; integrado en flujo normal |
 | B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | APPROVED · D-041, C `3d7885a`, 92+136 PASS Codex, M-01…M-05 OK; [aprobación](../validation/B03/APPROVAL.md) |
-| B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | CODE_READY · 2026-12-03 · rama `B4-B5` desde main `ba72fea`; pendientes validación Codex y aprobación del creador |
+| B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | INTEGRATION_READY · 2026-12-03 · rama `B4-B5` desde main `ba72fea`, C `6e43603`, 147+153 PASS en el PC Claude; [paquete](../validation/B04/TEST_HANDOFF.md); pendientes Codex y creador |
 | B5 | H16, H17, H18 | Guarida y equipamiento | B4 | BLOCKED · requiere B4 VALIDATED + APPROVED e integrado en main (su propio prompt); no implementado |
 | B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | NOT_STARTED |
 | B7 | H22 | Integración y UX | B6 | NOT_STARTED |

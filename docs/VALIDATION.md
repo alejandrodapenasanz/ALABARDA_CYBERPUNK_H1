@@ -1,8 +1,8 @@
-> Estado vigente 2026-12-03: B1–B3 APPROVED. **B4 (H13–H15) CODE_READY** en la rama `B4-B5` (D-042); pendientes validación Codex y aprobación del creador. B5 BLOCKED. Los registros anteriores conservan fecha, SHA y alcance.
+> Estado vigente 2026-12-03: B1–B3 APPROVED. **B4 (H13–H15) INTEGRATION_READY** en la rama `B4-B5` (D-042), C `6e436031876145a82ab5b36b11cdba4d4d694338`; pendientes validación Codex y aprobación del creador. B5 BLOCKED. Los registros anteriores conservan fecha, SHA y alcance.
 
-# B4 (H13, H14, H15) · CODE_READY · 2026-12-03
+# B4 (H13, H14, H15) · INTEGRATION_READY · 2026-12-03
 
-Programado por Claude en la rama `B4-B5` desde main `ba72feac72b5b43945a54c9e1482f0ebcdbed6a9`. PC Claude con **Godot 4.7.2.stable.official.ed1daf0bf** (console, headless), GdUnit4 6.2.3 y Python 3.14.7; sin Blender. Comando de cada checkpoint: `python -X utf8 tools/run_tests.py --godot <GODOT_BIN> --output <carpeta nueva>` y antes `python -X utf8 tools/pipeline/check_godot_static.py` (PASS, sin errores). Resultados reales en el árbol de trabajo de cada checkpoint; no sustituyen la validación del paquete sobre C limpio (paquete `validation/B04/`, posterior a C).
+Programado por Claude en la rama `B4-B5` desde main `ba72feac72b5b43945a54c9e1482f0ebcdbed6a9`. PC Claude con **Godot 4.7.2.stable.official.ed1daf0bf** (console, headless), GdUnit4 6.2.3 y Python 3.14.7; sin Blender. Comando de cada checkpoint: `python -X utf8 tools/run_tests.py --godot <GODOT_BIN> --output <carpeta nueva>` y antes `python -X utf8 tools/pipeline/check_godot_static.py` (PASS, sin errores). Resultados reales en el árbol de trabajo de cada checkpoint; no sustituyen la validación del paquete sobre C limpio ([validation/B04](../validation/B04/TEST_RESULTS.md)). **Intento 01 sobre C `6e436031876145a82ab5b36b11cdba4d4d694338` limpio:** importación, 147/147 unitarias, 153/153 integración, F5 headless, `run_checks.py` y `validate_manifest.py --ready` PASS.
 
 | Checkpoint | Commit | Importación · arranque F5 600 frames | Unitarias | Integración |
 |---|---|---|---|---|

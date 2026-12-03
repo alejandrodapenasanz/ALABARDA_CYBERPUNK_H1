@@ -1,12 +1,12 @@
-# HANDOFF — B4 CODE_READY en la rama B4-B5; B5 bloqueado
+# HANDOFF — B4 INTEGRATION_READY en la rama B4-B5; B5 bloqueado
 
 **2026-12-03 · Claude · B4 (H13/H14/H15).** Por encargo del creador se creó la rama `B4-B5` desde main `ba72feac72b5b43945a54c9e1482f0ebcdbed6a9` (contiene B3 aprobado, D-041) y se implementó B4. El creador aprobó al empezar la lista de firmware, la economía, la política de guardado y mantener libres las armas del suelo (D-042). **B5 queda BLOCKED sin implementar:** su prompt exige B4 VALIDATED + APPROVED e integrado en main. No se ha fusionado nada en main ni publicado la rama.
 
 - **H13:** guardado versionado y atómico en `user://saves/progress.json` con recuperación sin borrar (`*.corrupt-N`), migración y bloqueo de versiones futuras; créditos e inventario con transacciones idempotentes; FÁCIL/NORMAL/DIFÍCIL por Resource (consola de dificultad en la arena); progreso permanente separado del intento (morir conserva compras).
 - **H14:** 12 perks en tres ramas con dependencias; comprar no activa; la estación USB provisional instala y el efecto se aplica desde el siguiente intento; respec completo con reembolso exacto; sin buffs huérfanos.
 - **H15:** catálogo de 3 armas no iniciales y 12 mejoras físicas; las compras quedan pendientes de entrega para H17, sin doble cobro ni duplicados; las iniciales siempre permiten jugar.
-- **Pruebas:** 147 unitarias y 153 de integración, importación y F5 headless PASS en el checkpoint H15 de este PC. [Arquitectura](ARCHITECTURE.md#b4-h13h14h15--code_ready--2026-12-03), [balance](BALANCE_PROVISIONAL.md), [controles](CONTROLS.md), [validación](VALIDATION.md).
-- **Siguiente paso:** paquete `validation/B04/` (validación de Codex sobre el SHA C exacto) y pruebas manuales del creador. Después, si se aprueba, el creador integra B4 en main y encarga B5 desde ese main con su propio prompt.
+- **Pruebas:** candidato **C `6e436031876145a82ab5b36b11cdba4d4d694338`**. Intento 01 sobre un worktree limpio de C en este PC: 147 unitarias, 153 de integración, importación, F5 headless, pipeline y manifest PASS. [Paquete](../validation/B04/TEST_HANDOFF.md), [resultados](../validation/B04/TEST_RESULTS.md), [pruebas del creador](../validation/B04/CREATOR_CHECKLIST.md). [Arquitectura](ARCHITECTURE.md#b4-h13h14h15--code_ready--2026-12-03), [balance](BALANCE_PROVISIONAL.md), [controles](CONTROLS.md), [validación](VALIDATION.md).
+- **Siguiente paso:** Codex repite las automáticas sobre C exacto (intento 02) y el creador hace M-01…M-06. Después, si se aprueba, el creador integra B4 en main y encarga B5 desde ese main con su propio prompt.
 
 ## Estado anterior · B3 publicado; prompts B4 y B5 preparados
 

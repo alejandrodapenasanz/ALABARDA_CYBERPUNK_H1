@@ -64,7 +64,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B4 — Persistencia, firmware y economía
 
-Estado: CODE_READY · 2026-12-03 · rama `B4-B5`, D-042. Dependencia: B3. Paquete: `validation/B04/`.
+Estado: INTEGRATION_READY · 2026-12-03 · rama `B4-B5`, C `6e43603`, D-042. Dependencia: B3. Paquete: `validation/B04/`.
 
 Prompt para usar **solo tras autorización**:
 
