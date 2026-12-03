@@ -178,9 +178,14 @@ func _press(code: Key) -> void:
     await get_tree().process_frame
 
 
-func test_arena_terminal_buys_then_usb_installs_and_restart_applies() -> void:
+## B5 · H17: the USB of a bought perk is delivered to the safehouse door and installed on the workbench
+## (was: provisional arena USB station of B4).
+func test_pc_buys_then_delivered_usb_installs_on_the_bench_and_restart_applies() -> void:
     var game = await _game()
     var terminal: ShopTerminal = game.terminal
+    var bay: DeliveryBay = game.hideout.bay
+    bay.delivery_delay_s = 0.1
+    bay.usb_install_s = 0.2
     assert_bool(game.hideout.pc.action.call(game.player)).is_true()
     assert_bool(terminal.is_open()).is_true()
     assert_bool(game.player.input_enabled).is_false()
@@ -192,12 +197,19 @@ func test_arena_terminal_buys_then_usb_installs_and_restart_applies() -> void:
     assert_bool(terminal.is_open()).is_false()
     assert_bool(game.player.input_enabled).is_true()
     assert_float(game.restart_left).is_less_equal(0.0)  # buying alone changes nothing in game
-    assert_bool(game.hideout.bench.action.call(game.player)).is_true()
-    assert_str(terminal.rows[terminal.cursor].text).contains("R1")
-    await _press(KEY_F)
+    await _frames(15)  # the USB arrives at the door
+    var package: DeliveryPackage = bay.packages.get("firmware:R1")
+    assert_object(package).is_not_null()
+    game.player.global_position = Vector3(-33.6, 1.0, -7.0)  # beside the workbench
+    await _frames(2)
+    assert_bool(bay.pick_up(package, game.player)).is_true()
+    game.hideout.bench.interact(game.player)  # place the USB on the bench
+    assert_str(game.game_state.delivery("firmware:R1").stage).is_equal(SaveData.BENCH)
+    game.hideout.bench.interact(game.player)  # start the install
+    assert_str(game.game_state.firmware_status("R1")).is_equal(SaveData.PURCHASED)
+    await _frames(30)
     assert_str(game.game_state.firmware_status("R1")).is_equal(SaveData.INSTALLED)
     assert_float(game.player.stealth.walk_step_radius_m).is_equal(1.5)  # not mid-attempt
-    await _press(KEY_ESCAPE)
     assert_float(game.restart_left).is_greater(0.0)
     game.restart_left = -1.0
     var retry = await _game()  # next attempt = new scene instance

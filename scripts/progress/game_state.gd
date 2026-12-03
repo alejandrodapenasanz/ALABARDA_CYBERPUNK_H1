@@ -43,7 +43,14 @@ static func open(save_path: String = "") -> GameState:
     state.notices = loaded.notices
     state.save_blocked = loaded.blocked
     state.source = loaded.source
-    if loaded.needs_write and state.store.save(state.data) != OK:
+    var needs_write: bool = loaded.needs_write
+    # B5 · The delivery queue follows the inventory (migrated saves, interrupted or edited files):
+    # nothing bought is lost and nothing is duplicated. Repairs are shown, never silent.
+    var fixes := state.data.reconcile_deliveries()
+    if not fixes.is_empty():
+        state.notices.append("ENTREGAS REPARADAS: %s" % ", ".join(fixes))
+        needs_write = needs_write or not state.save_blocked
+    if needs_write and state.store.save(state.data) != OK:
         state.notices.append("NO SE PUDO REESCRIBIR EL GUARDADO RECUPERADO: %s" % state.store.last_error)
     return state
 
@@ -90,7 +97,8 @@ func transact(transaction_id: String, kind: String, item: String, apply: Callabl
         return _result(false, "SAVE_FAILED")
     data = draft
     changed.emit()
-    return {"ok": true, "code": outcome.get("code", "OK"), "delta": delta, "duplicate": false}
+    return {"ok": true, "code": outcome.get("code", "OK"), "delta": delta, "duplicate": false,
+            "key": outcome.get("key", "")}
 
 
 ## Adds credits (future contract rewards H21; fixtures). Rejects non-positive amounts.
@@ -167,6 +175,7 @@ func buy_firmware(id: String, transaction_id: String = "") -> Dictionary:
             return {"ok": false, "code": "INSUFFICIENT_CREDITS"}
         draft.credits -= item.cost
         draft.firmware[id] = {"state": SaveData.PURCHASED, "paid": item.cost}
+        draft.enqueue_delivery(SaveData.KIND_FIRMWARE, id)  # B5 · the USB travels like any package
         return {"ok": true, "delta": -item.cost})
 
 
@@ -186,6 +195,7 @@ func install_firmware(id: String, transaction_id: String = "") -> Dictionary:
             if draft.item_state(draft.firmware, requirement) != SaveData.INSTALLED:
                 return {"ok": false, "code": "PREREQUISITE_NOT_INSTALLED"}
         draft.firmware[id] = {"state": SaveData.INSTALLED, "paid": int(draft.firmware[id].paid)}
+        draft.remove_delivery(SaveData.delivery_key(SaveData.KIND_FIRMWARE, id))
         return {"ok": true, "delta": 0})
 
 
@@ -201,6 +211,7 @@ func respec_firmware(transaction_id: String = "") -> Dictionary:
         for id in draft.firmware:
             refund += int(draft.firmware[id].paid)
         draft.firmware = {}
+        draft.remove_deliveries_of_kind(SaveData.KIND_FIRMWARE)  # no orphan USB packages
         draft.credits += refund
         return {"ok": true, "delta": refund})
 
@@ -257,6 +268,7 @@ func buy_weapon(id: String, transaction_id: String = "") -> Dictionary:
             return {"ok": false, "code": "INSUFFICIENT_CREDITS"}
         draft.credits -= item.cost
         draft.weapons[id] = {"state": SaveData.PENDING_DELIVERY, "paid": item.cost}
+        draft.enqueue_delivery(SaveData.KIND_WEAPON, id)
         return {"ok": true, "delta": -item.cost})
 
 
@@ -275,6 +287,7 @@ func buy_upgrade(id: String, transaction_id: String = "") -> Dictionary:
             return {"ok": false, "code": "INSUFFICIENT_CREDITS"}
         draft.credits -= item.cost
         draft.upgrades[id] = {"state": SaveData.PENDING_DELIVERY, "paid": item.cost}
+        draft.enqueue_delivery(SaveData.KIND_UPGRADE, id)
         return {"ok": true, "delta": -item.cost})
 
 
@@ -286,6 +299,145 @@ func playable_weapon_ids() -> Array[String]:
         if owns_weapon(String(id)):
             result.append(String(id))
     return result
+
+
+# --- B5 · H17 Physical deliveries ---------------------------------------------------------------
+## Purchase → QUEUED → (doorbell) DELIVERED at the door → BENCH → assembly steps / USB install → usable.
+## Every transition is one transaction (autosaved, refused when illegal), so repeating an action, a
+## failed save or closing the game mid-way never loses or duplicates an item. Carrying a package is not
+## saved: a carried/dropped package keeps its last saved stage (door or bench) and reappears there.
+
+## Packages that may wait at the door at the same time (the rest stays queued). PROVISIONAL_VALUE.
+const DOOR_CAPACITY := 3
+
+
+func deliveries() -> Array:
+    return data.ordered_deliveries()
+
+
+func delivery(key: String) -> Dictionary:
+    return data.find_delivery(key)
+
+
+func bench_delivery() -> Dictionary:
+    var on_bench := data.deliveries_in(SaveData.BENCH)
+    return on_bench[0] if not on_bench.is_empty() else {}
+
+
+func delivery_steps(key: String) -> int:
+    return int(SaveData.ASSEMBLY_STEPS.get(delivery(key).get("kind", ""), 1))
+
+
+## Display name of the item a delivery carries.
+func delivery_name(key: String) -> String:
+    var entry := delivery(key)
+    if entry.is_empty():
+        return key
+    match entry.kind:
+        SaveData.KIND_FIRMWARE:
+            var node := firmware_tree.node(entry.item)
+            return "USB %s %s" % [entry.item, node.display_name if node != null else ""]
+        _:
+            var item := catalog.item(entry.item)
+            return item.display_name if item != null else entry.item
+
+
+## Doorbell: the oldest QUEUED package arrives at the door (if there is room). Returns its key.
+func arrive_next_delivery(transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "delivery_arrive", "door", func(draft: SaveData) -> Dictionary:
+        if draft.deliveries_in(SaveData.DELIVERED).size() >= DOOR_CAPACITY:
+            return {"ok": false, "code": "DOOR_FULL"}
+        var queued := draft.deliveries_in(SaveData.QUEUED)
+        if queued.is_empty():
+            return {"ok": false, "code": "QUEUE_EMPTY"}
+        queued[0].stage = SaveData.DELIVERED
+        return {"ok": true, "delta": 0, "key": queued[0].key})
+
+
+func place_on_bench(key: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "bench_place", key, func(draft: SaveData) -> Dictionary:
+        var entry := draft.find_delivery(key)
+        if entry.is_empty():
+            return {"ok": false, "code": "UNKNOWN_DELIVERY"}
+        if entry.stage != SaveData.DELIVERED:
+            return {"ok": false, "code": "NOT_DELIVERED"}
+        if not draft.deliveries_in(SaveData.BENCH).is_empty():
+            return {"ok": false, "code": "BENCH_OCCUPIED"}
+        entry.stage = SaveData.BENCH
+        return {"ok": true, "delta": 0, "key": key})
+
+
+## Takes a package back off the bench (e.g. an upgrade whose weapon is not assembled yet). Completed
+## assembly steps are kept.
+func take_from_bench(key: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "bench_take", key, func(draft: SaveData) -> Dictionary:
+        var entry := draft.find_delivery(key)
+        if entry.is_empty():
+            return {"ok": false, "code": "UNKNOWN_DELIVERY"}
+        if entry.stage != SaveData.BENCH:
+            return {"ok": false, "code": "NOT_ON_BENCH"}
+        entry.stage = SaveData.DELIVERED
+        return {"ok": true, "delta": 0, "key": key})
+
+
+## Why the package on the bench cannot be worked on now ("" = it can).
+func bench_blocker(key: String) -> String:
+    var entry := delivery(key)
+    if entry.is_empty():
+        return "UNKNOWN_DELIVERY"
+    if entry.stage != SaveData.BENCH:
+        return "NOT_ON_BENCH"
+    match entry.kind:
+        SaveData.KIND_UPGRADE:
+            var item := catalog.item(entry.item)
+            if item == null or not owns_weapon(item.weapon_id):
+                return "WEAPON_NOT_ASSEMBLED"
+        SaveData.KIND_FIRMWARE:
+            var node := firmware_tree.node(entry.item)
+            if node == null:
+                return "UNKNOWN_ITEM"
+            for requirement in node.requires:
+                if data.item_state(data.firmware, requirement) != SaveData.INSTALLED:
+                    return "PREREQUISITE_NOT_INSTALLED"
+    return ""
+
+
+## One assembly step of the weapon/upgrade on the bench. The last step makes it usable: weapon OWNED,
+## upgrade INSTALLED (its effect applies from the next attempt). code STEP or COMPLETED.
+func assembly_step(key: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "assembly_step", key, func(draft: SaveData) -> Dictionary:
+        var entry := draft.find_delivery(key)
+        if entry.is_empty():
+            return {"ok": false, "code": "UNKNOWN_DELIVERY"}
+        if entry.stage != SaveData.BENCH:
+            return {"ok": false, "code": "NOT_ON_BENCH"}
+        if entry.kind == SaveData.KIND_FIRMWARE:
+            return {"ok": false, "code": "USE_USB"}
+        if entry.kind == SaveData.KIND_UPGRADE:
+            var item := catalog.item(entry.item)
+            if item == null or draft.item_state(draft.weapons, item.weapon_id) != SaveData.OWNED:
+                return {"ok": false, "code": "WEAPON_NOT_ASSEMBLED"}
+        entry.step += 1
+        if entry.step < int(SaveData.ASSEMBLY_STEPS[entry.kind]):
+            return {"ok": true, "delta": 0, "code": "STEP", "key": key}
+        var table: Dictionary = draft.weapons if entry.kind == SaveData.KIND_WEAPON else draft.upgrades
+        table[entry.item] = {"state": SaveData.OWNED if entry.kind == SaveData.KIND_WEAPON else SaveData.INSTALLED,
+                "paid": int(table[entry.item].paid)}
+        draft.remove_delivery(key)
+        return {"ok": true, "delta": 0, "code": "COMPLETED", "key": key})
+
+
+## Installs the firmware USB that is on the bench (once; prerequisites must be installed). Effects apply
+## from the next attempt and stay until a respec.
+func install_usb(key: String, transaction_id: String = "") -> Dictionary:
+    var entry := delivery(key)
+    if entry.is_empty():
+        return _result(false, "UNKNOWN_DELIVERY")
+    if entry.kind != SaveData.KIND_FIRMWARE:
+        return _result(false, "NOT_A_USB")
+    if entry.stage != SaveData.BENCH:
+        return _result(false, "NOT_ON_BENCH")
+    return install_firmware(entry.item, transaction_id)
 
 
 func _result(ok: bool, code: String) -> Dictionary:

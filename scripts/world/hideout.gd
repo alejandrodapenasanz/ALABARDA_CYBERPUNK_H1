@@ -7,7 +7,9 @@ extends Node3D
 ## range of the arena turret (no line-of-sight check there, so the safehouse is > 22 m away from it).
 ## Interactable points (F, D-027; E stays healing):
 ##   PC on the north desk (terminal: firmware, weapons, upgrades, contracts) · arsenal wall (south) ·
-##   showcase (north-west) · workbench (west) · delivery area by the door (H17).
+##   showcase (north-west) · workbench (west) · delivery area by the door.
+## H17 · DeliveryBay (child) runs the physical deliveries: doorbell, packages at the door, carrying,
+## workbench assembly and USB install. The H16 provisional USB station on the bench is gone.
 ## Composition: lived-in industrial apartment (ART_BIBLE): H04 kit props (A-013), CRT and desk samples
 ## (A-001/A-006), one barrel and one vent of A-004, HomeVideo signs (A-003, D-020 reference). Greybox
 ## walls/primitives are original. Experimental samples, not final art. Not part of the AI navigation.
@@ -37,6 +39,9 @@ const WALL_STATUS := {"owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE
 var game_state: GameState
 ## Shared HUD terminal of the game (set by main after the HUD exists).
 var terminal: ShopTerminal
+## Player of this attempt (set by main before adding the safehouse to the tree).
+var player: PlayerController
+var bay: DeliveryBay
 var pc: HideoutStation
 var arsenal_wall: HideoutStation
 var showcase: HideoutStation
@@ -57,6 +62,16 @@ func _ready() -> void:
     _build_bench()
     _build_decor()
     _build_lights()
+    bay = DeliveryBay.new()
+    bay.name = "DeliveryBay"
+    bay.game_state = game_state
+    bay.player = player
+    add_child(bay)
+    bay.notice.connect(func(text: String, seconds: float): notice.emit(text, seconds))
+    bay.item_ready.connect(func(_key: String, _kind: String, _item: String): refresh_wall())
+    bench.action = bay.use_bench
+    bench.accepts = bay.bench_accepts
+    bench.prompt_provider = bay.bench_prompt
     refresh_wall()
 
 
@@ -86,13 +101,6 @@ func _use_arsenal(_actor: Node) -> bool:
 func _use_showcase(_actor: Node) -> bool:
     notice.emit("VITRINA: sin trofeos todavía · el trofeo del jefe Yakuza llegará con el contrato (B6)", 3.0)
     return true
-
-
-## H16 · Provisional USB station on the workbench (the physical delivery/USB flow is H17).
-func _use_bench(_actor: Node) -> bool:
-    if terminal == null:
-        return false
-    return terminal.open(ShopTerminal.USB)
 
 
 func _wall_summary() -> String:
@@ -219,9 +227,8 @@ func _build_bench() -> void:
     visual(Vector3(-7.9, 1.6, 1.0), Vector3(0.05, 1.2, 2.6), metal)  # pegboard
     for z in [0.2, 0.7, 1.3, 1.8]:
         visual(Vector3(-7.85, 1.7, z), Vector3(0.06, 0.32, 0.06), dark)
-    bench = add_station(Vector3(-7.0, 1.15, 1.0), Vector3(1.0, 0.4, 2.6), "F  ·  MESA: estación USB provisional (la entrega física llega con H17)")
+    bench = add_station(Vector3(-7.0, 1.15, 1.0), Vector3(1.0, 0.4, 2.6), "MESA DE MONTAJE")
     bench.name = "Bench"
-    bench.action = _use_bench
     _sign("BenchSign", "MESA DE\nMONTAJE", Vector3(-7.94, 2.55, 1.0), Vector2(1.4, 0.56), PI * 0.5)
 
 
@@ -235,7 +242,7 @@ func _build_decor() -> void:
         var case := _instance(CASE_PATH, Vector3(3.4 + index * 0.78, 0, 8.4))
         if case != null:
             _kit(case)
-    var top_case := _instance(CASE_PATH, Vector3(3.8, 0.54, 8.4))
+    var top_case := _instance(CASE_PATH, Vector3(3.8, 0.49, 8.4))
     if top_case != null:
         _kit(top_case)
     solid_invisible(Vector3(4.2, 0.5, 8.4), Vector3(2.4, 1.0, 0.6))

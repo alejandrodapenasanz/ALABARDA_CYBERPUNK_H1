@@ -15,6 +15,9 @@ signal used(success: bool)
 var prompt_provider: Callable
 ## `func(actor: Node) -> bool`.
 var action: Callable
+## B5 · H17 · Optional `func(item: Node) -> bool`: whether F with an object in the hands goes to this
+## station (e.g. the workbench takes a package) instead of dropping the object.
+var accepts: Callable
 var interaction_count := 0
 var last_success := false
 
@@ -32,6 +35,10 @@ func _ready() -> void:
     var collider := CollisionShape3D.new()
     collider.shape = shape
     add_child(collider)
+
+
+func accepts_carried(item: Node) -> bool:
+    return accepts.is_valid() and bool(accepts.call(item))
 
 
 func interact(actor: Node) -> void:

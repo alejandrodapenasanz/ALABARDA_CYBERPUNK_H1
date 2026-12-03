@@ -11,6 +11,8 @@ extends Control
 ## firmware applies from the next attempt, so `closed(true)` asks the game to restart the attempt.
 ## Font: HomeVideo 20 px (A-003, D-020 terminal reference); layout/colours provisional, not approved art.
 ## Subclasses (ArsenalPanel, H18) reuse rows/cursor/tabs/mouse and override tabs()/_build_rows()/title_text().
+## H17 · Buying only queues a physical delivery (ENTREGAS tab shows the queue in order). Firmware is
+## installed only with its delivered USB on the workbench: the B4/H16 provisional USB mode was removed.
 
 signal opened(mode: String)
 signal closed(effects_changed: bool)
@@ -18,7 +20,6 @@ signal message(text: String)
 
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const SHOP := "shop"
-const USB := "usb"
 const ROWS_VISIBLE := 14
 const FONT_SIZE := 20
 const PANEL_POS := Vector2(170, 90)
@@ -132,17 +133,15 @@ func _set_mouse(new_mode: int) -> void:
 
 
 func title_text() -> String:
-    return "ORDENADOR · GUARIDA" if mode == SHOP else "ESTACIÓN USB (provisional)"
+    return "ORDENADOR · GUARIDA"
 
 
 func tabs() -> Array[String]:
-    if mode == USB:
-        return ["USB · INSTALAR FIRMWARE"]
     return _shop_tabs()
 
 
 func _shop_tabs() -> Array[String]:
-    return ["FIRMWARE", "ARMAS", "MEJORAS", "CONTRATOS"]
+    return ["FIRMWARE", "ARMAS", "MEJORAS", "ENTREGAS", "CONTRATOS"]
 
 
 func refresh() -> void:
@@ -157,8 +156,8 @@ func _build_rows(tab_name: String) -> Array:
     match tab_name:
         "FIRMWARE":
             return _firmware_rows()
-        "USB · INSTALAR FIRMWARE":
-            return _usb_rows()
+        "ENTREGAS":
+            return _delivery_rows()
         "CONTRATOS":
             return _contract_rows()
     return _extra_rows(tab_name)
@@ -197,6 +196,39 @@ func _contract_rows() -> Array:
     return result
 
 
+## H17 · The persistent delivery queue in purchase order, with where each package is now.
+func _delivery_rows() -> Array:
+    var result: Array = [{"text": "── ENTREGAS (orden de compra) ──", "selectable": false}]
+    var queue_count := 0
+    for entry in game_state.deliveries():
+        if entry.stage == SaveData.QUEUED:
+            queue_count += 1
+        result.append({"text": "%-30s %s" % [game_state.delivery_name(entry.key), delivery_stage_text(entry, queue_count)],
+                "selectable": false})
+    if result.size() == 1:
+        result.append({"text": "No hay entregas pendientes. Lo que compres llegará a la puerta de la guarida.", "selectable": false})
+    return result
+
+
+func delivery_stage_text(entry: Dictionary, queue_position: int = 0) -> String:
+    match entry.stage:
+        SaveData.QUEUED:
+            return "EN CAMINO%s" % (" (#%d en cola)" % queue_position if queue_position > 0 else "")
+        SaveData.DELIVERED:
+            return "EN LA PUERTA · llévalo a la mesa"
+        SaveData.BENCH:
+            if entry.kind == SaveData.KIND_FIRMWARE:
+                return "EN LA MESA · USB listo para instalar"
+            return "EN LA MESA · montaje %d/%d" % [int(entry.step), game_state.delivery_steps(entry.key)]
+    return entry.stage
+
+
+## Status column of a bought item: where its package is, instead of a generic "pending".
+func _pending_text(kind: String, id: String, fallback: String) -> String:
+    var entry := game_state.delivery(SaveData.delivery_key(kind, id))
+    return fallback if entry.is_empty() else delivery_stage_text(entry).get_slice(" · ", 0)
+
+
 func _weapon_rows() -> Array:
     var result: Array = [{"text": "── ARMAS INICIALES (siempre en propiedad) ──", "selectable": false}]
     for id in SaveData.initial_weapon_ids():
@@ -205,8 +237,9 @@ func _weapon_rows() -> Array:
     result.append({"text": "── CATÁLOGO (llega por mensajería a la puerta) ──", "selectable": false})
     for item in game_state.catalog.weapons():
         var status := game_state.weapon_shop_status(item.id)
+        var status_text: String = _pending_text(SaveData.KIND_WEAPON, item.id, STATUS_TEXT.get(status, status))
         result.append({"text": "%-20s %5d cr  %-22s %s" % [item.display_name, item.cost,
-                STATUS_TEXT.get(status, status), item.description], "selectable": true,
+                status_text, item.description], "selectable": true,
                 "action": _buy_weapon.bind(item.id)})
     return result
 
@@ -220,7 +253,8 @@ func _upgrade_rows() -> Array:
                 "selectable": false})
         for item in game_state.catalog.upgrades_for(weapon_id):
             var status := game_state.upgrade_status(item.id)
-            var status_text: String = UPGRADE_LOCKED_TEXT if status == GameState.LOCKED else STATUS_TEXT.get(status, status)
+            var status_text: String = UPGRADE_LOCKED_TEXT if status == GameState.LOCKED \
+                    else _pending_text(SaveData.KIND_UPGRADE, item.id, STATUS_TEXT.get(status, status))
             result.append({"text": "%-20s %5d cr  %-22s %s" % [item.display_name, item.cost,
                     status_text, item.description], "selectable": true,
                     "action": _buy_upgrade.bind(item.id)})
@@ -234,25 +268,12 @@ func _firmware_rows() -> Array:
         for item in game_state.firmware_tree.branch_nodes(branch):
             var status := game_state.firmware_status(item.id)
             var needs := "" if item.requires.is_empty() else "  [requiere %s]" % ", ".join(item.requires)
+            var status_text: String = STATUS_TEXT.get(status, status)
+            if status == SaveData.PURCHASED:
+                status_text = "USB " + _pending_text(SaveData.KIND_FIRMWARE, item.id, "PENDIENTE")
             result.append({"text": "%-3s %-18s %5d cr  %-24s %s%s" % [item.id, item.display_name, item.cost,
-                    STATUS_TEXT.get(status, status), item.description, needs], "selectable": true,
+                    status_text, item.description, needs], "selectable": true,
                     "action": _buy_firmware.bind(item.id)})
-    return result
-
-
-func _usb_rows() -> Array:
-    var result: Array = []
-    var installable := game_state.installable_firmware()
-    for item in game_state.firmware_tree.nodes:
-        var status := game_state.firmware_status(item.id)
-        if status != SaveData.PURCHASED and status != SaveData.INSTALLED:
-            continue
-        var note := "INSTALADO" if status == SaveData.INSTALLED else ("F · INSTALAR" if installable.has(item.id)
-                else "instala antes %s" % ", ".join(item.requires))
-        result.append({"text": "%-3s %-18s %-26s %s" % [item.id, item.display_name, note, item.description],
-                "selectable": true, "action": _install_firmware.bind(item.id)})
-    if result.is_empty():
-        result.append({"text": "No hay firmware comprado. Cómpralo en el ORDENADOR.", "selectable": false})
     return result
 
 
@@ -307,29 +328,22 @@ func request_respec() -> void:
 
 func _buy_firmware(id: String) -> void:
     var result := game_state.buy_firmware(id, game_state.next_transaction_id("fw"))
-    _say("%s COMPRADO · instálalo en la ESTACIÓN USB" % id if result.ok else "%s: %s" % [id, _code_text(result.code)])
+    _say("%s COMPRADO · el USB llegará a la puerta; instálalo en la MESA" % id if result.ok
+            else "%s: %s" % [id, _code_text(result.code)])
 
 
 func _buy_weapon(id: String) -> void:
     var result := game_state.buy_weapon(id, game_state.next_transaction_id("weapon"))
     var label := game_state.catalog.item(id).display_name
-    _say("%s COMPRADO · pendiente de entrega (H17)" % label if result.ok else "%s: %s" % [label, _code_text(result.code)])
+    _say("%s COMPRADO · llegará a la puerta; móntalo en la MESA" % label if result.ok
+            else "%s: %s" % [label, _code_text(result.code)])
 
 
 func _buy_upgrade(id: String) -> void:
     var result := game_state.buy_upgrade(id, game_state.next_transaction_id("upgrade"))
     var label := game_state.catalog.item(id).display_name
-    _say("%s COMPRADO · pendiente de entrega y montaje (H17)" % label if result.ok
+    _say("%s COMPRADO · llegará a la puerta; móntala en la MESA" % label if result.ok
             else "%s: %s" % [label, _code_text(result.code)])
-
-
-func _install_firmware(id: String) -> void:
-    var result := game_state.install_firmware(id, game_state.next_transaction_id("usb"))
-    if result.ok:
-        effects_dirty = true
-        _say("%s INSTALADO · activo desde el reinicio del intento" % id)
-    else:
-        _say("%s: %s" % [id, _code_text(result.code)])
 
 
 func _say(text: String) -> void:

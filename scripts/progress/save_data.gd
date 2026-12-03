@@ -5,20 +5,29 @@ extends RefCounted
 ## (loadout, equipped ultimate, trophies, flags). Damage, HP/energy, corpses, alarms, stealth and any
 ## other attempt state belong to the scene (RunState) and are never serialized.
 ##
-## JSON layout, schema 1 (strings everywhere so the file stays readable and stable):
+## JSON layout, schema 2 (strings everywhere so the file stays readable and stable):
 ## {schema_version, save_counter, credits, difficulty, weapons{id:{state,paid}}, upgrades{id:{state,paid}},
-##  firmware{id:{state,paid}}, loadout[3], equipped_ultimate, trophies[], flags{}, transactions[]}
+##  firmware{id:{state,paid}}, loadout[3], equipped_ultimate, trophies[], flags{}, transactions[],
+##  deliveries[{key, kind, item, stage, step, seq}], delivery_seq}
+## B5 (H17) · `deliveries` is the persistent physical queue: one entry per bought item that is not usable
+## yet (weapon/upgrade PENDING_DELIVERY, firmware PURCHASED). Stages: QUEUED (on its way) → DELIVERED (in
+## the safehouse: at the door, carried or on the floor) ⇄ BENCH (on the workbench; `step` = assembly
+## steps already done). Completing the assembly / USB install removes the entry and makes the item usable.
+## The inventory tables stay the source of truth: reconcile_deliveries() rebuilds the queue from them.
 ## `paid` stores what was charged, so a refund is exact even if catalog prices change later.
 ## Schema 0 = any older dictionary without schema_version (pre-versioned format: credits +
 ## owned_weapons list); it is migrated, never rejected. A newer schema is refused (never downgraded).
 ## Starting values approved by the creator as PROVISIONAL (D-042): 2000 credits, initial weapons.
 
-const SCHEMA_VERSION := 1
+const SCHEMA_VERSION := 2
 const STARTING_CREDITS := 2000
 const LEDGER_LIMIT := 128
 const DIFFICULTIES: Array[String] = ["easy", "normal", "hard"]
 const DEFAULT_DIFFICULTY := "normal"
 const DEFAULT_ULTIMATE := "dead_eye"
+## Ultimate ids (mirror of UltimateController.ORDER, checked by a unit test; kept here as plain strings
+## so the save layer never references gameplay scripts).
+const ULTIMATES: Array[String] = ["dead_eye", "aimbot", "overdrive"]
 
 ## Item states. Weapons: OWNED (usable) or PENDING_DELIVERY (bought, waiting for the physical delivery
 ## of H17). Upgrades: PENDING_DELIVERY → INSTALLED (H17 mounting). Firmware: PURCHASED (USB not
@@ -30,6 +39,17 @@ const INSTALLED := "installed"
 const WEAPON_STATES: Array[String] = [OWNED, PENDING_DELIVERY]
 const UPGRADE_STATES: Array[String] = [PENDING_DELIVERY, INSTALLED]
 const FIRMWARE_STATES: Array[String] = [PURCHASED, INSTALLED]
+## B5 · Delivery kinds and stages (H17).
+const KIND_WEAPON := "weapon"
+const KIND_UPGRADE := "upgrade"
+const KIND_FIRMWARE := "firmware"
+const DELIVERY_KINDS: Array[String] = [KIND_WEAPON, KIND_UPGRADE, KIND_FIRMWARE]
+const QUEUED := "queued"
+const DELIVERED := "delivered"
+const BENCH := "bench"
+const DELIVERY_STAGES: Array[String] = [QUEUED, DELIVERED, BENCH]
+## Workbench steps: weapon 4, upgrade 3, firmware = one USB install. PROVISIONAL_VALUE.
+const ASSEMBLY_STEPS := {"weapon": 4, "upgrade": 3, "firmware": 1}
 
 var save_counter := 0
 var credits := STARTING_CREDITS
@@ -42,6 +62,8 @@ var equipped_ultimate := DEFAULT_ULTIMATE
 var trophies: Array = []
 var flags: Dictionary = {}
 var transactions: Array = []
+var deliveries: Array = []
+var delivery_seq := 0
 ## Filled by parse(): what was migrated/repaired while reading (shown as notices, never silent).
 var repairs: PackedStringArray = []
 
@@ -76,6 +98,8 @@ func duplicate_data() -> SaveData:
     copy.trophies = trophies.duplicate()
     copy.flags = flags.duplicate(true)
     copy.transactions = transactions.duplicate(true)
+    copy.deliveries = deliveries.duplicate(true)
+    copy.delivery_seq = delivery_seq
     return copy
 
 
@@ -93,6 +117,8 @@ func to_dict() -> Dictionary:
         "trophies": trophies.duplicate(),
         "flags": flags.duplicate(true),
         "transactions": transactions.duplicate(true),
+        "deliveries": deliveries.duplicate(true),
+        "delivery_seq": delivery_seq,
     }
 
 
@@ -118,6 +144,104 @@ func record_transaction(id: String, kind: String, item: String, delta: int) -> v
 func item_state(table: Dictionary, id: String) -> String:
     var entry: Variant = table.get(id)
     return entry.get("state", "") if entry is Dictionary else ""
+
+
+# --- B5 · Delivery queue (H17) and loadout (H18) -----------------------------------------------
+
+static func delivery_key(kind: String, item: String) -> String:
+    return "%s:%s" % [kind, item]
+
+
+func find_delivery(key: String) -> Dictionary:
+    for entry in deliveries:
+        if entry.key == key:
+            return entry
+    return {}
+
+
+## Adds a QUEUED delivery at the end of the queue (purchase order). No-op if it already exists.
+func enqueue_delivery(kind: String, item: String) -> void:
+    var key := delivery_key(kind, item)
+    if not find_delivery(key).is_empty():
+        return
+    delivery_seq += 1
+    deliveries.append({"key": key, "kind": kind, "item": item, "stage": QUEUED, "step": 0, "seq": delivery_seq})
+
+
+func remove_delivery(key: String) -> void:
+    deliveries = deliveries.filter(func(entry): return entry.key != key)
+
+
+func remove_deliveries_of_kind(kind: String) -> void:
+    deliveries = deliveries.filter(func(entry): return entry.kind != kind)
+
+
+## Deliveries in purchase order.
+func ordered_deliveries() -> Array:
+    var result := deliveries.duplicate()
+    result.sort_custom(func(a, b): return a.seq < b.seq)
+    return result
+
+
+func deliveries_in(stage: String) -> Array:
+    return ordered_deliveries().filter(func(entry): return entry.stage == stage)
+
+
+## Items that must be travelling: weapon/upgrade PENDING_DELIVERY and firmware PURCHASED.
+func pending_delivery_keys() -> Array[String]:
+    var keys: Array[String] = []
+    for spec in [[KIND_WEAPON, weapons, PENDING_DELIVERY], [KIND_UPGRADE, upgrades, PENDING_DELIVERY],
+            [KIND_FIRMWARE, firmware, PURCHASED]]:
+        for id in spec[1]:
+            if spec[1][id].state == spec[2]:
+                keys.append(delivery_key(spec[0], id))
+    return keys
+
+
+## Makes the queue match the inventory: exactly one delivery per pending item, none for anything else,
+## at most one on the bench, steps within range. Returns what was repaired (empty = consistent).
+## Never charges or refunds: credits and item states are the truth, the queue only follows them.
+func reconcile_deliveries() -> PackedStringArray:
+    var fixes := PackedStringArray()
+    var expected := pending_delivery_keys()
+    var kept: Array = []
+    var seen := {}
+    var bench_used := false
+    for entry in ordered_deliveries():
+        if not expected.has(entry.key) or seen.has(entry.key):
+            fixes.append("REMOVED delivery %s" % entry.key)
+            continue
+        seen[entry.key] = true
+        var fixed: Dictionary = entry.duplicate()
+        if fixed.stage == BENCH:
+            if bench_used:
+                fixed.stage = DELIVERED
+                fixes.append("MOVED %s from the bench to the door" % entry.key)
+            bench_used = true
+        var limit: int = int(ASSEMBLY_STEPS.get(fixed.kind, 1)) - 1
+        if fixed.step < 0 or fixed.step > limit:
+            fixed.step = clampi(fixed.step, 0, limit)
+            fixes.append("CLAMPED step of %s" % entry.key)
+        kept.append(fixed)
+    for entry in kept:
+        delivery_seq = maxi(delivery_seq, int(entry.seq))
+    for key in expected:
+        if not seen.has(key):
+            delivery_seq += 1
+            var parts := key.split(":", true, 1)
+            kept.append({"key": key, "kind": parts[0], "item": parts[1], "stage": QUEUED, "step": 0, "seq": delivery_seq})
+            fixes.append("QUEUED missing delivery %s" % key)
+    if not fixes.is_empty():
+        deliveries = kept
+    return fixes
+
+
+## Exactly three slots as saved ("" = empty slot). Callers still validate ownership (GameState).
+func loadout_slots() -> Array[String]:
+    var result: Array[String] = []
+    for index in range(3):
+        result.append(String(loadout[index]) if index < loadout.size() else "")
+    return result
 
 
 ## Reads a JSON text. Returns {ok, data, error, migrated_from}.
@@ -150,7 +274,7 @@ static func parse(raw: Variant) -> Dictionary:
             return _fail(step.error)
         dict = step.dict
         version += 1
-    var result := _from_v1(dict)
+    var result := _from_current(dict)
     if result.ok and migrated_from < SCHEMA_VERSION:
         result.data.repairs.append("MIGRATED schema %d -> %d" % [migrated_from, SCHEMA_VERSION])
     result["migrated_from"] = migrated_from
@@ -173,10 +297,17 @@ static func _migrate(from_version: int, dict: Dictionary) -> Dictionary:
                     return {"ok": false, "error": "MIGRATION_0: weapon ids must be strings"}
                 out.weapons[id] = {"state": OWNED, "paid": 0}
             return {"ok": true, "dict": out}
+        1:
+            # B5 · schema 2 adds the delivery queue; reconcile_deliveries() fills it from the inventory.
+            var out: Dictionary = dict.duplicate(true)
+            out.schema_version = 2
+            out.deliveries = []
+            out.delivery_seq = 0
+            return {"ok": true, "dict": out}
     return {"ok": false, "error": "NO_MIGRATION_FROM %d" % from_version}
 
 
-static func _from_v1(dict: Dictionary) -> Dictionary:
+static func _from_current(dict: Dictionary) -> Dictionary:
     var data := SaveData.new()
     for key in ["save_counter", "credits"]:
         if not _is_whole(dict.get(key)) or int(dict.get(key)) < 0:
@@ -218,6 +349,17 @@ static func _from_v1(dict: Dictionary) -> Dictionary:
             return _fail("transactions entries need id and delta")
         data.transactions.append({"id": entry.id, "kind": String(entry.get("kind", "")),
                 "item": String(entry.get("item", "")), "delta": int(entry.delta)})
+    var queue: Variant = dict.get("deliveries")
+    if not queue is Array or not _is_whole(dict.get("delivery_seq")) or int(dict.get("delivery_seq")) < 0:
+        return _fail("deliveries must be a list and delivery_seq a whole number >= 0")
+    data.delivery_seq = int(dict.delivery_seq)
+    for entry in queue:
+        if not entry is Dictionary or not entry.get("key") is String or not entry.get("item") is String \
+                or not DELIVERY_KINDS.has(entry.get("kind")) or not DELIVERY_STAGES.has(entry.get("stage")) \
+                or not _is_whole(entry.get("step")) or not _is_whole(entry.get("seq")):
+            return _fail("deliveries entries need key, kind, item, stage, step and seq")
+        data.deliveries.append({"key": entry.key, "kind": entry.kind, "item": entry.item, "stage": entry.stage,
+                "step": int(entry.step), "seq": int(entry.seq)})
     # The three initial weapons can never be lost: guarantees the game stays playable without credits.
     for id in initial_weapon_ids():
         if data.item_state(data.weapons, id) != OWNED:

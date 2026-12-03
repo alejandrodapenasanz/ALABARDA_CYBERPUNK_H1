@@ -98,8 +98,10 @@ func _ready() -> void:
     hideout = Hideout.new()
     hideout.name = "Hideout"
     hideout.game_state = game_state
+    hideout.player = player
     add_child(hideout)
     hideout.notice.connect(_feedback)
+    hideout.bay.effects_changed.connect(_on_delivery_effects_changed)
     sector = InfiltrationSector.new()
     sector.name = "InfiltrationSector"
     sector.effects = run_state.effects
@@ -164,6 +166,13 @@ func _on_terminal_closed(effects_changed: bool) -> void:
     if effects_changed:
         _feedback("FIRMWARE ACTUALIZADO · reiniciando intento para aplicarlo", 2.0)
         restart_left = 1.0
+
+
+## H17 · An upgrade mounted or a firmware USB installed on the workbench: like B4, effects apply from the
+## next attempt, which starts at the safehouse entrance.
+## The bay already announced what was installed (and the restart); this only schedules it.
+func _on_delivery_effects_changed(_key: String) -> void:
+    restart_left = 1.5
 
 
 ## Restarts the attempt (new scene instance). From inside the safehouse the player comes back there.

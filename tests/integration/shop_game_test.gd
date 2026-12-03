@@ -69,7 +69,8 @@ func test_weapons_tab_shows_initials_and_buys_without_handing_over() -> void:
     await _press(KEY_F)
     assert_str(game.game_state.weapon_shop_status("rifle_suppressed")).is_equal(SaveData.PENDING_DELIVERY)
     assert_int(game.game_state.credits()).is_equal(500)
-    assert_str(terminal.rows[terminal.cursor].text).contains("PENDIENTE DE ENTREGA")
+    # B5 · H17: the status shows where the package is (was the generic "PENDIENTE DE ENTREGA")
+    assert_str(terminal.rows[terminal.cursor].text).contains("EN CAMINO")
     await _press(KEY_F)  # second purchase of the same weapon: refused, no charge
     assert_int(game.game_state.credits()).is_equal(500)
     assert_str(terminal.last_message).contains("YA COMPRADO")

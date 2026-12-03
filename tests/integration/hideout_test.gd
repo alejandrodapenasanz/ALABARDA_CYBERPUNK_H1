@@ -258,9 +258,9 @@ func test_arena_terminal_consoles_were_moved_to_the_safehouse() -> void:
         if node is ActionConsole:
             assert_str(node.prompt).not_contains("COMPRAS")
             assert_str(node.prompt).not_contains("USB")
-    assert_bool(game.hideout.bench.action.call(game.player)).is_true()
-    assert_str(game.terminal.mode).is_equal(ShopTerminal.USB)
-    game.terminal.close()
+    # H17: no USB shortcut any more; an empty workbench opens nothing
+    assert_bool(game.hideout.bench.action.call(game.player)).is_false()
+    assert_bool(game.terminal.is_open()).is_false()
 
 
 func test_restart_requested_inside_respawns_at_the_safehouse_entrance() -> void:

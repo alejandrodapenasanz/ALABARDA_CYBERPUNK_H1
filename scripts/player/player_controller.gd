@@ -56,6 +56,10 @@ var focused_interactable: Node = null
 var pitch := 0.0
 var wall_guard: WallGuard
 var secondary_held := false
+## B5 · H17 · Object held in the hands (safehouse delivery package). While carrying, attacks, slots,
+## reload and ultimate are blocked (can_act) and the weapon is hidden by the carried object; E still
+## heals. F places it on a target that accepts it (workbench) or drops it in front of the player.
+var carried: Node = null
 var _step_left := 0.0
 var _fall_speed := 0.0
 ## Injectable clock (seconds) so tests can control the double-tap window deterministically.
@@ -288,7 +292,7 @@ func _set_state(state: int) -> void:
 
 
 func can_act() -> bool:
-    return input_enabled and move_state != MoveState.DISABLED and not health.is_dead()
+    return input_enabled and move_state != MoveState.DISABLED and not health.is_dead() and carried == null
 
 
 ## Starts an attack with the equipped weapon if alive and READY. Cadence comes from its animations.
@@ -491,6 +495,14 @@ func try_interact() -> bool:
         return false
     interact_ray.force_raycast_update()
     var target: Node = find_interactable(interact_ray.get_collider()) if interact_ray.is_colliding() else null
+    if carried != null and is_instance_valid(carried):
+        # B5 · Hands full: F places the object where it is accepted, otherwise drops it.
+        if target != null and target.has_method(&"accepts_carried") and target.accepts_carried(carried):
+            target.interact(self)
+        elif carried.has_method(&"drop"):
+            carried.drop(self)
+        interacted.emit(target)
+        return true
     if target == null:
         return false
     target.interact(self)
