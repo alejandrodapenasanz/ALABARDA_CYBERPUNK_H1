@@ -91,11 +91,13 @@ func apply_damage(info: DamageInfo) -> float:
     time_since_damage = 0.0
     last_damage = info
     if armor > 0.0 and armor_absorption > 0.0:
-        var absorbed := minf(armor, amount * armor_absorption)
-        armor -= absorbed
+        # B4: armor_multiplier scales the damage taken by the armor pool (1.0 = identical to B1-B3).
+        var armor_scale := info.armor_multiplier if is_finite(info.armor_multiplier) and info.armor_multiplier > 0.0 else 1.0
+        var absorbed := minf(armor / armor_scale, amount * armor_absorption)
+        armor -= absorbed * armor_scale
         amount -= absorbed
         armor_changed.emit(armor)
-        if armor <= 0.0:
+        if armor <= 0.000001:
             armor = 0.0
             armor_broken.emit()
     var applied := minf(health, amount)

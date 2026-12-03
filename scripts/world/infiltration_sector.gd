@@ -24,7 +24,8 @@ var cameras: Array[SecurityCamera] = []
 var panels: Array[AlarmPanel] = []
 ## B4 · Difficulty + installed progress of this attempt. Set before adding the sector to the tree:
 ## enemies, cameras, panels and the network then use scaled DUPLICATES of the base Resources.
-var effects: ProgressEffects
+## RefCounted (not ProgressEffects) to avoid a cross-script type cycle that leaks scripts at exit.
+var effects: RefCounted
 var security_config: SecurityConfig
 
 
@@ -36,6 +37,7 @@ func _ready() -> void:
     network = SecurityNetwork.new()
     network.name = "SecurityNetwork"
     network.config = security_config
+    network.ghost_charges = effects.ghost_charges() if effects != null else 0
     add_child(network)
     _spawn_enemies()
     _spawn_security()

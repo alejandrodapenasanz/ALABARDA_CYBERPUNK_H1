@@ -17,6 +17,8 @@ extends Node
 signal general_alarm_raised(origin: Vector3)
 signal local_alert_sent(origin: Vector3, notified: int)
 signal runner_assigned(enemy: Enemy, panel: AlarmPanel)
+## B4 · A triggered panel was cancelled by firmware S4 instead of raising the general alarm.
+signal alarm_ghosted(panel: AlarmPanel)
 
 const DEFAULT_CONFIG := preload("res://resources/ai/security_default.tres")
 
@@ -32,6 +34,10 @@ var general_alarm_count := 0
 var alarm_origin := Vector3.ZERO
 var runner: Enemy = null
 var corpses_found := 0
+## B4 · Firmware S4: general alarms this attempt can still cancel (set before entering the tree).
+## A scene node value, so a retry restores it (one cancellation per attempt).
+var ghost_charges := 0
+var ghosted_count := 0
 
 
 func _ready() -> void:
@@ -207,6 +213,13 @@ func _on_alarm_run_ended(enemy: Enemy, _armed: bool) -> void:
 
 
 func _on_panel_triggered(panel: AlarmPanel) -> void:
+    if ghost_charges > 0 and not general_alarm:
+        ghost_charges -= 1
+        ghosted_count += 1
+        panel.ghost_cancel()
+        runner = null
+        alarm_ghosted.emit(panel)
+        return
     raise_general_alarm(_player_position(panel.global_position))
 
 

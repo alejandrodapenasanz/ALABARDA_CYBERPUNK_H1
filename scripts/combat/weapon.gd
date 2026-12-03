@@ -137,6 +137,7 @@ func _fire_pellets(barrels: int) -> Dictionary:
     for offset in pellet_offsets(count, data.spread_deg):
         var direction := (-basis.z).rotated(basis.y, -offset.x).rotated(basis.x, offset.y).normalized()
         var info := DamageInfo.create(data.damage * damage_scale, DamageInfo.HITSCAN, shooter)
+        info.armor_multiplier = data.armor_damage_scale
         _merge(result, Hitscan.fire(get_world_3d().direct_space_state, from, from + direction * data.range_m, info, exclude))
     return result
 
@@ -162,6 +163,7 @@ func _melee_sweep() -> Dictionary:
             continue
         struck[box.health.get_instance_id()] = true
         var info := DamageInfo.create(data.damage * damage_scale, DamageInfo.MELEE, shooter)
+        info.armor_multiplier = data.armor_damage_scale
         _merge(result, {"hit": true, "collider": box, "position": hit.position, "zone": box.zone,
                 "applied": box.receive_hit(info, hit.position)})
     return result

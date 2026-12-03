@@ -42,6 +42,10 @@ var overdrive := {"active": false, "rate": 1.0, "power": 1.0}
 ## B4 · Optional `func(base: WeaponData) -> WeaponData` (ProgressEffects.weapon_data): installed
 ## firmware/upgrades produce a modified copy for every spawned weapon. Unset = catalog data.
 var data_provider: Callable
+## B4 · Firmware A4 "Recarga táctica": seconds after which a holstered firearm refills its magazine
+## (0 = off, the B2 behaviour). Uses player time; the reserve stays infinite (D-005).
+var tactical_reload_s := 0.0
+var _holstered_time: Dictionary = {}
 
 
 static func data_for(id: StringName) -> WeaponData:
@@ -138,6 +142,24 @@ func next_free_id(slot: int) -> StringName:
         if is_valid_assignment(slot, candidate) and candidate != loadout[slot]:
             return candidate
     return &""
+
+
+func _physics_process(delta: float) -> void:
+    tick_tactical_reload(delta)
+
+
+func tick_tactical_reload(delta: float) -> void:
+    if tactical_reload_s <= 0.0 or not is_finite(delta) or delta <= 0.0:
+        return
+    for slot in range(SLOT_COUNT):
+        var weapon: Weapon = weapons[slot]
+        if weapon == null or slot == equipped_slot or not weapon.data.uses_ammo()                 or weapon.attack_machine.ammo >= weapon.attack_machine.magazine_size:
+            _holstered_time.erase(slot)
+            continue
+        _holstered_time[slot] = _holstered_time.get(slot, 0.0) + delta
+        if _holstered_time[slot] >= tactical_reload_s:
+            weapon.attack_machine.ammo = weapon.attack_machine.magazine_size
+            _holstered_time.erase(slot)
 
 
 func interrupt_current() -> void:

@@ -14,6 +14,9 @@ var amount := 0.0
 var damage_type: StringName = HITSCAN
 var hit_zone: StringName = ZONE_BODY
 var multiplier := 1.0
+## B4 · Damage dealt to an armor pool is multiplied by this (firmware A3 "Perforante"). HP damage
+## after the armor breaks is not affected. 1.0 = behaviour approved in B1-B3.
+var armor_multiplier := 1.0
 var source: Node = null
 var position := Vector3.ZERO
 
@@ -43,5 +46,6 @@ func for_zone(zone: StringName, zone_multiplier: float, at: Vector3 = Vector3.ZE
     var copy := DamageInfo.create(amount, damage_type, source)
     copy.hit_zone = zone
     copy.multiplier = multiplier * zone_multiplier
+    copy.armor_multiplier = armor_multiplier
     copy.position = at
     return copy

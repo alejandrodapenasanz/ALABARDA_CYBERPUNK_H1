@@ -86,6 +86,17 @@ func step(delta: float) -> void:
         _label.text = "ALARMA %.1f s\nF · NEUTRALIZAR" % arm_left
 
 
+## B4 · Firmware S4 "Fantasma de red": the network cancels a panel that has just triggered. It ends
+## DISABLED (as if neutralized) and emits `neutralized` so its linked cameras switch off.
+func ghost_cancel() -> void:
+    if state != State.TRIGGERED:
+        return
+    state = State.DISABLED
+    arm_left = 0.0
+    _refresh_look()
+    neutralized.emit(self)
+
+
 ## F: neutralize before it triggers. A triggered panel cannot be undone.
 func interact(_actor: Node) -> void:
     interaction_count += 1

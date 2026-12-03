@@ -44,7 +44,9 @@ const STEALTH_DEFAULT := preload("res://resources/ai/stealth_default.tres")
 @export var stealth: StealthConfig
 ## B4 · Effects of persistent progress for this attempt (difficulty, installed firmware/upgrades).
 ## Set BEFORE adding the player to the tree; applied once in _ready on duplicated Resources.
-var effects: ProgressEffects
+## Typed as RefCounted on purpose: a ProgressEffects type hint closes a script cycle
+## (ProgressEffects -> WeaponSlots -> ... -> PlayerController) that leaks every script at exit.
+var effects: RefCounted
 
 var move_state: int = MoveState.GROUNDED
 var dash := DashController.new()
@@ -92,6 +94,7 @@ func _ready() -> void:
     if effects != null:
         stealth = effects.stealth(stealth)
         weapon_slots.data_provider = effects.weapon_data
+        weapon_slots.tactical_reload_s = effects.tactical_reload_s()
     health.died.connect(_on_died)
     manual_heal = ManualHeal.new(health, energy, energy.config)
     ultimate.setup(self, energy.config)

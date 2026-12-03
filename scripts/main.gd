@@ -20,6 +20,9 @@ const RESTART_AFTER_DEATH_S := 3.0
 var game_state: GameState
 var run_state: RunState
 var difficulty_console: ActionConsole
+var shop_console: ActionConsole
+var usb_console: ActionConsole
+var terminal: ShopTerminal
 var hud_progress: Label
 
 var player: PlayerController
@@ -81,6 +84,12 @@ func _ready() -> void:
     difficulty_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     difficulty_label.position = Vector3(0, 1.05, 0)
     difficulty_console.add_child(difficulty_label)
+    shop_console = _add_console(Vector3(16, 1.4, 7), "F  ·  TERMINAL DE COMPRAS (provisional)",
+            func(_actor: Node) -> bool: return terminal.open(ShopTerminal.SHOP))
+    _console_label(shop_console, "TERMINAL DE COMPRAS\nF · abrir")
+    usb_console = _add_console(Vector3(16, 1.4, 2), "F  ·  ESTACIÓN USB: instalar firmware (provisional)",
+            func(_actor: Node) -> bool: return terminal.open(ShopTerminal.USB))
+    _console_label(usb_console, "ESTACIÓN USB\nF · instalar firmware")
     sector = InfiltrationSector.new()
     sector.name = "InfiltrationSector"
     sector.effects = run_state.effects
@@ -89,6 +98,8 @@ func _ready() -> void:
     _setup_hud()
     sector.network.general_alarm_raised.connect(func(_origin: Vector3):
         _feedback("¡ALARMA GENERAL! El sigilo no se recupera en este intento", 3.0))
+    sector.network.alarm_ghosted.connect(func(_panel: AlarmPanel):
+        _feedback("FANTASMA DE RED: alarma general anulada (una vez por intento)", 3.0))
     sector.network.runner_assigned.connect(func(_enemy: Enemy, _panel: AlarmPanel):
         _feedback("UN GUARDIA CORRE A DAR LA ALARMA", 1.5))
     player.health.health_changed.connect(_on_health_changed)
@@ -124,6 +135,21 @@ func _on_difficulty_console(_actor: Node) -> bool:
     _feedback("DIFICULTAD %s · reiniciando intento" % DifficultyProfile.load_profile(target).display_name, 2.0)
     restart_left = 1.5
     return true
+
+
+func _console_label(target: Node3D, text: String) -> void:
+    var label := Label3D.new()
+    label.text = text
+    label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    label.position = Vector3(0, 1.05, 0)
+    target.add_child(label)
+
+
+## Installed firmware / respec apply from the next attempt (single application point, no orphan buffs).
+func _on_terminal_closed(effects_changed: bool) -> void:
+    if effects_changed:
+        _feedback("FIRMWARE ACTUALIZADO · reiniciando intento para aplicarlo", 2.0)
+        restart_left = 1.0
 
 
 func progress_text() -> String:
@@ -359,6 +385,11 @@ func _setup_hud() -> void:
     hud_stealth = _label(root, Vector2(900, 16), 22, Color("ffc23d"))
     hud_alarm = _label(root, Vector2(900, 46), 22, Color("ff4a4a"))
     hud_progress = _label(root, Vector2(900, 76), 18, Color("9fe8b0"))
+    terminal = ShopTerminal.new()
+    terminal.game_state = game_state
+    terminal.player = player
+    root.add_child(terminal)
+    terminal.closed.connect(_on_terminal_closed)
     marker_layer = Control.new()
     marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -367,7 +398,7 @@ func _setup_hud() -> void:
     help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
             + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
             + "ARMAS EN EL SUELO: F recoger en el slot seleccionado  |  CONSOLA ULTIMATES: F cambiar / Q activar\n" \
-            + "CONSOLA DIFICULTAD: F cambiar (reinicia el intento)\n" \
+            + "CONSOLA DIFICULTAD: F cambiar (reinicia el intento)  |  TERMINAL DE COMPRAS / ESTACIÓN USB: F abrir\n" \
             + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"

@@ -13,12 +13,19 @@ extends RefCounted
 
 signal changed
 
+const FIRMWARE_TREE := preload("res://resources/progress/firmware_tree.tres")
+## H14 firmware status of a node (UI and tests).
+const LOCKED := "locked"
+const AVAILABLE := "available"
+
 var store: SaveStore
 var data: SaveData
 var notices: PackedStringArray = []
 var save_blocked := false
 var source := "new"
 var _auto_id := 0
+## H14 · Tree in use (tests may inject a fixture tree before any firmware call).
+var firmware_tree: FirmwareTree = FIRMWARE_TREE
 
 
 ## Loads (or recovers) the save at `save_path` ("" = default slot). A recovered or repaired state is
@@ -114,9 +121,99 @@ func build_effects() -> ProgressEffects:
     return effects
 
 
-## Extended by H14 (firmware) and H15 (upgrades); kept as a separate hook so H13 stands on its own.
-func _add_installed_effects(_effects: ProgressEffects) -> void:
-    pass
+## INSTALLED firmware (H14) and INSTALLED physical upgrades (H15). Bought-but-not-installed items
+## never contribute: buying does not activate anything (D-006).
+func _add_installed_effects(effects: ProgressEffects) -> void:
+    for item in firmware_tree.nodes:
+        if data.item_state(data.firmware, item.id) == SaveData.INSTALLED:
+            effects.add_source("firmware:" + item.id, item.effects)
+
+
+# --- H14 · Firmware -----------------------------------------------------------------------------
+
+## LOCKED (prerequisite missing) / AVAILABLE (can be bought) / PURCHASED (USB pending) / INSTALLED.
+func firmware_status(id: String) -> String:
+    var state := data.item_state(data.firmware, id)
+    if state != "":
+        return state
+    var item := firmware_tree.node(id)
+    if item == null:
+        return ""
+    for requirement in item.requires:
+        if data.item_state(data.firmware, requirement) == "":
+            return LOCKED
+    return AVAILABLE
+
+
+## Buys a perk: needs its prerequisites bought and enough credits. It does not activate any effect.
+func buy_firmware(id: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "buy_firmware", id, func(draft: SaveData) -> Dictionary:
+        var item := firmware_tree.node(id)
+        if item == null:
+            return {"ok": false, "code": "UNKNOWN_ITEM"}
+        if draft.item_state(draft.firmware, id) != "":
+            return {"ok": false, "code": "ALREADY_OWNED"}
+        for requirement in item.requires:
+            if draft.item_state(draft.firmware, requirement) == "":
+                return {"ok": false, "code": "MISSING_PREREQUISITE"}
+        if draft.credits < item.cost:
+            return {"ok": false, "code": "INSUFFICIENT_CREDITS"}
+        draft.credits -= item.cost
+        draft.firmware[id] = {"state": SaveData.PURCHASED, "paid": item.cost}
+        return {"ok": true, "delta": -item.cost})
+
+
+## USB installation (provisional interaction in B4; the physical USB flow is H17). Only once per perk,
+## only when bought and with every prerequisite already installed. Effects apply from the next attempt.
+func install_firmware(id: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "install_firmware", id, func(draft: SaveData) -> Dictionary:
+        var item := firmware_tree.node(id)
+        if item == null:
+            return {"ok": false, "code": "UNKNOWN_ITEM"}
+        var state := draft.item_state(draft.firmware, id)
+        if state == "":
+            return {"ok": false, "code": "NOT_PURCHASED"}
+        if state == SaveData.INSTALLED:
+            return {"ok": false, "code": "ALREADY_INSTALLED"}
+        for requirement in item.requires:
+            if draft.item_state(draft.firmware, requirement) != SaveData.INSTALLED:
+                return {"ok": false, "code": "PREREQUISITE_NOT_INSTALLED"}
+        draft.firmware[id] = {"state": SaveData.INSTALLED, "paid": int(draft.firmware[id].paid)}
+        return {"ok": true, "delta": 0})
+
+
+## Full respec: every bought perk (installed or not) is removed and exactly what was paid is refunded.
+## With nothing to refund it changes nothing (safe to repeat).
+func respec_firmware(transaction_id: String = "") -> Dictionary:
+    if transaction_id != "" and data.has_transaction(transaction_id):
+        return {"ok": true, "code": "DUPLICATE", "delta": 0, "duplicate": true}
+    if data.firmware.is_empty():
+        return {"ok": true, "code": "NOTHING_TO_REFUND", "delta": 0, "duplicate": false}
+    return transact(transaction_id, "respec", "firmware", func(draft: SaveData) -> Dictionary:
+        var refund := 0
+        for id in draft.firmware:
+            refund += int(draft.firmware[id].paid)
+        draft.firmware = {}
+        draft.credits += refund
+        return {"ok": true, "delta": refund})
+
+
+func firmware_refund_total() -> int:
+    var total := 0
+    for id in data.firmware:
+        total += int(data.firmware[id].paid)
+    return total
+
+
+## Bought perks whose USB can be installed now (prerequisites installed), in tree order.
+func installable_firmware() -> PackedStringArray:
+    var result := PackedStringArray()
+    for item in firmware_tree.nodes:
+        if data.item_state(data.firmware, item.id) != SaveData.PURCHASED:
+            continue
+        if Array(item.requires).all(func(r): return data.item_state(data.firmware, r) == SaveData.INSTALLED):
+            result.append(item.id)
+    return result
 
 
 func _result(ok: bool, code: String) -> Dictionary:
