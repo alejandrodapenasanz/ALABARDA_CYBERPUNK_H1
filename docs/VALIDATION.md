@@ -603,3 +603,9 @@ Primer merge `5eba36f`: integración FAIL exit 100 (135 casos registrados/1 fall
 ## Integración final B3 en main · 2026-12-02 · PASS
 
 Main **`ae7dbad27c5b83985db9a05c8d69c74d90463aff`**, tras merge `5eba36f` y fast-forward del fix/paquete C2: **92/92 unitarias, 136/136 integración**, importación y F5 600 frames PASS, exit 0. Árbol limpio antes/después y runtime/runner idénticos a C2 `a57f41d`. [Summary/JUnit](../validation/B03/evidence/closure_20261202/main_attempt_02/summary.json), [auditoría](../validation/B03/evidence/closure_20261202/main_audit.json). Godot 4.7.2.stable.official.ed1daf0bf, GdUnit4 6.2.3, Python 3.13.15, Windows 11 10.0.26300. BUG-B3-01 cerrado, historial fallido conservado. La aprobación manual D-041 aplica al gameplay intacto. B4 NOT_STARTED; next_prompt.md preparado.
+
+## Continuidad solicitada 2026-12-03 — prompts B4 y B5
+
+El creador pide continuar el cierre y preparar ambos prompts en `next_prompt.md`. B3 publicado en main `7691e267081dda221485cf2be9ede7199e7702bc`, rama B3 eliminada remota/local; las evidencias del lote se conservan. Se amplía únicamente documentación: B4/H13–H15 y B5/H16–H18 con encargos separados, B5 después de aprobar e integrar B4. Ambos siguen NOT_STARTED.
+
+Desde la raíz, Python del venv documentado: `tools/pipeline/run_checks.py --output C:/dev/ALABARDA_NEXT_PROMPTS_20261203/checks` → **PASS, exit 0** (schema, manifest, integridad/enlaces, estático y whitespace). Logs externos conservan las marcas temporales reales del equipo; la fecha del encabezado identifica la petición según el contexto del creador. Sin cambios de gameplay, assets, tests ni runner; no se repite Godot para esta edición documental ni se atribuyen nuevas manuales. Los 92+136 PASS anteriores mantienen su SHA.
