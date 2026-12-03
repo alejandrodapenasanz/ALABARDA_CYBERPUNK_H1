@@ -53,3 +53,7 @@ Tras pulsar 1 y después 1 para guardar, el slot seleccionado sigue siendo 1 (ig
 B3 (sin teclas nuevas): **F** sobre un panel de alarma del sector lo neutraliza mientras no se haya disparado. Correr (Shift) hace pasos audibles a 8 m; andar, a 1,5 m. El dash y los aterrizajes fuertes también hacen ruido (valores en BALANCE_PROVISIONAL).
 
 En Aimbot, apartar el ratón libera el objetivo; la ultimate continúa. Acercar la mira a otro rombo vuelve a fijarlo. Parámetros provisionales en BALANCE_PROVISIONAL. Sus pruebas nuevas pasan automáticamente; falta confirmar la sensación en ventana real.
+
+## Consolas y terminal provisional — B4
+
+Sin teclas nuevas en el mundo: **F** sobre las consolas de la arena. **DIFICULTAD** (oeste, junto a ULTIMATES) pasa al perfil siguiente (FÁCIL → NORMAL → DIFÍCIL), lo guarda y reinicia el intento. **TERMINAL DE COMPRAS** y **ESTACIÓN USB** (pared este) abren la terminal provisional. Dentro de la terminal, solo teclado: ↑/↓ o W/S eligen, ←/→ o A/D cambian de pestaña (FIRMWARE, ARMAS, MEJORAS), F o Intro confirman, R dos veces hace el respec completo (pestaña FIRMWARE), ESC o TAB cierran. Mientras está abierta, ni las teclas ni el ratón llegan al mundo (E no cura, 1/2/3 no cambian de arma). Todo es provisional hasta la guarida H16 y el USB físico H17.

@@ -63,6 +63,50 @@ Ruido (`resources/ai/stealth_default.tres`, radio en m): katana 3, pistola silen
 
 Seguridad (`resources/ai/security_default.tres`): cámara 16 m, cono 60°, barrido 90° a 20°/s, rastreo 45°/s (hasta 30° más allá del barrido), inclinación −25°, detección 0,8–2 s, caída 0,5/s, 30 de vida; panel 3 s; aviso local 14 m; corredor solo a paneles a 40 m o menos; cadáveres a 12 m, revisión cada 0,2 s.
 
+## Progreso B4 (H13–H15) · D-042 · todos PROVISIONAL_VALUE / PENDING_PLAYTEST
+
+Aprobados por el creador como datos de partida (D-042), no como balance final. Se editan en los Resources indicados.
+
+**Partida nueva:** 2000 créditos; katana, pistola silenciada y escopeta doble en propiedad; sin firmware ni mejoras; NORMAL; Dead Eye.
+
+**Dificultad** (`resources/difficulty/*.tres`; multiplica copias de los datos B3; NORMAL = B3 exacto):
+
+| Perfil | Salud enemiga | Daño enemigo | Tiempo de detección de enemigos | Tiempo de detección de cámaras |
+|---|---|---|---|---|
+| FÁCIL | ×0,75 | ×0,6 | ×1,4 | ×1,4 |
+| NORMAL | ×1 | ×1 | ×1 | ×1 |
+| DIFÍCIL | ×1,25 | ×1,4 | ×0,75 | ×0,75 |
+
+**Firmware** (`resources/progress/firmware_tree.tres`):
+
+| Rama | Nodo | Coste | Requiere | Efecto |
+|---|---|---|---|---|
+| REFLEX | R1 Pasos de seda | 300 | — | Ruido de pasos y aterrizajes ×0,7 |
+| REFLEX | R2 Hoja templada | 500 | R1 | Daño cuerpo a cuerpo ×1,2 |
+| REFLEX | R3 Guardia amplia | 700 | R2 | Cono de desvío de la katana 120° → 160° |
+| REFLEX | R4 Sombra | 800 | R1 | Tiempo de detección de enemigos ×1,25 |
+| ASSAULT | A1 Recarga rápida | 300 | — | Recarga de armas de fuego ×0,8 |
+| ASSAULT | A2 Estabilizador | 500 | A1 | Dispersión de armas de fuego ×0,6 |
+| ASSAULT | A3 Perforante | 600 | A1 | Daño de armas de fuego a la armadura ×1,5 |
+| ASSAULT | A4 Recarga táctica | 900 | A2 | Un arma de fuego guardada se recarga sola tras 2 s |
+| SYSTEM | S1 Firma fría | 300 | — | Tiempo de detección de cámaras ×1,3 |
+| SYSTEM | S2 Retardo de pánico | 500 | S1 | Armado del panel de alarma ×1,5 (3 s → 4,5 s) |
+| SYSTEM | S3 Interferencia | 600 | S1 | Radios de aviso local ×0,7 |
+| SYSTEM | S4 Fantasma de red | 1000 | S2 | La primera alarma general de cada intento se anula sola |
+
+**Catálogo** (`resources/progress/shop_catalog.tres`): rifle silenciado 1500, espada-sierra 1200, revólver 1000.
+
+| Arma | Mejoras | Coste | Efecto |
+|---|---|---|---|
+| Katana | Filo de carbono / Empuñadura rápida | 400 / 300 | Daño ×1,15 / sacar y guardar ×0,75 |
+| Pistola silenciada | Cargador ampliado / Muelle de recarga | 350 / 300 | Cargador 12 → 16 / recarga ×0,8 |
+| Escopeta doble | Choke ajustado / Carga rápida | 400 / 350 | Dispersión ×0,7 / recarga ×0,8 |
+| Rifle silenciado | Cerrojo pulido / Cargador ampliado | 450 / 400 | Recuperación ×0,8 / cargador 5 → 7 |
+| Espada-sierra | Cadena dentada / Motor ligero | 450 / 400 | Daño ×1,15 / recuperación ×0,8 |
+| Revólver | Cargador rápido / Cañón pesado | 350 / 450 | Recarga ×0,7 / daño ×1,15 |
+
+Con los 2000 créditos iniciales se puede comprar una sola arma y poco más, o varios nodos de firmware; las armas iniciales siempre permiten jugar. Los ingresos por contrato llegan en H21.
+
 ## Relaciones para los tests futuros
 
 - Manual: `hp_real = min(hp_faltante, tasa_hp*dt, energia_disponible*tasa_hp/tasa_energia)`; coste `hp_real*tasa_energia/tasa_hp`. Tasas inválidas/no finitas se rechazan en configuración. Sin redondeo que regale salud, negativos ni consumo con HP lleno. Aislar fuentes de energía en unitarias; integrar simultaneidad en H08.

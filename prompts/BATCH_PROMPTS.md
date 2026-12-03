@@ -64,7 +64,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B4 — Persistencia, firmware y economía
 
-Estado: NOT_STARTED; requiere aprobación de migración y encargo propio. Dependencia: B3. Paquete al implementar: `validation/B04/`.
+Estado: CODE_READY · 2026-12-03 · rama `B4-B5`, D-042. Dependencia: B3. Paquete: `validation/B04/`.
 
 Prompt para usar **solo tras autorización**:
 
@@ -80,7 +80,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B5 — Guarida y equipamiento
 
-Estado: NOT_STARTED; requiere aprobación de migración y encargo propio. Dependencia: B4. Paquete al implementar: `validation/B05/`.
+Estado: BLOCKED hasta B4 VALIDATED + APPROVED e integrado; requiere encargo propio. Dependencia: B4. Paquete al implementar: `validation/B05/`.
 
 Prompt para usar **solo tras autorización**:
 
