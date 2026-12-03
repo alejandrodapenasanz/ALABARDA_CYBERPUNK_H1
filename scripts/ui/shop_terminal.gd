@@ -21,6 +21,8 @@ const STATUS_TEXT := {
     "locked": "BLOQUEADO", "available": "DISPONIBLE", "purchased": "COMPRADO · USB PENDIENTE",
     "installed": "INSTALADO", "owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE ENTREGA",
 }
+## H15 · LOCKED upgrades read differently from locked firmware.
+const UPGRADE_LOCKED_TEXT := "NECESITA EL ARMA"
 
 var game_state: GameState
 var player: PlayerController
@@ -105,9 +107,8 @@ func tabs() -> Array[String]:
     return _shop_tabs()
 
 
-## Extended by H15 with the weapon and upgrade tabs.
 func _shop_tabs() -> Array[String]:
-    return ["FIRMWARE"]
+    return ["FIRMWARE", "ARMAS", "MEJORAS"]
 
 
 func refresh() -> void:
@@ -127,9 +128,44 @@ func _build_rows(tab_name: String) -> Array:
     return _extra_rows(tab_name)
 
 
-## Hook for H15 tabs.
-func _extra_rows(_tab_name: String) -> Array:
+## H15 tabs: price, ownership and availability of the catalog (weapons and physical upgrades).
+func _extra_rows(tab_name: String) -> Array:
+    match tab_name:
+        "ARMAS":
+            return _weapon_rows()
+        "MEJORAS":
+            return _upgrade_rows()
     return []
+
+
+func _weapon_rows() -> Array:
+    var result: Array = [{"text": "── ARMAS INICIALES (siempre en propiedad) ──", "selectable": false}]
+    for id in SaveData.initial_weapon_ids():
+        result.append({"text": "%-20s %8s  %s" % [WeaponSlots.data_for(StringName(id)).display_name, "—",
+                STATUS_TEXT.owned], "selectable": false})
+    result.append({"text": "── CATÁLOGO (la entrega física llega con H17) ──", "selectable": false})
+    for item in game_state.catalog.weapons():
+        var status := game_state.weapon_shop_status(item.id)
+        result.append({"text": "%-20s %5d cr  %-22s %s" % [item.display_name, item.cost,
+                STATUS_TEXT.get(status, status), item.description], "selectable": true,
+                "action": _buy_weapon.bind(item.id)})
+    return result
+
+
+func _upgrade_rows() -> Array:
+    var result: Array = []
+    for weapon_id in game_state.catalog.upgraded_weapon_ids():
+        var weapon_state := game_state.weapon_state(weapon_id)
+        var owner_note := "" if weapon_state != "" else "  (necesitas el arma)"
+        result.append({"text": "── %s%s ──" % [WeaponSlots.data_for(StringName(weapon_id)).display_name, owner_note],
+                "selectable": false})
+        for item in game_state.catalog.upgrades_for(weapon_id):
+            var status := game_state.upgrade_status(item.id)
+            var status_text: String = UPGRADE_LOCKED_TEXT if status == GameState.LOCKED else STATUS_TEXT.get(status, status)
+            result.append({"text": "%-20s %5d cr  %-22s %s" % [item.display_name, item.cost,
+                    status_text, item.description], "selectable": true,
+                    "action": _buy_upgrade.bind(item.id)})
+    return result
 
 
 func _firmware_rows() -> Array:
@@ -209,6 +245,19 @@ func request_respec() -> void:
 func _buy_firmware(id: String) -> void:
     var result := game_state.buy_firmware(id, game_state.next_transaction_id("fw"))
     _say("%s COMPRADO · instálalo en la ESTACIÓN USB" % id if result.ok else "%s: %s" % [id, _code_text(result.code)])
+
+
+func _buy_weapon(id: String) -> void:
+    var result := game_state.buy_weapon(id, game_state.next_transaction_id("weapon"))
+    var label := game_state.catalog.item(id).display_name
+    _say("%s COMPRADO · pendiente de entrega (H17)" % label if result.ok else "%s: %s" % [label, _code_text(result.code)])
+
+
+func _buy_upgrade(id: String) -> void:
+    var result := game_state.buy_upgrade(id, game_state.next_transaction_id("upgrade"))
+    var label := game_state.catalog.item(id).display_name
+    _say("%s COMPRADO · pendiente de entrega y montaje (H17)" % label if result.ok
+            else "%s: %s" % [label, _code_text(result.code)])
 
 
 func _install_firmware(id: String) -> void:

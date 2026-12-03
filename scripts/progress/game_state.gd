@@ -14,6 +14,8 @@ extends RefCounted
 signal changed
 
 const FIRMWARE_TREE := preload("res://resources/progress/firmware_tree.tres")
+## Path, not a const preload: preloading it here made GameState part of a script cycle that leaked at exit.
+const SHOP_CATALOG_PATH := "res://resources/progress/shop_catalog.tres"
 ## H14 firmware status of a node (UI and tests).
 const LOCKED := "locked"
 const AVAILABLE := "available"
@@ -26,6 +28,8 @@ var source := "new"
 var _auto_id := 0
 ## H14 · Tree in use (tests may inject a fixture tree before any firmware call).
 var firmware_tree: FirmwareTree = FIRMWARE_TREE
+## H15 · Commercial catalog in use (tests may inject a fixture catalog).
+var catalog: ShopCatalog = load(SHOP_CATALOG_PATH)
 
 
 ## Loads (or recovers) the save at `save_path` ("" = default slot). A recovered or repaired state is
@@ -127,6 +131,9 @@ func _add_installed_effects(effects: ProgressEffects) -> void:
     for item in firmware_tree.nodes:
         if data.item_state(data.firmware, item.id) == SaveData.INSTALLED:
             effects.add_source("firmware:" + item.id, item.effects)
+    for item in catalog.upgrades():
+        if data.item_state(data.upgrades, item.id) == SaveData.INSTALLED:
+            effects.add_source("upgrade:" + item.id, item.effects)
 
 
 # --- H14 · Firmware -----------------------------------------------------------------------------
@@ -213,6 +220,71 @@ func installable_firmware() -> PackedStringArray:
             continue
         if Array(item.requires).all(func(r): return data.item_state(data.firmware, r) == SaveData.INSTALLED):
             result.append(item.id)
+    return result
+
+
+# --- H15 · Commercial catalog (weapons + physical upgrades) -------------------------------------
+
+## Weapon: OWNED (initial or delivered) / PENDING_DELIVERY (bought, H17 delivers it) / AVAILABLE.
+func weapon_shop_status(id: String) -> String:
+    var state := weapon_state(id)
+    return state if state != "" else AVAILABLE
+
+
+## Upgrade: INSTALLED / PENDING_DELIVERY / AVAILABLE / LOCKED (its weapon was never bought).
+func upgrade_status(id: String) -> String:
+    var state := data.item_state(data.upgrades, id)
+    if state != "":
+        return state
+    var item := catalog.item(id)
+    if item == null or item.kind != ShopItem.UPGRADE:
+        return ""
+    return AVAILABLE if weapon_state(item.weapon_id) != "" else LOCKED
+
+
+## Buys one of the non-initial weapons. It is NOT handed over or equipped: it stays PENDING_DELIVERY
+## until the physical delivery of H17. Initial weapons are always owned and never sold.
+func buy_weapon(id: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "buy_weapon", id, func(draft: SaveData) -> Dictionary:
+        if SaveData.initial_weapon_ids().has(id):
+            return {"ok": false, "code": "INITIAL_ITEM"}
+        var item := catalog.item(id)
+        if item == null or item.kind != ShopItem.WEAPON:
+            return {"ok": false, "code": "UNKNOWN_ITEM"}
+        if draft.item_state(draft.weapons, id) != "":
+            return {"ok": false, "code": "ALREADY_OWNED"}
+        if draft.credits < item.cost:
+            return {"ok": false, "code": "INSUFFICIENT_CREDITS"}
+        draft.credits -= item.cost
+        draft.weapons[id] = {"state": SaveData.PENDING_DELIVERY, "paid": item.cost}
+        return {"ok": true, "delta": -item.cost})
+
+
+## Buys a physical upgrade (once). Requires its weapon bought (owned or pending delivery). It stays
+## PENDING_DELIVERY with no effect until H17 mounts it (INSTALLED); only installed upgrades apply.
+func buy_upgrade(id: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "buy_upgrade", id, func(draft: SaveData) -> Dictionary:
+        var item := catalog.item(id)
+        if item == null or item.kind != ShopItem.UPGRADE:
+            return {"ok": false, "code": "UNKNOWN_ITEM"}
+        if draft.item_state(draft.upgrades, id) != "":
+            return {"ok": false, "code": "ALREADY_OWNED"}
+        if draft.item_state(draft.weapons, item.weapon_id) == "":
+            return {"ok": false, "code": "NOT_OWNED_WEAPON"}
+        if draft.credits < item.cost:
+            return {"ok": false, "code": "INSUFFICIENT_CREDITS"}
+        draft.credits -= item.cost
+        draft.upgrades[id] = {"state": SaveData.PENDING_DELIVERY, "paid": item.cost}
+        return {"ok": true, "delta": -item.cost})
+
+
+## Loadout of a new attempt: initial weapons are always playable whatever the credits (no economic
+## lock); weapons pending delivery are never usable. The arena floor pickups stay free (D-034).
+func playable_weapon_ids() -> Array[String]:
+    var result: Array[String] = []
+    for id in WeaponSlots.CATALOG_ORDER:
+        if owns_weapon(String(id)):
+            result.append(String(id))
     return result
 
 

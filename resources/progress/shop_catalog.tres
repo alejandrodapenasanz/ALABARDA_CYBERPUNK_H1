@@ -1,0 +1,158 @@
+[gd_resource type="Resource" script_class="ShopCatalog" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/shop_catalog.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/progress/shop_item.gd" id="2"]
+
+[sub_resource type="Resource" id="rifle_suppressed"]
+script = ExtResource("2")
+id = "rifle_suppressed"
+kind = "weapon"
+weapon_id = "rifle_suppressed"
+display_name = "RIFLE SILENCIADO"
+description = "Rifle de cerrojo silenciado."
+cost = 1500
+effects = []
+
+[sub_resource type="Resource" id="chainsword"]
+script = ExtResource("2")
+id = "chainsword"
+kind = "weapon"
+weapon_id = "chainsword"
+display_name = "ESPADA-SIERRA"
+description = "Espada de cadena motorizada."
+cost = 1200
+effects = []
+
+[sub_resource type="Resource" id="revolver"]
+script = ExtResource("2")
+id = "revolver"
+kind = "weapon"
+weapon_id = "revolver"
+display_name = "REVÓLVER"
+description = "Revólver de gran calibre."
+cost = 1000
+effects = []
+
+[sub_resource type="Resource" id="katana_carbon"]
+script = ExtResource("2")
+id = "katana_carbon"
+kind = "upgrade"
+weapon_id = "katana"
+display_name = "FILO DE CARBONO"
+description = "Daño +15%."
+cost = 400
+effects = [{"op": "mul", "stat": "damage", "target": "katana", "value": 1.15}]
+
+[sub_resource type="Resource" id="katana_grip"]
+script = ExtResource("2")
+id = "katana_grip"
+kind = "upgrade"
+weapon_id = "katana"
+display_name = "EMPUÑADURA RÁPIDA"
+description = "Sacar/guardar -25%."
+cost = 300
+effects = [{"op": "mul", "stat": "draw_anim_s", "target": "katana", "value": 0.75}]
+
+[sub_resource type="Resource" id="pistol_mag"]
+script = ExtResource("2")
+id = "pistol_mag"
+kind = "upgrade"
+weapon_id = "pistol_suppressed"
+display_name = "CARGADOR AMPLIADO"
+description = "Cargador 12 → 16."
+cost = 350
+effects = [{"op": "set", "stat": "magazine_size", "target": "pistol_suppressed", "value": 16.0}]
+
+[sub_resource type="Resource" id="pistol_spring"]
+script = ExtResource("2")
+id = "pistol_spring"
+kind = "upgrade"
+weapon_id = "pistol_suppressed"
+display_name = "MUELLE DE RECARGA"
+description = "Recarga -20%."
+cost = 300
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "pistol_suppressed", "value": 0.8}]
+
+[sub_resource type="Resource" id="shotgun_choke"]
+script = ExtResource("2")
+id = "shotgun_choke"
+kind = "upgrade"
+weapon_id = "shotgun_double"
+display_name = "CHOKE AJUSTADO"
+description = "Dispersión -30%."
+cost = 400
+effects = [{"op": "mul", "stat": "spread_deg", "target": "shotgun_double", "value": 0.7}]
+
+[sub_resource type="Resource" id="shotgun_loader"]
+script = ExtResource("2")
+id = "shotgun_loader"
+kind = "upgrade"
+weapon_id = "shotgun_double"
+display_name = "CARGA RÁPIDA"
+description = "Recarga -20%."
+cost = 350
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "shotgun_double", "value": 0.8}]
+
+[sub_resource type="Resource" id="rifle_bolt"]
+script = ExtResource("2")
+id = "rifle_bolt"
+kind = "upgrade"
+weapon_id = "rifle_suppressed"
+display_name = "CERROJO PULIDO"
+description = "Recuperación -20%."
+cost = 450
+effects = [{"op": "mul", "stat": "recovery_anim_s", "target": "rifle_suppressed", "value": 0.8}]
+
+[sub_resource type="Resource" id="rifle_mag"]
+script = ExtResource("2")
+id = "rifle_mag"
+kind = "upgrade"
+weapon_id = "rifle_suppressed"
+display_name = "CARGADOR AMPLIADO"
+description = "Cargador 5 → 7."
+cost = 400
+effects = [{"op": "set", "stat": "magazine_size", "target": "rifle_suppressed", "value": 7.0}]
+
+[sub_resource type="Resource" id="chainsword_chain"]
+script = ExtResource("2")
+id = "chainsword_chain"
+kind = "upgrade"
+weapon_id = "chainsword"
+display_name = "CADENA DENTADA"
+description = "Daño +15%."
+cost = 450
+effects = [{"op": "mul", "stat": "damage", "target": "chainsword", "value": 1.15}]
+
+[sub_resource type="Resource" id="chainsword_motor"]
+script = ExtResource("2")
+id = "chainsword_motor"
+kind = "upgrade"
+weapon_id = "chainsword"
+display_name = "MOTOR LIGERO"
+description = "Recuperación -20%."
+cost = 400
+effects = [{"op": "mul", "stat": "recovery_anim_s", "target": "chainsword", "value": 0.8}]
+
+[sub_resource type="Resource" id="revolver_loader"]
+script = ExtResource("2")
+id = "revolver_loader"
+kind = "upgrade"
+weapon_id = "revolver"
+display_name = "CARGADOR RÁPIDO"
+description = "Recarga -30%."
+cost = 350
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "revolver", "value": 0.7}]
+
+[sub_resource type="Resource" id="revolver_barrel"]
+script = ExtResource("2")
+id = "revolver_barrel"
+kind = "upgrade"
+weapon_id = "revolver"
+display_name = "CAÑÓN PESADO"
+description = "Daño +15%."
+cost = 450
+effects = [{"op": "mul", "stat": "damage", "target": "revolver", "value": 1.15}]
+
+[resource]
+script = ExtResource("1")
+items = [SubResource("rifle_suppressed"), SubResource("chainsword"), SubResource("revolver"), SubResource("katana_carbon"), SubResource("katana_grip"), SubResource("pistol_mag"), SubResource("pistol_spring"), SubResource("shotgun_choke"), SubResource("shotgun_loader"), SubResource("rifle_bolt"), SubResource("rifle_mag"), SubResource("chainsword_chain"), SubResource("chainsword_motor"), SubResource("revolver_loader"), SubResource("revolver_barrel")]
