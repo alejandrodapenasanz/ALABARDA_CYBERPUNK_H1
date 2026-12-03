@@ -48,7 +48,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B3 — Enemigos, percepción y sigilo
 
-Estado: APPROVED por el creador (D-041); instrucciones conservadas como referencia, no reabrir el lote. Dependencia: B2. Paquete al implementar: `validation/B03/`.
+Estado: APPROVED por el creador (D-041); instrucciones conservadas como referencia, no reabrir el lote. Dependencia: B2. Paquete `validation/B03/` retirado del árbol por D-043 (en Git).
 
 Prompt para usar **solo tras autorización**:
 
@@ -64,7 +64,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B4 — Persistencia, firmware y economía
 
-Estado: INTEGRATION_READY · 2026-12-03 · rama `B4-B5`, C `6e43603`, D-042. Dependencia: B3. Paquete: `validation/B04/`.
+Estado: APPROVED por el creador (D-043), C `6e43603`, D-042; instrucciones conservadas como referencia, no reabrir el lote. Dependencia: B3. Paquete `validation/B04/` retirado del árbol (en Git `c864395`).
 
 Prompt para usar **solo tras autorización**:
 
@@ -80,7 +80,7 @@ Regresiones: H1 y laboratorio H03/H04 cuando estén afectados, más lotes anteri
 
 ## B5 — Guarida y equipamiento
 
-Estado: BLOCKED hasta B4 VALIDATED + APPROVED e integrado; requiere encargo propio. Dependencia: B4. Paquete al implementar: `validation/B05/`.
+Estado: NOT_STARTED; requiere encargo propio desde main con B4 integrado. Dependencia: B4. Paquete al implementar: `validation/B05/`.
 
 Prompt para usar **solo tras autorización**:
 

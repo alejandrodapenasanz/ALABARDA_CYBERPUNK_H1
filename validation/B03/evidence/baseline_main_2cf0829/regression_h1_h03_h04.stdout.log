@@ -1,3 +1,0 @@
-regression: PASS exit=0
-integration: PASS exit=0
-PASS <EVIDENCE_DIR>\regression\summary.json
