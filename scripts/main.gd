@@ -6,12 +6,19 @@ extends Node3D
 ## B4 · Persistent progress: every attempt (scene load) opens GameState from disk and freezes a RunState
 ## (difficulty + installed firmware/upgrades as ProgressEffects) applied once to player and sector.
 ## Death/retry reloads the scene: attempt state restarts, purchases/firmware/credits are kept.
+## B5 · H16 · A door in the west wall (z -10..-6) leads to the Hideout (safehouse): PC terminal, arsenal
+## wall, showcase and workbench. The B4 arena terminal/USB consoles moved there (they stood inside the
+## turret's range). F5 still starts in the arena; a restart asked from inside the safehouse (firmware
+## installed) respawns the player at the safehouse entrance.
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
 const CONSOLE_SCRIPT := preload("res://scripts/interaction/action_console.gd")
 const Hazards := preload("res://scripts/world/environment_hazards.gd")
 const RESTART_AFTER_DEATH_S := 3.0
+
+## B5 · Set right before a restart issued from the safehouse; read (and cleared) by the next attempt.
+static var respawn_in_hideout := false
 
 @export var capture_mouse_on_start := true
 ## B4 · Save file of this game ("" = user://saves/progress.json or --save-slot). Tests set an isolated path.
@@ -20,9 +27,8 @@ const RESTART_AFTER_DEATH_S := 3.0
 var game_state: GameState
 var run_state: RunState
 var difficulty_console: ActionConsole
-var shop_console: ActionConsole
-var usb_console: ActionConsole
 var terminal: ShopTerminal
+var hideout: Hideout
 var hud_progress: Label
 
 var player: PlayerController
@@ -57,9 +63,14 @@ func _ready() -> void:
     player.effects = run_state.effects
     add_child(player)
     player.global_position = Vector3(0, 1.0, 10)
+    var resumed_in_hideout := respawn_in_hideout
+    respawn_in_hideout = false
+    if resumed_in_hideout:
+        player.global_position = Hideout.ENTRY_SPAWN
+        player.rotation.y = Hideout.ENTRY_YAW
     player.dashed.connect(func(action: StringName): _feedback("DASH  %s" % String(action).trim_prefix("move_").to_upper(), 0.6))
     player.interacted.connect(func(target: Node):
-        if not (target is ActionConsole or target is WeaponPickup):
+        if not (target is ActionConsole or target is WeaponPickup or target is HideoutStation):
             _feedback("INTERACCIÓN (F)", 0.8))
     player.interaction_focus_changed.connect(_on_focus_changed)
     console = SWITCH_SCRIPT.new()
@@ -84,18 +95,18 @@ func _ready() -> void:
     difficulty_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     difficulty_label.position = Vector3(0, 1.05, 0)
     difficulty_console.add_child(difficulty_label)
-    shop_console = _add_console(Vector3(16, 1.4, 7), "F  ·  TERMINAL DE COMPRAS (provisional)",
-            func(_actor: Node) -> bool: return terminal.open(ShopTerminal.SHOP))
-    _console_label(shop_console, "TERMINAL DE COMPRAS\nF · abrir")
-    usb_console = _add_console(Vector3(16, 1.4, 2), "F  ·  ESTACIÓN USB: instalar firmware (provisional)",
-            func(_actor: Node) -> bool: return terminal.open(ShopTerminal.USB))
-    _console_label(usb_console, "ESTACIÓN USB\nF · instalar firmware")
+    hideout = Hideout.new()
+    hideout.name = "Hideout"
+    hideout.game_state = game_state
+    add_child(hideout)
+    hideout.notice.connect(_feedback)
     sector = InfiltrationSector.new()
     sector.name = "InfiltrationSector"
     sector.effects = run_state.effects
     add_child(sector)
     navigation = InfiltrationSector.bake_navigation(self)
     _setup_hud()
+    hideout.terminal = terminal
     sector.network.general_alarm_raised.connect(func(_origin: Vector3):
         _feedback("¡ALARMA GENERAL! El sigilo no se recupera en este intento", 3.0))
     sector.network.alarm_ghosted.connect(func(_panel: AlarmPanel):
@@ -122,6 +133,8 @@ func _ready() -> void:
     _on_energy_changed(player.energy.energy, player.energy.max_energy)
     if not game_state.notices.is_empty():
         _feedback("GUARDADO · " + " · ".join(game_state.notices), 8.0)
+    elif resumed_in_hideout:
+        _feedback("INTENTO REINICIADO EN LA GUARIDA · cambios aplicados", 2.5)
 
 
 ## B4 · F on the difficulty console: next profile, saved as a setting (progress untouched); the attempt
@@ -147,9 +160,16 @@ func _console_label(target: Node3D, text: String) -> void:
 
 ## Installed firmware / respec apply from the next attempt (single application point, no orphan buffs).
 func _on_terminal_closed(effects_changed: bool) -> void:
+    hideout.refresh_wall()
     if effects_changed:
         _feedback("FIRMWARE ACTUALIZADO · reiniciando intento para aplicarlo", 2.0)
         restart_left = 1.0
+
+
+## Restarts the attempt (new scene instance). From inside the safehouse the player comes back there.
+func restart_attempt() -> void:
+    respawn_in_hideout = hideout != null and hideout.contains(player.global_position)
+    get_tree().reload_current_scene()
 
 
 func progress_text() -> String:
@@ -172,11 +192,12 @@ func _process(delta: float) -> void:
     hud_stealth.text = stealth_text()
     hud_alarm.text = sector.network.alarm_text()
     hud_progress.text = progress_text()
+    hud_prompt.text = prompt_of(player.focused_interactable)
     _update_head_markers()
     if restart_left > 0.0:
         restart_left -= delta
         if restart_left <= 0.0:
-            get_tree().reload_current_scene()
+            restart_attempt()
 
 
 func weapon_status() -> String:
@@ -308,11 +329,20 @@ func make_block(pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
 
 func _setup_range() -> void:
     make_block(Vector3(0, -0.5, 0), Vector3(40, 1, 40), Color("293442"))
-    # north wall split by the sector door (x 6..10)
+    # north wall split by the sector door (x 6..10); west wall split by the safehouse door (z -10..-6)
     for wall in [[Vector3(-7, 3, -20), Vector3(26, 6, 1)], [Vector3(15, 3, -20), Vector3(10, 6, 1)],
             [Vector3(0, 3, 20), Vector3(40, 6, 1)],
-            [Vector3(-20, 3, 0), Vector3(1, 6, 40)], [Vector3(20, 3, 0), Vector3(1, 6, 40)]]:
+            [Vector3(-20, 3, -15), Vector3(1, 6, 10)], [Vector3(-20, 3, 7), Vector3(1, 6, 26)],
+            [Vector3(-20, 4.4, -8), Vector3(1, 3.2, 4)],
+            [Vector3(20, 3, 0), Vector3(1, 6, 40)]]:
         make_block(wall[0], wall[1], Color("1d2530"))
+    var door_sign := Label3D.new()
+    door_sign.text = "GUARIDA  ←\nordenador · arsenal · mesa"
+    door_sign.position = Vector3(-19.4, 3.3, -8)
+    door_sign.rotation.y = PI * 0.5
+    door_sign.font_size = 40
+    door_sign.modulate = Color("9fffd8")
+    add_child(door_sign)
     # dash lane with a wall at the end (CT-04) and a low step for jumps
     make_block(Vector3(10, 1.5, -2), Vector3(6, 3, 0.6), Color("536477"))
     make_block(Vector3(-10, 0.4, -6), Vector3(3, 0.8, 3), Color("3e6976"))
@@ -398,7 +428,7 @@ func _setup_hud() -> void:
     help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
             + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
             + "ARMAS EN EL SUELO: F recoger en el slot seleccionado  |  CONSOLA ULTIMATES: F cambiar / Q activar\n" \
-            + "CONSOLA DIFICULTAD: F cambiar (reinicia el intento)  |  TERMINAL DE COMPRAS / ESTACIÓN USB: F abrir\n" \
+            + "CONSOLA DIFICULTAD: F cambiar (reinicia el intento)  |  GUARIDA (puerta oeste): ORDENADOR / ARSENAL / MESA con F\n" \
             + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"
@@ -416,8 +446,16 @@ func _label(parent: Control, pos: Vector2, font_size: int, color: Color) -> Labe
     return label
 
 
-func _on_focus_changed(target: Node) -> void:
-    hud_prompt.text = target.prompt if target is InteractableSwitch or target is WeaponPickup else ""
+func _on_focus_changed(target: Variant) -> void:
+    hud_prompt.text = prompt_of(target)
+
+
+## Prompt of any interactable that exposes one (consoles, pickups, safehouse stations, packages).
+static func prompt_of(target: Variant) -> String:
+    if target == null or not is_instance_valid(target) or not target is Object:
+        return ""
+    var value: Variant = target.get(&"prompt")
+    return String(value) if value != null else ""
 
 
 func _on_health_changed(current: float, maximum: float) -> void:

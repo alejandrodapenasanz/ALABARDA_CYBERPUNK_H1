@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## H14 · Installed firmware in the real game: weapon/stealth/security effects, tactical reload, network
-## ghost, respec restoring base data, and the provisional terminal + USB station of the F5 arena
-## (input blocked while open, buy ≠ install, restart to apply).
+## ghost, respec restoring base data, and the PC terminal + USB station of the safehouse (B5 moved them from
+## the F5 arena) (input blocked while open, buy ≠ install, restart to apply).
 
 const World = preload("res://tests/support/test_world.gd")
 const Fixture = preload("res://tests/support/save_fixture.gd")
@@ -181,7 +181,7 @@ func _press(code: Key) -> void:
 func test_arena_terminal_buys_then_usb_installs_and_restart_applies() -> void:
     var game = await _game()
     var terminal: ShopTerminal = game.terminal
-    assert_bool(game.shop_console.action.call(game.player)).is_true()
+    assert_bool(game.hideout.pc.action.call(game.player)).is_true()
     assert_bool(terminal.is_open()).is_true()
     assert_bool(game.player.input_enabled).is_false()
     # first firmware row is R1 (REFLEX header is skipped)
@@ -192,7 +192,7 @@ func test_arena_terminal_buys_then_usb_installs_and_restart_applies() -> void:
     assert_bool(terminal.is_open()).is_false()
     assert_bool(game.player.input_enabled).is_true()
     assert_float(game.restart_left).is_less_equal(0.0)  # buying alone changes nothing in game
-    assert_bool(game.usb_console.action.call(game.player)).is_true()
+    assert_bool(game.hideout.bench.action.call(game.player)).is_true()
     assert_str(terminal.rows[terminal.cursor].text).contains("R1")
     await _press(KEY_F)
     assert_str(game.game_state.firmware_status("R1")).is_equal(SaveData.INSTALLED)

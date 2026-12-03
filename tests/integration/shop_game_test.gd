@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## H15 · Catalog in the real F5 arena: ARMAS/MEJORAS tabs of the provisional terminal, purchases that do
+## H15 · Catalog in the real F5 game: ARMAS/MEJORAS tabs of the safehouse PC (B5), purchases that do
 ## not hand anything over (loadout untouched, no restart), installed upgrades applied to the next
 ## attempt, and the free arena floor pickups kept as a test bench (D-034).
 
@@ -58,7 +58,7 @@ func _slot_data(game: Node, id: StringName) -> WeaponData:
 func test_weapons_tab_shows_initials_and_buys_without_handing_over() -> void:
     var game = await _game()
     var terminal: ShopTerminal = game.terminal
-    assert_bool(game.shop_console.action.call(game.player)).is_true()
+    assert_bool(game.hideout.pc.action.call(game.player)).is_true()
     await _press(KEY_RIGHT)
     assert_str(terminal.tabs()[terminal.tab]).is_equal("ARMAS")
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))

@@ -1,13 +1,16 @@
 class_name ShopTerminal
 extends Control
-## B4 · PROVISIONAL terminal of the training arena (not the H16 safehouse computer): price, ownership
-## and availability of the catalog, firmware purchases/respec and a provisional USB station to install
-## bought firmware (the physical USB flow is H17). Keyboard only, the mouse stays captured:
-##   ↑/↓ (or W/S) select · ←/→ (or A/D) tab · F confirm · R twice = full respec · ESC/TAB close.
-## While open the player gets no input (E/F/fire/move do nothing in the world). Every action is a
-## GameState transaction (idempotent, autosaved); installed firmware applies from the next attempt, so
-## `closed(true)` asks the game to restart the attempt.
+## B4 → B5 · Terminal of the safehouse computer (H16): catalog prices, ownership and availability,
+## firmware purchases/respec and the contract board. Opened with F on the PC of the safehouse (the B4
+## arena console was retired: it stood inside the turret's range). Modern mouse + keyboard control:
+##   keyboard: ↑/↓ (or W/S) select · ←/→ (or A/D) tab · F/ENTER confirm · R twice = full respec · ESC/TAB close
+##   mouse: the cursor is shown while open · click a tab to open it · click a row to select it, click the
+##   selected row again to confirm · wheel scrolls the selection.
+## While open the player gets no input (E/F/fire/move/look do nothing in the world); closing restores the
+## captured mouse and the FPS. Every action is a GameState transaction (idempotent, autosaved); installed
+## firmware applies from the next attempt, so `closed(true)` asks the game to restart the attempt.
 ## Font: HomeVideo 20 px (A-003, D-020 terminal reference); layout/colours provisional, not approved art.
+## Subclasses (ArsenalPanel, H18) reuse rows/cursor/tabs/mouse and override tabs()/_build_rows()/title_text().
 
 signal opened(mode: String)
 signal closed(effects_changed: bool)
@@ -17,6 +20,9 @@ const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.
 const SHOP := "shop"
 const USB := "usb"
 const ROWS_VISIBLE := 14
+const FONT_SIZE := 20
+const PANEL_POS := Vector2(170, 90)
+const PANEL_SIZE := Vector2(940, 540)
 const STATUS_TEXT := {
     "locked": "BLOQUEADO", "available": "DISPONIBLE", "purchased": "COMPRADO · USB PENDIENTE",
     "installed": "INSTALADO", "owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE ENTREGA",
@@ -34,7 +40,14 @@ var rows: Array = []
 var effects_dirty := false
 var respec_armed := false
 var last_message := ""
+## Mouse mode this terminal asked for (VISIBLE while open). Kept because headless runs ignore mouse modes.
+var requested_mouse_mode: int = Input.MOUSE_MODE_CAPTURED
+var _mouse_before: int = Input.MOUSE_MODE_CAPTURED
+var _first_visible := 0
+var _panel: Panel
 var _title: Label
+var _tabs_box: HBoxContainer
+var _tab_labels: Array[Label] = []
 var _body: Label
 var _footer: Label
 
@@ -43,26 +56,31 @@ func _ready() -> void:
     visible = false
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    var panel := Panel.new()
+    _panel = Panel.new()
     var style := StyleBoxFlat.new()
     style.bg_color = Color(0.02, 0.05, 0.04, 0.94)
     style.border_color = Color("3fd0a0")
     style.set_border_width_all(2)
-    panel.add_theme_stylebox_override("panel", style)
-    panel.position = Vector2(170, 90)
-    panel.size = Vector2(940, 540)
-    panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    add_child(panel)
-    _title = _make_label(panel, Vector2(24, 16), Color("9fffd8"))
-    _body = _make_label(panel, Vector2(24, 64), Color("d8ffe9"))
-    _footer = _make_label(panel, Vector2(24, 478), Color("efde99"))
+    _panel.add_theme_stylebox_override("panel", style)
+    _panel.position = PANEL_POS
+    _panel.size = PANEL_SIZE
+    _panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(_panel)
+    _title = _make_label(_panel, Vector2(24, 12), Color("9fffd8"))
+    _tabs_box = HBoxContainer.new()
+    _tabs_box.position = Vector2(24, 40)
+    _tabs_box.add_theme_constant_override("separation", 18)
+    _tabs_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _panel.add_child(_tabs_box)
+    _body = _make_label(_panel, Vector2(24, 76), Color("d8ffe9"))
+    _footer = _make_label(_panel, Vector2(24, 478), Color("efde99"))
 
 
 func _make_label(parent: Control, pos: Vector2, color: Color) -> Label:
     var label := Label.new()
     label.position = pos
     label.add_theme_font_override("font", HOME_VIDEO)
-    label.add_theme_font_size_override("font_size", 20)
+    label.add_theme_font_size_override("font_size", FONT_SIZE)
     label.add_theme_color_override("font_color", color)
     label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     parent.add_child(label)
@@ -85,6 +103,9 @@ func open(new_mode: String = SHOP) -> bool:
     if player != null:
         player.input_enabled = false
         player.manual_heal.stop()
+        player.set_secondary_held(false)
+    _mouse_before = Input.mouse_mode
+    _set_mouse(Input.MOUSE_MODE_VISIBLE)
     refresh()
     opened.emit(mode)
     return true
@@ -96,9 +117,22 @@ func close() -> void:
     visible = false
     if player != null:
         player.input_enabled = true
+    # Back to the FPS: recapture the mouse unless it was already free before opening (ESC in game).
+    var captured := _mouse_before == Input.MOUSE_MODE_CAPTURED or (player != null and player.capture_mouse_on_ready)
+    _set_mouse(Input.MOUSE_MODE_CAPTURED if captured else Input.MOUSE_MODE_VISIBLE)
     var dirty := effects_dirty
     effects_dirty = false
     closed.emit(dirty)
+
+
+func _set_mouse(new_mode: int) -> void:
+    requested_mouse_mode = new_mode
+    if player == null or player.capture_mouse_on_ready:  # tests run with capture disabled
+        Input.mouse_mode = new_mode
+
+
+func title_text() -> String:
+    return "ORDENADOR · GUARIDA" if mode == SHOP else "ESTACIÓN USB (provisional)"
 
 
 func tabs() -> Array[String]:
@@ -108,7 +142,7 @@ func tabs() -> Array[String]:
 
 
 func _shop_tabs() -> Array[String]:
-    return ["FIRMWARE", "ARMAS", "MEJORAS"]
+    return ["FIRMWARE", "ARMAS", "MEJORAS", "CONTRATOS"]
 
 
 func refresh() -> void:
@@ -125,6 +159,8 @@ func _build_rows(tab_name: String) -> Array:
             return _firmware_rows()
         "USB · INSTALAR FIRMWARE":
             return _usb_rows()
+        "CONTRATOS":
+            return _contract_rows()
     return _extra_rows(tab_name)
 
 
@@ -138,12 +174,35 @@ func _extra_rows(tab_name: String) -> Array:
     return []
 
 
+## H16 · Contract board. The Yakuza contract (H19, B6) does not exist yet: it is shown as unavailable and
+## nothing here starts a mission. Whether a contract may start with fewer than three weapons is P-011.
+func _contract_rows() -> Array:
+    var result: Array = [
+        {"text": "── CONTRATOS DISPONIBLES ──", "selectable": false},
+        {"text": "YAKUZA · TORRE DE TRES PLANTAS      NO DISPONIBLE · llega en B6 (H19)", "selectable": true,
+                "action": func(): _say("CONTRATO YAKUZA: todavía no existe (B6). La salida lleva a la zona de entrenamiento.")},
+        {"text": "── PREPARACIÓN ──", "selectable": false},
+    ]
+    var names := PackedStringArray()
+    var filled := 0
+    if player != null:
+        for slot in range(WeaponSlots.SLOT_COUNT):
+            names.append("%d %s" % [slot + 1, player.weapon_slots.display_name(slot)])
+            if player.weapon_slots.loadout[slot] != &"":
+                filled += 1
+    result.append({"text": "ARMAS EN LOS SLOTS (%d/3): %s" % [filled, "  ".join(names)], "selectable": false})
+    result.append({"text": "Salir con menos de 3 armas: PENDIENTE de decisión del creador (P-011)", "selectable": false})
+    result.append({"text": "── SALIDA DE LA GUARIDA ──", "selectable": false})
+    result.append({"text": "Puerta este → ZONA DE ENTRENAMIENTO y SECTOR DE INFILTRACIÓN B3 (pruebas)", "selectable": false})
+    return result
+
+
 func _weapon_rows() -> Array:
     var result: Array = [{"text": "── ARMAS INICIALES (siempre en propiedad) ──", "selectable": false}]
     for id in SaveData.initial_weapon_ids():
         result.append({"text": "%-20s %8s  %s" % [WeaponSlots.data_for(StringName(id)).display_name, "—",
                 STATUS_TEXT.owned], "selectable": false})
-    result.append({"text": "── CATÁLOGO (la entrega física llega con H17) ──", "selectable": false})
+    result.append({"text": "── CATÁLOGO (llega por mensajería a la puerta) ──", "selectable": false})
     for item in game_state.catalog.weapons():
         var status := game_state.weapon_shop_status(item.id)
         result.append({"text": "%-20s %5d cr  %-22s %s" % [item.display_name, item.cost,
@@ -193,7 +252,7 @@ func _usb_rows() -> Array:
         result.append({"text": "%-3s %-18s %-26s %s" % [item.id, item.display_name, note, item.description],
                 "selectable": true, "action": _install_firmware.bind(item.id)})
     if result.is_empty():
-        result.append({"text": "No hay firmware comprado. Cómpralo en la TERMINAL DE COMPRAS.", "selectable": false})
+        result.append({"text": "No hay firmware comprado. Cómpralo en el ORDENADOR.", "selectable": false})
     return result
 
 
@@ -209,7 +268,11 @@ func move_cursor(step: int) -> void:
 
 func change_tab(step: int) -> void:
     var count := tabs().size()
-    tab = (tab + step + count) % count
+    select_tab((tab + step + count) % count)
+
+
+func select_tab(index: int) -> void:
+    tab = clampi(index, 0, tabs().size() - 1)
     cursor = 0
     respec_armed = false
     refresh()
@@ -283,34 +346,100 @@ static func _code_text(code: String) -> String:
             "INITIAL_ITEM": "ARMA INICIAL YA EN PROPIEDAD"}.get(code, code)
 
 
+func _keys_text() -> String:
+    var keys := "↑↓ elegir · F confirmar · ESC salir"
+    if tabs().size() > 1:
+        keys = "↑↓ elegir · ←→ pestaña · F confirmar · ESC salir"
+    if mode == SHOP and tabs()[tab] == "FIRMWARE":
+        keys += " · R×2 respec"
+    return keys + " · RATÓN: clic elige, clic otra vez confirma"
+
+
 func _render() -> void:
     if _title == null:
         return
     var tab_names := tabs()
-    var header := PackedStringArray()
-    for i in range(tab_names.size()):
-        header.append("[%s]" % tab_names[i] if i == tab else " %s " % tab_names[i])
-    _title.text = "%s   //   %s   //   CRÉDITOS %d" % [
-            "TERMINAL DE COMPRAS (provisional)" if mode == SHOP else "ESTACIÓN USB (provisional)",
-            "  ".join(header), game_state.credits()]
-    var first := clampi(cursor - ROWS_VISIBLE / 2, 0, maxi(rows.size() - ROWS_VISIBLE, 0))
+    _title.text = "%s   //   CRÉDITOS %d" % [title_text(), game_state.credits()]
+    while _tab_labels.size() < tab_names.size():
+        var label := _make_label(_tabs_box, Vector2.ZERO, Color("9fffd8"))
+        _tab_labels.append(label)
+    for i in range(_tab_labels.size()):
+        _tab_labels[i].visible = i < tab_names.size()
+        if i < tab_names.size():
+            _tab_labels[i].text = "[%s]" % tab_names[i] if i == tab else " %s " % tab_names[i]
+            _tab_labels[i].add_theme_color_override("font_color", Color("ffffff") if i == tab else Color("6fb79a"))
+    _first_visible = clampi(cursor - ROWS_VISIBLE / 2, 0, maxi(rows.size() - ROWS_VISIBLE, 0))
     var lines := PackedStringArray()
-    for i in range(first, mini(first + ROWS_VISIBLE, rows.size())):
+    for i in range(_first_visible, mini(_first_visible + ROWS_VISIBLE, rows.size())):
         lines.append(("> " if i == cursor else "  ") + rows[i].text)
     _body.text = "\n".join(lines)
-    var keys := "↑↓ elegir · F confirmar · ESC salir"
-    if tab_names.size() > 1:
-        keys = "↑↓ elegir · ←→ pestaña · F confirmar · ESC salir"
-    if mode == SHOP and tab_names[tab] == "FIRMWARE":
-        keys += " · R×2 respec"
-    _footer.text = "%s\n%s" % [last_message, keys]
+    _footer.text = "%s\n%s" % [last_message, _keys_text()]
+
+
+## Row under a viewport position (-1 = none). Uses the rendered line height of the body label.
+func row_at(viewport_pos: Vector2) -> int:
+    if _body == null:
+        return -1
+    var local := viewport_pos - _body.get_global_rect().position
+    if local.x < 0 or local.x > PANEL_SIZE.x - 48 or local.y < 0:
+        return -1
+    var line := floori(local.y / row_height())
+    var index := _first_visible + line
+    return index if line < ROWS_VISIBLE and index < rows.size() else -1
+
+
+func row_height() -> float:
+    return float(_body.get_line_height()) + float(_body.get_theme_constant("line_spacing"))
+
+
+## Viewport position of the middle of a row (tests and tooling).
+func row_center(index: int) -> Vector2:
+    var origin := _body.get_global_rect().position
+    return origin + Vector2(60, (index - _first_visible + 0.5) * row_height())
+
+
+func tab_at(viewport_pos: Vector2) -> int:
+    for i in range(mini(_tab_labels.size(), tabs().size())):
+        if _tab_labels[i].get_global_rect().has_point(viewport_pos):
+            return i
+    return -1
+
+
+func tab_center(index: int) -> Vector2:
+    return _tab_labels[index].get_global_rect().get_center()
+
+
+## Mouse: click a tab opens it; click a row selects it, a click on the selected row confirms; wheel scrolls.
+func handle_click(viewport_pos: Vector2) -> void:
+    var tab_index := tab_at(viewport_pos)
+    if tab_index >= 0:
+        if tab_index != tab:
+            select_tab(tab_index)
+        return
+    var index := row_at(viewport_pos)
+    if index < 0 or not rows[index].selectable:
+        return
+    if index == cursor:
+        confirm()
+    else:
+        cursor = index
+        respec_armed = false
+        _render()
 
 
 func _input(event: InputEvent) -> void:
     if not visible:
         return
+    if event is InputEventMouseButton and event.pressed:
+        match event.button_index:
+            MOUSE_BUTTON_LEFT:
+                handle_click(event.position)
+            MOUSE_BUTTON_WHEEL_UP:
+                move_cursor(-1)
+            MOUSE_BUTTON_WHEEL_DOWN:
+                move_cursor(1)
     if event is InputEventMouse:
-        get_viewport().set_input_as_handled()  # no camera look / fire behind the panel
+        get_viewport().set_input_as_handled()  # no camera look / fire / recapture behind the panel
         return
     if not event is InputEventKey or not event.pressed:
         return
