@@ -1,83 +1,130 @@
-# Pruebas manuales B4 — para el creador
+# Pruebas manuales B4 — para el creador (paso a paso)
 
-Hazlas cuando Codex confirme que las automáticas pasan, con la rama `B4-B5` en el commit indicado en [TEST_HANDOFF](TEST_HANDOFF.md).
+Hazlas cuando Codex confirme que las pruebas automáticas pasan. Marca **OK** o **KO** en cada prueba; si es KO, escribe una línea con lo que pasó.
 
-**Cómo abrir el juego para estas pruebas.** Usa una ranura de guardado aparte, para no mezclar estas pruebas con tu partida normal (`progress.json`). En PowerShell, desde la carpeta del proyecto:
+## 0. Preparación (una sola vez)
+
+### 0.1 Tener la rama correcta
+1. En VS Code, abajo a la izquierda, debe poner **`B4-B5`**. Si pone otra cosa, en una terminal dentro de la carpeta del proyecto ejecuta `git checkout B4-B5`.
+2. La carpeta del proyecto es `C:\Users\<tu usuario>\Documents\me\ALABARDA_CYBERPUNK_H1`.
+
+### 0.2 Abrir el proyecto en Godot
+1. Abre **Godot 4.7.2** (`Godot_v4.7.2-stable_win64.exe`).
+2. En el **Gestor de proyectos**, si `ALABARDA // Cyberpunk` ya está en la lista, haz doble clic sobre él. Si no está: **Importar** → selecciona el archivo `project.godot` de la carpeta anterior → **Importar y editar**.
+3. Espera a que termine la barra de importación (la primera vez puede tardar un poco).
+4. **No hace falta abrir ninguna escena a mano.** La escena principal es `scenes/main.tscn` (la arena de siempre). Se lanza con **F5** (o el botón ▶ «Ejecutar proyecto», arriba a la derecha). **No uses F6** («ejecutar escena actual»): solo funciona si tienes abierta precisamente `main.tscn`.
+
+### 0.3 Dónde se guarda la partida y cómo empezar de cero
+- F5 guarda en `%APPDATA%\Godot\app_userdata\ALABARDA -- Cyberpunk\saves\progress.json`. Pega esa ruta en la barra del Explorador de Windows para abrir la carpeta.
+- **Empezar de cero** = cerrar el juego y borrar (o mover fuera) **todos** los archivos de esa carpeta `saves`: `progress.json`, `progress.json.bak` y cualquier `.tmp` o `.corrupt-N`. Al volver a pulsar F5, la partida empieza con 2000 créditos.
+- Si la carpeta `saves` no existe, ya estás de cero: el juego no crea nada hasta tu primera compra o cambio de dificultad.
+
+### 0.4 Orientarse en la arena (importante)
+Al pulsar F5 apareces en la **parte de atrás de la arena, mirando hacia el fondo**. Delante, al fondo, tienes tres blancos (BLANCO 60, BLANCO 80, TANQUE) y a la derecha del muro del fondo la puerta al sector de enemigos.
 
 ```text
-& "<ruta>\Godot_v4.7.2-stable_win64.exe" --path . -- --save-slot=manual_b4
+                FONDO (norte) · blancos · puerta al sector (fondo derecha)
+   ┌──────────────────────────────────────────────────────────┐
+   │                                                          │
+   │                                                          │
+   │                                          [USB]  ← ESTACIÓN USB
+   │ [DIF] [ULT]   [armero]                                   │
+   │                                         [TIENDA] ← TERMINAL DE COMPRAS
+   │  zona daño      armas en el suelo   TÚ                   │
+   │                                              (●) torreta │
+   └──────────────────────────────────────────────────────────┘
+   IZQUIERDA (oeste)        atrás (sur)          DERECHA (este)
 ```
 
-- **Guardado de prueba:** `%APPDATA%\Godot\app_userdata\ALABARDA -- Cyberpunk\saves\manual_b4.json`.
-- **Empezar de cero:** cierra el juego y borra `manual_b4.json` y sus `.bak`, `.tmp` y `.corrupt-N`.
-- **F5 desde el editor también funciona,** pero usa la ranura normal `progress.json`.
+- **Lo que buscas:** las consolas son **cajas pequeñas moradas encima de un pedestal gris oscuro**, a la altura de la cintura, con un **texto blanco flotando encima**.
+  - **TERMINAL DE COMPRAS:** pegada a la **pared derecha**, casi a tu altura (unos 16 pasos a tu derecha, un poco hacia delante). Rótulo «TERMINAL DE COMPRAS / F · abrir».
+  - **ESTACIÓN USB:** pegada a la misma pared derecha, unos 5 m **más hacia el fondo** que la terminal. Rótulo «ESTACIÓN USB / F · instalar firmware».
+  - **DIFICULTAD:** en el lado **izquierdo**, la consola más pegada a la pared, junto a la de ULTIMATES. Rótulo «DIFICULTAD / F · cambiar».
+- **Lo que NO es una terminal:** el **cilindro naranja** de la esquina derecha de atrás es la **torreta de pruebas** de la arena (B1). No se abre ni vende nada: te dispara bolas cuando estás a menos de 22 m.
 
-**Controles nuevos (todo provisional hasta la guarida H16 y el USB físico H17).** **F** sobre las consolas de la arena:
-- **DIFICULTAD:** oeste, junto a ULTIMATES.
-- **TERMINAL DE COMPRAS** y **ESTACIÓN USB:** pared este.
+### 0.5 Cómo se abre una consola
+1. Camina hasta quedar **pegado al pedestal**: tiene que estar a menos de 2,5 m.
+2. **Mira a la caja morada** con el centro de la pantalla.
+3. Arriba a la izquierda, debajo de las barras de vida y energía, aparece en amarillo, por ejemplo, **«F · TERMINAL DE COMPRAS (provisional)»**. Si no aparece, acércate más o apunta mejor.
+4. Pulsa **F** (no E: E es curar).
 
-Dentro de la terminal:
-- ↑/↓ o W/S eligen.
-- ←/→ o A/D cambian de pestaña (FIRMWARE, ARMAS, MEJORAS).
-- **F** o Intro confirman.
-- **R dos veces** hace el respec (pestaña FIRMWARE).
-- **ESC** o TAB cierran.
+### 0.6 Dentro de la terminal (solo teclado)
+| Tecla | Hace |
+|---|---|
+| ↑ / ↓ (o W / S) | Mover la selección (la línea marcada con `>`) |
+| ← / → (o A / D) | Cambiar de pestaña: **FIRMWARE**, **ARMAS**, **MEJORAS** (la activa va entre corchetes arriba) |
+| **F** o Intro | Comprar o instalar la línea seleccionada |
+| **R** dos veces | Respec: devolver todo el firmware (solo en la pestaña FIRMWARE) |
+| **ESC** o TAB | Cerrar |
 
-Mientras la terminal está abierta, el mundo no recibe teclas. Arriba a la derecha, el HUD muestra `CRÉDITOS … | DIFICULTAD …`.
+- **Arriba:** el panel muestra los **CRÉDITOS**.
+- **Abajo:** el resultado de la última acción.
+- **Mientras está abierto, no te mueves:** las teclas no llegan al juego.
+- **En el HUD,** arriba a la derecha, verás siempre `CRÉDITOS … | DIFICULTAD …`.
 
-Marca **OK** o **KO** en cada prueba; si es KO, escribe una línea con lo que pasó.
+> ⚠ **Aviso:** la terminal y la estación USB están dentro del alcance de la torreta naranja. Mientras tienes la terminal abierta te sigue disparando: 8 de vida cada 2 s, unos 25 s hasta morir. Haz cada prueba sin entretenerte. Si la vida baja mucho, pulsa ESC y aléjate hacia la izquierda hasta que deje de dispararte; la vida se recupera sola tras 5 s sin daño. Es un fallo de colocación conocido, pendiente de que decidas si se mueven las consolas.
+
+---
 
 ## 1. Comprar (M-01)
-Partida nueva: `CRÉDITOS 2000 | DIFICULTAD NORMAL`.
-1. F en TERMINAL DE COMPRAS. En FIRMWARE, F sobre R1 → «R1 COMPRADO», 1700 créditos; R2 y R4 pasan de BLOQUEADO a DISPONIBLE.
-2. F otra vez sobre R1 → «YA COMPRADO», sin cobrar.
-3. Pestaña ARMAS: katana, pistola y escopeta aparecen EN PROPIEDAD. Baja a REVÓLVER (1000) y pulsa F → PENDIENTE DE ENTREGA, 700 créditos. F otra vez → YA COMPRADO.
-4. Pestaña MEJORAS: las del rifle y la espada-sierra dicen NECESITA EL ARMA y no se pueden comprar. Compra CARGADOR RÁPIDO del revólver (350) → 350 créditos. CAÑÓN PESADO (450) → CRÉDITOS INSUFICIENTES.
-5. ESC: el intento no se reinicia; 1/2/3 siguen siendo katana, pistola y escopeta (comprar no entrega el arma; eso es H17).
+**Inicio:** partida de cero (0.3); el HUD dice `CRÉDITOS 2000 | DIFICULTAD NORMAL`.
+1. Abre la **TERMINAL DE COMPRAS** (0.4 y 0.5). Se abre en la pestaña **FIRMWARE**, con la primera línea **R1 PASOS DE SEDA** seleccionada.
+2. Pulsa **F** → abajo: «R1 COMPRADO · instálalo en la ESTACIÓN USB». Créditos **1700**. Las líneas R2 y R4 cambian de BLOQUEADO a DISPONIBLE.
+3. Pulsa **F** otra vez sobre R1 → «YA COMPRADO»; los créditos siguen en 1700.
+4. Pulsa **→** una vez: pestaña **ARMAS**. Katana, pistola silenciada y escopeta doble aparecen **EN PROPIEDAD** y no se pueden seleccionar. Baja con **↓** hasta **REVÓLVER (1000 cr)** y pulsa **F** → PENDIENTE DE ENTREGA, créditos **700**. Pulsa **F** otra vez → YA COMPRADO.
+5. Pulsa **→**: pestaña **MEJORAS**. Las de RIFLE SILENCIADO y ESPADA-SIERRA ponen «(necesitas el arma)» / NECESITA EL ARMA. Selecciona una y pulsa F → «NECESITAS EL ARMA», sin cobro.
+6. Baja hasta **CARGADOR RÁPIDO** (bloque REVÓLVER, 350) y pulsa **F** → créditos **350**. Selecciona **CAÑÓN PESADO** (450) y pulsa F → CRÉDITOS INSUFICIENTES.
+7. **ESC**. Puedes moverte otra vez; el intento no se reinicia. Pulsa 1, 2 y 3: siguen siendo katana, pistola y escopeta (comprar no entrega el arma; eso será H17).
 
 - [ ] OK  - [ ] KO → ______
 
 ## 2. Instalar firmware en la estación USB (M-02)
-Partida nueva.
-1. Con la pistola (2), dispara unos tiros y recarga (R). Fíjate en lo que tarda.
-2. En la terminal, compra A1 y A2 y cierra: nada cambia todavía (comprar no activa).
-3. F en ESTACIÓN USB: A1 «F · INSTALAR», A2 «instala antes A1». F sobre A2 → INSTALA ANTES SUS REQUISITOS. F sobre A1 → A1 INSTALADO.
-4. ESC → «FIRMWARE ACTUALIZADO» y el intento se reinicia. La recarga de la pistola ahora es más corta.
-5. (Opcional) Instala también A2: tras el reinicio, la escopeta dispersa menos.
+**Inicio:** partida de cero.
+1. Pulsa **2** (pistola), dispara 3–4 veces contra un blanco y pulsa **R**: fíjate en cuánto tarda la recarga.
+2. Abre la TERMINAL DE COMPRAS, pestaña FIRMWARE. Baja hasta **A1 RECARGA RÁPIDA** y pulsa F; después **A2 ESTABILIZADOR** y pulsa F. Créditos **1200**. Pulsa ESC: el intento no se reinicia y la recarga sigue igual (comprar no activa).
+3. Camina unos 5 m hacia el fondo, pegado a la pared derecha, hasta la **ESTACIÓN USB** y ábrela con F. Lista: «A1 … F · INSTALAR» y «A2 … instala antes A1».
+4. Selecciona **A2** y pulsa F → «INSTALA ANTES SUS REQUISITOS». Selecciona **A1** y pulsa F → «A1 INSTALADO».
+5. Pulsa **ESC** → mensaje «FIRMWARE ACTUALIZADO · reiniciando intento» y, en un segundo, vuelves al punto de inicio.
+6. Repite el paso 1: la recarga es claramente **más corta**.
+7. (Opcional) Instala también **A2** en la estación USB y cierra: tras el reinicio, la escopeta (3) dispersa menos los perdigones.
 
 - [ ] OK  - [ ] KO → ______
 
 ## 3. Respec (M-03)
-Sigue desde la prueba 2.
-1. Anota los créditos. En la terminal, pestaña FIRMWARE, pulsa R: aviso con el importe (800 si compraste A1 y A2).
-2. Pulsa R otra vez: «RESPEC COMPLETO · +800 cr». Los créditos suben exactamente eso y todo el firmware vuelve a estar sin comprar.
-3. ESC: el intento se reinicia y la recarga vuelve a la duración de siempre.
-4. Otra vez R dos veces: «NADA QUE REEMBOLSAR».
+**Inicio:** donde acabó la prueba 2 (A1 y A2 comprados).
+1. Anota los créditos del HUD.
+2. Abre la TERMINAL DE COMPRAS (pestaña FIRMWARE) y pulsa **R** → abajo: «RESPEC: pulsa R otra vez para reembolsar 800 cr…».
+3. Pulsa **R** otra vez → «RESPEC COMPLETO · +800 cr». Los créditos suben exactamente 800 y todo el firmware vuelve a DISPONIBLE o BLOQUEADO.
+4. **ESC** → el intento se reinicia. La recarga de la pistola vuelve a durar lo de siempre.
+5. Abre la terminal otra vez y pulsa R dos veces → «NADA QUE REEMBOLSAR».
 
 - [ ] OK  - [ ] KO → ______
 
 ## 4. Cerrar, reabrir y guardado dañado (M-04)
-Partida nueva.
-1. Compra R1 y S1 (quedan 1400). Cierra el juego y vuelve a abrirlo con el mismo comando: 1400 créditos, R1 y S1 comprados.
-2. Cierra el juego. Abre `manual_b4.json` con el Bloc de notas, borra todo, escribe cualquier cosa y guarda.
-3. Abre el juego: durante unos segundos el HUD dice ARCHIVO DAÑADO CONSERVADO y GUARDADO RECUPERADO DESDE BAK. Hay 1700 créditos: el estado de la copia anterior, antes de comprar S1.
-4. En la carpeta sigue tu archivo estropeado como `manual_b4.json.corrupt-1`; el juego nunca lo borra.
+**Inicio:** partida de cero.
+1. En la TERMINAL DE COMPRAS (FIRMWARE), compra **R1** (quedan 1700) y luego **S1 FIRMA FRÍA** (quedan **1400**). ESC.
+2. Cierra el juego: cierra la ventana o pulsa ■ «Detener» en el editor.
+3. Pulsa **F5** otra vez: el HUD dice **1400** y en la terminal R1 y S1 aparecen COMPRADO · USB PENDIENTE.
+4. Cierra el juego. Abre la carpeta `saves` (0.3), abre `progress.json` con el Bloc de notas, **borra todo, escribe cualquier cosa** (por ejemplo «hola») y guarda.
+5. Pulsa **F5**: durante unos segundos el HUD dice «ARCHIVO DAÑADO CONSERVADO…» y «GUARDADO RECUPERADO DESDE BAK». Los créditos son **1700**: es la copia anterior, de antes de comprar S1.
+6. En la carpeta `saves` sigue tu archivo estropeado, renombrado `progress.json.corrupt-1`. El juego nunca lo borra.
 
 - [ ] OK  - [ ] KO → ______
 
 ## 5. Dificultad (M-05)
-1. Anota los créditos. F en la consola DIFICULTAD: pasa a DIFÍCIL y el intento se reinicia.
-2. En el sector norte, los enemigos aguantan más (un squishy necesita un disparo de pistola más) y te detectan antes.
-3. Pulsa F dos veces más: FÁCIL y después NORMAL. Comprueba el HUD tras cada reinicio.
-4. Cierra y reabre: se conserva la última dificultad. Los créditos no cambian en ningún momento.
+**Inicio:** cualquier partida.
+1. Anota los créditos. Ve al lado **izquierdo** de la arena, a la consola **DIFICULTAD**, mírala y pulsa **F** → «DIFICULTAD DIFÍCIL · reiniciando intento». Tras el reinicio, el HUD dice `DIFICULTAD DIFÍCIL`.
+2. Entra en el sector por la puerta del fondo a la derecha. Los enemigos aguantan más (a un squishy le hace falta un disparo de pistola más) y te detectan antes.
+3. Vuelve y pulsa **F** en DIFICULTAD dos veces más, comprobando el HUD tras cada reinicio: **FÁCIL** y después **NORMAL**.
+4. Cierra y vuelve a pulsar F5: se conserva la última dificultad. Los créditos no cambian en ningún momento.
 
 - [ ] OK  - [ ] KO → ______
 
 ## 6. Morir y reintentar (M-06)
-Con alguna compra y un firmware instalado (por ejemplo, tras la prueba 2):
+**Inicio:** con alguna compra y un firmware instalado (por ejemplo, tras la prueba 2).
 1. Anota los créditos y lo que muestra la terminal.
-2. Entra al sector, mata a un enemigo, provoca la alarma general y déjate matar.
-3. Tras la recarga: mismos créditos y compras; el firmware sigue activo; los enemigos están vivos, sin cadáveres ni alarma (`SIGILO · OCULTO`).
+2. Entra en el sector (puerta del fondo a la derecha), mata a un enemigo, deja que salte la alarma general y déjate matar.
+3. Tras la recarga: mismos créditos y compras; el firmware sigue activo; los enemigos están vivos, sin cadáveres ni alarma (HUD `SIGILO · OCULTO`).
 
 - [ ] OK  - [ ] KO → ______
 
@@ -87,12 +134,13 @@ Con alguna compra y un firmware instalado (por ejemplo, tras la prueba 2):
 
 ```text
 B4 manual · SHA probado: ______ · fecha: ______
-M-01 comprar: OK/KO — 
-M-02 USB: OK/KO — 
-M-03 respec: OK/KO — 
-M-04 cerrar/reabrir y guardado dañado: OK/KO — 
-M-05 dificultad: OK/KO — 
-M-06 morir/reintentar: OK/KO — 
-Valores provisionales (perks, precios, dificultad): aceptar / cambiar — 
+M-01 comprar: OK/KO —
+M-02 USB: OK/KO —
+M-03 respec: OK/KO —
+M-04 cerrar/reabrir y guardado dañado: OK/KO —
+M-05 dificultad: OK/KO —
+M-06 morir/reintentar: OK/KO —
+Valores provisionales (perks, precios, dificultad): aceptar / cambiar —
+¿Mover terminal y estación USB fuera del alcance de la torreta?: sí/no
 ¿Apruebas B4?: sí/no
 ```
