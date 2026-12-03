@@ -28,6 +28,7 @@ var game_state: GameState
 var run_state: RunState
 var difficulty_console: ActionConsole
 var terminal: ShopTerminal
+var arsenal: ArsenalPanel
 var hideout: Hideout
 var hud_progress: Label
 
@@ -61,6 +62,9 @@ func _ready() -> void:
     player = PLAYER_SCENE.instantiate()
     player.capture_mouse_on_ready = capture_mouse_on_start
     player.effects = run_state.effects
+    # H18 · loadout and ultimate saved in the arsenal (only assembled weapons, never duplicates)
+    player.initial_loadout = game_state.saved_loadout()
+    player.initial_ultimate = StringName(game_state.saved_ultimate())
     add_child(player)
     player.global_position = Vector3(0, 1.0, 10)
     var resumed_in_hideout := respawn_in_hideout
@@ -109,6 +113,7 @@ func _ready() -> void:
     navigation = InfiltrationSector.bake_navigation(self)
     _setup_hud()
     hideout.terminal = terminal
+    hideout.arsenal = arsenal
     sector.network.general_alarm_raised.connect(func(_origin: Vector3):
         _feedback("¡ALARMA GENERAL! El sigilo no se recupera en este intento", 3.0))
     sector.network.alarm_ghosted.connect(func(_panel: AlarmPanel):
@@ -429,6 +434,10 @@ func _setup_hud() -> void:
     terminal.player = player
     root.add_child(terminal)
     terminal.closed.connect(_on_terminal_closed)
+    arsenal = ArsenalPanel.new()
+    arsenal.game_state = game_state
+    arsenal.player = player
+    root.add_child(arsenal)
     marker_layer = Control.new()
     marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

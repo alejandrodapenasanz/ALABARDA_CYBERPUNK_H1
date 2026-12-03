@@ -35,10 +35,17 @@ const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.
 const WALL_SLOTS: Array[Vector3] = [Vector3(-5.6, 1.95, 8.55), Vector3(-3.6, 1.95, 8.55), Vector3(-1.6, 1.95, 8.55),
         Vector3(-5.6, 1.1, 8.55), Vector3(-3.6, 1.1, 8.55), Vector3(-1.6, 1.1, 8.55)]
 const WALL_STATUS := {"owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE MONTAJE", "": "NO COMPRADA"}
+## H18 · Showcase data (read-only: trophies/flags are written by future rewards, never here).
+const TROPHIES_PATH := "res://resources/progress/trophies.tres"
 
 var game_state: GameState
 ## Shared HUD terminal of the game (set by main after the HUD exists).
 var terminal: ShopTerminal
+## H18 · Arsenal panel of the HUD (set by main): loadout, ultimate, installed firmware.
+var arsenal: ArsenalPanel
+var trophy_catalog: TrophyCatalog
+var showcase_labels: Dictionary = {}
+var trophy_lamps: Dictionary = {}
 ## Player of this attempt (set by main before adding the safehouse to the tree).
 var player: PlayerController
 var bay: DeliveryBay
@@ -55,6 +62,7 @@ var _materials: Dictionary = {}
 func _ready() -> void:
     position = ORIGIN
     profile = load(PROFILE_PATH)
+    trophy_catalog = load(TROPHIES_PATH)
     _build_room()
     _build_pc()
     _build_arsenal_wall()
@@ -73,6 +81,7 @@ func _ready() -> void:
     bench.accepts = bay.bench_accepts
     bench.prompt_provider = bay.bench_prompt
     refresh_wall()
+    refresh_showcase()
 
 
 ## World position of a local point of the room.
@@ -94,13 +103,44 @@ func _open_pc(_actor: Node) -> bool:
 
 
 func _use_arsenal(_actor: Node) -> bool:
-    notice.emit("ARSENAL: %s" % _wall_summary(), 3.0)
-    return true
+    if arsenal == null:
+        notice.emit("ARSENAL: %s" % _wall_summary(), 3.0)
+        return false
+    return arsenal.open(ArsenalPanel.ARSENAL)
 
 
 func _use_showcase(_actor: Node) -> bool:
-    notice.emit("VITRINA: sin trofeos todavía · el trofeo del jefe Yakuza llegará con el contrato (B6)", 3.0)
+    refresh_showcase()
+    notice.emit("VITRINA · " + " · ".join(showcase_lines()), 4.0)
     return true
+
+
+## One line per plate: trophy (persistent, SaveData.trophies) and the future reward lock it carries.
+func showcase_lines() -> PackedStringArray:
+    var lines := PackedStringArray()
+    if trophy_catalog == null:
+        return lines
+    for item in trophy_catalog.trophies:
+        var owned := game_state != null and game_state.has_trophy(item.id)
+        lines.append("%s: %s" % [item.display_name, "CONSEGUIDO" if owned else "BLOQUEADO · " + item.locked_hint])
+        if item.unlock_flag != "":
+            var unlocked := game_state != null and bool(game_state.data.flags.get(item.unlock_flag, false))
+            lines.append("%s: %s" % [item.unlock_name, "DESBLOQUEO REGISTRADO" if unlocked
+                    else "BLOQUEADO (requiere %s)" % item.display_name])
+    return lines
+
+
+## Lights the trophies that are saved and updates every plate.
+func refresh_showcase() -> void:
+    if trophy_catalog == null:
+        return
+    for item in trophy_catalog.trophies:
+        var owned := game_state != null and game_state.has_trophy(item.id)
+        if showcase_labels.has(item.id):
+            showcase_labels[item.id].text = "%s\n%s" % [item.display_name, "CONSEGUIDO" if owned else "BLOQUEADO"]
+            showcase_labels[item.id].modulate = Color("ffc23d") if owned else Color("8a96a3")
+        if trophy_lamps.has(item.id):
+            trophy_lamps[item.id].visible = owned
 
 
 func _wall_summary() -> String:
@@ -194,7 +234,7 @@ func _build_arsenal_wall() -> void:
         label.rotation.y = PI
         add_child(label)
         wall_labels[id] = label
-    arsenal_wall = add_station(Vector3(-3.6, 1.35, 8.35), Vector3(6.4, 2.0, 0.5), "F  ·  ARSENAL: armas de la guarida")
+    arsenal_wall = add_station(Vector3(-3.6, 1.35, 8.35), Vector3(6.4, 2.0, 0.5), "F  ·  ARSENAL: 3 armas, ultimate y firmware instalado")
     arsenal_wall.name = "ArsenalWall"
     arsenal_wall.action = _use_arsenal
     _sign("ArsenalSign", "ARSENAL", Vector3(-3.6, 2.85, 8.9), Vector2(1.6, 0.5), PI)
@@ -208,6 +248,23 @@ func _build_showcase() -> void:
     glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     glass.roughness = 0.1
     visual(Vector3(-7.4, 1.5, -5.6), Vector3(0.9, 1.2, 2.6), glass)
+    # one pedestal per trophy of the data; a dim silhouette while locked, a lit trophy when saved
+    var count: int = trophy_catalog.trophies.size() if trophy_catalog != null else 0
+    for index in range(count):
+        var item: TrophyItem = trophy_catalog.trophies[index]
+        var z := -5.6 + (index - (count - 1) * 0.5) * 1.1
+        visual(Vector3(-7.4, 0.98, z), Vector3(0.36, 0.16, 0.36), _mat("metal", profile.metal_color, 0.3, 0.8))
+        visual(Vector3(-7.4, 1.25, z), Vector3(0.12, 0.38, 0.12), dark)
+        var lamp := visual(Vector3(-7.4, 1.3, z), Vector3(0.16, 0.42, 0.16), _emissive(Color("ffc23d")))
+        trophy_lamps[item.id] = lamp
+        var label := Label3D.new()
+        label.font = HOME_VIDEO
+        label.font_size = 24
+        label.pixel_size = 0.004
+        label.position = Vector3(-6.93, 1.75, z)
+        label.rotation.y = PI * 0.5
+        add_child(label)
+        showcase_labels[item.id] = label
     showcase = add_station(Vector3(-7.0, 1.2, -5.6), Vector3(0.6, 1.6, 2.6), "F  ·  VITRINA DE TROFEOS")
     showcase.name = "Showcase"
     showcase.action = _use_showcase

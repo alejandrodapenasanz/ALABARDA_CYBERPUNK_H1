@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="TrophyCatalog" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/trophy_catalog.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/progress/trophy_item.gd" id="2"]
+
+[sub_resource type="Resource" id="yakuza_contract"]
+script = ExtResource("2")
+id = "yakuza_contract"
+display_name = "SELLO DEL CONTRATO YAKUZA"
+locked_hint = "Completa el contrato Yakuza (llega en B6)"
+unlock_flag = ""
+unlock_name = ""
+
+[sub_resource type="Resource" id="yakuza_boss"]
+script = ExtResource("2")
+id = "yakuza_boss"
+display_name = "TROFEO DEL JEFE YAKUZA"
+locked_hint = "Derrota al jefe del contrato Yakuza (llega en B6-B7)"
+unlock_flag = "shuriken_unlocked"
+unlock_name = "SHURIKENS (arma futura, todavía no jugable)"
+
+[resource]
+script = ExtResource("1")
+trophies = [SubResource("yakuza_contract"), SubResource("yakuza_boss")]

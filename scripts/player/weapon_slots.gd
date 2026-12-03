@@ -75,6 +75,44 @@ func setup(weapon_mount: Node3D, view: Node3D, owner_node: Node, excluded: Array
         equipped_changed.emit(equipped_slot, weapons[start_slot])
 
 
+## B5 · H18 · Slot drawn at spawn: slot 2 as before when it holds a weapon, otherwise the first filled slot
+## (all empty = unarmed; an empty slot never blocks the player).
+static func start_slot_for(ids: Array[StringName]) -> int:
+    if INITIAL_SLOT < ids.size() and ids[INITIAL_SLOT] != &"":
+        return INITIAL_SLOT
+    for index in range(mini(ids.size(), SLOT_COUNT)):
+        if ids[index] != &"":
+            return index
+    return INITIAL_SLOT
+
+
+## B5 · H18 · Applies a whole loadout chosen in the arsenal (three free slots, &"" = empty, no duplicate
+## model). Unchanged slots keep their Weapon (and ammo). If the equipped slot changes, the new weapon is
+## shown at once (no draw animation) or the player ends unarmed when that slot was emptied.
+func replace_loadout(ids: Array[StringName]) -> bool:
+    if ids.size() != SLOT_COUNT or is_busy():
+        return false
+    for index in range(SLOT_COUNT):
+        if ids[index] != &"" and (not CATALOG.has(ids[index]) or ids.count(ids[index]) > 1):
+            return false
+    var equipped_before := equipped_slot
+    for index in range(SLOT_COUNT):
+        if loadout[index] == ids[index]:
+            continue
+        if weapons[index] != null:
+            weapons[index].queue_free()
+        loadout[index] = ids[index]
+        weapons[index] = _spawn(ids[index]) if ids[index] != &"" else null
+        if index == equipped_before:
+            equipped_slot = UNARMED
+            if weapons[index] != null:
+                equipped_slot = index
+                weapons[index].visible = true
+            equipped_changed.emit(equipped_slot, weapons[index] if equipped_slot != UNARMED else null)
+    loadout_changed.emit()
+    return true
+
+
 func current() -> Weapon:
     return weapons[equipped_slot] if equipped_slot != UNARMED else null
 

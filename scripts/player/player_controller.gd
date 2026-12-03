@@ -47,6 +47,10 @@ const STEALTH_DEFAULT := preload("res://resources/ai/stealth_default.tres")
 ## Typed as RefCounted on purpose: a ProgressEffects type hint closes a script cycle
 ## (ProgressEffects -> WeaponSlots -> ... -> PlayerController) that leaks every script at exit.
 var effects: RefCounted
+## B5 · H18 · Loadout and ultimate of this attempt (saved in the arsenal). Set BEFORE adding the player
+## to the tree; defaults are the approved initial loadout and Dead Eye (tests and old flows unchanged).
+var initial_loadout: Array[StringName] = WeaponSlots.INITIAL_LOADOUT
+var initial_ultimate: StringName = &""
 
 var move_state: int = MoveState.GROUNDED
 var dash := DashController.new()
@@ -107,7 +111,9 @@ func _ready() -> void:
     var excluded: Array[RID] = [get_rid(), hitbox.get_rid()]
     weapon_slots.equipped_changed.connect(_on_weapon_equipped)
     weapon_slots.loadout_changed.connect(_connect_slot_weapons)
-    weapon_slots.setup(camera, camera, self, excluded)
+    weapon_slots.setup(camera, camera, self, excluded, initial_loadout, WeaponSlots.start_slot_for(initial_loadout))
+    if initial_ultimate != &"":
+        ultimate.set_equipped(initial_ultimate)
     _connect_slot_weapons()
     wall_guard = WallGuard.new(self, weapon, camera)
     if capture_mouse_on_ready:

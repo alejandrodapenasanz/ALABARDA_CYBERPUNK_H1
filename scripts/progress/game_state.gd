@@ -440,5 +440,97 @@ func install_usb(key: String, transaction_id: String = "") -> Dictionary:
     return install_firmware(entry.item, transaction_id)
 
 
+# --- B5 · H18 Arsenal, ultimate and showcase ----------------------------------------------------
+
+## Saved loadout ready for a new attempt: exactly three slots, only usable (OWNED) weapons, no duplicate
+## models; anything else becomes an empty slot (&""). Empty slots are allowed (P-011 still decides
+## whether the contract can start with fewer than three weapons).
+func saved_loadout() -> Array[StringName]:
+    var result: Array[StringName] = []
+    for id in data.loadout_slots():
+        var usable := id != "" and owns_weapon(id) and not result.has(StringName(id))
+        result.append(StringName(id) if usable else &"")
+    return result
+
+
+## Why `id` cannot go into a slot ("" = it can). "" as id means "empty the slot".
+func loadout_blocker(id: String) -> String:
+    if id == "":
+        return ""
+    if not WeaponSlots.CATALOG.has(StringName(id)):
+        return "UNKNOWN_ITEM"
+    match weapon_state(id):
+        SaveData.OWNED:
+            return ""
+        SaveData.PENDING_DELIVERY:
+            return "WEAPON_NOT_ASSEMBLED"
+    return "NOT_OWNED_WEAPON"
+
+
+## Saves the three slots (any three usable weapons, no categories, no duplicate model; "" = empty).
+func set_loadout(ids: Array, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "loadout", ",".join(ids), func(draft: SaveData) -> Dictionary:
+        if ids.size() != WeaponSlots.SLOT_COUNT:
+            return {"ok": false, "code": "INVALID_LOADOUT"}
+        var seen := {}
+        for raw in ids:
+            var id := String(raw)
+            if id == "":
+                continue
+            if seen.has(id):
+                return {"ok": false, "code": "DUPLICATE_WEAPON"}
+            seen[id] = true
+            if not WeaponSlots.CATALOG.has(StringName(id)):
+                return {"ok": false, "code": "UNKNOWN_ITEM"}
+            var state := draft.item_state(draft.weapons, id)
+            if state == SaveData.PENDING_DELIVERY:
+                return {"ok": false, "code": "WEAPON_NOT_ASSEMBLED"}
+            if state != SaveData.OWNED:
+                return {"ok": false, "code": "NOT_OWNED_WEAPON"}
+        var normalized: Array = ids.map(func(raw): return String(raw))
+        if JSON.stringify(normalized) == JSON.stringify(Array(draft.loadout_slots())):
+            return {"ok": false, "code": "UNCHANGED"}
+        draft.loadout = normalized
+        return {"ok": true, "delta": 0})
+
+
+## Puts `id` ("" = empty) into `slot`, keeping the other two slots as saved.
+func assign_loadout_slot(slot: int, id: String, transaction_id: String = "") -> Dictionary:
+    if slot < 0 or slot >= WeaponSlots.SLOT_COUNT:
+        return _result(false, "INVALID_SLOT")
+    var ids: Array = saved_loadout().map(func(value): return String(value))
+    if id != "" and ids.has(id) and ids.find(id) != slot:
+        return _result(false, "DUPLICATE_WEAPON")
+    ids[slot] = id
+    return set_loadout(ids, transaction_id)
+
+
+func saved_ultimate() -> String:
+    return data.equipped_ultimate if SaveData.ULTIMATES.has(data.equipped_ultimate) else SaveData.DEFAULT_ULTIMATE
+
+
+func set_equipped_ultimate(id: String, transaction_id: String = "") -> Dictionary:
+    return transact(transaction_id, "ultimate", id, func(draft: SaveData) -> Dictionary:
+        if not SaveData.ULTIMATES.has(id):
+            return {"ok": false, "code": "UNKNOWN_ITEM"}
+        if draft.equipped_ultimate == id:
+            return {"ok": false, "code": "UNCHANGED"}
+        draft.equipped_ultimate = id
+        return {"ok": true, "delta": 0})
+
+
+## Firmware perks whose USB is installed (read-only view for the arsenal; activation is the USB only).
+func installed_firmware_ids() -> Array[String]:
+    var result: Array[String] = []
+    for item in firmware_tree.nodes:
+        if data.item_state(data.firmware, item.id) == SaveData.INSTALLED:
+            result.append(item.id)
+    return result
+
+
+func has_trophy(id: String) -> bool:
+    return data.trophies.has(id)
+
+
 func _result(ok: bool, code: String) -> Dictionary:
     return {"ok": ok, "code": code, "delta": 0, "duplicate": false}
