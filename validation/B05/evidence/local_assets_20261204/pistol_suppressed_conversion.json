@@ -1,0 +1,10 @@
+{
+  "blender": "4.5.3 LTS",
+  "source": "assets/pistola_silenciada/Silenced Five-Seven/models/weapons/v_pist_fiveseven.mdl",
+  "source_sha256": "15cf180ac333cd31be98c1029f78b1a968af38233593bbf03338169296b81693",
+  "output": "resources/local_experiments/pistol_suppressed/pistol_suppressed.glb",
+  "output_sha256": "79914cec4a2b6f6248975aee0b64cba8129622766ecb09f2dbb8bb5af607b752",
+  "meshes": 1,
+  "scope": "Creator-authorized local visual trial; not public redistribution approval",
+  "vertices": 1082
+}

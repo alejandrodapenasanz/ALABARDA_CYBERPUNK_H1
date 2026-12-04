@@ -1,3 +1,5 @@
+**Entrega visual local D-046 · 2026-12-04:** Retro Pc central, pistola suministrada y paletas neón ya incorporados; C `6770e87`, 170+182 y gráficos PASS. [HANDOFF vigente](docs/HANDOFF.md). Siguiente paso: revisión visual del creador en F5, sin reejecutar este prompt ni iniciar B6. B5 INTEGRATION_READY; manuales pendientes. Las restricciones del encargo D-044 inferior corresponden a su estado anterior a esta selección expresa.
+
 Lee primero `AGENTS.md` íntegro desde la raíz Godot y cumple su orden de lectura.
 
 **Continuidad documental D-045 · 2026-12-04:** aplicar la nueva [ART_BIBLE](docs/ART_BIBLE.md), sin técnicas PSX automáticas ni nearest global. El prompt B5 inferior se conserva como referencia del encargo ya desarrollado; no ordena repetirlo. D-044 conserva cinco CRT, F y panel grande; revisión visual/manual pendiente. B5 INTEGRATION_READY, B6 NOT_STARTED; no merge/publicación ni inicio de otro lote. Aceptación de la migración documental pendiente del creador.

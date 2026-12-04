@@ -1,5 +1,8 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**Actualización D-046 · 2026-12-04:** incorporación local encargada de Retro Pc central, pistola suministrada y diagnósticos neón; C `6770e87`, automáticas Codex 170+182 y gráficos PASS. [Entrega para revisión visual](../validation/B05/TEST_HANDOFF.md). B5 conserva INTEGRATION_READY y manuales pendientes, B4/B5 fuera de main, B6 NOT_STARTED; no se inicia otro lote.
+
+
 ## Continuidad artística · D-045 · 2026-12-04
 
 Identidad vigente: **GoldSrc-to-Early-Source Cyberpunk** (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source. [ART_BIBLE](ART_BIBLE.md) y prompts sincronizados; sin cambios de numeración, lotes, dependencias ni estados.

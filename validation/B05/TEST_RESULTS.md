@@ -1,5 +1,32 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+## Resultados vigentes · D-046 · Codex · 2026-12-04
+
+C `6770e87638466563044a4a1040383a45096c3845` en B4-B5, worktree limpio antes/después con dos GLB locales por hash. [Auditoría](evidence/local_assets_20261204/candidate_audit.json). No cambios a las suites ni a valores de armas, guardado o economía.
+
+| Comprobación | Resultado | Evidencia |
+|---|---|---|
+| Importación | PASS, exit 0 | [log](evidence/local_assets_20261204/tests/import.stdout.log) |
+| Unitarias | PASS, 170/170; 0 fallos/errores/omitidos | [JUnit](evidence/local_assets_20261204/tests/unit_reports/report_1/results.xml) |
+| Integración | PASS, 182/182; 0 fallos/errores/omitidos | [JUnit](evidence/local_assets_20261204/tests/integration_reports/report_1/results.xml) |
+| Arranque F5 headless | PASS, 600 frames, exit 0 | [log](evidence/local_assets_20261204/tests/game_smoke.stdout.log) |
+| Estático de C | PASS, exit 0; avisos heredados | [resultado](evidence/local_assets_20261204/static.stdout.log) |
+| Probe gráfico real | PASS, exit 0; ambos assets locales y 5 feeds animados | [datos](evidence/local_assets_20261204/graphics/graphics.json), [log](evidence/local_assets_20261204/graphics.stdout.log) |
+| Originales suministrados | PASS, 66 archivos intactos | [hashes](evidence/local_assets_20261204/creator_source_hashes.json) |
+
+Runner completo con versiones, comandos, cwd y exit: [summary](evidence/local_assets_20261204/tests/summary.json). Estático: [comando](evidence/local_assets_20261204/static_command.json). Gráficos: [comando](evidence/local_assets_20261204/graphics_command.json). Se conservan los avisos conocidos de navegación/gdlint, sin errores de motor. Conversión: [log UTF-8 derivado del original UTF-16](evidence/local_assets_20261204/conversion.stdout.log), [PC](evidence/local_assets_20261204/retro_pc_conversion.json), [pistola](evidence/local_assets_20261204/pistol_suppressed_conversion.json). La ausencia del material del silenciador se resuelve con metal oscuro propio; no es una textura original recuperada.
+
+Capturas reales: [frontal](evidence/local_assets_20261204/graphics/front.png), [oblicua](evidence/local_assets_20261204/graphics/oblique.png), [panel grande](evidence/local_assets_20261204/graphics/shop_panel.png), [pistola](evidence/local_assets_20261204/graphics/pistol_fps.png). El texto/HUD heredado del panel no se rediseña en este encargo.
+
+**Manuales M-01…M-07 y aprobación visual: NOT_RUN / PENDIENTES del creador.** Exportación y rendimiento NOT_RUN por alcance. B5 INTEGRATION_READY, B6 NOT_STARTED; sin merge/publicación. D-044 y pruebas de 2026-12-03 inferiores son registros históricos, no evidencia del C nuevo.
+
+Verificación adicional del fallback en otro worktree limpio de C, sin los dos assets locales: importación y probe gráfico PASS, `crt_fallback` y `primitive_fallback` confirmados; [comandos](evidence/local_assets_20261204/fallback/commands.json). P registra dos excepciones estáticas exactas para esas rutas opcionales, justificadas por las comprobaciones `ResourceLoader.exists` y este fallback; no cambia aserciones o runtime.
+
+Pipeline de P PASS: schema, pruebas de manifest, integridad/enlaces, estático y whitespace; [comandos/versiones/logs](evidence/local_assets_20261204/package_checks/summary.json). Auditoría independiente: 3.230 archivos versionados de entrada y 66 originales suministrados intactos fuera de los cambios autorizados; [registro](evidence/local_assets_20261204/delivery_preservation.json). Los checks de P complementan las pruebas de motor sobre C, no las sustituyen.
+
+El check de whitespace del índice completo detecta espacios finales en HTML generado por GdUnit y una línea vacía final del log de arranque. Se preserva esa evidencia literal; el check de código/documentos excluyendo únicamente esta carpeta de evidencia pasa. Ambos resultados quedan en `package_checks/staged_whitespace*`, sin modificar los logs originales.
+
+
 ## Revisión vigente · escritorio D-044 · Codex · 2026-12-04
 
 **C `a84fd346298b93e162d14fdfb8a17a6a73f82ec0`**, rama `B4-B5`, base recibida `3c7b301` (paquete anterior para C `2fca678`). Worktree `C:/dev/ALABARDA_WSC_a84fd34`, limpio antes y después; [auditoría](evidence/workstation_20261204/candidate_audit.json). Esta revisión no se atribuye al C anterior ni repite su aprobación humana. Encargo y elección del panel grande: D-044.

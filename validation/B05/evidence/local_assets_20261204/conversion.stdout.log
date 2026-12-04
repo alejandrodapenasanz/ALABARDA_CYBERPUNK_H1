@@ -1,0 +1,132 @@
+17:16:34 | INFO: Data are loaded, start creating Blender stuff
+17:16:34 | INFO: Blender create Mesh node KeyBoard_002
+17:16:34 | INFO: Blender create Mesh node Monitor_002
+17:16:34 | INFO: Blender create Mesh node Mouse_001
+17:16:34 | INFO: Blender create Mesh node PC_004
+17:16:34 | INFO: Blender create Mesh node NurbsPath.005
+17:16:34 | INFO: Blender create Mesh node NurbsPath
+17:16:34 | INFO: Blender create Mesh node NurbsPath.006
+17:16:34 | INFO: Blender create Mesh node NurbsPath.007
+17:16:34 | INFO: Blender create Mesh node PC_004.003
+17:16:34 | INFO: glTF import finished in 0.04s
+INFO Draco mesh compression is available, use library at C:\dev\tools\blender-4.5.3-windows-x64\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+17:16:35 | INFO: Starting glTF 2.0 export
+17:16:35 | INFO: Extracting primitive: KeyBoard_002
+17:16:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:16:35 | INFO: Primitives created: 1
+17:16:35 | INFO: Extracting primitive: Monitor_002
+17:16:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:16:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:16:35 | INFO: Primitives created: 2
+17:16:35 | INFO: Extracting primitive: Mouse_001
+17:16:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:16:35 | INFO: Primitives created: 1
+17:16:35 | INFO: Extracting primitive: PC_004
+17:16:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:16:35 | INFO: Primitives created: 2
+17:16:35 | INFO: Extracting primitive: NurbsPath.005
+17:16:35 | INFO: Primitives created: 1
+17:16:35 | INFO: Extracting primitive: NurbsPath
+17:16:35 | INFO: Primitives created: 1
+17:16:35 | INFO: Extracting primitive: NurbsPath.006
+17:16:35 | INFO: Primitives created: 1
+17:16:35 | INFO: Extracting primitive: NurbsPath.007
+17:16:35 | INFO: Primitives created: 1
+17:16:35 | INFO: Extracting primitive: PC_004.003
+17:16:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:16:35 | INFO: Primitives created: 1
+17:16:35 | INFO: Finished glTF 2.0 export in 0.1857621669769287 s
+
+LOCAL_ASSET_READY {"blender": "4.5.3 LTS", "source": "assets/Retro Pc/Retro Pc.glb", "source_sha256": "9b2d1b46363a2075341f08b1ad5b8ed4a7c597c7633f05b2dd3d49419e796ba7", "output": "resources/local_experiments/retro_pc/retro_pc.glb", "output_sha256": "d68b1a00c44131c88ca88a3f9bc1f413b35eb4c96a7890f74d82e283b26ffd14", "meshes": 9, "scope": "Creator-authorized local visual trial; not public redistribution approval", "vertices": 3376}
+[DEBUG]--[LOGGING:__init__]: Using BPY logger
+[INFO]--[Source2 Entities:__init__]: Loading keys
+[INFO]--[Source2 Entities:__init__]: Found precomputed keys
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_faceskin shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for cable shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for eyerefract shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for decalmodulate shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_armor shader
+[DEBUG]--[MaterialLoader:_collect_handlers]: Skipping DetailSupportMixin: no SHADER name declared
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for infected shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sky shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for lightmappedgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for refract shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for unlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for splinerope shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for vertexlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_vertexlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for unlittwotexture shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_unlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for bms_lightmapped_4wayblend shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for pbr shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for lightmapped_4wayblend shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for teeth shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for eyes shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_lightmappedgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for lightmappedreflective shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for modulate shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for worldvertextransition shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for water shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_infected shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_pbs shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_hair shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered GoldSrcShaderBase material handler for goldsrc_shader shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for simple.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for blend.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_complex.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for DUMMY shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_simple.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for sky.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_standard.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_glass.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_skin.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_lightmappedgeneric.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_foliage.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for generic.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_eyeball.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for hero.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for eyeball.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_environment.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for environment_layer.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for environment_blend.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for citadel_overlay.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for pbr.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for complex.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_environment_blend.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_vertexlitgeneric.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_effects.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_black_unlit.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_static_overlay.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_complex.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for steampal_2way_blend_mask.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_simple_2way_blend.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_glass.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_bloody_simple.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for static_overlay.vfx shader
+[INFO]--[MDL loader:import_model]: Trying to load model: C:/dev/ALABARDA_CYBERPUNK_H1/assets/pistola_silenciada/Silenced Five-Seven/models/weapons/v_pist_fiveseven.mdl
+[INFO]--[MDL loader:import_model]: Detected magic: b'IDST', version:44
+[INFO]--[Source1::ModelLoader:import_materials]: Material pist_usp not found
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/pist_fiveseven/pist_fiveseven.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/pistola_silenciada")! (cached provider)
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/pist_fiveseven/echo_diffuse.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/pistola_silenciada")!
+[INFO]--[Source1::VTF:import_texture]: Loading "echo_diffuse" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/pist_fiveseven/echo_diffuse' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/pist_fiveseven/echo_normal.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/pistola_silenciada")!
+[INFO]--[Source1::VTF:import_texture]: Loading "echo_normal" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/pist_fiveseven/echo_normal' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/pist_fiveseven/echo_exponent.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/pistola_silenciada")!
+[INFO]--[Source1::VTF:import_texture]: Loading "echo_exponent" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/pist_fiveseven/echo_exponent' texture to memory
+[INFO]--[Source1::ModelLoader:import_materials]: Material v_hands not found
+17:16:43 | INFO: Starting glTF 2.0 export
+17:16:43 | INFO: Extracting primitive: studio_fiveseven_reference.smd_MESH
+17:16:43 | INFO: Primitives created: 2
+17:16:43 | INFO: Finished glTF 2.0 export in 0.05566239356994629 s
+
+LOCAL_ASSET_READY {"blender": "4.5.3 LTS", "source": "assets/pistola_silenciada/Silenced Five-Seven/models/weapons/v_pist_fiveseven.mdl", "source_sha256": "15cf180ac333cd31be98c1029f78b1a968af38233593bbf03338169296b81693", "output": "resources/local_experiments/pistol_suppressed/pistol_suppressed.glb", "output_sha256": "79914cec4a2b6f6248975aee0b64cba8129622766ecb09f2dbb8bb5af607b752", "meshes": 1, "scope": "Creator-authorized local visual trial; not public redistribution approval", "vertices": 1082}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+
+Blender quit

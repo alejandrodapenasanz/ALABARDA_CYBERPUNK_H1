@@ -1,5 +1,8 @@
 # ART_BIBLE — GoldSrc-to-Early-Source Cyberpunk
 
+**Prueba local D-046 · 2026-12-04:** por selección expresa del creador, Retro Pc ocupa el centro del escritorio de cinco CRT; la pistola suministrada sustituye su representación provisional en este PC. Gráficos originales con paletas cian/magenta/violeta/ámbar/turquesa diferenciadas por monitor, bucles de 8 s y pantalla central que mantiene F/panel grande. Sin nuevo posprocesado ni reducción artificial de geometría/texturas. [Assets, adaptaciones y límites](ASSET_REGISTRY.md); acabado y coherencia visual pendientes del creador, sin convertir esta muestra en asset final.
+
+
 **Dirección APROBADA · D-045 · 2026-12-04. Entrega de migración documental PENDING_APPROVAL del creador.** Fuente principal de arte junto a [DECISIONS](DECISIONS.md). Familia estética: **Early-2000s Cyberpunk / Y2K Techno-Grunge**. Sustituye la identidad principal Modern PSX de D-017, conservada como antecedente. No aprueba assets, imágenes finales ni cambios técnicos por sí misma.
 
 ## Identidad, fidelidad y referencias

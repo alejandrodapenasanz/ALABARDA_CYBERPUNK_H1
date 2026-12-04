@@ -1,5 +1,14 @@
 # DECISIONS — registro maestro vigente
 
+## D-046 · Assets locales de guarida y pistola · 2026-12-04 · APROBADA como encargo
+
+Fuente: el creador pide usar «retro pc» como ordenador central, colocar el asset de `assets/pistola_silenciada/`, colores neón cyberpunk en los gráficos y «Solo pon los assets» para confirmarlos visualmente. Ante la consulta de procedencia responde «ah son de un amigo, tengo la licencia» y encarga continuar hasta acabar. Autoriza esta incorporación local; no es aprobación del resultado visual ni documentación verificable de una licencia de distribución.
+
+Implementación C `6770e87638466563044a4a1040383a45096c3845`, rama B4-B5: ordenador, teclado y ratón del pack; cuatro CRT laterales existentes; cinco paletas diferenciadas; geometría/textura de pistola convertidas, sin brazos, sonidos o animaciones del pack. El material del silenciador ausente se sustituye por metal oscuro propio. Se conservan mecánicas, F y panel grande elegidos en D-044. Los dos GLB adaptados son opcionales en `resources/local_experiments/`, con fallback público; originales sin cambios. [Registro y permisos](ASSET_REGISTRY.md).
+
+La dirección D-045 se aplica a esta prueba; no se reabre ni aprueba por inferencia su entrega documental. Codex registra 170+182, importación, arranque y gráficos PASS en [B05](../validation/B05/TEST_RESULTS.md). Aprobación visual y M-01…M-07 **PENDIENTES**. B5 INTEGRATION_READY, B6 NOT_STARTED; sin merge/publicación ni inicio de otro lote.
+
+
 ## D-045 · GoldSrc-to-Early-Source Cyberpunk · 2026-12-04 · APROBADA (APPROVED) como dirección
 
 Fuente: [encargo documental del creador](evidence/art_direction_d045_20261204/creator_request.txt) y [precisión posterior](evidence/art_direction_d045_20261204/creator_clarifications.txt). El encargo proponía D-018 y la precisión D-019; ambos IDs ya estaban ocupados. Se usa D-045, siguiente libre, sin sobrescribir decisiones.

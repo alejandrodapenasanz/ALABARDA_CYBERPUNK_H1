@@ -1,5 +1,8 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-04 · D-046:** encargo visual local posterior a la migración documental: Retro Pc central, pistola suministrada y diagnósticos neón incorporados en `B4-B5`, C `6770e87`. Codex: importación, 170+182, arranque y captura gráfica real PASS. El creador declara disponer de licencia; originales y derivados locales fuera de Git, fallback conservado. [Registro](docs/ASSET_REGISTRY.md), [entrega vigente](validation/B05/TEST_HANDOFF.md). Mantener F/panel grande. Aspecto y manuales B5 pendientes; B5 INTEGRATION_READY, B6 NOT_STARTED. No merge ni publicación. D-045 sigue como dirección; su restricción documental corresponde a aquella entrega.
+
+
 **2026-12-04 · D-045:** migración exclusivamente documental a **GoldSrc-to-Early-Source Cyberpunk**; dirección aprobada por encargo, aceptación de esta entrega pendiente del creador. [ART_BIBLE](docs/ART_BIBLE.md) es la fuente principal. Arquitectura/proporciones/texturas FPS PC early-2000s, detalle ambiental, CRT, herramientas y cableado por encima del posprocesado. No aplicar técnicas PSX automáticamente, nearest global ni límites universales de polígonos. Inspeccionar recursos existentes y registrar licencias; separar implementación, pruebas técnicas y aprobación visual. D-019–D-021 conservan alcance histórico y configuración existente, sin validar D-045. No se ejecuta Godot ni se modifican assets/runtime en esta migración. [Informe](docs/ART_DIRECTION_MIGRATION_D045.md). B5 y B6 conservan sus estados.
 
 

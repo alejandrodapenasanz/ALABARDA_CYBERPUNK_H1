@@ -1,3 +1,5 @@
+> Continuidad D-046 · 2026-12-04: incorporación visual local ya realizada en B4-B5 (Retro Pc central, pistola suministrada, diagnósticos neón). Consultar [HANDOFF](../docs/HANDOFF.md) y [registro](../docs/ASSET_REGISTRY.md) para C, hashes, fallback y pruebas. Aspecto pendiente del creador; mantener F/panel grande y mecánicas vigentes. Esta nota no reejecuta hitos ni inicia B6.
+
 Lee primero `AGENTS.md` íntegro desde la raíz y cumple su orden de lectura. Después lee `docs/DEVELOPMENT_WORKFLOW.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`, `docs/GAME_DESIGN.md`, `docs/HEALTH_ENERGY_CONTRACT.md`, `docs/CONTROLS.md`, `docs/BALANCE_PROVISIONAL.md`, `docs/ARCHITECTURE.md`, `docs/TEST_STRATEGY.md`, `docs/VALIDATION.md` y `docs/HANDOFF.md`. Para visuales, ART_BIBLE y ASSET_REGISTRY íntegros. Inspecciona project.godot, escenas/scripts/tests y git status antes de editar; declara ausencias/capacidades. Este archivo solo se ejecuta con encargo expreso dentro del lote autorizado.
 
 # H16 — Guarida y ordenador/terminal

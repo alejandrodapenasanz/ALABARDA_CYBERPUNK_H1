@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "tools/pipeline/check_godot_static.py"
+  ],
+  "cwd": "C:\\dev\\ALABARDA_VISUAL_FALLBACK_C046",
+  "code_commit": "6770e87638466563044a4a1040383a45096c3845",
+  "configuration_override": "P static_baseline.json optional asset paths",
+  "configuration_sha256": "f8c8930367b92d3e2a5890de3521c7742493a70b28253bafb623ba43b59941db",
+  "exit_code": 0
+}

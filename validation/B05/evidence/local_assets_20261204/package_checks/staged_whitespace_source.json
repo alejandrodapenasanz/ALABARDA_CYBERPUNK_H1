@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "core.whitespace=cr-at-eol",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)validation/B05/evidence/local_assets_20261204/**"
+  ],
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "exit_code": 0,
+  "scope": "Generated verbatim evidence retains whitespace; source/documents checked separately"
+}

@@ -1,0 +1,17 @@
+{
+  "code_commit": "6770e87638466563044a4a1040383a45096c3845",
+  "cwd": "C:\\dev\\ALABARDA_VISUAL_C046",
+  "status_before": "",
+  "local_files": {
+    "resources/local_experiments/retro_pc/conversion.json": "d2e9165b8f186dda2c299bc19d35cea890d04bb4cbc1f98a3c49d614afe70133",
+    "resources/local_experiments/retro_pc/retro_pc.glb": "d68b1a00c44131c88ca88a3f9bc1f413b35eb4c96a7890f74d82e283b26ffd14",
+    "resources/local_experiments/pistol_suppressed/conversion.json": "bf507883f24328aaf04e0daaec15a9b29d64c54cfd6a3d0af97612bcdeb2eb0c",
+    "resources/local_experiments/pistol_suppressed/pistol_suppressed.glb": "79914cec4a2b6f6248975aee0b64cba8129622766ecb09f2dbb8bb5af607b752"
+  },
+  "status_after": "",
+  "local_hashes_unchanged": true,
+  "original_creator_files_unchanged": 66,
+  "graphics_exit_code": 0,
+  "technical_status": "PASS",
+  "visual_approval": "PENDING_CREATOR"
+}

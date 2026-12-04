@@ -1,5 +1,20 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## Adenda vigente · D-046 · 2026-12-04 · Codex
+
+**C `6770e87638466563044a4a1040383a45096c3845`**, rama B4-B5, base `2fbc33566f5b357e04fa86b44a2275992d086f69`. Reemplaza el candidato D-044 para esta revisión local. B5 INTEGRATION_READY; aprobación visual y M-01…M-07 pendientes. Documentación/evidencia en P posterior, sin nuevos cambios de runtime.
+
+Retro Pc central con teclado/ratón, cuatro CRT existentes y cinco paletas neón. Pistola Source convertida a GLB estático y colocada en primera persona; animaciones, colisiones y valores del juego conservados. El material del silenciador faltaba en el pack: metal oscuro propio. F en el central mantiene el panel grande. Archivos: `hideout_workstation.gd`, `diagnostic_display.gd`, `weapon.gd`, probe, conversor local, `.gitignore` y registro de assets.
+
+Godot 4.7.2.stable.official.ed1daf0bf, GL Compatibility / NVIDIA RTX 4050 Laptop GPU, Blender 4.5.3 LTS, SourceIO 6.1.0, Python 3.13.15, GdUnit4 6.2.3. C probado en worktree limpio `C:/dev/ALABARDA_VISUAL_C046`, con dos derivados locales identificados por SHA en [auditoría](evidence/local_assets_20261204/candidate_audit.json). Los 66 archivos originales suministrados permanecen intactos. [Licencia declarada, conversiones y límites](../../docs/ASSET_REGISTRY.md).
+
+**Reproducción:** los GLB están preparados en este PC; no están en Git. En otro PC autorizado, disponer de los mismos originales y SourceIO 6.1.0; ejecutar `blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_local_visual_assets.py -- --sourceio=C:/dev/tools/sourceio-6.1.0`. El script conserva fuentes y escribe derivados/manifiestos en `resources/local_experiments/retro_pc/` y `resources/local_experiments/pistol_suppressed/`. Comparar hashes con la auditoría; importar después en Godot. Un clon sin ellos usa fallbacks y no reproduce esta revisión de assets.
+
+Pruebas: `python -X utf8 tools/run_tests.py --godot <GODOT_CONSOLE> --output <DIRECTORIO_EXTERNO_NUEVO>`; **170+182, importación y arranque 600 frames PASS**. Estático PASS. Gráficos: `Godot --path . --resolution 1280x720 -s res://tools/art/workstation_probe.gd -- --require-local-assets --output=<DIRECTORIO_EXTERNO_NUEVO>`; exit 0, ambos modelos identificados y cinco feeds cambian píxeles. [Resultados](TEST_RESULTS.md), [manifest](TEST_MANIFEST.json), [argv/cwd/exit](evidence/local_assets_20261204/graphics_command.json).
+
+Revisión del creador: [checklist](CREATOR_CHECKLIST.md); [escritorio](evidence/local_assets_20261204/graphics/front.png), [pistola FPS](evidence/local_assets_20261204/graphics/pistol_fps.png). Capturas reales con cámara de inspección para el escritorio y cámara FPS para pistola; no son aprobación humana. No export Windows ni medición de rendimiento. B4/B5 fuera de main, B6 NOT_STARTED; sin merge/publicación. Las adendas inferiores conservan sus SHA y resultados históricos.
+
+
 ## Adenda vigente · D-044 · 2026-12-04 · Codex
 
 Esta adenda sustituye candidato, presentación del escritorio y contadores del paquete original inferior. Sus funciones B5, propuestas y manuales siguen vigentes. Los resultados del 2026-12-03 se conservan para su SHA.

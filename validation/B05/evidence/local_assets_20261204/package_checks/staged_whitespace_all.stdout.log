@@ -1,0 +1,83 @@
+validation/B05/evidence/local_assets_20261204/tests/game_smoke.stdout.log:2: new blank line at EOF.
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/index.html:124: trailing whitespace.
++								
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/index.html:541: trailing whitespace.
++								
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/path/tests.integration.html:89: trailing whitespace.
++							
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.arsenal_game_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.combat_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.deflect_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.delivery_game_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.enemy_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.energy_heal_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.firmware_game_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.hideout_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.main_scene_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.player_movement_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.progress_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.security_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.shop_game_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.stealth_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.ultimates_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.weapon_slots_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.weapon_wall_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/integration_reports/report_1/test_suites/tests.integration.weapons_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/index.html:124: trailing whitespace.
++								
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/index.html:519: trailing whitespace.
++								
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/path/tests.unit.html:89: trailing whitespace.
++							
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.dash_and_config_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.delivery_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.double_tap_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.enemy_ai_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.energy_heal_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.firmware_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.game_state_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.health_component_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.loadout_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.progress_effects_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.save_data_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.save_store_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.security_rules_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.shop_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.stealth_brain_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.ultimate_rules_test.html:95: trailing whitespace.
++						
+validation/B05/evidence/local_assets_20261204/tests/unit_reports/report_1/test_suites/tests.unit.weapon_data_test.html:95: trailing whitespace.
++						

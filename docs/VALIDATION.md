@@ -1,3 +1,5 @@
+> Estado vigente · 2026-12-04 · D-046: C `6770e87638466563044a4a1040383a45096c3845`, B4-B5. Retro Pc central, pistola y paletas neón incorporados para revisión local. Importación, **170/170 unitarias + 182/182 integración**, arranque 600 frames, estático y captura real PASS. Worktree limpio antes/después, dos GLB locales por hash; [auditoría](../validation/B05/evidence/local_assets_20261204/candidate_audit.json), [resultados](../validation/B05/TEST_RESULTS.md). Manuales y aprobación visual pendientes; B5 INTEGRATION_READY. Las pruebas nuevas no aprueban la entrega documental D-045 ni sustituyen registros históricos.
+
 > Estado vigente 2026-12-04: revisión del escritorio D-044 en B4-B5, C `a84fd34`; automáticas Codex 170+182 y render real PASS. Aprobación visual/B5 pendiente. Los registros inferiores conservan fecha, SHA y alcance.
 
 ## Migración documental D-045 · 2026-12-04

@@ -1,0 +1,41 @@
+{
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "code_commit": "6770e87638466563044a4a1040383a45096c3845",
+  "commands": [
+    {
+      "name": "final_manifest",
+      "argv": [
+        "C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/validate_manifest.py",
+        "validation/B05/TEST_MANIFEST.json"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "final_integrity",
+      "argv": [
+        "C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe",
+        "-X",
+        "utf8",
+        "tools/pipeline/check_docs.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "final_whitespace",
+      "argv": [
+        "git",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ]
+}

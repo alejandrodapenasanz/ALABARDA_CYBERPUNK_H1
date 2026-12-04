@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "tools/pipeline/check_godot_static.py"
+  ],
+  "cwd": "C:\\dev\\ALABARDA_VISUAL_C046",
+  "code_commit": "6770e87638466563044a4a1040383a45096c3845",
+  "exit_code": 0
+}

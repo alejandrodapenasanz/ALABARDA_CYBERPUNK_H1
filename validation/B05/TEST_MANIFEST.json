@@ -7,17 +7,17 @@
   "H17",
   "H18"
  ],
- "code_commit": "a84fd346298b93e162d14fdfb8a17a6a73f82ec0",
+ "code_commit": "6770e87638466563044a4a1040383a45096c3845",
  "previous_approved_commit": "7ca6a09194c394d6a2a7045064c93578b131b25e",
  "branch": "B4-B5",
- "created_at": "2026-12-04T08:00:00+01:00",
+ "created_at": "2026-12-04T17:30:24+01:00",
  "state": "INTEGRATION_READY",
  "environment": {
   "os": "Windows 11",
   "godot": "4.7.2.stable.official.ed1daf0bf",
   "python": ">=3.11",
   "framework": "GdUnit4 6.2.3",
-  "blender": null,
+  "blender": "4.5.3 LTS (external SourceIO 6.1.0 for local conversion)",
   "renderer": "GL Compatibility"
  },
  "tests": [
@@ -62,7 +62,7 @@
     0
    ],
    "depends_on": [],
-   "log_path": "evidence/workstation_20261204/static.stdout.log",
+   "log_path": "evidence/local_assets_20261204/static.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -112,7 +112,7 @@
     0
    ],
    "depends_on": [],
-   "log_path": "evidence/workstation_20261204/import.stdout.log",
+   "log_path": "evidence/local_assets_20261204/tests/import.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -169,7 +169,7 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/workstation_20261204/unit.stdout.log",
+   "log_path": "evidence/local_assets_20261204/tests/unit.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -226,7 +226,7 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/workstation_20261204/integration.stdout.log",
+   "log_path": "evidence/local_assets_20261204/tests/integration.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -277,7 +277,7 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/workstation_20261204/game_smoke.stdout.log",
+   "log_path": "evidence/local_assets_20261204/tests/game_smoke.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -711,8 +711,8 @@
   },
   {
    "id": "B5-WORKSTATION-GRAPHICS",
-   "name": "Escritorio multimonitor en ventana real",
-   "purpose": "Capturas de la escena F5 y cambio real de p?xeles de los cinco feeds a 0 y 3 s, sin tocar el guardado real",
+   "name": "Retro Pc, pistola y diagnósticos neón en ventana real",
+   "purpose": "Identificar ambos modelos locales, capturar escena F5 y comprobar cambios de píxeles de los cinco feeds sin tocar el guardado real",
    "milestones": [
     "H16"
    ],
@@ -726,7 +726,8 @@
    "preconditions": [
     "C limpio e importado",
     "Ventana real Compatibility, no headless",
-    "EVIDENCE_DIR absoluto nuevo"
+    "EVIDENCE_DIR absoluto nuevo",
+    "Dos GLB locales preparados; hashes exactos en evidence/local_assets_20261204/candidate_audit.json; no incluidos en Git"
    ],
    "command": {
     "executable": "${GODOT_BIN}",
@@ -738,6 +739,7 @@
      "-s",
      "res://tools/art/workstation_probe.gd",
      "--",
+     "--require-local-assets",
      "--output=${EVIDENCE_DIR}/graphics"
     ]
    },
@@ -745,8 +747,9 @@
    "expected": "Capturas reales y WORKSTATION_GRAPHICS PASS",
    "pass_criteria": [
     "Exit 0 sin errores de motor",
-    "Cinco feeds cambian p?xeles entre fases",
-    "Capturas front, oblique y shop_panel disponibles"
+    "Cinco feeds cambian píxeles entre fases",
+    "graphics.json identifica los dos modelos locales",
+    "Capturas front, oblique, shop_panel y pistol_fps disponibles"
    ],
    "fail_criteria": [
     "Exit distinto de 0",
@@ -760,12 +763,13 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/workstation_20261204/graphics.stdout.log",
+   "log_path": "evidence/local_assets_20261204/graphics.stdout.log",
    "artifacts": [
-    "evidence/workstation_20261204/graphics/graphics.json",
-    "evidence/workstation_20261204/graphics/front.png",
-    "evidence/workstation_20261204/graphics/oblique.png",
-    "evidence/workstation_20261204/graphics/shop_panel.png"
+    "evidence/local_assets_20261204/graphics/graphics.json",
+    "evidence/local_assets_20261204/graphics/front.png",
+    "evidence/local_assets_20261204/graphics/oblique.png",
+    "evidence/local_assets_20261204/graphics/shop_panel.png",
+    "evidence/local_assets_20261204/graphics/pistol_fps.png"
    ],
    "initial_status": "NOT_RUN",
    "manual": null

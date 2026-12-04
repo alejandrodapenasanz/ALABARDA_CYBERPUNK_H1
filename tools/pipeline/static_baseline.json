@@ -3,6 +3,8 @@
   "date": "2026-11-23",
   "purpose": "Known, accepted findings of check_godot_static.py on the approved H04 baseline. Only NEW findings fail. Do not add entries to hide a real bug: each entry needs a reason.",
   "accepted": [
+    {"prefix": "scripts/world/hideout_workstation.gd: missing res://resources/local_experiments/retro_pc/retro_pc.glb", "reason": "D-046 optional creator-authorized local trial, excluded from Git. ResourceLoader.exists guards loading; the prior central CRT/keyboard remain the fallback. Absence is expected in a portable checkout."},
+    {"prefix": "scripts/combat/weapon.gd: missing res://resources/local_experiments/pistol_suppressed/pistol_suppressed.glb", "reason": "D-046 optional creator-authorized local trial, excluded from Git. ResourceLoader.exists guards loading; existing data-driven primitive meshes remain the fallback. Absence is expected in a portable checkout."},
     {"prefix": "scripts/art_reference/lab_world.gd: missing res://resources/local_experiments/malorian/", "reason": "Malorian is optional and local only, excluded from the public repo; the lab has an own fallback (AGENTS §6, ASSET_REGISTRY)."},
     {"prefix": "tests/h03/unit/balance_test.gd: missing res://resources/balance/does_not_exist.tres", "reason": "Intentional negative test: loading a missing profile must fail safely."},
     {"prefix": "assets/CRTVHS_GodotFiles/CRTVHS/Scenes/", "reason": "Third-party A-002: old Godot format=2 sample scenes with foreign res://CRTVHS paths, not used; the glTF is used instead (ASSET_REGISTRY A-002)."}

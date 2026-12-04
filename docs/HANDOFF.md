@@ -1,5 +1,16 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Entrega vigente · D-046 · 2026-12-04 · Codex
+
+Retro Pc colocado como ordenador central (incluidos teclado y ratón), pistola suministrada colocada en primera persona y cinco diagnósticos animados con cian, magenta, violeta, ámbar y turquesa. C `6770e87638466563044a4a1040383a45096c3845` en B4-B5. La tienda mantiene F y el panel grande. El pack de pistola no incluía la textura del silenciador: metal oscuro propio; se conserva la animación actual del juego.
+
+Abrir este proyecto y pulsar F5 → puerta GUARIDA de la pared izquierda → observar el escritorio 8 s → F central / ESC. La pistola ocupa el slot 2 de una partida nueva; un guardado con loadout personalizado puede tener otro slot. [Captura del escritorio](../validation/B05/evidence/local_assets_20261204/graphics/front.png), [pistola FPS](../validation/B05/evidence/local_assets_20261204/graphics/pistol_fps.png), [reproducción y límites](../validation/B05/TEST_HANDOFF.md).
+
+Pruebas sobre C limpio con los dos GLB locales identificados por hash: **170 unitarias + 182 integración PASS**, importación, arranque 600 frames, estático y probe gráfico en ventana real PASS. [Resultados y auditoría](../validation/B05/TEST_RESULTS.md). Originales del creador intactos; declaración de licencia y adaptación en [ASSET_REGISTRY](ASSET_REGISTRY.md). Los derivados ya están preparados en este PC, excluidos de Git; un clon sin ellos usa los modelos anteriores. No se certifica exportación/rendimiento.
+
+Implementación terminada para revisión visual del creador; no se concede aprobación visual ni cierre B5. B5 sigue INTEGRATION_READY; M-01…M-07 pendientes, B4/B5 sin merge en main, B6 NOT_STARTED. Los apartados D-045/D-044 siguientes son antecedentes con su propio alcance y SHA.
+
+
 ## Entrega documental D-045 · 2026-12-04
 
 Migración a **GoldSrc-to-Early-Source Cyberpunk**, familia Early-2000s Cyberpunk / Y2K Techno-Grunge: fidelidad ligeramente superior a Condition Zero e inferior a Source. Dirección aprobada por encargo; **aceptación de esta entrega PENDING_APPROVAL del creador**. [Informe A–J, archivos y comprobaciones](ART_DIRECTION_MIGRATION_D045.md), [biblia vigente](ART_BIBLE.md), [registro provisional](ASSET_REGISTRY.md). D-018/D-019 ya existían, por eso se usa D-045; D-017 queda sustituida solo en identidad/fidelidad.

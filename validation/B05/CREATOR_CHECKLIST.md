@@ -1,5 +1,14 @@
 # Pruebas manuales B5 — para el creador (paso a paso)
 
+## Revisión visual D-046 · assets colocados
+
+Abrir este proyecto en B4-B5 y pulsar F5. Entrar por la puerta GUARIDA de la pared izquierda; revisar Retro Pc central con teclado y ratón y los cuatro CRT laterales durante 8 s. Confirmar escala, orientación, textura y paletas neón. F en el central abre el panel grande elegido; ESC vuelve al juego.
+
+En una partida nueva, pulsar **2** para la pistola (en un guardado con loadout personalizado, usar su slot o equiparla en el arsenal). Revisar tamaño y pose; disparar y recargar con R. El silenciador usa metal oscuro porque su textura no venía en el pack. Los brazos/animaciones/sonidos Source no se han importado.
+
+[Escritorio real](evidence/local_assets_20261204/graphics/front.png) · [Pistola real](evidence/local_assets_20261204/graphics/pistol_fps.png). Automáticas 170+182 y captura PASS sobre C `6770e87`; tu aprobación visual sigue pendiente. Los manuales B5 inferiores mantienen su alcance y estado.
+
+
 **Revisión del escritorio · 2026-12-04 · C `a84fd34` (D-044):** abrir el proyecto de `C:/dev/ALABARDA_CYBERPUNK_H1` en `B4-B5`, F5, entrar por la puerta GUARIDA de la pared izquierda de la arena. En el escritorio comprobar cinco CRT, ver al menos un ciclo de 8 s (mano, cráneo, radar y señales), acercarse y rodear la mesa. F mirando al central abre el **panel grande conservado por tu elección**; ESC cierra y recupera FPS. Los laterales son decorativos. Confirmar composición, legibilidad y animaciones. Esto no sustituye M-01…M-07 ni aprueba automáticamente B5. [Captura real](evidence/workstation_20261204/graphics/front.png).
 
 Hazlas cuando Codex confirme que las pruebas automáticas pasan. Van en orden: cada prueba parte de donde termina la anterior. Marca **OK** o **KO** en cada una; si es KO, escribe una línea con lo que pasó. Duración aproximada: 30–40 minutos.
