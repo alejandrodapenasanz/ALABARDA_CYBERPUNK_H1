@@ -1,5 +1,8 @@
 Lee primero `AGENTS.md` íntegro y cumple su orden de lectura. Después lee `docs/DEVELOPMENT_WORKFLOW.md`, el TEST_HANDOFF.md y TEST_MANIFEST.json del lote, `docs/TEST_STRATEGY.md`, `docs/VALIDATION.md`, `docs/HANDOFF.md`, los prompts de sus hitos y la documentación técnica/creativa relevante.
 
+**Arte vigente D-045:** antes de tareas visuales leer ART_BIBLE y ASSET_REGISTRY íntegros; aplicar GoldSrc-to-Early-Source Cyberpunk (Early-2000s Cyberpunk / Y2K Techno-Grunge). Inspeccionar recursos existentes, conservar licencias/exclusiones y separar pruebas técnicas de aprobación visual nueva. D-019–D-021 conservan su alcance histórico, sin validar automáticamente este estilo. No iniciar ni reabrir hitos por actualizar esta plantilla; roles, estados y pruebas del encargo permanecen.
+
+
 # Codex — validar un lote por commit
 
 Completar: lote B__, SHA candidato C, SHA paquete P, ruta limpia de C, ruta paquete/evidencia, autorización y entorno. No ejecutar esta plantilla sobre la carpeta original sin HEAD ni con campos sin completar.

@@ -1,5 +1,8 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-04 · D-045:** migración exclusivamente documental a **GoldSrc-to-Early-Source Cyberpunk**; dirección aprobada por encargo, aceptación de esta entrega pendiente del creador. [ART_BIBLE](docs/ART_BIBLE.md) es la fuente principal. Arquitectura/proporciones/texturas FPS PC early-2000s, detalle ambiental, CRT, herramientas y cableado por encima del posprocesado. No aplicar técnicas PSX automáticamente, nearest global ni límites universales de polígonos. Inspeccionar recursos existentes y registrar licencias; separar implementación, pruebas técnicas y aprobación visual. D-019–D-021 conservan alcance histórico y configuración existente, sin validar D-045. No se ejecuta Godot ni se modifican assets/runtime en esta migración. [Informe](docs/ART_DIRECTION_MIGRATION_D045.md). B5 y B6 conservan sus estados.
+
+
 **Actualización 2026-12-04 · D-044:** revisión local del escritorio de la guarida por encargo del creador, en `B4-B5`: cinco CRT, central con F y panel grande actual (elección expresa), secundarios con diagnósticos originales en bucle. C `a84fd34`, Codex 170+182 PASS y capturas reales; aprobación visual y manuales B5 pendientes. B5 conserva INTEGRATION_READY, sin merge/publicación ni inicio B6. HANDOFF y paquete B05 tienen la entrega vigente; el C inicial inferior es histórico.
 
 **Versión 0.13 · pipeline v2.1 · 2026-12-02.** Migración aprobada por el creador (D-027/D-028). La aprobación de la migración no inicia lotes: cada lote requiere encargo expreso y se desarrolla en su rama (`B1`, `B2`…) desde `main`. H1–H04 conservan sus aprobaciones históricas.
@@ -32,7 +35,7 @@ Estados de trabajo: `NOT_STARTED`, `IN_PROGRESS`, `CODE_READY`, `INTEGRATION_REA
 
 ## 3. Decisiones vigentes resumidas
 
-- Godot 4, PC/Windows, FPS, brazo izquierdo cyborg; Modern PSX / Retro Industrial Cyberpunk, sin emulación literal PS1; legibilidad moderna y efectos retro configurables/desactivables.
+- Godot 4, PC/Windows, FPS, brazo izquierdo cyborg; GoldSrc-to-Early-Source Cyberpunk (D-045), familia Early-2000s Cyberpunk / Y2K Techno-Grunge; fidelidad ligeramente superior a Condition Zero e inferior a Source, sin limitaciones artificiales PS1; legibilidad moderna y efectos retro configurables/desactivables.
 - Guarida interactiva y contrato Yakuza repetible: tres plantas, tres dificultades, boss dos fases; 15–25 minutos es objetivo de diseño.
 - Tres armas cualesquiera de seis; iniciales katana, pistola silenciada y escopeta doble. Reserva infinita, cargadores, recarga/recuperación por animación. Firmware al instalar USB y hasta respec; mejoras físicas separadas.
 - Salud 0–100 y energía 0–150 independientes, HUD rojo/azul. Salud automática tras 5 s sin daño a 5 HP/s; E mantenida cura a 25 HP/s gastando 25 energía/s; sin energía pasiva: solo cada baja confirmada del jugador aporta +15 hasta 150, y el ascensor la fija a 150 (D-027). **Tasas y tiempos PROVISIONAL_VALUE / PENDING_PLAYTEST**, no balance final. Matar no cura HP. Extracción mantenida con F **SUPERSEDED**. Contrato y límites en HEALTH_ENERGY_CONTRACT.
@@ -61,7 +64,7 @@ GdUnit4 6.2.3 vendorizado; comandos/Godot probado en ARCHITECTURE/TEST_STRATEGY.
 
 Inspeccionar y reutilizar recursos compatibles antes de crear/descargar. Producción híbrida: assets gratuitos legales adaptados, props Blender propios, materiales/shaders y protagonistas personalizados; IA conceptual. Registrar antes de incorporar nombre/versión, autor, URL oficial, licencia exacta/fecha, permisos de modificación/distribución/uso comercial, atribución, exclusiones, rutas y cambios. Autoría/licencia ambigua bloquea ese recurso; una referencia no autoriza copiar videojuegos. Mantener THIRD_PARTY_NOTICES. No mezclar estilos sin revisión.
 
-Muestras suministradas experimentales, no finales. Malorian opcional local, fuera del público; conservar fallback y exclusiones del registry. Respetar D-019/D-020/D-021 y límites de aprobación visual. Mantener coherencia de materiales, texturas, modelos, iluminación y animaciones. Actualizar registry/handoff y prompts futuros afectados sin ejecutar esos hitos.
+Muestras suministradas experimentales, no finales. Malorian opcional local, fuera del público; conservar fallback y exclusiones del registry. Aplicar D-045 y respetar los hechos/aprobaciones históricas D-019/D-020/D-021 dentro de su alcance; no extenderlas automáticamente al nuevo estilo. Mantener coherencia de materiales, texturas, modelos, iluminación y animaciones. Actualizar registry/handoff y prompts futuros afectados sin ejecutar esos hitos.
 
 ## 7. Pendientes y continuidad
 

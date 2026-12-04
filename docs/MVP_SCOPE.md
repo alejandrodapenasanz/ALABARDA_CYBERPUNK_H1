@@ -1,8 +1,11 @@
 # MVP_SCOPE — Vertical slice contractual
+
+**Nota de continuidad 2026-12-04:** la edición D-045 cambia solo arte. Las secciones inferiores de estado conservan su fotografía histórica de 2026-11-22; para estados actuales de lotes y capacidades de los PC prevalecen [HANDOFF](HANDOFF.md) y [DEVELOPMENT_WORKFLOW](DEVELOPMENT_WORKFLOW.md). No se reinician lotes aprobados.
+
 **Versión:** 1.0 · 2026-11-22 · migración aprobada por el creador 2026-11-23 (D-028); alcance final P-007.
 
 ## En alcance (APROBADO)
-- PC/Windows, Godot 4, FPS 3D; estética consistente **Modern PSX / Retro Industrial Cyberpunk** según D-017 y [ART_BIBLE](ART_BIBLE.md): identidad retro con legibilidad moderna, sin emulación literal de PS1. Efectos retro potencialmente perjudiciales configurables o desactivables.
+- PC/Windows, Godot 4, FPS 3D; estética consistente **GoldSrc-to-Early-Source Cyberpunk** (Early-2000s Cyberpunk / Y2K Techno-Grunge) según D-045 y [ART_BIBLE](ART_BIBLE.md): fidelidad ligeramente superior a Condition Zero e inferior a Source, detalle ambiental y equipamiento industrial con legibilidad moderna, sin limitaciones artificiales de PS1. Efectos retro potencialmente perjudiciales configurables o desactivables.
 - Movimiento ágil para todos; builds mediante armas/firmware, Ninja destaca en movilidad y Tanque en resistencia.
 - Tres slots para **tres armas cualesquiera**, sin restricciones por categoría.
 - Seis armas: katana, pistola silenciada, rifle silenciado con mira; espada-sierra, revólver potente, escopeta doble cañón con disparo de uno o ambos cañones.
@@ -33,7 +36,7 @@ Aclaración H02 (2026-11-20): la exclusión de shurikens jugables ya está aprob
 3. Máquina de estados y alcance de alarma/cámaras/cadáveres; comunicación, cobertura y reset tras muerte.
 4. Economía: créditos iniciales, precios, recompensa base, objetivos y bonus, prevención de bloqueos de progreso.
 5. Armas: acciones de uso/recarga, comportamiento de escopeta doble modo y compatibilidades definitivas de cada ultimate.
-6. Arte: dirección Modern PSX aprobada; D-019–D-021 validan referencia experimental H03/H04; validar presupuestos finales por categoría, animaciones y rendimiento del contrato; selección/licencias y aprobación visual de assets/protagonistas siguen pendientes. Los números de ART_BIBLE son orientativos.
+6. Arte: dirección GoldSrc-to-Early-Source Cyberpunk aprobada (D-045); entrega documental pendiente del creador y realización visual pendiente; D-019–D-021 conservan validación histórica experimental H03/H04; validar presupuestos finales por categoría, animaciones y rendimiento del contrato; selección/licencias y aprobación visual de assets/protagonistas siguen pendientes. Los números de ART_BIBLE son orientativos.
 7. UX: E exclusiva de curación; interacción F (D-027), controles restantes, menú, selección dificultad, tutorial, accesibilidad mínima, guardado roto, salida del contrato.
 8. Política de autosave frente a compras entregadas pero no montadas; recuperación ante cierres inesperados.
 

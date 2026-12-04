@@ -1,5 +1,12 @@
 # Desarrollo por lotes — Claude → Codex → Claude → creador
 
+## Revisión artística vigente · D-045 · 2026-12-04
+
+Aplicar **GoldSrc-to-Early-Source Cyberpunk**, familia Early-2000s Cyberpunk / Y2K Techno-Grunge, según [ART_BIBLE](ART_BIBLE.md), antes de tareas visuales. Inspeccionar y clasificar assets existentes; registrar licencia y modificaciones antes de incorporar. Separar clasificación artística provisional, permiso legal, validación técnica y aprobación visual. Las aprobaciones D-019–D-021 siguen limitadas al contexto histórico; no aprueban automáticamente D-045 ni nuevos usos de HomeVideo.
+
+Esta política conserva responsabilidades, estados y workflow de dos PCs: Claude implementa/prepara, Codex integra/valida y corrige localmente, creador aprueba. Se mantienen las reglas inferiores de comprobar disponibilidad real; la ausencia histórica de Godot/Blender en el PC de Claude no permite inventar ejecuciones ni negar capacidades verificadas posteriormente. No hay transición de estado por editar una biblia. Dirección D-045 aprobada por encargo; aceptación de la entrega documental pendiente del creador. No iniciar lotes ni ejecutar Godot en esta migración.
+
+
 **v2.1 · 2026-11-22 · migración aprobada por el creador 2026-11-23 (D-028).** Fuente operativa principal, subordinada a [AGENTS](../AGENTS.md) y [DECISIONS](DECISIONS.md). B1, B2 y B3 están APPROVED (D-031/D-039/D-041); B4 APPROVED (D-043) y B5 INTEGRATION_READY en la rama `B4-B5` (2026-12-03), sin fusionar en main. Texto anterior: next_prompt.md prepara B4 y B5, ambos NOT_STARTED: B4 desde main y B5 desde el main que integre B4 aprobado, cada uno con encargo propio. [Roadmap](ROADMAP.md), [plantillas e índice](PROMPTS_INDEX.md). **Actualización2026-11-23:** el creador encarga publicar toda la versión actual para otro PC; [guía de transferencia](GITHUB_TRANSFER.md). Publicación autorizada, aprobación semántica no inferida.
 
 ## Responsabilidades y capacidad real

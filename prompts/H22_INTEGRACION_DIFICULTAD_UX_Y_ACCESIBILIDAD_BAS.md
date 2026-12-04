@@ -4,11 +4,17 @@ Lee primero `AGENTS.md` íntegro desde la raíz y cumple su orden de lectura. De
 
 **Revisión pipeline v2.1 · 2026-11-22 · B7 · NOT_STARTED.** Migración aprobada 2026-11-23 (D-028); no autoriza iniciar/reabrir este hito sin encargo expreso. Dependencia: H21 / lote anterior aprobado antes de integración; solape solo según workflow y autorización.
 
+**Continuidad artística D-045 · 2026-12-04:** lectura de [ART_BIBLE](../docs/ART_BIBLE.md) y [ASSET_REGISTRY](../docs/ASSET_REGISTRY.md); dirección vigente, sin reapertura de hitos cerrados ni ejecución por esta edición documental. Objetivos y pruebas funcionales conservan su alcance histórico; cualquier revisión futura necesita encargo expreso.
+
 ## Objetivo funcional
 
 Verificar end-to-end de todos los sistemas, equilibrar fácil/normal/difícil con datos, resolución/ventana, sensibilidad ratón, volumen y subtítulos mínimos si hay diálogo, controles remapeables donde sea razonable, opciones, onboarding HUD, feedback. No convertir balance provisional en aprobado sin feedback humano.
 
 Ejecutar todos los casos SB-01…SB-29 y CT-01…CT-10; dos barras claramente etiquetadas, autoHP/E/bajas/ascensor/ultimate (sin pasiva energética) independientes. F extracción SUPERSEDED. Probar dash/slots/E junto a interacción y matriz tres dificultades. No aprobar cifras sin playtest.
+
+## Presentación artística D-045
+
+Comprobar legibilidad a resoluciones y escalados de uso, HUD sin texto decorativo invasivo, controles/foco y efectos opcionales apagados/encendidos. Coherencia D-045 sin nearest global ni degradación PS1; aceptación visual distinta de PASS técnico.
 
 ## Roles, checkpoint y alcance
 
@@ -16,7 +22,7 @@ Claude implementa solo los hitos del lote autorizado, con revisión y checkpoint
 
 Codex comprueba el SHA exacto y valida importación, tests, regresiones y escenas; usa Blender solo si procede. Corrige fallos pequeños/locales; cambios estructurales vuelven a Claude con BUG_REPORT reproducible. Creador valida manualmente y concede APPROVED. Dentro del lote autorizado puede continuar tras checkpoint; no cerrar ni empezar otro lote por iniciativa propia.
 
-Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. Modern PSX / Retro Industrial Cyberpunk D-017, perfil D-019, HomeVideo D-020 y referencia H04 D-021; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
+Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. GoldSrc-to-Early-Source Cyberpunk D-045 (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source, sin limitaciones artificiales PS1, nearest global ni límite universal de polígonos. Detalle ambiental, CRT, herramientas y cableado prioritarios. Perfil D-019, HomeVideo D-020 y referencia H04 D-021 conservan alcance histórico y configuración existente, sin aprobar automáticamente nuevos visuales; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
 
 ## Contrato transversal (no adelanta otros hitos)
 

@@ -1,0 +1,788 @@
+# ALABARDA STUDIOS — MIGRACIÓN DE DIRECCIÓN ARTÍSTICA
+## D-018 — EARLY-2000s CYBERPUNK / Y2K TECHNO-GRUNGE
+
+### 0. INSTRUCCIONES INICIALES
+
+Antes de realizar cualquier modificación:
+
+1. Lee íntegramente `AGENTS.md` en la raíz del repositorio.
+2. Lee `docs/DEVELOPMENT_WORKFLOW.md`.
+3. Lee `docs/GAME_VISION.md`, `docs/MVP_SCOPE.md`, `docs/GAME_DESIGN.md` y `docs/DECISIONS.md`.
+4. Lee íntegramente `docs/ART_BIBLE.md` y `docs/ASSET_REGISTRY.md`.
+5. Lee `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/HANDOFF.md` y `docs/VALIDATION.md`.
+6. Inspecciona todos los prompts existentes de H02–H24 y los prompts agrupados B0–B8, si existen.
+7. Inspecciona la estructura real de `assets/`.
+8. Ejecuta `git status` y comprueba los cambios existentes.
+
+Si alguno de estos archivos no existe, registra su ausencia. No inventes contenido.
+
+Esta tarea es una **migración exclusivamente documental y de dirección artística**.
+
+NO implementar gameplay.
+NO modificar escenas `.tscn`.
+NO modificar scripts `.gd`.
+NO modificar materiales ni shaders.
+NO importar assets nuevos.
+NO descargar modelos.
+NO modificar el renderer de Godot.
+
+Conserva todo el trabajo funcional realizado.
+
+---
+
+# 1. OBJETIVO
+
+El creador ha decidido sustituir la dirección artística principal del videojuego.
+
+**ESTILO ANTERIOR:**
+
+Modern PSX / Retro Industrial Cyberpunk.
+
+**ESTILO NUEVO:**
+
+EARLY-2000s CYBERPUNK / Y2K TECHNO-GRUNGE.
+
+Referencia técnica y estética:
+
+**Era PS2 / PC de principios de los 2000, aproximadamente 2000–2005.**
+
+Inspiración especialmente importante:
+
+- Postal 2 (2003).
+- Deus Ex (2000).
+- Max Payne (2001).
+- Videojuegos de PC y PS2 de principios de los 2000.
+- Cultura hacker de los años 90 y 2000.
+- Tecnología CRT.
+- Interfaces informáticas retrofuturistas.
+- Grunge industrial y decadencia urbana.
+
+Estas obras son referencias de época, atmósfera y lenguaje visual. No se pretende copiarlas literalmente ni reutilizar sus materiales protegidos.
+
+La identidad del juego debe transmitir:
+
+**Un futuro cyberpunk decadente imaginado con la tecnología, los gráficos y la cultura digital de principios de los 2000.**
+
+No queremos un juego PS1 modernizado.
+
+Queremos un FPS moderno cuya estética recuerde a un videojuego de PC/PS2 de aquella época.
+
+---
+
+# 2. NUEVA IDENTIDAD VISUAL
+
+## 2.1. Filosofía principal
+
+El videojuego debe parecer un shooter cyberpunk underground de principios de los 2000.
+
+Características:
+
+- Baja fidelidad deliberada.
+- Geometría low/mid-poly.
+- Texturas relativamente sencillas.
+- Materiales industriales.
+- Hardware informático antiguo.
+- Monitores CRT.
+- Cables visibles.
+- Metal deteriorado.
+- Hormigón.
+- Suciedad.
+- Decadencia urbana.
+- Arquitectura brutalista e industrial.
+- Interfaces informáticas hacker.
+- Estética tecnológica Y2K.
+- Iluminación atmosférica.
+- Ambientes nocturnos.
+- Niebla y contaminación ambiental.
+- Sensación de mundo vivido y deteriorado.
+
+Debe sentirse retro, pero no excesivamente primitivo.
+
+Se prioriza una dirección artística coherente por encima de intentar reproducir exactamente las limitaciones gráficas de una consola.
+
+## 2.2. Lo que NO queremos
+
+Evitar que el videojuego derive hacia:
+
+- PS1 horror.
+- PSX demake extremo.
+- Polígonos excesivamente simplificados.
+- Texturas ilegibles.
+- Vertex wobble obligatorio.
+- Dithering excesivo.
+- Pixelación extrema.
+- Renderizado deliberadamente inestable.
+- Escenarios demasiado vacíos.
+- Assets que parecen juguetes low-poly.
+- Vaporwave colorido.
+- Synthwave ochentero.
+- Cyberpunk excesivamente brillante.
+- Estética futurista limpia y minimalista.
+- Neones rosas y azules dominando todas las escenas.
+
+Los efectos retro pueden existir si tienen una finalidad estética concreta, pero deben ser sutiles, opcionales y configurables.
+
+**No emular artificialmente las limitaciones de PS1.**
+
+---
+
+# 3. MODELADO Y GEOMETRÍA
+
+Cambiar los criterios anteriores de modelado PSX.
+
+## 3.1. Nueva filosofía
+
+Usar geometría low/mid-poly propia de los videojuegos de PC/PS2 de principios de los 2000.
+
+Permitir:
+
+- Siluetas de armas más elaboradas.
+- Manos y brazos con geometría más detallada.
+- Escenarios arquitectónicos más densos.
+- Mobiliario con detalles reconocibles.
+- Props mecánicos complejos.
+- Enemigos con siluetas claras.
+- Pequeños detalles ambientales.
+
+No perseguir el mínimo número de polígonos posible.
+
+La fidelidad visual debe depender de la importancia del objeto.
+
+Por ejemplo:
+
+- Un arma en primera persona necesita más detalle que una caja del fondo.
+- Un terminal interactivo necesita más detalle que un objeto decorativo.
+- Un enemigo necesita una silueta clara para el combate.
+- Los objetos lejanos pueden simplificarse.
+
+No establecer un límite universal de polígonos.
+
+Crear presupuestos orientativos por categoría después de medir rendimiento y comprobar los assets.
+
+## 3.2. Armas
+
+Las armas deben tener:
+
+- Siluetas contundentes.
+- Partes mecánicas visibles.
+- Diseños industriales.
+- Texturas desgastadas.
+- Materiales metálicos.
+- Detalles reconocibles en primera persona.
+- Animaciones fluidas.
+- Identidad cyberpunk.
+
+No queremos armas de aspecto PS1 excesivamente triangulado.
+
+Los modelos estilo PSX descargados anteriormente siguen pudiendo servir como referencias, pero no determinan la fidelidad final.
+
+---
+
+# 4. TEXTURAS Y MATERIALES
+
+La nueva estética debe permitir mayor definición que el estilo PSX anterior.
+
+Propuestas iniciales, no límites obligatorios:
+
+- Props pequeños: 128×128 o 256×256.
+- Props importantes: 256×256 o 512×512.
+- Armas y elementos en primera persona: 256×256 o 512×512, ampliables si la legibilidad lo justifica.
+- Arquitectura: resolución y atlas según escala, densidad texel y coste.
+- Interfaces y pantallas: resolución suficiente para leer texto correctamente.
+
+Estas cifras son referencias de trabajo y no restricciones definitivas.
+
+No forzar nearest filtering globalmente.
+
+Seleccionar el filtrado por material según su función.
+
+Permitir texturas pixeladas cuando encajen, pero evitar que todo parezca un videojuego PS1.
+
+Materiales prioritarios:
+
+- Metal oxidado.
+- Acero pintado.
+- Hormigón.
+- Plástico industrial.
+- Madera deteriorada.
+- Pantallas CRT.
+- Vidrio sucio.
+- Cableado.
+- Componentes electrónicos.
+- Señalización industrial.
+
+---
+
+# 5. ILUMINACIÓN Y ATMÓSFERA
+
+La iluminación tendrá mucha importancia para conseguir la nueva estética.
+
+Inspiración:
+
+- Exteriores urbanos de principios de los 2000.
+- Ciudades industriales.
+- Ambientes contaminados.
+- Cielos naranjas o grises.
+- Iluminación de farolas.
+- Monitores verdes.
+- Fluorescentes.
+- Luces de emergencia.
+- Interiores oscuros con fuentes de luz localizadas.
+
+Paleta de referencia:
+
+- Verde fósforo.
+- Verde terminal.
+- Amarillo industrial.
+- Naranja contaminado.
+- Gris hormigón.
+- Marrón oxidado.
+- Negro desgastado.
+- Rojo de alarma.
+
+No imponer una paleta exclusivamente verde.
+
+El verde representa principalmente la tecnología y las interfaces.
+
+La ambientación puede utilizar otros colores cuando el escenario lo requiera.
+
+Evitar que todo se convierta en una colección de neones saturados.
+
+Niebla, bloom y posprocesado deben ser controlados y no perjudicar la visibilidad durante el combate.
+
+---
+
+# 6. INTERFACES Y HUD
+
+Inspiración:
+
+- Sistemas operativos antiguos.
+- Terminales Unix.
+- Interfaces hacker.
+- Software industrial.
+- Monitores CRT.
+- Cámaras CCTV.
+- Herramientas de diagnóstico.
+- Menús de videojuegos de principios de los 2000.
+- Estética Y2K.
+
+Elementos visuales posibles:
+
+- Texto verde.
+- Cursores.
+- Barras de progreso.
+- Ventanas industriales.
+- Advertencias.
+- Consolas.
+- Diagnósticos.
+- Interfaces de vigilancia.
+- Indicadores de carga.
+- Mensajes de acceso.
+- Tipografías monoespaciadas.
+
+El HUD de combate debe continuar siendo legible y funcional.
+
+No saturar permanentemente la pantalla con texto decorativo.
+
+## HomeVideo Font
+
+Mantener `HomeVideo_Font_0_9` como candidata prioritaria para:
+
+- Terminales.
+- Ordenadores.
+- Instalación de firmware.
+- Interfaces de contratos.
+- Pantallas decorativas.
+
+Verificar su licencia y legibilidad antes de aprobarla.
+
+No imponerla globalmente al HUD.
+
+---
+
+# 7. GUARIDA DEL MERCENARIO
+
+La guarida es uno de los escenarios que más debe reflejar la nueva identidad.
+
+Referencias:
+
+Un apartamento/taller underground de un hacker y mercenario cyberpunk.
+
+Debe transmitir:
+
+- Tecnología antigua reutilizada.
+- Acumulación de componentes.
+- Trabajo clandestino.
+- Espacio habitado.
+- Desorden creíble.
+- Cultura informática underground.
+- Un futuro tecnológicamente avanzado pero materialmente decadente.
+
+Elementos previstos:
+
+- Monitores CRT apilados.
+- Ordenador principal.
+- Pantallas de diagnóstico.
+- Cables.
+- Mesas deterioradas.
+- Estanterías.
+- Herramientas.
+- Cajas de munición.
+- Pared de armas.
+- Componentes robóticos.
+- Embalajes.
+- Equipos electrónicos.
+- Luces de escritorio.
+- Señalización industrial.
+
+Mantener la decisión anterior de colocar las cajas `PSXAmmoBoxes` debajo de la pared de armas cuando sean técnicamente viables y estén autorizadas.
+
+Los elementos electrónicos CRT existentes siguen siendo relevantes.
+
+No construir la guarida definitiva durante esta migración.
+
+---
+
+# 8. CONTRATO YAKUZA
+
+El edificio del contrato debe reflejar el mismo universo artístico.
+
+Propuesta:
+
+Una instalación corporativa japonesa con tecnología de principios de los 2000 reinterpretada en un futuro cyberpunk.
+
+Elementos:
+
+- Oficinas corporativas deterioradas.
+- Pasillos industriales.
+- Equipos de seguridad.
+- Cámaras.
+- Terminales.
+- Ascensores.
+- Servidores.
+- Fluorescentes.
+- Señalización.
+- Zonas técnicas.
+- Espacios de combate.
+
+La primera planta puede enfatizar la infiltración y las oficinas.
+
+La segunda, las instalaciones técnicas y el combate.
+
+La tercera, la confrontación con el jefe.
+
+Esta descripción artística no debe alterar el diseño jugable aprobado de cada planta.
+
+No construir el contrato durante esta tarea.
+
+---
+
+# 9. INVENTARIO DE ASSETS
+
+Revisar `docs/ASSET_REGISTRY.md`.
+
+Inspeccionar las carpetas reales de `assets/`.
+
+En una revisión anterior existían candidatos identificados como:
+
+- `CRT_TV_VHS_fbx_gltx_blend_textures`
+- `CRTVHS_GodotFiles`
+- `HomeVideo_Font_0_9`
+- `Industrial_exterior_v1 (1)`
+- `Malorian`
+- `OFFICE`
+- `PSX Electronics Asset Pack`
+- `psx-first-person-arms-free-game-assets`
+- `PSXAmmoBoxes`
+- `CRTVHS Preview.blend`
+
+Comprobar que siguen existiendo.
+
+No inventar licencias.
+
+No considerar automáticamente aprobado un asset por estar descargado.
+
+## 9.1. Nueva clasificación artística
+
+Para cada pack, registrar:
+
+- Compatibilidad con la nueva estética.
+- Nivel de detalle.
+- Calidad de texturas.
+- Coherencia con otros assets.
+- Necesidad de adaptación.
+- Uso recomendado.
+- Prioridad.
+- Licencia y evidencia.
+- Estado de aprobación.
+
+Clasificaciones sugeridas:
+
+- KEEP: encaja con la nueva dirección.
+- ADAPT: necesita ajustes de geometría, materiales o texturas.
+- REFERENCE_ONLY: útil como referencia, pero no necesariamente como asset final.
+- REPLACE: no encaja y convendría sustituirlo.
+- UNVERIFIED: falta información suficiente.
+
+No eliminar ni modificar modelos durante esta migración.
+
+La clasificación artística no sustituye la verificación legal.
+
+## 9.2. Evaluación inicial orientativa
+
+Evaluar especialmente:
+
+**CRT/VHS:** probable buena compatibilidad temática.
+
+**HomeVideo:** buena candidata a interfaces retro.
+
+**PSX Electronics:** probable utilidad para decoración tecnológica.
+
+**PSXAmmoBoxes:** mantener uso ambiental previsto; revisar fidelidad visual.
+
+**Malorian:** conservar como referencia de silueta y diseño industrial; verificar derechos y no asumir aprobación comercial.
+
+**Brazos FPS PSX:** comprobar si necesitan mayor detalle para encajar en una estética PS2/PC.
+
+**Industrial exterior:** revisar geometría, texturas y ambientación.
+
+**OFFICE:** comprobar si encaja con oficinas early-2000s.
+
+Estas son hipótesis iniciales. La clasificación final debe proceder de la inspección real y la posterior validación visual en Godot.
+
+---
+
+# 10. CAMBIOS DOCUMENTALES OBLIGATORIOS
+
+## 10.1. `docs/ART_BIBLE.md`
+
+Actualizar íntegramente la dirección artística.
+
+Debe convertirse en la fuente principal de la nueva estética.
+
+Incluir:
+
+1. Identidad visual.
+2. Filosofía early-2000s.
+3. Referencias.
+4. Modelado.
+5. Texturizado.
+6. Materiales.
+7. Iluminación.
+8. Color.
+9. UI y tipografías.
+10. Armas y viewmodels.
+11. Personajes.
+12. Arquitectura.
+13. Guarida.
+14. Contrato Yakuza.
+15. Efectos retro permitidos.
+16. Efectos desaconsejados.
+17. Rendimiento.
+18. Pipeline de assets.
+19. Criterios de validación.
+20. Ejemplos de coherencia e incoherencia visual.
+
+No conservar como identidad principal el antiguo enfoque PSX.
+
+Preservar las decisiones creativas compatibles.
+
+## 10.2. `docs/DECISIONS.md`
+
+Registrar una nueva decisión:
+
+**D-018 — Cambio de dirección artística**
+
+Estado: APPROVED.
+
+Nueva dirección:
+
+**Early-2000s Cyberpunk / Y2K Techno-Grunge.**
+
+La decisión sustituye la parte artística anterior definida como Modern PSX / Retro Industrial Cyberpunk.
+
+Si D-018 ya está ocupado, utiliza el siguiente identificador disponible y actualiza las referencias.
+
+No sobrescribir decisiones históricas.
+
+Marcar la decisión artística anterior como SUPERSEDED cuando corresponda.
+
+## 10.3. `docs/GAME_VISION.md`
+
+Actualizar la descripción de la identidad visual.
+
+No alterar:
+
+- Historia.
+- Mecánicas.
+- Protagonista.
+- Progresión.
+- Duración del MVP.
+- Estructura de contratos.
+
+## 10.4. `docs/MVP_SCOPE.md`
+
+Actualizar únicamente las referencias artísticas y los criterios visuales afectados.
+
+No ampliar alcance.
+
+No añadir escenarios o sistemas nuevos.
+
+## 10.5. `docs/GAME_DESIGN.md`
+
+Actualizar terminología visual y referencias de presentación.
+
+No modificar reglas de gameplay.
+
+## 10.6. `docs/ASSET_REGISTRY.md`
+
+Actualizar los criterios artísticos de aceptación y la clasificación de los packs.
+
+No alterar verificaciones de licencia existentes sin nueva evidencia.
+
+## 10.7. `docs/ROADMAP.md`
+
+Mantener la numeración H02–H24 y los lotes B0–B8.
+
+Actualizar la descripción artística de los hitos afectados.
+
+No alterar dependencias funcionales salvo que exista una contradicción documentada.
+
+No marcar hitos como finalizados por realizar esta migración.
+
+## 10.8. `docs/ARCHITECTURE.md`
+
+Actualizar únicamente referencias a técnicas gráficas o restricciones artísticas obsoletas.
+
+No cambiar la arquitectura funcional.
+
+## 10.9. `docs/DEVELOPMENT_WORKFLOW.md`
+
+Conservar íntegramente el workflow:
+
+Claude programa sin Godot ni Blender.
+
+Codex integra, prueba y valida con Godot y Blender.
+
+Actualizar la política de revisión artística y los criterios de assets.
+
+No cambiar responsabilidades ni estados del workflow.
+
+## 10.10. `AGENTS.md`
+
+Actualizar las instrucciones permanentes para que todo agente:
+
+- Lea `ART_BIBLE.md` antes de tareas visuales.
+- Utilice la nueva etiqueta artística.
+- No aplique técnicas PSX automáticamente.
+- Inspeccione los assets existentes.
+- Mantenga el registro de licencias.
+- No modifique decisiones creativas aprobadas.
+- Separe implementación de validación visual.
+
+Conservar las demás reglas existentes.
+
+## 10.11. `docs/HANDOFF.md`
+
+Registrar:
+
+- Migración artística realizada.
+- Nueva dirección visual.
+- Archivos modificados.
+- Assets pendientes de evaluación.
+- Consecuencias para futuros hitos.
+- Pruebas visuales pendientes en Godot.
+
+## 10.12. `docs/VALIDATION.md`
+
+Registrar la migración documental.
+
+No afirmar que se han validado modelos, materiales o iluminación si no se han comprobado realmente.
+
+---
+
+# 11. ACTUALIZACIÓN DE PROMPTS
+
+Inspeccionar todos los prompts H02–H24 y B0–B8 que existan.
+
+Identificar referencias a:
+
+- PSX.
+- PS1.
+- Modern PSX.
+- Low-poly extremo.
+- Dithering.
+- Vertex wobble.
+- Nearest obligatorio.
+- Texturas de resolución extremadamente reducida.
+- Límites de polígonos incompatibles con la nueva dirección.
+
+Actualizar las instrucciones artísticas afectadas.
+
+Especialmente:
+
+### H03
+
+La escena artística experimental debe evaluar la nueva dirección early-2000s.
+
+No eliminar la infraestructura de pruebas y balance.
+
+No declarar aprobada una escena anterior sin revisión.
+
+### H04
+
+Actualizar completamente las instrucciones de arte temprano.
+
+La escena de referencia debe orientarse a:
+
+- PS2/PC early-2000s.
+- Arquitectura industrial.
+- Tecnología CRT.
+- Mayor densidad ambiental.
+- Materiales desgastados.
+- Iluminación atmosférica.
+- Legibilidad en FPS.
+
+No cambiar objetivos funcionales ajenos al arte.
+
+### H07–H09
+
+Actualizar las referencias visuales de armas, brazos, viewmodels y efectos.
+
+No modificar mecánicas.
+
+### H16–H18
+
+Actualizar las referencias de guarida, decoración, terminales y equipamiento.
+
+### H19–H21
+
+Actualizar el estilo de los escenarios Yakuza y su ambientación.
+
+### H22–H24
+
+Actualizar criterios de coherencia visual, optimización, acabado y publicación.
+
+Si existe un documento consolidado de prompts, sincronizarlo.
+
+No crear versiones contradictorias de las mismas instrucciones.
+
+---
+
+# 12. CRITERIOS TÉCNICOS PARA GODOT
+
+La nueva dirección no requiere cambiar automáticamente el renderer.
+
+No asumir que un efecto PS2 debe simularse mediante shaders específicos.
+
+Conservar las configuraciones que ya funcionen hasta que exista una evaluación técnica.
+
+En futuros hitos se podrán comparar:
+
+- Materiales.
+- Filtrado de texturas.
+- Iluminación.
+- Niebla.
+- Bloom.
+- Resolución interna.
+- Escalado.
+- Sombras.
+- Densidad geométrica.
+
+Los cambios técnicos deben estar motivados por resultados reproducibles y revisión visual del creador.
+
+No introducir degradación artificial que perjudique el gameplay.
+
+---
+
+# 13. VALIDACIÓN DE LA MIGRACIÓN
+
+Comprobar:
+
+1. `ART_BIBLE.md` refleja la nueva dirección.
+2. `DECISIONS.md` registra correctamente el cambio.
+3. `GAME_VISION.md` está sincronizado.
+4. `ASSET_REGISTRY.md` utiliza criterios nuevos.
+5. `ROADMAP.md` conserva hitos y lotes.
+6. Los prompts futuros no imponen PSX como estilo principal.
+7. `AGENTS.md` referencia correctamente la nueva dirección.
+8. No quedan contradicciones documentales relevantes.
+9. No se ha modificado gameplay.
+10. No se han alterado escenas ni scripts.
+11. No se han cambiado recursos 3D.
+12. No se han inventado resultados visuales.
+13. No se han aprobado assets sin evidencia.
+14. Las referencias Markdown funcionan.
+15. El workflow Claude → Codex permanece intacto.
+
+Si existen archivos históricos que mencionan PSX, conservarlos como historia del proyecto cuando proceda.
+
+No reescribir decisiones pasadas para hacer parecer que siempre se utilizó la nueva estética.
+
+---
+
+# 14. ENTREGA FINAL
+
+Devuelve un informe estructurado:
+
+**A. Estado de migración**
+
+COMPLETED / PARTIAL / BLOCKED.
+
+**B. Archivos modificados**
+
+Lista de rutas y cambios realizados.
+
+**C. Nueva dirección artística**
+
+Resumen de los criterios establecidos.
+
+**D. Decisiones**
+
+Registro de la nueva decisión y de la decisión sustituida.
+
+**E. Assets**
+
+Tabla con los packs inspeccionados y clasificación provisional.
+
+**F. Prompts actualizados**
+
+Identificar qué hitos han cambiado y por qué.
+
+**G. Contradicciones**
+
+Referencias obsoletas y posibles problemas.
+
+**H. Pruebas**
+
+Comprobaciones documentales realizadas y resultados.
+
+**I. Validación pendiente**
+
+Aspectos que deben revisarse posteriormente con Codex y Godot.
+
+**J. Continuidad**
+
+Instrucciones para comenzar el siguiente lote sin utilizar la dirección artística antigua.
+
+---
+
+# 15. REGLA FINAL
+
+Esta tarea NO implementa un hito de desarrollo.
+
+NO ejecuta Godot.
+
+NO modifica arte 3D.
+
+NO altera mecánicas.
+
+NO cambia el workflow de dos PCs.
+
+NO aprueba assets.
+
+NO cierra hitos pendientes.
+
+**El único objetivo es actualizar de manera consistente toda la documentación, las decisiones artísticas y los prompts del proyecto para adoptar EARLY-2000s CYBERPUNK / Y2K TECHNO-GRUNGE.**
+
+Al finalizar, espera la validación del creador antes de considerar aprobada la migración.

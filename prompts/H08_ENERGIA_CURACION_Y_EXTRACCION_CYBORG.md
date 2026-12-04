@@ -4,11 +4,17 @@ Lee primero `AGENTS.md` íntegro desde la raíz y cumple su orden de lectura. De
 
 **Revisión pipeline v2.1 · 2026-11-22, actualizado 2026-11-23 con D-027 · B2 · NOT_STARTED.** Migración aprobada 2026-11-23 (D-028); no autoriza iniciar/reabrir este hito sin encargo expreso. Dependencia: H07 como checkpoint dentro del mismo lote.
 
+**Continuidad artística D-045 · 2026-12-04:** lectura de [ART_BIBLE](../docs/ART_BIBLE.md) y [ASSET_REGISTRY](../docs/ASSET_REGISTRY.md); dirección vigente, sin reapertura de hitos cerrados ni ejecución por esta edición documental. Objetivos y pruebas funcionales conservan su alcance histórico; cualquier revisión futura necesita encargo expreso.
+
 ## Objetivo funcional
 
 EnergySystem 0–150 independiente de HealthSystem. **Sin regeneración pasiva de energía** (D-027): la energía solo sube por bajas confirmadas del jugador, +15 por baja hasta 150 (provisional), y por ascensor (fija 150 sin tocar HP; real en H19). La única regeneración pasiva del juego es la de salud (H06). E mantenida 25 HP/s por 25 energía/s provisional, coste proporcional al HP real, límites/muerte y pausa de autoHP; con energía 0, E no cura. E exclusiva de curación incluso junto a objetos; la interacción va en **F** (D-027, binding de H05) y ambas acciones no se solapan. HUD salud roja/energía azul. Eliminar dependencia de extracción F, no implementar protección ni remates pendientes P-017. Adaptar datos/tests H03 obsoletos de forma explícita. Integrar evento único de baja; usar fixtures mientras IA H10 no exista.
 
 
+
+## Presentación artística D-045
+
+Brazo izquierdo y feedback de curación con lenguaje de diagnóstico industrial legible; salud roja y energía azul permanecen separadas. Textos de terminal suficientes para su escala; HomeVideo candidata, no HUD obligatorio. No producir gesto que bloquee controles ni modificar tasas por presentación.
 
 ## Roles, checkpoint y alcance
 
@@ -16,7 +22,7 @@ Claude implementa solo los hitos del lote autorizado, con revisión y checkpoint
 
 Codex comprueba el SHA exacto y valida importación, tests, regresiones y escenas; usa Blender solo si procede. Corrige fallos pequeños/locales; cambios estructurales vuelven a Claude con BUG_REPORT reproducible. Creador valida manualmente y concede APPROVED. Dentro del lote autorizado puede continuar tras checkpoint; no cerrar ni empezar otro lote por iniciativa propia.
 
-Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. Modern PSX / Retro Industrial Cyberpunk D-017, perfil D-019, HomeVideo D-020 y referencia H04 D-021; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
+Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. GoldSrc-to-Early-Source Cyberpunk D-045 (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source, sin limitaciones artificiales PS1, nearest global ni límite universal de polígonos. Detalle ambiental, CRT, herramientas y cableado prioritarios. Perfil D-019, HomeVideo D-020 y referencia H04 D-021 conservan alcance histórico y configuración existente, sin aprobar automáticamente nuevos visuales; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
 
 ## Contrato transversal (no adelanta otros hitos)
 

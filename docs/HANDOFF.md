@@ -1,5 +1,18 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Entrega documental D-045 · 2026-12-04
+
+Migración a **GoldSrc-to-Early-Source Cyberpunk**, familia Early-2000s Cyberpunk / Y2K Techno-Grunge: fidelidad ligeramente superior a Condition Zero e inferior a Source. Dirección aprobada por encargo; **aceptación de esta entrega PENDING_APPROVAL del creador**. [Informe A–J, archivos y comprobaciones](ART_DIRECTION_MIGRATION_D045.md), [biblia vigente](ART_BIBLE.md), [registro provisional](ASSET_REGISTRY.md). D-018/D-019 ya existían, por eso se usa D-045; D-017 queda sustituida solo en identidad/fidelidad.
+
+Solo documentación y metadatos de integridad; no ejecución Godot/Blender, cambios de código/escenas/materiales/shaders/assets ni nuevas pruebas gráficas. C runtime sigue `a84fd346298b93e162d14fdfb8a17a6a73f82ec0`; sus 170+182 PASS y capturas previas conservan su alcance y no validan D-045. Base documental de entrada `4f4bdf5846e613d55745f223e15180cb7408eb8d`. Rama B4-B5, sin merge ni publicación de esta migración.
+
+B5 conserva INTEGRATION_READY y pruebas manuales/visual del creador pendientes; B4 aprobado, ambos fuera de main; B6 NOT_STARTED. Mantener cinco CRT, central F/panel grande elegido y diagnósticos secundarios originales. No ejecutar el prompt B5 de nuevo ni iniciar B6 por esta edición. Futuro encargo visual debe partir de D-045, inspeccionar recursos, confirmar permisos y preparar revisión real en Godot.
+
+Verificación documental PASS: preservación independiente de 3.178 archivos protegidos y 46 archivos Retro Pc, reglas/roles/estados, 23 hitos/nueve lotes y enlaces/anclas; pipeline schema/manifiesto/integridad/estático/whitespace PASS, comandos exit 0. [Evidencia](evidence/art_direction_d045_20261204/checks/summary.json). No aprobación visual ni nuevas pruebas de motor. El metadato portable antiguo que decía B4 integrado en main se corrige a B4-B5 sin merge conforme a D-043/AGENTS; no cambia estado APPROVED.
+
+Inventario estático: CRT/HomeVideo candidatos KEEP; industria/oficina/brazos ADAPT; preview/escenas antiguas/Malorian REFERENCE_ONLY; Electronics/AmmoBoxes ausentes UNVERIFIED. `assets/Retro Pc/` aportado durante la revisión queda sin tocar ni incorporar: declaración de uso libre del creador registrada, URL/autor/licencia exacta pendientes. Todas las clasificaciones son provisionales; no equivalen a aprobación final.
+
+
 ## Vigente · escritorio multimonitor D-044 · 2026-12-04 · Codex
 
 El creador pidió empezar el arte de la guarida antes de continuar lotes. Se implementó un escritorio con cinco CRT: central interactivo con F, cuatro secundarios con diagnósticos originales en bucle (cráneo, mano, radar de prueba y comunicaciones), mesa desgastada, teclado, soportes y cables. **Elección expresa del creador: conservar el panel grande actual al usar el central.** Reutilizados A-001/A-003/A-006; autoría A-015, referencias del chat sin copiar archivos.

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "audit",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "docs/evidence/art_direction_d045_20261204/audit_migration.py.txt",
+      "--record"
+    ],
+    "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  {
+    "name": "checkout",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "tools/pipeline/verify_checkout.py"
+    ],
+    "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  {
+    "name": "whitespace",
+    "argv": [
+      "git",
+      "-c",
+      "core.whitespace=cr-at-eol",
+      "diff",
+      "--check"
+    ],
+    "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+    "exit_code": 0,
+    "status": "PASS"
+  }
+]

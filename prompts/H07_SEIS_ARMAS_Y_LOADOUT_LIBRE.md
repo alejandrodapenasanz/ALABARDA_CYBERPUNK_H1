@@ -4,11 +4,17 @@ Lee primero `AGENTS.md` íntegro desde la raíz y cumple su orden de lectura. De
 
 **Revisión pipeline v2.1 · 2026-11-22 · B2 · NOT_STARTED.** Migración aprobada 2026-11-23 (D-028); no autoriza iniciar/reabrir este hito sin encargo expreso. Dependencia: H06 / lote anterior aprobado antes de integración; solape solo según workflow y autorización.
 
+**Continuidad artística D-045 · 2026-12-04:** lectura de [ART_BIBLE](../docs/ART_BIBLE.md) y [ASSET_REGISTRY](../docs/ASSET_REGISTRY.md); dirección vigente, sin reapertura de hitos cerrados ni ejecución por esta edición documental. Objetivos y pruebas funcionales conservan su alcance histórico; cualquier revisión futura necesita encargo expreso.
+
 ## Objetivo funcional
 
 Katana auto-deflect equipada (limitar a proyectiles compatibles definidos), pistola silenciada, rifle con scope, espada-sierra, revólver, escopeta 1/2 cañones; cargadores y reserva ilimitada; recargas animadas; tres slots de cualquier arma, iniciales katana/pistola/escopeta. Implementar data-driven y viewmodels provisionales con feedback.
 
 1/2/3: desde desarmado equipa, mismo slot guarda, otro cambia directo respetando animación. Separar slot y arma asignada; NO imponer categorías: 1/2/3 son slots libres, se admite cualquier combinación, incluidas tres armas cuerpo a cuerpo (D-027). P-011 duplicados/vacíos y P-006 parry/bonus requieren decisión para sus componentes.
+
+## Presentación artística D-045
+
+Armas con siluetas industriales elaboradas, partes mecánicas, desgaste y detalle legible en primera persona. Manos/brazo cyborg low/mid-poly por importancia, animación fluida; el rig PSX no fija fidelidad final. No modificar pose normal, recuperación, recargas, slots ni reglas de colisión D-036/D-037 por arte.
 
 ## Roles, checkpoint y alcance
 
@@ -16,7 +22,7 @@ Claude implementa solo los hitos del lote autorizado, con revisión y checkpoint
 
 Codex comprueba el SHA exacto y valida importación, tests, regresiones y escenas; usa Blender solo si procede. Corrige fallos pequeños/locales; cambios estructurales vuelven a Claude con BUG_REPORT reproducible. Creador valida manualmente y concede APPROVED. Dentro del lote autorizado puede continuar tras checkpoint; no cerrar ni empezar otro lote por iniciativa propia.
 
-Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. Modern PSX / Retro Industrial Cyberpunk D-017, perfil D-019, HomeVideo D-020 y referencia H04 D-021; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
+Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. GoldSrc-to-Early-Source Cyberpunk D-045 (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source, sin limitaciones artificiales PS1, nearest global ni límite universal de polígonos. Detalle ambiental, CRT, herramientas y cableado prioritarios. Perfil D-019, HomeVideo D-020 y referencia H04 D-021 conservan alcance histórico y configuración existente, sin aprobar automáticamente nuevos visuales; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
 
 ## Pruebas a preparar y ejecutar en el entorno correspondiente
 

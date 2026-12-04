@@ -1,5 +1,8 @@
 Lee primero `AGENTS.md` íntegro desde la raíz Godot y cumple su orden de lectura.
 
+**Continuidad documental D-045 · 2026-12-04:** aplicar la nueva [ART_BIBLE](docs/ART_BIBLE.md), sin técnicas PSX automáticas ni nearest global. El prompt B5 inferior se conserva como referencia del encargo ya desarrollado; no ordena repetirlo. D-044 conserva cinco CRT, F y panel grande; revisión visual/manual pendiente. B5 INTEGRATION_READY, B6 NOT_STARTED; no merge/publicación ni inicio de otro lote. Aceptación de la migración documental pendiente del creador.
+
+
 > **2026-12-04 · D-044:** antes de continuar lotes, el creador encarga el escritorio multimonitor de la guarida. Implementado en `B4-B5`; F en el central mantiene el panel grande por elección expresa. Consultar HANDOFF y el paquete B05 actualizado para el candidato y sus capturas. Revisión visual y aprobación de B5 pendientes; este archivo no inicia B6 ni autoriza modelos de armas sin una selección posterior.
 
 # Próximo encargo — B5
@@ -39,7 +42,7 @@ Consulta las resoluciones reales de B4 para P-002/P-005. Si sigue pendiente la r
 Mantén salud/energía independientes, curación E, energía sin pasiva, baja única, controles y combate aprobados, Aimbot con oclusión y liberación, colisión de cuerpo/paredes y adaptación temporal del arma. Conserva la separación de progreso e intento y el reinicio limpio de seguridad B3. No cambies precios, perks, límites o balance aprobados durante B4 para facilitar la UI.
 
 ARTE Y ARCHIVOS
-Reutiliza recursos compatibles del kit y laboratorio H04 tras inspección. Modern PSX / Retro Industrial Cyberpunk, perfil D-019 y HomeVideo D-020 dentro de su alcance experimental aprobado; verifica legibilidad en los nuevos terminales, sin asumir aprobación global de cualquier escala. El laboratorio H04 no es una guarida jugable ni sustituye sus colisiones e interacción. Registra procedencia/licencia/modificaciones y THIRD_PARTY_NOTICES antes de incorporar assets nuevos; conserva fallback y exclusiones de Malorian. No inventes aprobaciones visuales.
+Reutiliza recursos compatibles del kit y laboratorio H04 tras inspección. GoldSrc-to-Early-Source Cyberpunk D-045 (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source; CRT, herramientas y cableado con más protagonismo que los efectos. Perfil D-019 y HomeVideo D-020 conservan configuración y aprobación histórica limitada; verifica legibilidad en los nuevos terminales, sin asumir aprobación global de cualquier escala. El laboratorio H04 no es una guarida jugable ni sustituye sus colisiones e interacción. Registra procedencia/licencia/modificaciones y THIRD_PARTY_NOTICES antes de incorporar assets nuevos; conserva fallback y exclusiones de Malorian. No inventes aprobaciones visuales.
 
 Integra escenas y sistemas en las rutas productivas compartidas del proyecto, reutilizando la arquitectura B4; define las rutas concretas tras inspeccionarla. Las pruebas permanecen en tests/unit, tests/integration y tests/support, runner tools/run_tests.py a 60 Hz. No recrees B01/B02 ni pruebas H1–H04 retiradas; los paquetes B03/B04 se retiraron del árbol por D-043 (siguen en Git); no los recrees.
 

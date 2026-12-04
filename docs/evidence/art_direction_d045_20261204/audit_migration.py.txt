@@ -1,0 +1,113 @@
+"""D-045 documentary audit. Run with Python from any cwd; never executes Godot."""
+from pathlib import Path
+from urllib.parse import unquote
+from datetime import datetime, timezone
+import hashlib, json, re, subprocess, sys, platform
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[2]
+before=json.loads((HERE/'before.json').read_text(encoding='utf-8'))
+base=before['base_commit']
+errors=[]
+def sha(p):
+    with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+def original(name): return subprocess.check_output(['git','show',base+':'+name],cwd=ROOT)
+def text(name): return (ROOT/name).read_text(encoding='utf-8-sig')
+def require(ok, message):
+    if not ok: errors.append(message)
+
+allowed={'AGENTS.md','README.md','next_prompt.md','tools/pipeline/checkout_manifest.json'}
+allowed.update('docs/'+n+'.md' for n in ('ARCHITECTURE','ART_BIBLE','ASSET_REGISTRY','DECISIONS','DEVELOPMENT_WORKFLOW','GAME_DESIGN','GAME_VISION','HANDOFF','MVP_SCOPE','PROMPTS_INDEX','ROADMAP','VALIDATION'))
+allowed.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'prompts').rglob('*.md'))
+changed=[]; protected=0
+for name,digest in before['files'].items():
+    p=ROOT/name
+    require(p.is_file(),'Entry file removed: '+name)
+    if not p.is_file(): continue
+    if sha(p)!=digest:
+        changed.append(name)
+        require(name in allowed,'Outside documentary scope: '+name)
+    elif name not in allowed: protected+=1
+
+# Includes imports, source textures, code, tests, tools, prior evidence and history.
+critical_prefixes=('scripts/','scenes/','resources/','assets/','art_sources/','addons/','tests/','docs/history/','validation/')
+critical=[n for n in before['files'] if n.startswith(critical_prefixes) or n in ('project.godot','THIRD_PARTY_NOTICES.md','docs/HEALTH_ENERGY_CONTRACT.md','docs/CONTROLS.md','docs/BALANCE_PROVISIONAL.md')]
+require(not set(critical)&set(changed),'Protected runtime/design/history changed')
+retro=json.loads((HERE/'retro_pc_user_snapshot.json').read_text(encoding='utf-8'))
+for name,digest in retro.items(): require((ROOT/name).is_file() and sha(ROOT/name)==digest,'User Retro Pc file changed: '+name)
+retro_now={p.relative_to(ROOT).as_posix() for p in (ROOT/'assets/Retro Pc').rglob('*') if p.is_file()}
+require(retro_now==set(retro),'User Retro Pc file list changed after snapshot')
+tracked_retro=subprocess.check_output(['git','ls-files','--','assets/Retro Pc'],cwd=ROOT,text=True).strip()
+require(not tracked_retro,'Unverified Retro Pc files added to Git index')
+
+# Append/prepend-only guides retain their original entire body as exact bytes.
+for name in ['docs/ARCHITECTURE.md','docs/ASSET_REGISTRY.md','docs/DEVELOPMENT_WORKFLOW.md','docs/ROADMAP.md','docs/HANDOFF.md','docs/VALIDATION.md','README.md','docs/PROMPTS_INDEX.md','prompts/BATCH_PROMPTS.md']:
+    require((ROOT/name).read_bytes().endswith(original(name).split(b'\n',1)[1]),'Historical guide body changed: '+name)
+require((HERE/'previous_art_bible.txt').read_bytes()==original('docs/ART_BIBLE.md'),'Previous ART_BIBLE archive changed')
+for name in ('docs/GAME_DESIGN.md','docs/MVP_SCOPE.md'):
+    def functional_lines(value):
+        return [s for s in value.splitlines() if s and not any(k in s for k in ('Modern PSX','GoldSrc-to-Early-Source','**Nota de continuidad 2026-12-04:'))]
+    require(functional_lines(text(name))==functional_lines(original(name).decode('utf-8')),'Gameplay prose changed: '+name)
+vision=text('docs/GAME_VISION.md'); prev=original('docs/GAME_VISION.md').decode('utf-8').replace('\r\n','\n')
+require(vision[vision.index('## Bucle'):]==prev[prev.index('## Bucle'):],'Vision loop/status changed')
+require(vision[vision.index('## Pilares'):vision.index('## Dirección artística')]==prev[prev.index('## Pilares'):prev.index('## Dirección artística')],'Vision pillars changed')
+fantasy_before=prev.split('## Fantasía\n',1)[1].split('## Pilares',1)[0]
+fantasy_expected=fantasy_before.replace('estética **Modern PSX / Retro Industrial Cyberpunk**','estética **GoldSrc-to-Early-Source Cyberpunk** (familia Early-2000s Cyberpunk / Y2K Techno-Grunge)')
+require(vision.split('## Fantasía\n',1)[1].split('## Pilares',1)[0]==fantasy_expected,'Fantasy changed beyond visual label')
+
+prompts=sorted((ROOT/'prompts').glob('H*.md'))
+require([p.name[:3] for p in prompts]==[f'H{i:02}' for i in range(2,25)],'Milestone IDs differ')
+for p in prompts:
+    name=p.relative_to(ROOT).as_posix(); t=text(name); prev=original(name).decode('utf-8').replace('\r\n','\n')
+    require('D-045' in t and 'GoldSrc-to-Early-Source Cyberpunk' in t,'Missing current direction: '+name)
+    require('Modern PSX' not in t and 'según D-017' not in t,'Obsolete primary style in prompt: '+name)
+    for label in ('Claude implementa','Codex comprueba'):
+        previous=next(l for l in prev.splitlines() if l.startswith(label))
+        require(previous in t,'Prompt role changed: '+name+' '+label)
+    marker='## Pruebas a preparar y ejecutar'
+    require(t[t.index(marker):]==prev[prev.index(marker):],'Prompt tests/acceptance/history changed: '+name)
+    if int(p.name[1:3]) not in (3,4,16,23):
+        def objective(s): return s.split('## Objetivo funcional\n',1)[1].split('## Roles, checkpoint',1)[0].split('## Presentación artística D-045',1)[0].strip()
+        require(objective(t)==objective(prev),'Functional objective changed: '+name)
+
+roadmap=text('docs/ROADMAP.md'); prev=original('docs/ROADMAP.md').decode('utf-8')
+require(re.findall(r'^\| (?:H\d\d|B\d) \|.*$',roadmap,re.M)==re.findall(r'^\| (?:H\d\d|B\d) \|.*$',prev.replace('\r\n','\n'),re.M),'Roadmap IDs/status/dependencies changed')
+require(re.findall(r'^## B\d .*$',text('prompts/BATCH_PROMPTS.md'),re.M)==re.findall(r'^## B\d .*$',original('prompts/BATCH_PROMPTS.md').decode('utf-8').replace('\r\n','\n'),re.M),'Batch headings changed')
+
+manifest=json.loads(text('tools/pipeline/checkout_manifest.json'))
+oldmanifest=json.loads(original('tools/pipeline/checkout_manifest.json').decode('utf-8'))
+refresh=[n for n,v in manifest['files'].items() if oldmanifest['files'].get(n)!=v]
+require(set(oldmanifest['files'])<=set(manifest['files']),'Portable manifest entries removed')
+for n in refresh:
+    require(n in allowed or n=='docs/ART_DIRECTION_MIGRATION_D045.md','Non-documentary hash refreshed: '+n)
+require(manifest['source_runtime_commit']==oldmanifest['source_runtime_commit'],'Runtime candidate changed')
+require(manifest['excluded_files']==oldmanifest['excluded_files'],'Asset exclusions changed')
+
+active=[ROOT/'AGENTS.md',ROOT/'README.md',ROOT/'next_prompt.md',ROOT/'THIRD_PARTY_NOTICES.md',*sorted((ROOT/'docs').glob('*.md')),*sorted((ROOT/'prompts').rglob('*.md')),*sorted((ROOT/'validation/_templates').glob('*.md'))]
+links=0;anchors=0
+for p in active:
+    s=re.sub(r'```.*?```','',p.read_text(encoding='utf-8-sig'),flags=re.S)
+    for raw in re.findall(r'(?<!!)\[[^\]\n]+\]\(([^)\n]+)\)',s):
+        raw=raw.strip().strip('<>')
+        if raw.startswith(('https:','http:','mailto:')): continue
+        target,_,anchor=raw.partition('#');dest=(p.parent/unquote(target)).resolve() if target else p;links+=1
+        # Current report and runner result are generated later in this same delivery.
+        if dest in (HERE/'audit.json',HERE/'checks/summary.json') and not dest.exists(): continue
+        require(dest.exists(),f'Broken local link: {p.relative_to(ROOT)} -> {raw}')
+        if dest.exists() and dest.suffix=='.md' and anchor:
+            headings=re.findall(r'^#+\s+(.+)$',dest.read_text(encoding='utf-8-sig'),re.M)
+            slugs={re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-') for h in headings}
+            anchors+=1;require(unquote(anchor) in slugs,f'Broken anchor: {p.relative_to(ROOT)} -> {raw}')
+
+result={'status':'FAIL' if errors else 'PASS','request_date_madrid':'2026-12-04','executed_at_utc':datetime.now(timezone.utc).isoformat(),'cwd':str(ROOT),'argv':sys.argv,'python':sys.version,'platform':platform.platform(),'base_commit':base,'runtime_commit':manifest['source_runtime_commit'],'protected_files_unchanged':protected,'critical_files_unchanged':len(critical),'user_retro_files_unchanged':len(retro),'changed_entry_files':sorted(changed),'refreshed_document_hashes':refresh,'milestone_prompts':len(prompts),'batches':9,'local_links':links,'anchors':anchors,'errors':errors,'limits':['Static data/prose/hash checks only; semantic review also required','No engine, Blender, imports, gameplay, render, export or new visual validation','No external URL/license verification; no asset approval','Previous C and historic results retain original scope','Portable checkout baseline is not proof of no runtime changes; independent entry snapshot is compared above']}
+print(json.dumps(result,ensure_ascii=False,indent=2))
+if '--record' in sys.argv:
+    path=HERE/'audit.json'
+    if path.exists():
+        prior=json.loads(path.read_text(encoding='utf-8'))
+        if prior.get('status')=='FAIL':
+            i=1
+            while (HERE/f'audit_failed_{i:02}.json').exists(): i+=1
+            (HERE/f'audit_failed_{i:02}.json').write_bytes(path.read_bytes())
+    path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+raise SystemExit(1 if errors else 0)

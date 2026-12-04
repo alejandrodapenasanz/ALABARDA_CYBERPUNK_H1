@@ -1,5 +1,8 @@
 Lee primero `AGENTS.md` íntegro y cumple su orden de lectura. Después lee DEVELOPMENT_WORKFLOW, el paquete del lote, TEST_RESULTS, los BUG_REPORT, los prompts afectados y documentación vigente de diseño/arquitectura/pruebas/continuidad.
 
+**Arte vigente D-045:** antes de tareas visuales leer ART_BIBLE y ASSET_REGISTRY íntegros; aplicar GoldSrc-to-Early-Source Cyberpunk (Early-2000s Cyberpunk / Y2K Techno-Grunge). Inspeccionar recursos existentes, conservar licencias/exclusiones y separar pruebas técnicas de aprobación visual nueva. D-019–D-021 conservan su alcance histórico, sin validar automáticamente este estilo. No iniciar ni reabrir hitos por actualizar esta plantilla; roles, estados y pruebas del encargo permanecen.
+
+
 # Claude — corregir un lote devuelto
 
 Completar: lote B__, bugs autorizados, SHA fallido C, SHA paquete P, rama de corrección y base aprobada de recuperación.

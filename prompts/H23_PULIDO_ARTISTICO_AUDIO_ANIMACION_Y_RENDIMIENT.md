@@ -4,9 +4,11 @@ Lee primero `AGENTS.md` íntegro desde la raíz y cumple su orden de lectura. De
 
 **Revisión pipeline v2.1 · 2026-11-22 · B8 · NOT_STARTED.** Migración aprobada 2026-11-23 (D-028); no autoriza iniciar/reabrir este hito sin encargo expreso. Dependencia: H22 / lote anterior aprobado antes de integración; solape solo según workflow y autorización.
 
+**Continuidad artística D-045 · 2026-12-04:** lectura de [ART_BIBLE](../docs/ART_BIBLE.md) y [ASSET_REGISTRY](../docs/ASSET_REGISTRY.md); dirección vigente, sin reapertura de hitos cerrados ni ejecución por esta edición documental. Objetivos y pruebas funcionales conservan su alcance histórico; cualquier revisión futura necesita encargo expreso.
+
 ## Objetivo funcional
 
-Aplicar ART_BIBLE y D-017, Modern PSX / Retro Industrial Cyberpunk, en los 3 pisos, hub, armas, brazo y enemigos; sustituir placeholders por assets con revisión legal/técnica y aprobación visual registradas. Efectos retro potencialmente perjudiciales configurables o desactivables, animaciones legibles, sonido licenciado y hits impactantes, VFX de ejecuciones/ultimates; profiling y degradación por perfiles preservando siluetas, peligro y HUD. No imponer emulación literal de PS1.
+Aplicar ART_BIBLE y D-045, GoldSrc-to-Early-Source Cyberpunk (Early-2000s Cyberpunk / Y2K Techno-Grunge), en los 3 pisos, hub, armas, brazo y enemigos; sustituir placeholders por assets con revisión legal/técnica y aprobación visual registradas. Efectos retro potencialmente perjudiciales configurables o desactivables, animaciones legibles, sonido licenciado y hits impactantes, VFX de ejecuciones/ultimates; profiling y degradación por perfiles preservando siluetas, peligro y HUD. No imponer emulación literal de PS1.
 
 Feedback distinto de daño, regeneración HP, E, baja/energía y ultimate. Remates solo tras resolver P-017, nunca recrear F extracción. Conservar salud roja/energía azul y legibilidad de ambas barras.
 
@@ -14,13 +16,17 @@ Feedback distinto de daño, regeneración HP, E, baja/energía y ultimate. Remat
 
 El creador pidió el 2026-11-27 que al morir se pase de primera a tercera persona, alejando y elevando un poco la cámara para mostrar el cuerpo tumbado. Incorporar esta dependencia al plan cuando se encargue el desarrollo correspondiente: cuerpo completo, transición, obstáculos y revisión visual. Distancia, duración y técnica de animación/ragdoll siguen sin decidir; no implementar por la mera lectura de este prompt ni como corrección B1. [Decisión y fuente](../docs/DECISIONS.md).
 
+## Presentación artística D-045
+
+Dar prioridad a CRT, herramientas, cables, equipamiento y detalle de arquitectura frente al posprocesado. Revisar viewmodels, personajes, paleta y densidad entre packs en luz neutra/ambiente/alarma; medir costes por categoría antes de presupuestar o reducir detalle. D-019–D-021 no aprueban automáticamente estas nuevas imágenes.
+
 ## Roles, checkpoint y alcance
 
 Claude implementa solo los hitos del lote autorizado, con revisión y checkpoint por hito (interfaces, archivos, tests, dependencias, bugs y commit separado cuando sea posible). **PC Claude sin Godot ni Blender**: prepara tests/escenas/datos y ejecuta solo verificaciones disponibles sin motor; Godot queda NOT_RUN. No confundir CODE_READY con VALIDATED.
 
 Codex comprueba el SHA exacto y valida importación, tests, regresiones y escenas; usa Blender solo si procede. Corrige fallos pequeños/locales; cambios estructurales vuelven a Claude con BUG_REPORT reproducible. Creador valida manualmente y concede APPROVED. Dentro del lote autorizado puede continuar tras checkpoint; no cerrar ni empezar otro lote por iniciativa propia.
 
-Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. Modern PSX / Retro Industrial Cyberpunk D-017, perfil D-019, HomeVideo D-020 y referencia H04 D-021; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
+Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. GoldSrc-to-Early-Source Cyberpunk D-045 (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source, sin limitaciones artificiales PS1, nearest global ni límite universal de polígonos. Detalle ambiental, CRT, herramientas y cableado prioritarios. Perfil D-019, HomeVideo D-020 y referencia H04 D-021 conservan alcance histórico y configuración existente, sin aprobar automáticamente nuevos visuales; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
 
 ## Pruebas a preparar y ejecutar en el entorno correspondiente
 

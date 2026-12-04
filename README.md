@@ -1,5 +1,8 @@
 # ALABARDA CYBERPUNK — proyecto Godot completo
 
+**Dirección artística vigente · D-045:** [GoldSrc-to-Early-Source Cyberpunk](docs/ART_BIBLE.md), dentro de Early-2000s Cyberpunk / Y2K Techno-Grunge. Fidelidad ligeramente superior a Condition Zero e inferior a Source; CRT, herramientas, cables y equipamiento industrial con protagonismo. [Migración documental y revisión pendiente](docs/ART_DIRECTION_MIGRATION_D045.md). La ruta histórica `modern_psx_lab.tscn` conserva su nombre y comportamiento.
+
+
 Abre `project.godot` con **Godot 4.7.2 estándar** y pulsa **F5**. La entrada normal es `scenes/main.tscn`: jugador compartido, seis armas, slots, energía, curación, ultimates y sector de infiltración con enemigos/sigilo/seguridad. **B1, B2 y B3 están APPROVED por el creador e integrados en main** (D-031/D-039/D-041).
 
 Controles: WASD, dash WW/AA/SS/DD, Shift, Espacio, ratón, clic atacar, clic derecho secundaria por arma, 1/2/3 slots (repetir guarda), R recargar, E mantener = curar, Q ultimate, F interactuar y Esc liberar cursor. En la arena de entrenamiento, F recoge armas del suelo en el slot seleccionado; F en ULTIMATES cambia la habilidad equipada. No es el contrato Yakuza final. El arma atraviesa enemigos, el cuerpo conserva colisión y el arma se adapta temporalmente al contacto con paredes para permitir girar.

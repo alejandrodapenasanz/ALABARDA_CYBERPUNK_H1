@@ -1,5 +1,8 @@
 Lee primero `AGENTS.md` íntegro y cumple su orden de lectura. Después lee `docs/DEVELOPMENT_WORKFLOW.md`, ROADMAP, DECISIONS, GAME_DESIGN, HEALTH_ENERGY_CONTRACT, CONTROLS, BALANCE_PROVISIONAL, ARCHITECTURE, TEST_STRATEGY, VALIDATION y HANDOFF, los prompts individuales del lote y ART_BIBLE/ASSET_REGISTRY si hay cambios visuales.
 
+**Arte vigente D-045:** antes de tareas visuales leer ART_BIBLE y ASSET_REGISTRY íntegros; aplicar GoldSrc-to-Early-Source Cyberpunk (Early-2000s Cyberpunk / Y2K Techno-Grunge). Inspeccionar recursos existentes, conservar licencias/exclusiones y separar pruebas técnicas de aprobación visual nueva. D-019–D-021 conservan su alcance histórico, sin validar automáticamente este estilo. No iniciar ni reabrir hitos por actualizar esta plantilla; roles, estados y pruebas del encargo permanecen.
+
+
 # Claude — implementar un lote autorizado
 
 Completar antes de usar: lote B__, hitos H__–H__, autorización del creador, rama y commit base aprobado, alcance y decisiones pendientes. Este archivo no autoriza B1 por sí mismo.

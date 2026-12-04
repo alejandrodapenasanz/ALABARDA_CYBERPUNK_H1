@@ -1,5 +1,12 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY y contratos futuros
 
+## Dirección visual D-045 y configuración existente · 2026-12-04
+
+La identidad vigente es **GoldSrc-to-Early-Source Cyberpunk** ([ART_BIBLE](ART_BIBLE.md)); no requiere cambiar renderer, arquitectura funcional ni implementar shaders de emulación. Conservar ajustes que funcionan hasta evaluación autorizada. Elegir filtro/resolución/densidad por material y categoría, sin nearest global ni un tope universal de triángulos. Los detalles de CRT, herramientas, cables y equipamiento prevalecen sobre efectos gráficos modernos.
+
+Las descripciones inferiores de `modern_psx_lab.tscn`, nearest+mips, textura procedural 64², resolución interna y perfil D-019 documentan la implementación histórica real, intacta. No son nuevas restricciones ni prueba de cumplimiento D-045. La comparación futura podrá evaluar materiales, filtrado, luces, niebla, bloom, sombras, escalado y geometría con medidas reproducibles y revisión del creador. En esta migración no se ejecuta el motor ni se modifica recurso alguno.
+
+
 ## Revisión local del escritorio · 2026-12-04 · D-044
 
 `Hideout._build_pc()` instancia `HideoutWorkstation` (`scripts/world/hideout_workstation.gd`) en la misma guarida. Cinco instancias del CRT A-001; se reemplaza únicamente el material `Screen` por un `SubViewport` de 400×400, sin modificar glTF/texturas. Mesa A-006 ampliada y colisión ajustada. Solo el central conserva `HideoutStation`; los secundarios son decoración con colisión WORLD, fuera de navegación IA.

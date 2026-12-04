@@ -1,5 +1,16 @@
 > Estado vigente 2026-12-04: revisión del escritorio D-044 en B4-B5, C `a84fd34`; automáticas Codex 170+182 y render real PASS. Aprobación visual/B5 pendiente. Los registros inferiores conservan fecha, SHA y alcance.
 
+## Migración documental D-045 · 2026-12-04
+
+Dirección **GoldSrc-to-Early-Source Cyberpunk** (Early-2000s Cyberpunk / Y2K Techno-Grunge), aprobada por encargo expreso; aceptación de esta entrega documental pendiente del creador. Base `4f4bdf5846e613d55745f223e15180cb7408eb8d`, rama B4-B5. [Informe, comandos/resultados y límites](ART_DIRECTION_MIGRATION_D045.md); [snapshot de entrada](evidence/art_direction_d045_20261204/before.json). Conservación de registros previos por bytes; las nuevas comprobaciones documentales no reinterpretan pruebas históricas.
+
+Inspección estática de assets y sincronización de biblia, decisiones, guías, 23 prompts H02–H24, catálogo B0–B8, plantillas y next_prompt. D-017 sustituida en identidad/fidelidad; D-019–D-021 conservados con alcance histórico. Runtime, balance, controles, dependencias y estados no modificados. Godot/Blender/importación/gameplay/gráficos/export en esta migración: **NOT_RUN por alcance exclusivamente documental**, no falta de herramientas. Sin assets aprobados ni hitos cerrados. C runtime y evidencia D-044 anteriores permanecen independientes.
+
+**Comprobaciones D-045 PASS:** auditoría independiente por hashes y contenido (3.178 archivos protegidos de entrada y 46 archivos Retro Pc intactos; 23 prompts/nueve lotes; reglas, roles, estados/dependencias y enlaces/anclas sin errores). `python -X utf8 docs/evidence/art_direction_d045_20261204/audit_migration.py.txt --record`, raíz del repo, exit 0. Runner documental del venv: `tools/pipeline/run_checks.py --output C:/dev/ALABARDA_ART_DIRECTION_D045_20261204/checks`, exit 0; schema, tests de manifiesto, integridad portable 3.118 archivos, estático 104 scripts/29 recursos (19 avisos conocidos), whitespace y entorno PASS. [Auditoría](evidence/art_direction_d045_20261204/audit.json), [argv/versiones/logs](evidence/art_direction_d045_20261204/checks/summary.json). Revisión semántica y hashes independientes del manifiesto actualizado; gráficos NOT_RUN.
+
+La consulta exploratoria a Pillow con el Python global devolvió ModuleNotFoundError antes de analizar imágenes; se continuó con cabeceras/estructuras y utilidades estáticas existentes, sin instalar dependencias. No es un fallo del juego. `Retro Pc` se registra como aporte del creador no modificado, con licencia exacta pendiente pese a su declaración de uso libre.
+
+
 ## Escritorio multimonitor · D-044 · 2026-12-04
 
 C **`a84fd346298b93e162d14fdfb8a17a6a73f82ec0`**, worktree limpio `C:/dev/ALABARDA_WSC_a84fd34` antes/después. Godot 4.7.2, Python 3.13.15, Windows 11 10.0.26300, GdUnit4 6.2.3. Runner común: importación PASS, **170/170 unitarias + 182/182 integración**, F5 600 frames PASS, todos exit 0. Estático PASS, 104 scripts/29 recursos, avisos heredados. Probe gráfico real Compatibility/OpenGL 3.3, RTX 4050 Laptop, 1280×720: cinco feeds cambian píxeles, capturas frontal/oblicua/panel, exit 0. [Resultados, comandos y límites](../validation/B05/TEST_RESULTS.md), [auditoría de C](../validation/B05/evidence/workstation_20261204/candidate_audit.json).

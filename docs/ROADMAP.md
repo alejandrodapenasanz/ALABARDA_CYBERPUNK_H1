@@ -1,5 +1,20 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+## Continuidad artística · D-045 · 2026-12-04
+
+Identidad vigente: **GoldSrc-to-Early-Source Cyberpunk** (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source. [ART_BIBLE](ART_BIBLE.md) y prompts sincronizados; sin cambios de numeración, lotes, dependencias ni estados.
+
+| Hitos / lote existente | Continuidad artística para trabajo autorizado |
+|---|---|
+| H03–H04 / B0 | Referencia futura según D-045, infraestructura conservada; APPROVED histórico no se reabre ni valida nuevas imágenes |
+| H07–H09 / B2 | Armas/brazo low/mid-poly con detalle FPS, animación y HUD legibles; mantener mecánicas y aprobación histórica |
+| H16–H18 / B5 | Taller hacker habitado, cinco CRT D-044, F/panel grande, herramientas/cables; inspección/adaptación de recursos y revisión humana pendientes |
+| H19–H21 / B6 | Oficinas/instalaciones Yakuza early-2000s coherentes, sin alterar tres plantas o gameplay; B6 NOT_STARTED |
+| H22–H24 / B7–B8 | Coherencia D-045, efectos opcionales, medidas reales, permisos y aprobación visual antes de cierre/publicación |
+
+B5 permanece INTEGRATION_READY; B4/B5 no fusionados en main. No se inicia, reabre o cierra un hito mediante esta migración. Detalle y aceptación pendiente de la entrega en [informe D-045](ART_DIRECTION_MIGRATION_D045.md).
+
+
 **2026-12-04 · D-044:** antes de continuar lotes, escritorio multimonitor de la guarida revisado por encargo del creador, con panel grande conservado por su elección. C `a84fd34` en `B4-B5`: 170+182, importación/arranque/estático y render real PASS Codex; aprobación visual y manuales B5 pendientes. [Entrega vigente](HANDOFF.md). B5 sigue INTEGRATION_READY; B6 NOT_STARTED. Las cifras/C de la entrega inicial inferior se conservan como antecedente.
 
 **Actualizado 2026-12-03 · B5 (H16–H18) INTEGRATION_READY en la rama `B4-B5`, pendiente de validación Codex y pruebas del creador. B4 (H13–H15) APPROVED por el creador (D-043) en la misma rama; ninguno de los dos está fusionado en main.** **Corrección 2026-12-03 (B5):** B4 está aprobado (D-043) en la rama `B4-B5`, publicada en `origin/B4-B5`; **no está fusionado en `main`** (local y remoto siguen en `ba72fea`). Los textos anteriores que decían «integrado en main» eran incorrectos. **2026-12-02 · agrupación v2.1.** H1–H04 conservan su aprobación; B1 APPROVED e integrado en el flujo normal por D-031. B2 APPROVED por el creador (D-039): C `31d788a`, correcciones D-034/D-036/D-037, automáticas Codex 68+106 PASS. Integración en main y retirada de B2 autorizadas. **B3 (H10–H12) APPROVED** por el creador (D-041): C `3d7885a` (incluye D-040), automáticas Codex 92+136 PASS y M-01…M-05 OK; integrado en main (`ae7dbad`), con reloj del runner corregido en C2 `a57f41d` y retest 92+136 PASS; retirada de B3 autorizada. Prompts B4 y B5 preparados en next_prompt.md (encargo documental del 2026-12-03); ambos NOT_STARTED, B5 después de aprobar e integrar B4. D-035 queda anotada, no implementada. D-038 define la base visual futura de Aimbot (esqueletos visibles/HUD hacker); producción y acabado pendientes.

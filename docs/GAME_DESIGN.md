@@ -55,7 +55,7 @@ Ascensores dejan HP intacto. Bajas del jugador aportan energía una sola vez sin
 
 ## Presentación y pendientes
 
-Modern PSX / Retro Industrial Cyberpunk, legibilidad y efectos opcionales según [ART_BIBLE](ART_BIBLE.md). D-019/D-020/D-021 son referencia experimental aprobada, no assets finales. HUD salud roja/energía azul con etiquetas y feedback distintos.
+GoldSrc-to-Early-Source Cyberpunk (D-045), familia Early-2000s Cyberpunk / Y2K Techno-Grunge: fidelidad ligeramente superior a Condition Zero e inferior a Source, detalle ambiental/CRT/herramientas/cableado, legibilidad y efectos sutiles opcionales según [ART_BIBLE](ART_BIBLE.md). Sin límites PS1, simplificación extrema ni nearest global. D-019/D-020/D-021 conservan su referencia experimental histórica aprobada, sin validar assets finales ni nuevas escenas D-045. HUD salud roja/energía azul con etiquetas y feedback distintos.
 
 Balance, perks, compatibilidades/parry, niveles, economía, controles sin asignar, slots y remates: [DECISIONS](DECISIONS.md). Extracción F SUPERSEDED; no eliminar remates de combate sin decisión P-017. [Documento anterior íntegro](history/pre_pipeline_v2_1/docs/GAME_DESIGN.md) conserva fórmulas antiguas; no son requisitos actuales.
 

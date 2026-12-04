@@ -1,5 +1,8 @@
 Lee primero `AGENTS.md` íntegro y cumple su orden de lectura. Este catálogo no autoriza ejecutar ningún lote.
 
+**Continuidad D-045 · 2026-12-04:** todos los lotes aplican [ART_BIBLE](../docs/ART_BIBLE.md) y [ASSET_REGISTRY](../docs/ASSET_REGISTRY.md): GoldSrc-to-Early-Source Cyberpunk, familia Early-2000s Cyberpunk / Y2K Techno-Grunge, fidelidad ligeramente superior a Condition Zero e inferior a Source. Sin técnicas PSX automáticas, nearest global o límites universales de polígonos. La realización requiere revisión nueva; D-019–D-021 conservan alcance histórico. Los hitos enlazados son la especificación única: B0 referencia industrial, B2 armas/brazo/UI, B5 taller/CRT/equipamiento, B6 Yakuza y B7–B8 coherencia/accesibilidad/rendimiento/publicación. No cambian dependencias o estados ni se inicia/reabre ningún lote por esta edición.
+
+
 # Prompts de lotes B0–B8
 
 **v2.1 · 2026-11-22 · migración aprobada por el creador 2026-11-23 (D-028).** Roles/estados, commits y paquetes según [workflow](../docs/DEVELOPMENT_WORKFLOW.md). Plantillas [Claude implementación](_templates/CLAUDE_IMPLEMENT_BATCH.md), [Codex validación](_templates/CODEX_VALIDATE_BATCH.md), [Claude corrección](_templates/CLAUDE_FIX_BATCH.md). No se duplican especificaciones individuales; los enlaces definen contenido/aceptación.

@@ -4,17 +4,21 @@ Lee primero `AGENTS.md` íntegro desde la raíz y cumple su orden de lectura. De
 
 **Revisión pipeline v2.1 · 2026-11-22 · B0 · APPROVED histórico.** Migración aprobada 2026-11-23 (D-028); no autoriza iniciar/reabrir este hito sin encargo expreso. Dependencia: H02 / lote anterior aprobado antes de integración; solape solo según workflow y autorización.
 
+**Continuidad artística D-045 · 2026-12-04:** lectura de [ART_BIBLE](../docs/ART_BIBLE.md) y [ASSET_REGISTRY](../docs/ASSET_REGISTRY.md); dirección vigente, sin reapertura de hitos cerrados ni ejecución por esta edición documental. Objetivos y pruebas funcionales conservan su alcance histórico; cualquier revisión futura necesita encargo expreso.
+
 ## Objetivo funcional
 
 Instalar y fijar versión de framework de test compatible; crear ejecutor Windows reproducible, tests base, verificación headless, fixtures y archivo de balance provisional; definir arquitectura incremental de eventos y datos.
 
-### Investigación visual y escena de referencia
+### Investigación visual y escena de referencia — criterios para una revisión futura autorizada
 
-1. Detectar versión exacta de Godot, renderer y entorno Windows. La base observada en H02 es Godot 4.7.2.stable.official.ed1daf0bf / GL Compatibility; verificarla de nuevo. No asumir técnicas compatibles por asociarse al estilo PSX.
+H03 conserva su aprobación e infraestructura histórica; la revisión D-045 de estos criterios no ejecuta ni reabre el hito. Evaluar arquitectura industrial, CRT, herramientas, cables, proporciones FPS PC early-2000s y mayor densidad ambiental, con fidelidad ligeramente superior a Condition Zero e inferior a Source.
+
+1. Detectar versión exacta de Godot, renderer y entorno Windows. La base observada en H02 es Godot 4.7.2.stable.official.ed1daf0bf / GL Compatibility; verificarla de nuevo. No asumir técnicas compatibles por asociarse a una época ni cambiar automáticamente el renderer.
 2. Investigar renderer, importación glTF/GLB, materiales, texturas y filtrado por material, iluminación, sombras, fog, resolución interna/escalado y shaders retro opcionales. Justificar utilidad visual, compatibilidad y coste de cada técnica; no cambiar renderer sin justificarlo ni añadir dependencias innecesarias.
 3. Construir una **escena de referencia aislada y reproducible**, conservando la entrada jugable H1. Incluir muestras de superficies/materiales, siluetas, elemento en primera persona y HUD/textos de prueba para comparar. Usar placeholders propios si no hay assets autorizados; no producir los sistemas futuros para simularlos.
 4. Comparar materiales y técnicas A/B con la misma cámara, luz y resolución. Valorar nearest frente a alternativas por material sin imponerlo globalmente; revisar fuentes/HUD por separado. Las resoluciones y paleta de ART_BIBLE son provisionales; proponer presupuestos por categoría tras medir, sin límite universal de polígonos.
-5. Comprobar coherencia Modern PSX / Retro Industrial Cyberpunk, siluetas, apuntado, información de amenaza/interacción y lectura en movimiento/luz tenue. Efectos potencialmente perjudiciales deben ser configurables o desactivables; comparar activados/desactivados. La revisión estética requiere aprobación del creador.
+5. Comprobar coherencia GoldSrc-to-Early-Source Cyberpunk (D-045), siluetas, apuntado, información de amenaza/interacción y lectura en movimiento/luz tenue. Efectos potencialmente perjudiciales deben ser configurables o desactivables; comparar activados/desactivados. La revisión estética requiere aprobación del creador.
 6. Medir rendimiento en ventana real sobre Windows; registrar hardware/driver, versión, renderer, resolución, condiciones y tiempos de frame. Comparar la base y cada efecto sin inventar objetivos de FPS. Proponer degradación visual que preserve siluetas, señales y HUD. Headless solo prueba carga/integridad; si no puede medirse rendimiento gráfico, registrar BLOCKED/NOT_RUN y la causa.
 7. Inventariar todos los assets utilizados, incluidos placeholders, procedencia, modificaciones y rutas; comprobar licencias antes de incorporar terceros. Separar verificación legal/técnica y aprobación visual en ASSET_REGISTRY.
 8. Registrar decisiones técnicas provisionales y evidencia: escena/pasos reproducibles, configuración A/B, resultados y capturas cuando sea posible. Capturas no obtenidas: NOT_RUN con motivo. Actualizar ARCHITECTURE solo con lo realmente implementado; no elevar una técnica experimental a decisión de gameplay.
@@ -29,7 +33,7 @@ Claude implementa solo los hitos del lote autorizado, con revisión y checkpoint
 
 Codex comprueba el SHA exacto y valida importación, tests, regresiones y escenas; usa Blender solo si procede. Corrige fallos pequeños/locales; cambios estructurales vuelven a Claude con BUG_REPORT reproducible. Creador valida manualmente y concede APPROVED. Dentro del lote autorizado puede continuar tras checkpoint; no cerrar ni empezar otro lote por iniciativa propia.
 
-Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. Modern PSX / Retro Industrial Cyberpunk D-017, perfil D-019, HomeVideo D-020 y referencia H04 D-021; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
+Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. GoldSrc-to-Early-Source Cyberpunk D-045 (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source, sin limitaciones artificiales PS1, nearest global ni límite universal de polígonos. Detalle ambiental, CRT, herramientas y cableado prioritarios. Perfil D-019, HomeVideo D-020 y referencia H04 D-021 conservan alcance histórico y configuración existente, sin aprobar automáticamente nuevos visuales; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
 
 ## Pruebas a preparar y ejecutar en el entorno correspondiente
 

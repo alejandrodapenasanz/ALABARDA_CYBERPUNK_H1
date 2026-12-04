@@ -1,0 +1,18 @@
+Fuente: mensajes expresos del creador en esta conversación, 2026-12-04 (Europe/Madrid).
+
+Continua, pero ten en cuenta:
+**D-019 — GoldSrc-to-Early-Source Cyberpunk**
+
+La dirección artística de Alabarda Studios tendrá una fidelidad visual ligeramente superior a Counter-Strike: Condition Zero (2004), pero inferior a Counter-Strike: Source (2004).
+
+El juego combinará arquitectura, geometría, proporciones y texturas propias de los FPS de PC de principios de los 2000 con una ambientación cyberpunk industrial, decadente y hacker.
+
+Se evitarán las limitaciones gráficas artificiales de PS1, los modelos excesivamente simplificados y los efectos retro que perjudiquen la lectura.
+
+Los detalles ambientales, CRT, herramientas, cableado y equipamiento tecnológico tendrán mayor protagonismo que los efectos gráficos modernos.
+
+Respuesta sobre el origen/licencia de la carpeta nueva assets/Retro Pc/:
+«es licenica free para todo su usso»
+No se facilitó URL, autor ni texto de licencia. Declaración del creador registrada, verificación documental pendiente; no incorporación ni aprobación comercial inferida.
+
+Resolución editorial: D-018 y D-019 ya existen. El encargo permite usar el siguiente ID disponible. La nueva dirección y su precisión se registran juntas como D-045, sin sobrescribir las decisiones anteriores.

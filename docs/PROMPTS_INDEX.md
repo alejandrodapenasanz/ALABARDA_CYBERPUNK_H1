@@ -1,5 +1,8 @@
 # Índice de prompts — v2.1
 
+**Revisión artística 2026-12-04 · D-045:** H02–H24, catálogo B0–B8, plantillas y `next_prompt.md` sincronizados con [ART_BIBLE](ART_BIBLE.md): GoldSrc-to-Early-Source Cyberpunk (Early-2000s Cyberpunk / Y2K Techno-Grunge). La edición documental no ejecuta hitos ni cambia numeración, dependencias o aprobaciones históricas. [Informe](ART_DIRECTION_MIGRATION_D045.md).
+
+
 **2026-11-22.** Exactamente23 prompts H02–H24, mismos IDs/rutas. H08 conserva EXTRACCION en el nombre por compatibilidad; su contenido vigente es energía por bajas/E. No existe PROMPTS_TODOS.md recibido; [BATCH_PROMPTS](../prompts/BATCH_PROMPTS.md) agrupa por enlaces, sin una segunda copia contradictoria. B1–B3 APPROVED; B4 y B5 NOT_STARTED, con ambos prompts preparados en [next_prompt](../next_prompt.md).
 
 ## Operación

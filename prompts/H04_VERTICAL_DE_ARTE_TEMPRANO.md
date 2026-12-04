@@ -4,11 +4,15 @@ Lee primero `AGENTS.md` íntegro desde la raíz y cumple su orden de lectura. De
 
 **Revisión pipeline v2.1 · 2026-11-22 · B0 · APPROVED histórico.** Migración aprobada 2026-11-23 (D-028); no autoriza iniciar/reabrir este hito sin encargo expreso. Dependencia: H03 como checkpoint dentro del mismo lote.
 
+**Continuidad artística D-045 · 2026-12-04:** lectura de [ART_BIBLE](../docs/ART_BIBLE.md) y [ASSET_REGISTRY](../docs/ASSET_REGISTRY.md); dirección vigente, sin reapertura de hitos cerrados ni ejecución por esta edición documental. Objetivos y pruebas funcionales conservan su alcance histórico; cualquier revisión futura necesita encargo expreso.
+
 ## Objetivo funcional
 
-Desarrollar la escena de referencia comparativa de H03 como vertical **Modern PSX / Retro Industrial Cyberpunk** según D-017 y ART_BIBLE; kit coherente de materiales, iluminación, texturas, props, silueta enemigo y viewmodel provisional; pipeline Blender→GLB y registro de assets con verificación real de licencias. Reutilizar la base aprobada, sin duplicar salas por defecto. No bloquear por assets: placeholders propios si falta permiso. Mantener legibilidad moderna y efectos retro potencialmente perjudiciales configurables o desactivables; presupuestos/paleta se validan, no se presuponen definitivos. H04 ya APPROVED; no repetirlo durante esta migración.
+H04 conserva su aprobación histórica. En una **revisión futura expresamente autorizada**, orientar la misma referencia comparativa de H03 a **GoldSrc-to-Early-Source Cyberpunk (D-045)**, dentro de Early-2000s Cyberpunk / Y2K Techno-Grunge: fidelidad ligeramente superior a Condition Zero e inferior a Source. No ejecutar ni reabrir H04 durante esta migración.
 
+Preparar un conjunto coherente de arquitectura industrial a escala humana, CRT, herramientas, conducciones y equipamiento, mayor densidad ambiental creíble, materiales desgastados y luz atmosférica. Comparar proporciones, detalle low/mid-poly, texturas por importancia y filtros por material con un viewmodel, silueta y textos legibles en FPS. No fijar límites universales de triángulos ni nearest global; efectos sutiles opcionales y lectura sin degradación PS1.
 
+Conservar infraestructura de pruebas/balance y entrada jugable; reutilizar el laboratorio sin duplicar salas por defecto. Pipeline Blender→GLB y registro de licencias se comprueban en el entorno correspondiente cuando se autorice. Si faltan recursos legales, usar placeholders propios. La aprobación antigua no acredita la nueva realización: comparar luz neutra/ambiente/alarma, movimiento, distancias, resolución, coherencia entre packs y coste real. No producir niveles ni cambiar objetivos funcionales ajenos al arte.
 
 ## Roles, checkpoint y alcance
 
@@ -16,7 +20,7 @@ Claude implementa solo los hitos del lote autorizado, con revisión y checkpoint
 
 Codex comprueba el SHA exacto y valida importación, tests, regresiones y escenas; usa Blender solo si procede. Corrige fallos pequeños/locales; cambios estructurales vuelven a Claude con BUG_REPORT reproducible. Creador valida manualmente y concede APPROVED. Dentro del lote autorizado puede continuar tras checkpoint; no cerrar ni empezar otro lote por iniciativa propia.
 
-Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. Modern PSX / Retro Industrial Cyberpunk D-017, perfil D-019, HomeVideo D-020 y referencia H04 D-021; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
+Fuera de alcance: hitos ajenos al lote, reinterpretar propuestas como aprobadas, ampliar MVP, assets sin licencia, refactors irrelevantes, sistemas futuros para simular resultados. Conservar rutas/bindings hasta su migración autorizada. GoldSrc-to-Early-Source Cyberpunk D-045 (Early-2000s Cyberpunk / Y2K Techno-Grunge), fidelidad ligeramente superior a Condition Zero e inferior a Source, sin limitaciones artificiales PS1, nearest global ni límite universal de polígonos. Detalle ambiental, CRT, herramientas y cableado prioritarios. Perfil D-019, HomeVideo D-020 y referencia H04 D-021 conservan alcance histórico y configuración existente, sin aprobar automáticamente nuevos visuales; muestras experimentales, Malorian solo local, fallback público. H04 es laboratorio sin colisiones/IA, no nivel jugable. [Continuidad](../docs/HANDOFF.md).
 
 ## Pruebas a preparar y ejecutar en el entorno correspondiente
 
