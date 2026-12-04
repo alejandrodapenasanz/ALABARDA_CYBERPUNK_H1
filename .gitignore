@@ -8,3 +8,7 @@ __pycache__/
 /assets/Malorian/
 /assets/PSXAmmoBoxes/
 /assets/PSX Electronics Asset Pack/
+
+# Creator-supplied local visual trials (D-046), not public assets.
+/assets/Retro Pc/
+/assets/pistola_silenciada/

@@ -6,12 +6,14 @@ const Fixture := preload("res://tests/support/save_fixture.gd")
 var output := ""
 var save_dir := ""
 var game: Node3D
+var require_local_assets := false
 
 
 func _initialize() -> void:
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--output="):
             output = arg.trim_prefix("--output=")
+    require_local_assets = "--require-local-assets" in OS.get_cmdline_user_args()
     if output.is_empty() or DisplayServer.get_name() == "headless":
         push_error("A real rendering window and --output=<absolute directory> are required")
         quit(2)
@@ -27,6 +29,9 @@ func _run() -> void:
     game.save_path = Fixture.path_in(save_dir)
     root.add_child(game)
     await _frames(10)
+    var pistol_source: String = game.player.weapon.model.get_meta("local_asset", "primitive_fallback")
+    var central_source: String = game.hideout.workstation.get_node("Central").get_meta("local_asset", "crt_fallback")
+    await _capture("pistol_fps.png")
     game.player.global_position = Hideout.ORIGIN + Vector3(0, 1, -6.0)
     game.player.input_enabled = false
     game.player.hide()  # inspection camera: do not leave the FPS weapon floating in front of the desk
@@ -74,12 +79,13 @@ func _run() -> void:
     await _capture("shop_panel.png")
     game.terminal.close()
     var record := {"godot": Engine.get_version_info().string, "renderer": RenderingServer.get_current_rendering_method(),
-        "gpu": RenderingServer.get_video_adapter_name(), "viewport": root.size, "feed_pixels_changed_0_to_3_seconds": changed,
+        "gpu": RenderingServer.get_video_adapter_name(), "viewport": root.size,
+        "pistol_source": pistol_source, "central_source": central_source, "feed_pixels_changed_0_to_3_seconds": changed,
         "note": "Real F5 scene, isolated save, inspection camera, HUD hidden. No human approval or performance certification."}
     var file := FileAccess.open(output.path_join("graphics.json"), FileAccess.WRITE)
     file.store_string(JSON.stringify(record, "  "))
     file.close()
-    var passed := true
+    var passed := not require_local_assets or (pistol_source == Weapon.LOCAL_PISTOL and central_source == HideoutWorkstation.LOCAL_PC)
     for value in changed.values():
         passed = passed and value
     game.free()

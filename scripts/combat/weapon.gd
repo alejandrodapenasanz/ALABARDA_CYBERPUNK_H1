@@ -10,6 +10,7 @@ extends Node3D
 signal fired(result: Dictionary)
 
 const MELEE_RAYS := 7
+const LOCAL_PISTOL := "res://resources/local_experiments/pistol_suppressed/pistol_suppressed.glb"
 
 @export var data: WeaponData
 
@@ -192,6 +193,16 @@ func _build_model() -> void:
     model = Node3D.new()
     model.name = "Model"
     add_child(model)
+    # D-046: optional creator-supplied local visual; existing poses/timings and fallback remain.
+    if data.id == &"pistol_suppressed" and ResourceLoader.exists(LOCAL_PISTOL):
+        var scene := load(LOCAL_PISTOL) as PackedScene
+        if scene != null:
+            var imported := scene.instantiate()
+            var count := _add_visual_meshes(imported, Transform3D.IDENTITY)
+            imported.free()
+            if count > 0:
+                model.set_meta("local_asset", LOCAL_PISTOL)
+                return
     for part in data.parts():
         var mesh_instance := MeshInstance3D.new()
         var box := BoxMesh.new()
@@ -203,6 +214,28 @@ func _build_model() -> void:
         mesh_instance.material_override = mat
         mesh_instance.position = part.pos
         model.add_child(mesh_instance)
+
+
+## Flatten only static visual meshes into Model so the existing wall envelope sees every part.
+## Source arms, skeleton and animations are excluded by the local conversion tool.
+func _add_visual_meshes(source: Node, parent_transform: Transform3D) -> int:
+    var pose := parent_transform
+    if source is Node3D:
+        pose *= source.transform
+    var count := 0
+    if source is MeshInstance3D and source.mesh != null:
+        var instance := MeshInstance3D.new()
+        instance.name = source.name
+        instance.mesh = source.mesh
+        instance.transform = pose
+        instance.material_override = source.material_override
+        for i in range(source.mesh.get_surface_count()):
+            instance.set_surface_override_material(i, source.get_surface_override_material(i))
+        model.add_child(instance)
+        count += 1
+    for child in source.get_children():
+        count += _add_visual_meshes(child, pose)
+    return count
 
 
 func _build_library() -> AnimationLibrary:

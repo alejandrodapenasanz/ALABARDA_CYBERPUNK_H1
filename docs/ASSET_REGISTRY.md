@@ -1,5 +1,16 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## Prueba local solicitada ? D-046 ? 2026-12-04
+
+El creador encarga colocar Retro Pc como ordenador central, el modelo de `assets/pistola_silenciada/` como pistola silenciada y colores ne?n en los diagn?sticos; revisar? el aspecto personalmente. Declara: ?ah son de un amigo, tengo la licencia?. Se registra esa declaraci?n como autorizaci?n del creador para esta **prueba local**, sin inventar autor, URL, texto exacto, atribuci?n o permisos de redistribuci?n/comercial. Se conservan originales y hashes; copias adaptadas en `resources/local_experiments/`, excluidas de Git/distribuci?n, con fallback p?blico propio/CRT. No se publica ninguno de estos assets.
+
+- **A-016 Retro Pc:** versi?n identificada por hash del GLB suministrado; autor amigo del creador, nombre/URL/licencia documental no facilitados. Uso local expresamente encargado. Adaptaci?n prevista: normalizar orientaci?n/escala/origen y UV de la pantalla en copia; conservar monitor, PC, teclado, rat?n, cables y texturas. Revisi?n visual pendiente.
+- **A-017 Pistola silenciada:** archivos Source MDL/VVD/VTX y VMT/VTF suministrados en `assets/pistola_silenciada/`; autor?a completa/versi?n/licencia exacta no documentadas. La imagen `Render.jpg` identifica ?Echo Five-Seven / Default model retextured?; no se atribuye autor?a original al amigo por inferencia. Uso local expresamente encargado. Adaptaci?n prevista: convertir geometr?a/texturas, separar arma de brazos ajenos si los incluye, mantener disparo/recarga actuales; no a?adir sonido o animaciones del pack. Revisi?n visual pendiente.
+- **T-003 SourceIO 6.1.0:** herramienta externa de conversi?n para Blender 4.5, REDxEYE, MIT; [release oficial](https://github.com/REDxEYE/SourceIO/releases/tag/6.1.0), consultada 2026-12-04. ZIP SHA-256 `dbfb12ec8904e5ccb5b109fe424317a76a4d8530075d9b5bcea3fab51d932da2`. Instalaci?n aislada en `C:/dev/tools/sourceio-6.1.0`, sin guardar preferencias de Blender; no se incluye en el juego. Su licencia no sustituye la de los modelos.
+
+La ficha D-045 inferior describe la inspecci?n anterior, previa a este encargo y declaraci?n. A-016/A-017 no pasan a LICENSE_VERIFIED ni VISUALLY_APPROVED por una carga correcta; permisos para una futura publicaci?n siguen pendientes de documentaci?n.
+
+
 ## Evaluación provisional D-045 · 2026-12-04
 
 Dirección: **GoldSrc-to-Early-Source Cyberpunk**, familia Early-2000s Cyberpunk / Y2K Techno-Grunge. Inspección **estática** de carpetas, hashes, cabeceras PNG y estructuras glTF/GLB; no Godot, Blender, importación ni nueva inspección visual de modelos. Resoluciones/conteos describen datos, no calidad visual certificada. [Inventario](evidence/art_direction_d045_20261204/assets_inventory.json), [fuente y precisión del creador](evidence/art_direction_d045_20261204/creator_clarifications.txt).

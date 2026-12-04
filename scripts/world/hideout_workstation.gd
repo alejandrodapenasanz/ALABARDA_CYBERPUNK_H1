@@ -5,6 +5,7 @@ extends Node3D
 
 const CRT := preload("res://resources/art_samples/crt/CRTTV.gltf")
 const DESK := preload("res://resources/art_samples/office/desk1_weathered.glb")
+const LOCAL_PC := "res://resources/local_experiments/retro_pc/retro_pc.glb"
 const SCREEN_SIZE := Vector2i(400, 400)
 const UPDATE_INTERVAL := 1.0 / 15.0
 
@@ -42,17 +43,20 @@ func _ready() -> void:
         _box(Vector3(x, 1.60, -0.16), Vector3(0.86, 0.055, 0.69), metal)
         for offset in [-0.37, 0.37]:
             _box(Vector3(x + offset, 1.25, -0.43), Vector3(0.035, 0.70, 0.035), dark)
-    _monitor("Central", DiagnosticDisplay.Feed.DESKTOP, Vector3(0, 0.95, 0.10), Vector3(1.43, 1.25, 0.64), 0.0, Color("c4c6b5"))
+    var has_retro_pc := _retro_pc()
+    if not has_retro_pc:
+        _monitor("Central", DiagnosticDisplay.Feed.DESKTOP, Vector3(0, 0.95, 0.10), Vector3(1.43, 1.25, 0.64), 0.0, Color("c4c6b5"))
     _monitor("Cranial", DiagnosticDisplay.Feed.CRANIUM, Vector3(-1.04, 0.94, 0), Vector3(1.12, 1.08, 0.63), 0.12, Color("a0aaa3"))
     _monitor("Radar", DiagnosticDisplay.Feed.RADAR, Vector3(1.04, 0.94, 0), Vector3(1.12, 1.08, 0.63), -0.12, Color("a9a38e"))
     _monitor("Arm", DiagnosticDisplay.Feed.HAND, Vector3(-0.99, 1.63, -0.16), Vector3(1.10, 1.06, 0.60), 0.10, Color("abb1a0"))
     _monitor("Network", DiagnosticDisplay.Feed.NETWORK, Vector3(0.99, 1.63, -0.16), Vector3(1.10, 1.06, 0.60), -0.10, Color("8b9691"))
     # Keyboard, data deck, cable looms. Geometry is own work; no external logos or imagery.
-    _box(Vector3(0, 0.925, 0.41), Vector3(0.70, 0.055, 0.24), dark)
-    for row in range(4):
-        for column in range(12):
-            _box(Vector3(-0.30 + column * 0.051, 0.961, 0.33 + row * 0.047), Vector3(0.04, 0.014, 0.032), keys)
-    _box(Vector3(0.52, 0.93, 0.38), Vector3(0.12, 0.06, 0.18), metal)
+    if not has_retro_pc:
+        _box(Vector3(0, 0.925, 0.41), Vector3(0.70, 0.055, 0.24), dark)
+        for row in range(4):
+            for column in range(12):
+                _box(Vector3(-0.30 + column * 0.051, 0.961, 0.33 + row * 0.047), Vector3(0.04, 0.014, 0.032), keys)
+        _box(Vector3(0.52, 0.93, 0.38), Vector3(0.12, 0.06, 0.18), metal)
     _box(Vector3(-0.47, 0.16, -0.12), Vector3(0.33, 0.30, 0.52), metal)
     for i in range(4):
         _box(Vector3(-0.47, 0.09 + i * 0.043, 0.145), Vector3(0.26, 0.012, 0.008), dark)
@@ -61,7 +65,7 @@ func _ready() -> void:
             Vector3(x, 0.70, -0.55), Vector3(x * 0.7, 0.16, -0.45),Vector3(-0.46, 0.08, -0.35)], dark)
     var glow := OmniLight3D.new()
     glow.position = Vector3(0, 1.65, 0.65)
-    glow.light_color = Color("79c59a")
+    glow.light_color = Color("69c8f5")
     glow.light_energy = 0.45
     glow.omni_range = 2.8
     add_child(glow)
@@ -99,6 +103,26 @@ func _monitor(label: String, feed: DiagnosticDisplay.Feed, at: Vector3, dimensio
     monitor.rotation.y = yaw
     add_child(monitor)
     _harmonize(monitor, tint)
+    _attach_feed(monitor, label, feed, "Screen")
+
+
+func _retro_pc() -> bool:
+    if not ResourceLoader.exists(LOCAL_PC):
+        return false
+    var scene := load(LOCAL_PC) as PackedScene
+    if scene == null:
+        return false
+    var computer := scene.instantiate() as Node3D
+    computer.name = "Central"
+    computer.set_meta("local_asset", LOCAL_PC)
+    computer.position = Vector3(0, 0.91, 0.05)
+    add_child(computer)
+    _harmonize(computer, Color.WHITE, BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
+    _attach_feed(computer, "Central", DiagnosticDisplay.Feed.DESKTOP, "RetroPCScreen")
+    return true
+
+
+func _attach_feed(monitor: Node3D, label: String, feed: DiagnosticDisplay.Feed, screen_material: String) -> void:
     var viewport := SubViewport.new()
     viewport.name = label + "Feed"
     viewport.size = SCREEN_SIZE
@@ -119,11 +143,11 @@ func _monitor(label: String, feed: DiagnosticDisplay.Feed, at: Vector3, dimensio
     for mesh in monitor.find_children("*", "MeshInstance3D", true, false):
         for i in range(mesh.mesh.get_surface_count()):
             var original: Material = mesh.mesh.surface_get_material(i)
-            if original != null and original.resource_name == "Screen":
+            if original != null and original.resource_name == screen_material:
                 mesh.set_surface_override_material(i, surface)
 
 
-func _harmonize(root: Node3D, tint: Color) -> void:
+func _harmonize(root: Node3D, tint: Color, filtering: BaseMaterial3D.TextureFilter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS) -> void:
     for mesh in root.find_children("*", "MeshInstance3D", true, false):
         for i in range(mesh.mesh.get_surface_count()):
             var original := mesh.get_active_material(i) as BaseMaterial3D
@@ -133,7 +157,7 @@ func _harmonize(root: Node3D, tint: Color) -> void:
             material.albedo_color *= tint
             material.roughness = maxf(material.roughness, 0.78)
             material.metallic = minf(material.metallic, 0.3)
-            material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+            material.texture_filter = filtering
             mesh.set_surface_override_material(i, material)
 
 
