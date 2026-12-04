@@ -1,5 +1,11 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY y contratos futuros
 
+## Revisión local del escritorio · 2026-12-04 · D-044
+
+`Hideout._build_pc()` instancia `HideoutWorkstation` (`scripts/world/hideout_workstation.gd`) en la misma guarida. Cinco instancias del CRT A-001; se reemplaza únicamente el material `Screen` por un `SubViewport` de 400×400, sin modificar glTF/texturas. Mesa A-006 ampliada y colisión ajustada. Solo el central conserva `HideoutStation`; los secundarios son decoración con colisión WORLD, fuera de navegación IA.
+
+`DiagnosticDisplay` (`scripts/ui/diagnostic_display.gd`) dibuja cinco feeds originales con HomeVideo. Ciclo de 8 s, actualización a 15 Hz cerca de la cámara (18 m, centro en frustum); `animations_enabled` permite congelarlos. Cada viewport renderiza una sola vez por actualización, sin 3D ni entrada. Los materiales de pantalla son unshaded con filtro lineal; no hay postprocesado global. Abrir/cerrar `ShopTerminal` cambia el indicador de sesión; el panel, sus transacciones, controles y foco permanecen. Prueba funcional nueva en `hideout_test.gd`; probe gráfico reproducible en `tools/art/workstation_probe.gd`, con guardado de prueba aislado.
+
 **2026-12-02.** H1–H04 y B1 APPROVED; B2 APPROVED por el creador (D-039), automáticas 68+106 PASS; B3 (H10–H12) APPROVED por D-041, con validación Codex 92+136 PASS sobre C `3d7885a` y M-01…M-05 OK; B4 (H13–H15) APPROVED por el creador (D-043) en la rama `B4-B5`, sin fusionar en main; B5 (H16–H18) INTEGRATION_READY en la misma rama (sección siguiente); B6–B8 NOT_STARTED. Migración documental aprobada 2026-11-23 (D-028); no se han programado los contratos futuros.
 
 ## Contratos previstos (nombres conceptuales, no archivos existentes)

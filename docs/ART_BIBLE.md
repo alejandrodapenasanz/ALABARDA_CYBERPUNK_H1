@@ -1,5 +1,11 @@
 # ART_BIBLE — dirección vigente y registro de referencia
 
+## Escritorio multimonitor de la guarida · D-044 · 2026-12-04
+
+Encargo del creador: hardware antiguo agrupado alrededor de un monitor central interactivo. Primera versión: cinco CRT (central mayor, dos laterales inferiores y dos elevados), mesa desgastada, soportes, teclado, cables y panel de servicio oscuro. Verde de fósforo con acentos ámbar/azul; diagnósticos propios de cabeza mecánica, mano articulada, radar de prueba y comunicaciones. Animaciones decorativas de 8 s, muestreo 15 Hz; no muestran enemigos ni estadísticas reales. La sesión del central indica reposo/uso. **F conserva el panel grande de compras actual por elección expresa del creador**; ESC devuelve el control FPS.
+
+Referencias del chat usadas como dirección, sin incorporar sus imágenes como texturas. Reutilización y autoría A-015 en ASSET_REGISTRY. Esta versión requiere revisión visual del creador; D-019–D-021 no aprueban automáticamente la nueva composición. No cambia el perfil global, las armas ni la interfaz de combate.
+
 **2026-11-22 · sincronización v2.1.** D-017/D-019/D-020/D-021 se conservan. H03/H04 aprobados como referencia experimental; no arte final. Para nueva UI/animación, [contrato salud/energía](HEALTH_ENERGY_CONTRACT.md) y [controles](CONTROLS.md): salud roja0–100, energía azul0–150, autoHP y E distintos de energía por bajas; F extracción SUPERSEDED. No se cambian assets, paleta ni shaders ahora. Claude prepara; Codex prueba render/import; creador aprueba según [workflow](DEVELOPMENT_WORKFLOW.md).
 
 Los apartados de entregas H03/H04/PRE-H03 inferiores son registro fechado: sus estados pendientes son históricos cuando D-019–D-021 los resolvieron. Las reglas de dirección artística siguen vigentes; futuras pruebas no descritas no heredan aprobación. [Original anterior íntegro](history/pre_pipeline_v2_1/docs/ART_BIBLE.md).

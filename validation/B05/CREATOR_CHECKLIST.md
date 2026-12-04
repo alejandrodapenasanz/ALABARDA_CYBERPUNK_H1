@@ -1,5 +1,7 @@
 # Pruebas manuales B5 — para el creador (paso a paso)
 
+**Revisión del escritorio · 2026-12-04 · C `a84fd34` (D-044):** abrir el proyecto de `C:/dev/ALABARDA_CYBERPUNK_H1` en `B4-B5`, F5, entrar por la puerta GUARIDA de la pared izquierda de la arena. En el escritorio comprobar cinco CRT, ver al menos un ciclo de 8 s (mano, cráneo, radar y señales), acercarse y rodear la mesa. F mirando al central abre el **panel grande conservado por tu elección**; ESC cierra y recupera FPS. Los laterales son decorativos. Confirmar composición, legibilidad y animaciones. Esto no sustituye M-01…M-07 ni aprueba automáticamente B5. [Captura real](evidence/workstation_20261204/graphics/front.png).
+
 Hazlas cuando Codex confirme que las pruebas automáticas pasan. Van en orden: cada prueba parte de donde termina la anterior. Marca **OK** o **KO** en cada una; si es KO, escribe una línea con lo que pasó. Duración aproximada: 30–40 minutos.
 
 ## 0. Preparación (una sola vez)

@@ -1,0 +1,20 @@
+{
+  "label": "manifest_ready",
+  "date": "2026-12-04T08:00:53.140072+01:00",
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "argv": [
+    "C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "tools/pipeline/validate_manifest.py",
+    "validation/B05/TEST_MANIFEST.json",
+    "--ready",
+    "--candidate",
+    "C:/dev/ALABARDA_WSC_a84fd34"
+  ],
+  "powershell": "& 'C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe' '-X' 'utf8' 'tools/pipeline/validate_manifest.py' 'validation/B05/TEST_MANIFEST.json' '--ready' '--candidate' 'C:/dev/ALABARDA_WSC_a84fd34'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

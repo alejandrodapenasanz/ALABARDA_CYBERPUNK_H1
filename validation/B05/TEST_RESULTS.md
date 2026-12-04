@@ -1,5 +1,31 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+## Revisión vigente · escritorio D-044 · Codex · 2026-12-04
+
+**C `a84fd346298b93e162d14fdfb8a17a6a73f82ec0`**, rama `B4-B5`, base recibida `3c7b301` (paquete anterior para C `2fca678`). Worktree `C:/dev/ALABARDA_WSC_a84fd34`, limpio antes y después; [auditoría](evidence/workstation_20261204/candidate_audit.json). Esta revisión no se atribuye al C anterior ni repite su aprobación humana. Encargo y elección del panel grande: D-044.
+
+| Comprobación | Resultado | Evidencia |
+|---|---|---|
+| Importación | PASS, exit 0 | [log](evidence/workstation_20261204/import.stdout.log) |
+| Unitarias | PASS, 170/170, 0 errores/fallos/omitidos | [JUnit](evidence/workstation_20261204/unit_reports/report_1/results.xml) |
+| Integración | PASS, 182/182, 0 errores/fallos/omitidos | [JUnit](evidence/workstation_20261204/integration_reports/report_1/results.xml) |
+| F5 headless 600 frames | PASS, exit 0 | [log](evidence/workstation_20261204/game_smoke.stdout.log) |
+| Estático | PASS, 104 scripts / 29 recursos, avisos heredados | [log](evidence/workstation_20261204/static.stdout.log) |
+| Ventana real / cinco feeds | PASS, exit 0; cambio de píxeles entre 0 y 3 s | [datos](evidence/workstation_20261204/graphics/graphics.json), [log](evidence/workstation_20261204/graphics.stdout.log) |
+| Aprobación visual y M-01…M-07 | NOT_RUN por el creador | No inferir aceptación desde las capturas |
+
+Entorno real: Windows 11 `10.0.26300`, Godot `4.7.2.stable.official.ed1daf0bf`, Compatibility/OpenGL 3.3, NVIDIA RTX 4050 Laptop, driver 621.24, ventana 1280×720, GdUnit4 6.2.3. Python 3.13.15 para runner/estático. Blender 4.5.3 detectado; solo se consultó su versión, no fue necesario modificar modelos.
+
+Comandos exactos, cwd, fechas, exits y logs en [summary.json](evidence/workstation_20261204/summary.json), [graphics.json de ejecución](evidence/workstation_20261204/graphics.json) y [static.json](evidence/workstation_20261204/static.json). Runner: `python -X utf8 tools/run_tests.py --godot <console.exe> --output <directorio nuevo>`; gráfico: `<console.exe> --path . --resolution 1280x720 -s res://tools/art/workstation_probe.gd -- --output=<directorio nuevo>`.
+
+Caso añadido: los cuatro monitores secundarios no abren la tienda con F; el central sí, muestra sesión activa y la limpia al cerrar. Las doce pruebas previas de guarida siguen pasando, sin relajar aserciones. No hay nuevas compras ni cambios en los guardados del jugador: suites/probe usan `SaveFixture`; el smoke normal solo carga la partida.
+
+Durante el desarrollo, antes de C, Godot detectó dos errores de inferencia de `Vector2` en el dibujo de mano/radar; se corrigieron con tipos explícitos y se repitieron importación, probe y pruebas. El primer `git diff --check` señaló CRLF como whitespace; el chequeo oficial usa `core.whitespace=cr-at-eol`, preservando los bytes históricos. No fueron fallos del candidato final. Se conserva el aviso heredado de navegación al crear varias escenas en el test de reaparición; sin errores ni fallos JUnit.
+
+Límites: capturas con cámara de inspección y jugador oculto (HUD oculto salvo captura del panel), no prueba de sensaciones ni certificación de rendimiento. El panel grande B5 permanece por elección del creador; su captura muestra el texto/HUD heredados que aún requieren pulido de legibilidad. Sin export Windows, nuevos modelos de armas, cambios de balance, merge ni publicación. B5 sigue pendiente de aprobación manual.
+
+## Resultados anteriores conservados · C 2fca678 · 2026-12-03
+
 - **Lote:** B5.
 - **Rama:** `B4-B5`, sobre B4 aprobado `7ca6a09194c394d6a2a7045064c93578b131b25e`.
 - **Candidato C:** `2fca6785d70a008ecc2e34c4a2b193a48de04eeb`. Su runtime es idéntico al del checkpoint H18 `a720b38`; C solo añade documentación y la referencia portable.

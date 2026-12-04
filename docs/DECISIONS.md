@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-044 · Escritorio de la guarida · 2026-12-04 · APROBADA como encargo/dirección
+
+El creador pide comenzar la incorporación de arte por la guarida: un escritorio sci-fi cyberpunk con varias pantallas físicas, la central interactiva y las secundarias con animaciones cortas en bucle, siguiendo tres referencias del chat (cráneo mecánico, diagnóstico de brazo/cuerpo y mesa con CRT). Aclaración expresa posterior: **«Mantener el panel grande actual»** al usar el monitor central. Se autoriza esta revisión local de presentación sobre B5 en `B4-B5`, reutilizando assets registrados y gráficos propios; no inicia B6 ni aprueba B5 o el acabado visual. Modelos de armas/texturas adicionales se abordarán después de este primer escritorio, con selección concreta y licencias verificadas.
+
 **2026-11-22 · pipeline v2.1.** Las reglas nuevas son instrucciones expresas del creador en el documento suministrado; la **entrega de migración** fue APROBADA por el creador el 2026-11-23 (D-028). H1–H04 conservan sus cierres; B1 requiere encargo expreso. Fuente: [documento recibido](../ALABARDA_MASTER_PIPELINE_MIGRATION_v2_1.md), cuyo nombre v2_1 conserva cabecera v2.0; discrepancia editorial registrada, fuente intacta.
 
 ## Decisiones conservadas APROBADAS

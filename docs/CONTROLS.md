@@ -60,6 +60,8 @@ Sin teclas nuevas en el mundo: **F** sobre las consolas de la arena. **DIFICULTA
 
 ## Guarida, ordenador, entregas y arsenal — B5
 
+**2026-12-04 · D-044:** el escritorio tiene cinco monitores. Apuntar al **central** y pulsar F abre el panel grande existente (elección expresa del creador); los cuatro secundarios solo muestran bucles decorativos. ESC/TAB cierran y devuelven el control. Sin nuevos controles.
+
 Sin teclas nuevas: todo usa **F** (interactuar) y **E** solo cura. La terminal de compras y la estación USB de la arena se retiran; la consola de DIFICULTAD sigue en la arena.
 
 - **Entrar:** la puerta de la pared oeste de la arena (cartel GUARIDA) lleva a la guarida. Dentro: ORDENADOR, ARSENAL (pared de armas), VITRINA DE TROFEOS y MESA DE TRABAJO, cada uno con su aviso F.

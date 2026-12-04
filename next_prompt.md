@@ -1,5 +1,7 @@
 Lee primero `AGENTS.md` íntegro desde la raíz Godot y cumple su orden de lectura.
 
+> **2026-12-04 · D-044:** antes de continuar lotes, el creador encarga el escritorio multimonitor de la guarida. Implementado en `B4-B5`; F en el central mantiene el panel grande por elección expresa. Consultar HANDOFF y el paquete B05 actualizado para el candidato y sus capturas. Revisión visual y aprobación de B5 pendientes; este archivo no inicia B6 ni autoriza modelos de armas sin una selección posterior.
+
 # Próximo encargo — B5
 
 > **Estado 2026-12-03:** este prompt ya se ejecutó en la rama `B4-B5`. B5 está INTEGRATION_READY ([paquete](validation/B05/TEST_HANDOFF.md)) y pendiente de validación Codex y aprobación del creador. Se conserva como referencia; no se ha preparado el prompt B6.

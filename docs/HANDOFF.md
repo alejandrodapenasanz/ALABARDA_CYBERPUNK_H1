@@ -1,5 +1,15 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Vigente · escritorio multimonitor D-044 · 2026-12-04 · Codex
+
+El creador pidió empezar el arte de la guarida antes de continuar lotes. Se implementó un escritorio con cinco CRT: central interactivo con F, cuatro secundarios con diagnósticos originales en bucle (cráneo, mano, radar de prueba y comunicaciones), mesa desgastada, teclado, soportes y cables. **Elección expresa del creador: conservar el panel grande actual al usar el central.** Reutilizados A-001/A-003/A-006; autoría A-015, referencias del chat sin copiar archivos.
+
+Código **C `a84fd346298b93e162d14fdfb8a17a6a73f82ec0`**, sobre P recibido `3c7b301`, en `B4-B5`; no merge ni publicación. Worktree limpio antes/después: importación, **170 unitarias + 182 integración**, F5 600 frames, estático y probe gráfico real PASS. [Paquete vigente](../validation/B05/TEST_HANDOFF.md), [resultados](../validation/B05/TEST_RESULTS.md), [captura frontal](../validation/B05/evidence/workstation_20261204/graphics/front.png), [oblicua](../validation/B05/evidence/workstation_20261204/graphics/oblique.png). Una prueba nueva comprueba que solo el central interactúa y que cerrar restaura el jugador. B5 conserva INTEGRATION_READY; **aprobación del aspecto y M-01…M-07 pendientes**.
+
+Continuar: abrir este proyecto con F5, entrar por la puerta GUARIDA de la pared izquierda de la arena, revisar el escritorio durante al menos 8 s, F central / ESC. Ajustar según el creador antes de seleccionar otros assets de guarida o modelos de armas. No se inicia B6. El panel grande B5 sigue mostrando texto/HUD heredados que requieren pulido de legibilidad; no se ha rediseñado su UI. No se certifica rendimiento ni exportación Windows.
+
+## Estado anterior · entrega inicial de B5
+
 **2026-12-03 · Claude · B5 (H16/H17/H18).** Por encargo del creador («Antes de poner la rama B4-B5 en main quiero que hagas esto: [prompt B5]») se implementó B5 en la rama `B4-B5`, sobre B4 aprobado (`7ca6a09`, D-043). **Nada está fusionado en main** (local y `origin/main` siguen en `ba72fea`). La rama remota `origin/B4-B5` no tiene aún los commits B5: publicar requiere confirmación del creador. El creador dijo que la rama tendrá «avances de B5 y de B6», pero B6 no se ha empezado: necesita su propio encargo y prompt.
 
 - **Corrección:** los textos de D-043 que decían que B4 estaba «integrado en main» o «fusionado en main local» eran incorrectos. B4 está aprobado en la rama `B4-B5`.

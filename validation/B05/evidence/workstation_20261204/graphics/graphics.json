@@ -1,0 +1,14 @@
+{
+  "feed_pixels_changed_0_to_3_seconds": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+  },
+  "godot": "4.7.2-stable (official)",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "note": "Real F5 scene, isolated save, inspection camera, HUD hidden. No human approval or performance certification.",
+  "renderer": "gl_compatibility",
+  "viewport": "(1280, 720)"
+}

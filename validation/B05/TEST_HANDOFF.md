@@ -1,5 +1,33 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## Adenda vigente · D-044 · 2026-12-04 · Codex
+
+Esta adenda sustituye candidato, presentación del escritorio y contadores del paquete original inferior. Sus funciones B5, propuestas y manuales siguen vigentes. Los resultados del 2026-12-03 se conservan para su SHA.
+
+**A. Identificación:** rama `B4-B5`, nuevo **C `a84fd346298b93e162d14fdfb8a17a6a73f82ec0`**, base recibida P `3c7b301` / C anterior `2fca678`. Encargo directo D-044; estado INTEGRATION_READY, aprobación humana pendiente. Código probado en worktree limpio; [auditoría](evidence/workstation_20261204/candidate_audit.json).
+
+**B. Resultado:** escritorio de cinco CRT, el central mayor e interactivo con F; cuatro secundarios decorativos con bucles de 8 s: cabeza mecánica, mano articulada, radar ficticio y señales. Mesa desgastada, teclado, soportes, cableado y panel de servicio. El creador eligió conservar el panel grande actual de compras; ESC devuelve el FPS. No cambia la lógica de tienda, entregas o arsenal.
+
+**C. Archivos:** nuevos `scripts/world/hideout_workstation.gd`, `scripts/ui/diagnostic_display.gd`, `tools/art/workstation_probe.gd` y sus UID; integración en `scripts/world/hideout.gd`, un caso nuevo en `tests/integration/hideout_test.gd`, registro A-015. Documentación/manifest/evidencia en el commit P posterior, sin cambios de runtime.
+
+**D. Dependencias:** B5 existente sobre B4 aprobado, Godot 4.7.2, GdUnit4 6.2.3, Python 3.13.15. Reutiliza A-001/A-003/A-006 con originales intactos; gráficos/props auxiliares propios. Blender 4.5.3 disponible pero no necesario. No se incorporan las imágenes del chat como texturas.
+
+**E. Automáticas:** importación PASS; 170/170 unitarias y 182/182 integración PASS; F5 headless 600 frames PASS; estático PASS. Probe gráfico en ventana real PASS: cinco feeds cambian píxeles entre fases, capturas frontal/oblicua/panel. Comandos/cwd/exit/logs por ejecución en [resultados](TEST_RESULTS.md) y [manifest actualizado](TEST_MANIFEST.json). Reproducir runner común sobre C limpio y probe con `--output` absoluto externo al candidato. La baseline documental se actualiza en P para los archivos autorizados; los checks documentales de P no se atribuyen al C histórico.
+
+**F. Manuales:** [checklist](CREATOR_CHECKLIST.md), ahora con recorrido del escritorio; M-01…M-07 siguen pendientes. F5 → puerta GUARIDA en pared izquierda → escritorio → observar 8 s → F sobre central → ESC. Confirmar aspecto, silueta, lectura, movimiento de los bucles y circulación alrededor de la mesa.
+
+**G. Regresiones:** conserva todas las aserciones anteriores. El caso nuevo prueba F sobre los secundarios (no abre) y central (abre), sesión y regreso al FPS. Bajas, salud/energía, armas, sigilo, guardado, compras y entregas cubiertos por las suites compartidas; guardados aislados.
+
+**H. Límites:** dirección aprobada, acabado visual pendiente. Las capturas son de motor real con cámara de inspección, no de gameplay manual. Sin medición de rendimiento, export Windows ni modelos nuevos de armas. El panel B5 grande conserva su presentación; la captura evidencia texto/HUD heredados pendientes de pulido. Los avisos de navegación y gdlint heredados figuran en los logs. No hay fallo técnico del nuevo escritorio abierto.
+
+**I. Creador:** revisar esta versión y comunicar ajustes visuales; no se ha recibido aprobación del resultado ni de B5.
+
+**J. Aceptación:** los PASS corresponden solo a C `a84fd34`; no equivalen a APPROVED, merge, publicación o autorización B6. El paquete conserva INTEGRATION_READY a la espera de la revisión humana del lote.
+
+**K. Recuperación:** comparar en un worktree separado con P anterior `3c7b301` o B4 aprobado `7ca6a09`. No resetear el proyecto ni borrar saves. La revisión no migra el guardado ni cambia compras. El candidato queda disponible en `C:/dev/ALABARDA_WSC_a84fd34`.
+
+## Paquete original histórico · 2026-12-03 · C 2fca678
+
 Documento autónomo para validar B5 en el PC Codex y para la revisión del creador. Los IDs coinciden con [TEST_MANIFEST.json](TEST_MANIFEST.json), [TEST_RESULTS.md](TEST_RESULTS.md) y [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md).
 
 ## A. Identificación

@@ -7,10 +7,10 @@
   "H17",
   "H18"
  ],
- "code_commit": "2fca6785d70a008ecc2e34c4a2b193a48de04eeb",
+ "code_commit": "a84fd346298b93e162d14fdfb8a17a6a73f82ec0",
  "previous_approved_commit": "7ca6a09194c394d6a2a7045064c93578b131b25e",
  "branch": "B4-B5",
- "created_at": "2026-12-03T14:10:00+01:00",
+ "created_at": "2026-12-04T08:00:00+01:00",
  "state": "INTEGRATION_READY",
  "environment": {
   "os": "Windows 11",
@@ -32,7 +32,7 @@
    ],
    "type": "static",
    "critical": false,
-   "owner": "CLAUDE",
+   "owner": "CODEX",
    "requires": [
     "python"
    ],
@@ -62,7 +62,7 @@
     0
    ],
    "depends_on": [],
-   "log_path": "evidence/attempt_01/pipeline_checks/godot_static.stdout.log",
+   "log_path": "evidence/workstation_20261204/static.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -112,7 +112,7 @@
     0
    ],
    "depends_on": [],
-   "log_path": "evidence/attempt_01/import.stdout.log",
+   "log_path": "evidence/workstation_20261204/import.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -169,7 +169,7 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/attempt_01/unit.stdout.log",
+   "log_path": "evidence/workstation_20261204/unit.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -210,10 +210,10 @@
     ]
    },
    "cwd": ".",
-   "expected": "181 tests, 0 fallos/errores/omitidos",
+   "expected": "182 tests, 0 fallos/errores/omitidos",
    "pass_criteria": [
     "Exit 0",
-    "results.xml con exactamente 181 testcase sin failure/error/skipped",
+    "results.xml con exactamente 182 testcase sin failure/error/skipped",
     "Sin errores de motor al salir"
    ],
    "fail_criteria": [
@@ -226,7 +226,7 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/attempt_01/integration.stdout.log",
+   "log_path": "evidence/workstation_20261204/integration.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -277,7 +277,7 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/attempt_01/game_smoke.stdout.log",
+   "log_path": "evidence/workstation_20261204/game_smoke.stdout.log",
    "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
@@ -708,6 +708,67 @@
     ],
     "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura (manual_b5.json o progress.json) con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
    }
+  },
+  {
+   "id": "B5-WORKSTATION-GRAPHICS",
+   "name": "Escritorio multimonitor en ventana real",
+   "purpose": "Capturas de la escena F5 y cambio real de p?xeles de los cinco feeds a 0 y 3 s, sin tocar el guardado real",
+   "milestones": [
+    "H16"
+   ],
+   "type": "graphics",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "C limpio e importado",
+    "Ventana real Compatibility, no headless",
+    "EVIDENCE_DIR absoluto nuevo"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--path",
+     ".",
+     "--resolution",
+     "1280x720",
+     "-s",
+     "res://tools/art/workstation_probe.gd",
+     "--",
+     "--output=${EVIDENCE_DIR}/graphics"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Capturas reales y WORKSTATION_GRAPHICS PASS",
+   "pass_criteria": [
+    "Exit 0 sin errores de motor",
+    "Cinco feeds cambian p?xeles entre fases",
+    "Capturas front, oblique y shop_panel disponibles"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0",
+    "Feed congelado",
+    "Errores de motor o captura ausente"
+   ],
+   "timeout_seconds": 120,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B5-IMPORT"
+   ],
+   "log_path": "evidence/workstation_20261204/graphics.stdout.log",
+   "artifacts": [
+    "evidence/workstation_20261204/graphics/graphics.json",
+    "evidence/workstation_20261204/graphics/front.png",
+    "evidence/workstation_20261204/graphics/oblique.png",
+    "evidence/workstation_20261204/graphics/shop_panel.png"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
   }
  ]
 }

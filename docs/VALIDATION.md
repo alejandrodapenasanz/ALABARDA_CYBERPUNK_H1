@@ -1,4 +1,12 @@
-> Estado vigente 2026-12-03: B1–B4 APPROVED; B4 en la rama `B4-B5`, sin fusionar en main (corrige el texto anterior). B5 INTEGRATION_READY en la misma rama. Los registros anteriores conservan fecha, SHA y alcance.
+> Estado vigente 2026-12-04: revisión del escritorio D-044 en B4-B5, C `a84fd34`; automáticas Codex 170+182 y render real PASS. Aprobación visual/B5 pendiente. Los registros inferiores conservan fecha, SHA y alcance.
+
+## Escritorio multimonitor · D-044 · 2026-12-04
+
+C **`a84fd346298b93e162d14fdfb8a17a6a73f82ec0`**, worktree limpio `C:/dev/ALABARDA_WSC_a84fd34` antes/después. Godot 4.7.2, Python 3.13.15, Windows 11 10.0.26300, GdUnit4 6.2.3. Runner común: importación PASS, **170/170 unitarias + 182/182 integración**, F5 600 frames PASS, todos exit 0. Estático PASS, 104 scripts/29 recursos, avisos heredados. Probe gráfico real Compatibility/OpenGL 3.3, RTX 4050 Laptop, 1280×720: cinco feeds cambian píxeles, capturas frontal/oblicua/panel, exit 0. [Resultados, comandos y límites](../validation/B05/TEST_RESULTS.md), [auditoría de C](../validation/B05/evidence/workstation_20261204/candidate_audit.json).
+
+Nueva prueba: F no abre los secundarios; central abre, cerrar limpia sesión y restaura control. No se relajan aserciones previas. Manuales/aceptación visual NOT_RUN por el creador; sin export ni medición de rendimiento. B5 mantiene INTEGRATION_READY; no merge ni inicio de otro lote. El paquete P actualiza documentos y baseline explícita, sin cambiar el runtime C probado.
+
+> Estado anterior 2026-12-03: B1–B4 APPROVED; B4 en la rama `B4-B5`, sin fusionar en main (corrige el texto anterior). B5 INTEGRATION_READY en la misma rama. Los registros anteriores conservan fecha, SHA y alcance.
 
 # B5 (H16, H17, H18) · INTEGRATION_READY · 2026-12-03
 
