@@ -163,6 +163,22 @@ func test_a_wall_between_player_and_pc_blocks_the_interaction() -> void:
     assert_bool(game.player.try_interact()).is_true()
 
 
+func test_only_the_central_monitor_opens_the_shop_and_session_clears_on_exit() -> void:
+    var game = await _game()
+    for x in [-1.04, 1.04]:
+        for y in [1.25, 1.95]:
+            var target := Hideout.ORIGIN + Vector3(x, y, -8.1)
+            await _stand_facing(game, Hideout.ORIGIN + Vector3(x, 1.0, -6.3), target)
+            assert_bool(game.player.try_interact()).is_false()
+            assert_bool(game.terminal.is_open()).is_false()
+    await _at_pc(game)
+    assert_bool(game.player.try_interact()).is_true()
+    assert_bool(game.hideout.workstation.displays[0].session_active).is_true()
+    game.terminal.close()
+    assert_bool(game.hideout.workstation.displays[0].session_active).is_false()
+    assert_bool(game.player.input_enabled).is_true()
+
+
 func test_terminal_frees_the_mouse_blocks_the_world_and_restores_the_fps() -> void:
     var game = await _game()
     var player: PlayerController = game.player

@@ -1,5 +1,11 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## Escritorio multimonitor de la guarida · 2026-12-04
+
+Encargo directo del creador: varios monitores físicos, central interactivo y secundarios con breves animaciones de diagnóstico en bucle. Reutilización de A-001 (CRT de loafbrr, CC0), A-006 (mesa de valsekamerplant, CC0) y A-003 (HomeVideo 0.9 de GGBotNet, CC0 1.0), con las fuentes, permisos de modificación/distribución/uso comercial y créditos ya registrados abajo. Los binarios originales se conservan; cambian las instancias, escala, disposición y materiales de pantalla.
+
+**A-015 · Diagnósticos animados y ensamblaje del escritorio, versión 1:** autoría propia por código para ALABARDA, Codex, 2026-12-04. Fuentes editables: `scripts/world/hideout_workstation.gd` y `scripts/ui/diagnostic_display.gd`. Esquemas mecánicos, radar ficticio, gráficos y terminal de reposo dibujados y animados en Godot; soportes, teclado y cables propios. Sin imágenes, audio o geometría de terceros adicionales; no requiere atribución ni licencia externa nueva. Las tres imágenes del chat son referencias de composición/lenguaje visual, no texturas incorporadas: autor/URL/licencia no facilitados. No se copian sus personajes, marcas o diseños. Revisión visual del nuevo conjunto pendiente del creador; no convierte los assets previos en finales.
+
 **Transferencia GitHub2026-11-23:** se incluyen también originales ya verificados de CRT, HomeVideo, industria CC BY4.0, oficina y brazos, más kit propio y muestras. No se editan sus bytes ni se aprueban como finales. Malorian/local_experiments, PSXAmmoBoxes y los originales Electronics con imágenes sin trazabilidad siguen excluidos. Inventario exacto en checkout_manifest.json y [guía de transferencia](GITHUB_TRANSFER.md). Esta actualización autoriza distribución únicamente dentro de los permisos documentados; no amplía licencias ambiguas.
 
 **2026-11-22 · migración v2.1:** cero assets nuevos o modificados. No cambian licencias ni distribución. A-013/A-014 y señales HomeVideo aprobados en la referencia experimental por D-021; A-005 opcional local, A-009 excluido. Los estados previos inferiores son antecedentes fechados, no reapertura de aprobaciones. Verificación legal, técnica y visual siguen separadas.

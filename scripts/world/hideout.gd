@@ -24,8 +24,6 @@ const ENTRY_SPAWN := Vector3(-22.5, 1.0, -8.0)
 const ENTRY_YAW := PI * 0.5  # facing west, into the room
 const CEILING_Y := 3.6
 const PROFILE_PATH := "res://resources/art_kit/lookdev.tres"
-const CRT_PATH := "res://resources/art_samples/crt/CRTTV.gltf"
-const DESK_PATH := "res://resources/art_samples/office/desk1_weathered.glb"
 const INDUSTRIAL_PATH := "res://resources/art_samples/industrial/Models/IndustrialHorror_PS_like.fbx"
 const PANEL_PATH := "res://resources/art_kit/wall_panel.glb"
 const CABINET_PATH := "res://resources/art_kit/service_cabinet.glb"
@@ -50,6 +48,7 @@ var trophy_lamps: Dictionary = {}
 var player: PlayerController
 var bay: DeliveryBay
 var pc: HideoutStation
+var workstation: HideoutWorkstation
 var arsenal_wall: HideoutStation
 var showcase: HideoutStation
 var bench: HideoutStation
@@ -99,7 +98,15 @@ func contains(world_pos: Vector3) -> bool:
 func _open_pc(_actor: Node) -> bool:
     if terminal == null:
         return false
-    return terminal.open(ShopTerminal.SHOP)
+    if not terminal.closed.is_connected(_pc_closed):
+        terminal.closed.connect(_pc_closed)
+    var success := terminal.open(ShopTerminal.SHOP)
+    workstation.set_session_active(terminal.is_open())
+    return success
+
+
+func _pc_closed(_effects_changed: bool) -> void:
+    workstation.set_session_active(false)
 
 
 func _use_arsenal(_actor: Node) -> bool:
@@ -189,20 +196,18 @@ func _build_room() -> void:
 
 
 func _build_pc() -> void:
-    var desk := _instance(DESK_PATH, Vector3(0, 0, -8.15))
-    _soften(desk, Color("b2b3a6"))
-    var crt := _instance(CRT_PATH, Vector3(0, 0.9, -8.25))
-    _soften(crt, Color.WHITE)
-    solid_invisible(Vector3(0, 0.45, -8.15), Vector3(2.2, 0.9, 1.1))
-    # keyboard and cable runs (primitives)
-    visual(Vector3(0, 0.915, -7.75), Vector3(0.55, 0.03, 0.18), _mat("dark", profile.dark_color, 0.2, 0.9))
-    visual(Vector3(0.9, 0.93, -8.35), Vector3(0.25, 0.06, 0.32), _mat("metal", profile.metal_color, 0.3, 0.8))
-    for x in [-0.4, -0.3]:
-        visual(Vector3(x, 1.8, -8.92), Vector3(0.05, 3.6, 0.05), _mat("dark", profile.dark_color, 0.2, 0.9))
-    pc = add_station(Vector3(0, 1.15, -8.0), Vector3(1.4, 0.9, 1.0), "F  ·  ORDENADOR: compras, firmware y contratos")
+    workstation = HideoutWorkstation.new()
+    workstation.name = "Workstation"
+    workstation.position = Vector3(0, 0, -8.15)
+    add_child(workstation)
+    solid_invisible(Vector3(0, 0.45, -8.15), Vector3(3.26, 0.9, 1.1))
+    # The central CRT is the only interaction target. Secondary screens are solid decoration.
+    for x in [-1.04, 1.04]:
+        solid_invisible(Vector3(x, 1.55, -8.28), Vector3(0.82, 1.3, 0.75))
+    pc = add_station(Vector3(0, 1.30, -8.0), Vector3(0.94, 0.72, 0.65), "F  ·  ORDENADOR: compras, firmware y contratos")
     pc.name = "PC"
     pc.action = _open_pc
-    _sign("PcSign", "ORDENADOR\nF · USAR", Vector3(0, 2.45, -8.93), Vector2(1.6, 0.64), 0.0)
+    _sign("PcSign", "ORDENADOR\nF · USAR", Vector3(0, 2.62, -8.93), Vector2(0.95, 0.38), 0.0)
 
 
 func _build_arsenal_wall() -> void:
