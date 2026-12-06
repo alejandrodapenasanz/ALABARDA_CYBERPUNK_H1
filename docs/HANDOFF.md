@@ -2,6 +2,8 @@
 
 ## Corrección de feedback D-047 · manos ausentes · 2026-12-06
 
+C actual `959800a2e2225bbe545e2b64d61bf5e25424de1d`; conversión exit 0, GLB con `PSXArmsGloves` y `RevolverEotech` vinculados al mismo skin. Sin pruebas de motor.
+
 El creador informa que no se ven las manos sosteniendo el arma. La inspección del GLB anterior confirma que solo se exportaba la malla del arma. Causa: la selección de la primera malla importada podía elegir el auxiliar de visualización de huesos de Blender y eliminar `ArmsMesh`; ese auxiliar se excluye del exportador glTF. El conversor ahora desactiva esos auxiliares y selecciona expresamente la malla con modificador Armature vinculado al rig de brazos. Se regenera el derivado con brazos/guantes A-008, manteniendo escala del arma y 19 clips. [Registro actualizado](ASSET_REGISTRY.md). Sin abrir Godot ni ejecutar pruebas; resultado visual pendiente de nuevo feedback. Los checkpoints inferiores describen la revisión anterior.
 
 Checkpoint local D-047: C `1749335134f335b522c8cb12e0fff90afddfba75`, rama `B4-B5`; versión final sin pruebas por instrucción del creador.
