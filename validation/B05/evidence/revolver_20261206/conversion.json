@@ -271,19 +271,25 @@
   ],
   "wall_bounds": {
     "position": [
-      -1.450289011001587,
-      -0.6328726410865784,
-      -0.7066099047660828
+      -0.5795730352401733,
+      -0.8965848088264465,
+      -0.4460747539997101
     ],
     "size": [
-      2.024730920791626,
-      1.079767107963562,
-      1.1434582471847534
+      1.154015064239502,
+      1.2397680282592773,
+      1.182924509048462
     ]
   },
   "arms_source": {
     "arms_rig.glb": "407d6be3cfee18d8d47318d307a6e759f94ed3a1c27e2ab30dd860862b94172b",
     "arms_gloves_01.png": "ea03152310ea681f4740d955e4ffddd8278c979ef7ec44f1d415255a36861557"
+  },
+  "arms_mesh": {
+    "name": "PSXArmsGloves",
+    "vertices": 758,
+    "polygons": 1176,
+    "binding": "ARMATURE modifier to RevolverRig"
   },
   "arms_binding": {
     "upper_arm.R": "Right_U_Arm",
@@ -341,7 +347,7 @@
   ],
   "missing_source_material": "v_hands unused: source hands replaced by creator-selected A-008 arms and gloves",
   "output_sha256": {
-    "revolver_eotech.glb": "2339f6737fd3244fee97dab5a693bb958c27f322809ac601bda3d316c12027d1",
+    "revolver_eotech.glb": "7048c3a0c0d10049abe863ec4032e530cffbbf261e99004698e1850509c6f460",
     "revolver_eotech_world.glb": "e9d5704c785b11e78f77d4f7737dcb7ed2dc19b36290d279c1ed9794b17e62d6"
   },
   "scope": "Creator-authorized local trial; source and derived binaries excluded from Git"

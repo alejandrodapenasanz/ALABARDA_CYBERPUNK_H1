@@ -1,5 +1,9 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+## Feedback y corrección de manos · D-047 · 2026-12-06
+
+**Revisión visual del creador: FAIL en la entrega anterior**, manos ausentes. La inspección de datos del GLB confirma que faltaba la malla de brazos; el conversor elegía una malla auxiliar del rig. Se corrige para seleccionar la malla skinned real y se regenera el asset. Conversión no equivale a validación del juego: Godot, suites y nueva revisión gráfica **NOT_RUN**, pendientes del feedback solicitado. [Conversión actual](evidence/revolver_20261206/conversion_hands_02.stdout.log); el inventario/log anteriores permanecen como evidencia del fallo.
+
 Checkpoint local D-047: C `1749335134f335b522c8cb12e0fff90afddfba75`, rama `B4-B5`; versión final sin pruebas por instrucción del creador.
 
 ## Revisión actual D-047 · 2026-12-06

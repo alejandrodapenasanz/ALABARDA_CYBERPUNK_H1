@@ -1,4 +1,4 @@
-"""Convert the creator-authorized Source revolver, preserving all 44 bones and seven clips.
+"""Convert the creator-authorized Source revolver, preserving all 44 bones and 19 clips.
 
 blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_revolver_eotech.py -- --sourceio=C:/dev/tools/sourceio-6.1.0
 Originals are read-only; outputs stay in ignored resources/local_experiments/revolver_eotech.
@@ -27,10 +27,17 @@ def fit_psx_arms(rig, old_hands):
     """
     existing_objects = set(bpy.data.objects)
     existing_actions = set(bpy.data.actions)
-    bpy.ops.import_scene.gltf(filepath=str(ARMS / 'arms_rig.glb'))
+    # Bone display helpers are meshes too, and Blender deliberately excludes them from glTF.
+    # Do not let an unordered mesh lookup select a helper and discard the actual skinned arms.
+    bpy.ops.import_scene.gltf(filepath=str(ARMS / 'arms_rig.glb'), disable_bone_shape=True)
     imported = set(bpy.data.objects) - existing_objects
     arms_rig = next(o for o in imported if o.type == 'ARMATURE')
-    arms = next(o for o in imported if o.type == 'MESH')
+    skinned_meshes = [o for o in imported if o.type == 'MESH' and any(
+        modifier.type == 'ARMATURE' and modifier.object == arms_rig for modifier in o.modifiers)]
+    if len(skinned_meshes) != 1:
+        raise RuntimeError('Expected the single skinned arms mesh, found: ' +
+                           ', '.join(o.name for o in skinned_meshes))
+    arms = skinned_meshes[0]
     arms.name = 'PSXArmsGloves'
     source_bones, arm_bones = rig.data.bones, arms_rig.data.bones
     transforms, mapping = {}, {}
@@ -335,6 +342,8 @@ def main(sourceio):
               'separate_draw_packages': draw_comparison, 'bones': len(rig.data.bones), 'animations': actions,
               'hidden_materials': sorted(hidden), 'wall_bounds': bounds,
               'arms_source': {name: sha(ARMS / name) for name in ['arms_rig.glb', 'arms_gloves_01.png']},
+              'arms_mesh': {'name': hands.name, 'vertices': len(hands.data.vertices),
+                            'polygons': len(hands.data.polygons), 'binding': 'ARMATURE modifier to RevolverRig'},
               'arms_binding': arms_mapping, 'weapon_scale_relative_to_hands': 1.35,
               'framing_change_m': [-0.02, 0.03, 0.12],
               'missing_source_material': 'v_hands unused: source hands replaced by creator-selected A-008 arms and gloves',

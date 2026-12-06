@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "creator_feedback": "No se ven las manos llevando el arma",
+  "cause": "Unordered mesh lookup selected a Blender bone-display helper; helper excluded by glTF exporter, actual arm mesh removed",
+  "fix": "Disable bone display helpers and select the mesh by its armature modifier",
+  "conversion_exit_code": 0,
+  "exported_mesh_nodes": [
+    {
+      "name": "PSXArmsGloves",
+      "mesh": 0,
+      "skin": 0
+    },
+    {
+      "name": "RevolverEotech",
+      "mesh": 1,
+      "skin": 0
+    }
+  ],
+  "final_engine_tests": "NOT_RUN",
+  "final_visual_review": "PENDING_CREATOR_FEEDBACK"
+}

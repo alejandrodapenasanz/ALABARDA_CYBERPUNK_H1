@@ -1,5 +1,9 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## Corrección de manos ausentes · D-047 · 2026-12-06
+
+Feedback del creador: «No se ven las manos llevando el arma». Corregida la selección de malla en el conversor: usa `ArmsMesh`, identificada por su modificador Armature, y desactiva los auxiliares de visualización que el exportador omite. Se regenera el GLB con brazos/guantes A-008 y la misma escala/animaciones. Inventario vigente en [conversion.json](evidence/revolver_20261206/conversion.json); registro anterior conservado como `conversion_1749335.json`. Godot y pruebas siguen NOT_RUN por indicación del creador. Dejar que el editor importe el GLB actualizado antes del siguiente feedback; no cambiar su guardado. Las entregas inferiores son antecedentes.
+
 Checkpoint local D-047: C `1749335134f335b522c8cb12e0fff90afddfba75`, rama `B4-B5`; versión final sin pruebas por instrucción del creador.
 
 ## Entrega vigente D-047 · 2026-12-06 · pendiente de feedback
