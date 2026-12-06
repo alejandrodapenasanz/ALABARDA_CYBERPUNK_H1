@@ -1,5 +1,7 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+Checkpoint local D-047: C `1749335134f335b522c8cb12e0fff90afddfba75`, rama `B4-B5`; versión final sin pruebas por instrucción del creador.
+
 ## Entrega vigente D-047 · 2026-12-06 · pendiente de feedback
 
 Revólver EoTech sustituido localmente, rig de 44 huesos y 19 clips preservados, incluidos los dos paquetes de desenfundado alternativos. Brazos y guantes de `assets/psx-first-person-arms-free-game-assets` adaptados al esqueleto original. Arma ampliada un 35 % respecto a las manos y conjunto más cercano a cámara, tomando las imágenes de Counter-Strike: Source aportadas como referencia. Las representaciones de suelo y vitrina usan el arma sin brazos. Mecánicas y tiempos existentes conservados.

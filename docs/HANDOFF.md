@@ -1,5 +1,7 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+Checkpoint local D-047: C `1749335134f335b522c8cb12e0fff90afddfba75`, rama `B4-B5`; versión final sin pruebas por instrucción del creador.
+
 ## Entrega vigente · D-047 · 2026-12-06 · preparada para feedback
 
 Revólver EoTech local con esqueleto de 44 huesos y 19 clips; brazos/guantes del pack A-008 adaptados al rig. Arma un 35 % mayor respecto a las manos, encuadre más cercano inspirado en las referencias del creador. Derivados preparados en este PC y excluidos de Git; [hashes y permisos](ASSET_REGISTRY.md), [reproducción y límites](../validation/B05/TEST_HANDOFF.md).

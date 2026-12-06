@@ -1,0 +1,12 @@
+{
+  "decision": "D-047",
+  "code_commit": "1749335134f335b522c8cb12e0fff90afddfba75",
+  "branch": "B4-B5",
+  "date": "2026-12-06",
+  "final_tests": "NOT_RUN",
+  "reason": "Creator explicitly requested no Godot launch or further tests before feedback",
+  "conversion_exit_code": 0,
+  "conversion_command": "blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_revolver_eotech.py -- --sourceio=C:/dev/tools/sourceio-6.1.0",
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "unrelated_worktree_change": "project.godot: import/blender/enabled=false; preserved and excluded from checkpoint"
+}
