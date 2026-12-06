@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-06 · D-047:** revólver EoTech local con rig/19 clips y brazos/guantes A-008, arma ampliada ×1,35 respecto a manos, encuadre más cercano según referencias del creador. Permiso del paquete confirmado expresamente; derivados fuera de Git. El creador ordena **no abrir Godot ni ejecutar más pruebas antes de su feedback**; versión final NOT_RUN, sin aprobación visual. [Entrega vigente](validation/B05/TEST_HANDOFF.md), [registro](docs/ASSET_REGISTRY.md). Esta precisión prevalece para este encargo sobre el procedimiento habitual de pruebas. B5 conserva el estado histórico INTEGRATION_READY, sin validar esta revisión; B6 NOT_STARTED, sin merge/publicación.
+
 **2026-12-04 · D-046:** encargo visual local posterior a la migración documental: Retro Pc central, pistola suministrada y diagnósticos neón incorporados en `B4-B5`, C `6770e87`. Codex: importación, 170+182, arranque y captura gráfica real PASS. El creador declara disponer de licencia; originales y derivados locales fuera de Git, fallback conservado. [Registro](docs/ASSET_REGISTRY.md), [entrega vigente](validation/B05/TEST_HANDOFF.md). Mantener F/panel grande. Aspecto y manuales B5 pendientes; B5 INTEGRATION_READY, B6 NOT_STARTED. No merge ni publicación. D-045 sigue como dirección; su restricción documental corresponde a aquella entrega.
 
 

@@ -2,10 +2,9 @@ extends RefCounted
 ## D-030/D-036 · World-only envelope of the EQUIPPED weapon, separate from the body capsule.
 ## D-037: camera turns freely; contact temporarily folds the weapon toward the chest.
 ## Its normal mount, geometry/materials and attack animations are preserved and restored.
-## H07: rebuilt from the equipped weapon's own meshes and every key pose of all its animations
-## (attack, recovery, reload, draw, holster). Valid because every weapon animation only translates
-## "Model:position" linearly between keys (WeaponData contract); a rig with rotations would need a new
-## envelope. Unarmed: the shape is disabled, the body capsule alone collides.
+## Primitive weapons use mesh bounds plus Model translation keys. The local revolver uses the
+## skinned bounds sampled across all source clips during conversion, plus the holster translation.
+## Unarmed: the shape is disabled, the body capsule alone collides.
 
 const ANGLE_STEP := 0.02
 const TRANSLATION_CLEARANCE := 0.005
@@ -55,20 +54,42 @@ func set_weapon(equipped: Weapon) -> void:
         return
     resting_pose = weapon.transform
     points = _animation_envelope(weapon)
-    var folded_basis := Basis(Vector3.RIGHT, PI * 0.5)
-    var bounds := AABB(folded_basis * points[0], Vector3.ZERO)
-    for point in points:
-        bounds = bounds.expand(folded_basis * point)
-    folded_pose = Transform3D(folded_basis, Vector3(0.10, -0.05, -0.02) - bounds.get_center())
+    folded_pose = _folded_for(points)
     var shape := ConvexPolygonShape3D.new()
     shape.points = points
     collider.shape = shape
     pose_query.shape = shape
     collider.disabled = false
+    if weapon.rigged_viewmodel != null:
+        # A newly equipped rig has no previous visible pose to sweep from. Start safely tucked
+        # when its complete animation envelope cannot fit the normal mount (e.g. looking down).
+        pose_query.transform = weapon.global_transform
+        if not body.get_world_3d().direct_space_state.intersect_shape(pose_query, 1).is_empty():
+            var tucked := body.global_transform * folded_pose
+            pose_query.transform = tucked
+            if body.get_world_3d().direct_space_state.intersect_shape(pose_query, 1).is_empty():
+                weapon.global_transform = tucked
     sync_shape()
 
 
+func _folded_for(vertices: PackedVector3Array) -> Transform3D:
+    var folded_basis := Basis(Vector3.RIGHT, PI * 0.5)
+    var bounds := AABB(folded_basis * vertices[0], Vector3.ZERO)
+    for point in vertices:
+        bounds = bounds.expand(folded_basis * point)
+    return Transform3D(folded_basis, Vector3(0.10, -0.05, -0.02) - bounds.get_center())
+
+
 func _animation_envelope(source: Weapon) -> PackedVector3Array:
+    if source.rigged_viewmodel != null:
+        # Offline envelope samples every skinned clip at 120 Hz, with interpolation padding.
+        # Include the procedural holster translation; Source bone tracks remain unchanged.
+        var vertices := PackedVector3Array()
+        var bounds: AABB = source.rigged_viewmodel.bounds
+        for corner in range(8):
+            vertices.append(bounds.get_endpoint(corner))
+            vertices.append(bounds.get_endpoint(corner) + source.data.draw_pose)
+        return vertices
     # Weapon animations translate Model along linear segments. The convex hull of all mesh
     # corners at their key poses contains every in-between pose too.
     var poses: Array[Vector3] = [Vector3.ZERO]
@@ -225,4 +246,7 @@ func would_overlap(candidate: Weapon) -> bool:
     probe.collision_mask = PhysicsLayers.WORLD
     probe.exclude = [body.get_rid()]
     var blocked := not body.get_world_3d().direct_space_state.intersect_shape(probe, 1).is_empty()
+    if blocked and candidate.rigged_viewmodel != null:
+        probe.transform = body.global_transform * _folded_for(shape.points)
+        blocked = not body.get_world_3d().direct_space_state.intersect_shape(probe, 1).is_empty()
     return blocked

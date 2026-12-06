@@ -1,5 +1,13 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+## Revisión actual D-047 · 2026-12-06
+
+**Versión final con brazos A-008 y arma ?1,35: importación, estático, unitarias, integración, render, manuales y export NOT_RUN**, por petición expresa del creador de no abrir Godot ni gastar más pruebas antes de su feedback. La exportación de los derivados en Blender terminó con exit 0; esto no acredita importación o apariencia en Godot. [Log de conversión](evidence/revolver_20261206/conversion.stdout.log), [hashes y metadatos](evidence/revolver_20261206/conversion.json).
+
+Antes de esa indicaci?n se probaron revisiones de desarrollo con las manos anteriores y menor tamaño. Se conservan sin atribuirles cobertura de la versión final: [runner inicial con fallos](evidence/revolver_20261206/development_summary.json), [unitarias](evidence/revolver_20261206/development_unit_results.xml), [integración](evidence/revolver_20261206/development_integration_results.xml). Los fallos afectaban al antiguo contrato de animaciones solo por traslación, recogida junto al suelo y límites skinned no disponibles mediante render headless. Se prepararon las adaptaciones del contrato, pose recogida al equipar y cálculo CPU en las pruebas; la repetición focal de paredes anterior a los ?ltimos ajustes dio [15/15 PASS](evidence/revolver_20261206/development_wall_results.xml). La suite completa final no se repitió. No son resultados sobre un commit final limpio ni aprobación visual.
+
+## Resultados históricos D-046
+
 ## Resultados vigentes · D-046 · Codex · 2026-12-04
 
 C `6770e87638466563044a4a1040383a45096c3845` en B4-B5, worktree limpio antes/después con dos GLB locales por hash. [Auditoría](evidence/local_assets_20261204/candidate_audit.json). No cambios a las suites ni a valores de armas, guardado o economía.

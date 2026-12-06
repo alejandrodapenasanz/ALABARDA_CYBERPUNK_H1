@@ -1,3 +1,5 @@
+**Revisión vigente D-047 · 2026-12-06:** revólver EoTech con rig/19 clips y brazos A-008, arma un 35 % mayor y encuadre más cercano, preparado para feedback. El creador pide no abrir Godot ni ejecutar más pruebas antes de responderle; versión final NOT_RUN. [Entrega](validation/B05/TEST_HANDOFF.md). No reejecutar el prompt B5 ni iniciar B6.
+
 **Entrega visual local D-046 · 2026-12-04:** Retro Pc central, pistola suministrada y paletas neón ya incorporados; C `6770e87`, 170+182 y gráficos PASS. [HANDOFF vigente](docs/HANDOFF.md). Siguiente paso: revisión visual del creador en F5, sin reejecutar este prompt ni iniciar B6. B5 INTEGRATION_READY; manuales pendientes. Las restricciones del encargo D-044 inferior corresponden a su estado anterior a esta selección expresa.
 
 Lee primero `AGENTS.md` íntegro desde la raíz Godot y cumple su orden de lectura.

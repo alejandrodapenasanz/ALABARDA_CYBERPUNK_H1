@@ -2,7 +2,7 @@ class_name Weapon
 extends Node3D
 ## H07 · Data-driven first-person weapon (firearm or melee) on the shared attack state machine.
 ## Without `data` it is identical to the approved B1 weapon (look, damage 35, magazine 12, timings).
-## Animations are generated from data and only translate "Model:position" (D-030 envelope).
+## Primitive animations translate Model; the optional revolver adapter drives its imported rig.
 ## Firearms: hitscan pellets on the hit frame (deterministic spread), magazine + infinite reserve.
 ## Melee: a fan of short rays on the hit frame; each target is damaged once per swing.
 ## Overdrive (H09) scales attack/recovery playback and damage of firearms only.
@@ -11,8 +11,12 @@ signal fired(result: Dictionary)
 
 const MELEE_RAYS := 7
 const LOCAL_PISTOL := "res://resources/local_experiments/pistol_suppressed/pistol_suppressed.glb"
+const RevolverViewmodel := preload("res://scripts/combat/revolver_viewmodel.gd")
 
 @export var data: WeaponData
+## Racks and pickups use a static weapon without first-person hands.
+var first_person := true
+var rigged_viewmodel: RefCounted
 
 var animation_player: AnimationPlayer
 var attack_machine: AttackStateMachine
@@ -43,7 +47,9 @@ func _ready() -> void:
     animation_player.name = "AnimationPlayer"
     animation_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
     add_child(animation_player)
-    animation_player.add_animation_library(&"", _build_library())
+    animation_player.add_animation_library(&"", rigged_viewmodel.library(data) if rigged_viewmodel != null else _build_library())
+    if rigged_viewmodel != null:
+        animation_player.add_animation_library(&"source", rigged_viewmodel.source)
     attack_machine = AttackStateMachine.new()
     attack_machine.name = "AttackStateMachine"
     attack_machine.uses_ammo = data.uses_ammo()
@@ -51,6 +57,10 @@ func _ready() -> void:
     attack_machine.animation_player = animation_player
     add_child(attack_machine)
     attack_machine.hit_frame.connect(_on_hit_frame)
+    if rigged_viewmodel != null:
+        attack_machine.state_changed.connect(_on_rig_state)
+        animation_player.play(&"idle")
+        animation_player.advance(0.0)
 
 
 func is_firearm() -> bool:
@@ -63,6 +73,8 @@ func trigger() -> bool:
     if data.uses_ammo() and attack_machine.ammo <= 0:
         attack_machine.request_reload()
         return false
+    if rigged_viewmodel != null and attack_machine.state == AttackStateMachine.State.READY:
+        rigged_viewmodel.prepare_attack(animation_player, data, attack_machine.ammo == 1)
     return attack_machine.request_attack(1)
 
 
@@ -89,10 +101,21 @@ func reload_if_empty() -> void:
 func interrupt() -> void:
     attack_machine.interrupt()
     model.position = Vector3.ZERO
+    if rigged_viewmodel != null and attack_machine.state == AttackStateMachine.State.READY:
+        animation_player.play(&"idle")
+        animation_player.advance(0.0)
 
 
 func draw() -> bool:
+    if rigged_viewmodel != null:
+        rigged_viewmodel.prepare_draw(animation_player, data)
     return attack_machine.request_draw()
+
+
+func _on_rig_state(state: int) -> void:
+    if state == AttackStateMachine.State.READY:
+        model.position = Vector3.ZERO
+        animation_player.play(&"idle")
 
 
 func holster() -> bool:
@@ -193,6 +216,21 @@ func _build_model() -> void:
     model = Node3D.new()
     model.name = "Model"
     add_child(model)
+    if data.id == &"revolver":
+        if first_person:
+            var rig := RevolverViewmodel.new()
+            if rig.attach(self, model):
+                rigged_viewmodel = rig
+                return
+        elif ResourceLoader.exists(RevolverViewmodel.WORLD_SCENE):
+            var scene := load(RevolverViewmodel.WORLD_SCENE) as PackedScene
+            if scene != null:
+                var imported := scene.instantiate()
+                var count := _add_visual_meshes(imported, Transform3D.IDENTITY)
+                imported.free()
+                if count > 0:
+                    model.set_meta("local_asset", RevolverViewmodel.WORLD_SCENE)
+                    return
     # D-046: optional creator-supplied local visual; existing poses/timings and fallback remain.
     if data.id == &"pistol_suppressed" and ResourceLoader.exists(LOCAL_PISTOL):
         var scene := load(LOCAL_PISTOL) as PackedScene

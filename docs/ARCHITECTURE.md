@@ -1,5 +1,11 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY y contratos futuros
 
+## Revólver opcional con rig · D-047 · 2026-12-06
+
+`revolver_viewmodel.gd` adapta el GLB local al único AnimationPlayer de Weapon: biblioteca `source/*` con 19 clips originales y copias de gameplay ajustadas a WeaponData, con un único evento de impacto. Idle, disparo, recarga y variantes de desenfundado usan huesos; enfundado conserva el desplazamiento del juego porque el paquete no aporta ese clip. Interrumpir un ataque no sobrescribe la recarga automática ya iniciada. Pickups/vitrina usan `first_person = false` y el derivado estático sin brazos; faltando assets locales se conserva el fallback.
+
+`prepare_revolver_eotech.py` adapta brazos/guantes A-008 al esqueleto Source, amplía el arma ×1,35 y exporta límites de piel muestreados en todos los clips para WeaponWallGuard. Al equipar cerca de suelo/pared se admite la pose recogida si cabe; se conservan las colisiones del mundo. La regresión preparada calcula límites skinned por CPU en headless. Esta revisión final **no se ha importado ni probado** por instrucción expresa del creador; [entrega D-047](../validation/B05/TEST_HANDOFF.md).
+
 ## Dirección visual D-045 y configuración existente · 2026-12-04
 
 La identidad vigente es **GoldSrc-to-Early-Source Cyberpunk** ([ART_BIBLE](ART_BIBLE.md)); no requiere cambiar renderer, arquitectura funcional ni implementar shaders de emulación. Conservar ajustes que funcionan hasta evaluación autorizada. Elegir filtro/resolución/densidad por material y categoría, sin nearest global ni un tope universal de triángulos. Los detalles de CRT, herramientas, cables y equipamiento prevalecen sobre efectos gráficos modernos.

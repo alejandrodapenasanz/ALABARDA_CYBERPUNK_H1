@@ -229,6 +229,7 @@ func _build_arsenal_wall() -> void:
         add_child(holder)
         var preview := Weapon.new()
         preview.data = data
+        preview.first_person = false
         holder.add_child(preview)
         preview.process_mode = Node.PROCESS_MODE_DISABLED
         var label := Label3D.new()

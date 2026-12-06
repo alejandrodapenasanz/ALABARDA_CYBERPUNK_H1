@@ -109,7 +109,7 @@ func test_shotgun_spread_is_deterministic_and_bounded() -> void:
         assert_vector(offset).is_equal(Vector2.ZERO)
 
 
-func test_all_animations_only_translate_model_position() -> void:
+func test_animation_tracks_have_a_supported_collision_envelope() -> void:
     for id in Slots.CATALOG_ORDER:
         var weapon: Weapon = WeaponScript.new()
         weapon.data = Slots.data_for(id)
@@ -118,8 +118,16 @@ func test_all_animations_only_translate_model_position() -> void:
             var animation := weapon.animation_player.get_animation(animation_name)
             for track in range(animation.get_track_count()):
                 var kind := animation.track_get_type(track)
-                assert_bool(kind == Animation.TYPE_METHOD or (kind == Animation.TYPE_VALUE
-                        and animation.track_get_path(track) == NodePath("Model:position"))).is_true()
+                var path := animation.track_get_path(track)
+                if weapon.rigged_viewmodel != null and kind in [Animation.TYPE_POSITION_3D,
+                        Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+                    var target := weapon.get_node(NodePath(path.get_concatenated_names())) as Skeleton3D
+                    assert_object(target).is_not_null()
+                    assert_int(target.find_bone(path.get_subname(0))).is_greater_equal(0)
+                    assert_bool(weapon.rigged_viewmodel.bounds.has_volume()).is_true()
+                else:
+                    assert_bool(kind == Animation.TYPE_METHOD or (kind == Animation.TYPE_VALUE
+                            and path == NodePath("Model:position"))).is_true()
         for required in [&"attack", &"recovery", &"draw", &"holster"]:
             assert_bool(weapon.animation_player.has_animation(required)).is_true()
         assert_bool(weapon.animation_player.has_animation(&"reload")).is_equal(weapon.data.uses_ammo())

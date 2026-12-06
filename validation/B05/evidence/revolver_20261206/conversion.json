@@ -1,0 +1,348 @@
+{
+  "blender": "4.5.3 LTS",
+  "source_files": {
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/acog_d.vmt": "cd507d4399730f75eb8c9f809bea8663ab0a26cec45151fe73680ffb5bb8947e",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/acog_d.vtf": "350b38d6e55c5673f9a48e2c4f37ca19f97c4c65dad138418c0f9fdb73c3da58",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/acog_lense.vmt": "cc1229438c1215500a3f1c0e0115636b4df6749b07891c2eca11ce8c6d9f6c64",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/acog_n.vtf": "1ab8a9f613092726172abc4d0ee86dcf0e5c1004a41d042d16ca3c7437e5074f",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/acog_s.vtf": "cf89197a2aa2bf773b27ff39728fd97fd2f639cdd802e57403c6a28f6398a937",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/eotech_d.vmt": "cf612117c857cbd18724572d7bc33eb1218f2c97f4a01e6c5f81e6d4fdcf6f65",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/eotech_d.vtf": "1480aa3306c4eebc81e3c2e7178f86e9565399103c98ae22b81f7d2c20cfe6a9",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/eotech_lense_d.vmt": "f159194a99846b257ca9d9aa186814556cdc798ddc827de47efb21b749b5b034",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/eotech_lense_d.VTF": "0751b0147f0694ef50969a777f003f8b69985bd1ab98ae28473878922d062b92",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/eotech_lense_n.vtf": "918022bd29a2e3326c83ae50e360fb69fd77076552c9353e77d8ac946ece6905",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/eotech_n.vtf": "6777bd9341900930ff8644d1a20898bc766f7420053d4b712b3b6f640bf6ad7e",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/eotech_s.vtf": "fd4581e68e86b44e2321f32c1f713f781f6f6e4cab10c718b9e47a30daa0d6c0",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/lense_d.vmt": "d95566be28c7bda1e2c87c25840eae692ee382e4ab06eb07834b6385772a6d24",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/lense_d.vtf": "ddc5397a0257f5e87c8a21421b4969787399fde3dafddd56f38b562803bd0522",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/lense_n.vtf": "38d89ba66eef7ed2026302d5601aca54333f10835cdf8d218123c93192a081fd",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER.vmt": "2303332f0bab054577858f8ee378a33d0f64e6d1dd01fa1313033fbfe271c879",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER.vtf": "4356594178aec065af3dae449a70bcf39aaf574c4b41464d348f7b49fa6f7035",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER_B.vmt": "35981ead31afc06807a72db841e91158e10204c8beafe212e8a9a5e851626d1a",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER_B.vtf": "284370949a6ef448c2b82508c48b74a2b6f98aae89bebed372ca7f00230b680e",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER_B_N.vtf": "43e01a6e40fe634042b59893c13dc161db99ecb0a37025665ef905ecb17dda18",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER_B_S.vtf": "843070681da0389cf1a306033a0f0048f457b03e561579b5446f55847921c512",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER_N.vtf": "ee398debb85dd88240e17400ece5babc0ee39fbaad93c7ff20ff95bc2695af67",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/REVOLVER_S.vtf": "c717f03ae9aaa844c8790304f92c30b4eb9d56cb01d71201148a475d74e8074d",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/scope.vmt": "70ed54169ce1f4045d4747f12b46573a910557416bb6925f95aa05dc0a5fca52",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/scope.vtf": "119ecd40c341f8afe2927f4e127a5eec99b6401125ab03497fba8104bdcf4c6d",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/scope_n.vtf": "6bde5aadefb55d52b4f3968cb20d35a0846ab698ef676bda12fbd806798fc07b",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/scope_s.vtf": "3ec24003a443a4569f90b138c13102a76a7c336591a16abd41282927d427bb18",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/sightdot.vmt": "95dcf7eb54e4828a766546dc741e11dfec65bb65d54f3dca1868896a340dc3a0",
+    "#Required(Iron Sights)/materials/models/weapons/v_models/REVOLVER/sightdot.vtf": "ce6e520b93231376cae2437294646da7c473190ad3e808a32534ab2525771d4a",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/acog_d.vmt": "e16b53ed5b3df0f430685baab5b47f94ac33b8809598719b4061e50c6b9a5fb3",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/acog_lense.vmt": "18779d631ed66811cbe54c7cf0af89373d206e5ca7488e36cba3af38854d5691",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/eotech_d.vmt": "515a8b99498a1635a502be4e5be612ab4f9374ede4a10d6c00539f16b7444005",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/eotech_lense_d.vmt": "f159194a99846b257ca9d9aa186814556cdc798ddc827de47efb21b749b5b034",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/lense_d.vmt": "d95566be28c7bda1e2c87c25840eae692ee382e4ab06eb07834b6385772a6d24",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/REVOLVER.vmt": "b61ad44701eb09030b6bcb17da9d4925fee9060d15e58a48c1f7a76416e6ca85",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/REVOLVER_B.vmt": "9dd4e856f1fed3bbbd2201345ae1edac522c095f422deaac1d240adc960206cc",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/scope.vmt": "70ed54169ce1f4045d4747f12b46573a910557416bb6925f95aa05dc0a5fca52",
+    "#Required(Iron Sights)/materials/models/weapons/w_models/REVOLVER/sightdot.vmt": "7f0036d028e1bd93596d342a09446407639b39e78baf2c4e856ac647d12575ed",
+    "#Required(Iron Sights)/materials/sprites/mr.vmt": "175ccfbe00282008e582adb393b24dd996f103e16b6cea1c5ecde671d6acb165",
+    "#Required(Iron Sights)/materials/sprites/mr.vtf": "c5822f045f71e3d2bf2eaf1fb8a963fa94cc8c17a7a0da01f996488936de6ee9",
+    "#Required(Iron Sights)/materials/sprites/mr_50.vmt": "67ad21b5ac103a89445d8fdecfd973c5e36a8ab57b15ec5a1cdddc9f8c39f974",
+    "#Required(Iron Sights)/materials/sprites/mr_50.vtf": "24367280eff0e7980885100dc78f11f916d8808e191b2f1c6921eb892512c0ca",
+    "#Required(Iron Sights)/materials/vgui/gfx/VGUI/deserteagle.vmt": "6ef125b4a982b9339f5a8f5a1584ffb7fa05f5c1aac87dde6268df92516eb2c2",
+    "#Required(Iron Sights)/materials/vgui/gfx/VGUI/deserteagle.vtf": "4e7ee5381cec46792bb6fef9b7d08fd31b09d8afe3aa74e1a8783358a2342e6f",
+    "#Required(Iron Sights)/models/weapons/v_pist_deagle.dx80.vtx": "fa63c8f46381da4f1854d78002dc701f079dd306d4a12e1d4db26fd412323c12",
+    "#Required(Iron Sights)/models/weapons/v_pist_deagle.dx90.vtx": "f23d0ce4c33dc6aeda19b4e858f413adf4741e03d86e8426e32a15bb7139c1b6",
+    "#Required(Iron Sights)/models/weapons/v_pist_deagle.mdl": "8fb9c6f36e1853b9c0095107e509444d15bbef4947fd1287b7a57a3665087d3c",
+    "#Required(Iron Sights)/models/weapons/v_pist_deagle.sw.vtx": "a441e6550cf54b0e2ecae138d6f12cd87c2d87213160753e0356ea0c396e4cf4",
+    "#Required(Iron Sights)/models/weapons/v_pist_deagle.vvd": "df1d724b7297984b93d844222466b570116309199ec6f128a2f16654e882ec30",
+    "#Required(Iron Sights)/models/weapons/w_pist_deagle.dx80.vtx": "5398cffe74eae279ab00da7fae8b22e47a9631f631baa014a9e02c7b2d96b6ea",
+    "#Required(Iron Sights)/models/weapons/w_pist_deagle.dx90.vtx": "66e794af34f4229c73a0e963a89af2b9ba20c289efe5c1e8501865f6efa4c889",
+    "#Required(Iron Sights)/models/weapons/w_pist_deagle.mdl": "ec8408289623dc3d4b2137589f699d56c246141d08291bfb87ba13ca3847de60",
+    "#Required(Iron Sights)/models/weapons/w_pist_deagle.phy": "fe06574b1ac646595e3a2e26cfc154f059cf5d583501a7b77049c11def9c1f3d",
+    "#Required(Iron Sights)/models/weapons/w_pist_deagle.sw.vtx": "5093058ee785e844e314c7c8f004657053e2368cba5b2ca7cf7bf321d281b4b3",
+    "#Required(Iron Sights)/models/weapons/w_pist_deagle.vvd": "45ef0f958982c4176e71b3c2422f24f1c2af077e8df69afec24ed47d20fff818",
+    "#Required(Iron Sights)/scripts/game_sounds_manifest.txt": "7e141830beb3100e5ff8edc946697d90a3c526211ffc7fe9401e87e4f3666082",
+    "#Required(Iron Sights)/scripts/weapon_deagle.txt": "66e317e508f110a07c95c0d72712658a2127f1a864e27667ca1cf30af5c384b0",
+    "#Required(Iron Sights)/scripts/weapons/deagle.txt": "fd697057b187efc3762f5982378ade2925b688379a53c1569b9b90a3211a4a7d",
+    "#Required(Iron Sights)/sound/weapons/mr/draw1.wav": "87c7e48e687d45f12057a29c90dd84931991c6e4035582f413efa85339e60473",
+    "#Required(Iron Sights)/sound/weapons/mr/draw2.wav": "a79b054fce2652545dac48094726d287f298b89e754673e475926a1fde6545eb",
+    "#Required(Iron Sights)/sound/weapons/mr/magin.wav": "c9860940b8b2ebbce5c0d6960773e405c8071ec44111dcc217735c91c0e8d125",
+    "#Required(Iron Sights)/sound/weapons/mr/magout.wav": "4b94581a2faf79a1942f7ea100299a24337f80339a62d278868f6774ca5f41a0",
+    "#Required(Iron Sights)/sound/weapons/mr/mr_shoot.wav": "c7960e3684dccbf826cf3077d1ea29ecfb1939dab4e7fdd9835bd8b0a5dc0380",
+    "#Required(Iron Sights)/sound/weapons/mr/pull.wav": "84cfd88a1968bcaa7a1f56ce95579793810c26e86b90b72d0eeeb94ca1b8ff3d",
+    "Attachments/ACOG Scope/materials/models/weapons/v_models/REVOLVER/acog_d.vmt": "01349434e1ec7478301c992bb8bcf67566a61614fdc128319182ac0f5b220682",
+    "Attachments/ACOG Scope/materials/models/weapons/v_models/REVOLVER/acog_lense.vmt": "cf4650c7aa299beaf9587ea0c1b6d18f80742ccc15789c0e1db990017f283e98",
+    "Attachments/ACOG Scope/materials/models/weapons/v_models/REVOLVER/eotech_d.vmt": "cf612117c857cbd18724572d7bc33eb1218f2c97f4a01e6c5f81e6d4fdcf6f65",
+    "Attachments/ACOG Scope/materials/models/weapons/v_models/REVOLVER/eotech_lense_d.vmt": "f159194a99846b257ca9d9aa186814556cdc798ddc827de47efb21b749b5b034",
+    "Attachments/ACOG Scope/materials/models/weapons/v_models/REVOLVER/lense_d.vmt": "f75da73f05d89b1ff456b77c038e9ed796ba53009fd7c4f3118c954ab663fb9f",
+    "Attachments/ACOG Scope/materials/models/weapons/v_models/REVOLVER/scope.vmt": "70ed54169ce1f4045d4747f12b46573a910557416bb6925f95aa05dc0a5fca52",
+    "Attachments/ACOG Scope/materials/models/weapons/w_models/REVOLVER/acog_d.vmt": "3c3e527d0370a2c2b21ec7ad154d24be997675615b2a59bc0b66631d4fc2b0c4",
+    "Attachments/ACOG Scope/materials/models/weapons/w_models/REVOLVER/acog_lense.vmt": "cf4650c7aa299beaf9587ea0c1b6d18f80742ccc15789c0e1db990017f283e98",
+    "Attachments/ACOG Scope/materials/models/weapons/w_models/REVOLVER/eotech_d.vmt": "cf612117c857cbd18724572d7bc33eb1218f2c97f4a01e6c5f81e6d4fdcf6f65",
+    "Attachments/ACOG Scope/materials/models/weapons/w_models/REVOLVER/eotech_lense_d.vmt": "f159194a99846b257ca9d9aa186814556cdc798ddc827de47efb21b749b5b034",
+    "Attachments/ACOG Scope/materials/models/weapons/w_models/REVOLVER/lense_d.vmt": "f75da73f05d89b1ff456b77c038e9ed796ba53009fd7c4f3118c954ab663fb9f",
+    "Attachments/ACOG Scope/materials/models/weapons/w_models/REVOLVER/scope.vmt": "70ed54169ce1f4045d4747f12b46573a910557416bb6925f95aa05dc0a5fca52",
+    "Attachments/ACOG Scope/materials/sprites/mr.vtf": "ca7a082833eec4c118e3e752523357ee4f0998e5ff6664ed073045ec63d3b841",
+    "Attachments/ACOG Scope/materials/vgui/gfx/VGUI/deserteagle.vtf": "cc2f51a71312e7551295822493bb2ee0f3021922befd413ac4f6eb82ac2583ba",
+    "Attachments/EoTech/materials/models/weapons/v_models/REVOLVER/acog_d.vmt": "cd507d4399730f75eb8c9f809bea8663ab0a26cec45151fe73680ffb5bb8947e",
+    "Attachments/EoTech/materials/models/weapons/v_models/REVOLVER/acog_lense.vmt": "a87b37fc919b3ae46e99831e6c80ef9ada1cd4128c46aae2931ffa0ab4b9a79e",
+    "Attachments/EoTech/materials/models/weapons/v_models/REVOLVER/eotech_d.vmt": "f7a2b68ac3f1ea2931105079e448e7035fac0e3e79aaf566872eccde2b3ed557",
+    "Attachments/EoTech/materials/models/weapons/v_models/REVOLVER/eotech_lense_d.vmt": "ca207f46c2629d8cf6134dc5e3e068db792ccbd5e2ab7499013f76000d2cff45",
+    "Attachments/EoTech/materials/models/weapons/v_models/REVOLVER/lense_d.vmt": "f75da73f05d89b1ff456b77c038e9ed796ba53009fd7c4f3118c954ab663fb9f",
+    "Attachments/EoTech/materials/models/weapons/v_models/REVOLVER/scope.vmt": "70ed54169ce1f4045d4747f12b46573a910557416bb6925f95aa05dc0a5fca52",
+    "Attachments/EoTech/materials/models/weapons/w_models/REVOLVER/acog_d.vmt": "cd507d4399730f75eb8c9f809bea8663ab0a26cec45151fe73680ffb5bb8947e",
+    "Attachments/EoTech/materials/models/weapons/w_models/REVOLVER/acog_lense.vmt": "a87b37fc919b3ae46e99831e6c80ef9ada1cd4128c46aae2931ffa0ab4b9a79e",
+    "Attachments/EoTech/materials/models/weapons/w_models/REVOLVER/eotech_d.vmt": "f7a2b68ac3f1ea2931105079e448e7035fac0e3e79aaf566872eccde2b3ed557",
+    "Attachments/EoTech/materials/models/weapons/w_models/REVOLVER/eotech_lense_d.vmt": "ca207f46c2629d8cf6134dc5e3e068db792ccbd5e2ab7499013f76000d2cff45",
+    "Attachments/EoTech/materials/models/weapons/w_models/REVOLVER/lense_d.vmt": "f75da73f05d89b1ff456b77c038e9ed796ba53009fd7c4f3118c954ab663fb9f",
+    "Attachments/EoTech/materials/models/weapons/w_models/REVOLVER/scope.vmt": "70ed54169ce1f4045d4747f12b46573a910557416bb6925f95aa05dc0a5fca52",
+    "Attachments/EoTech/materials/sprites/mr.vtf": "761fabdfd44d2cf21d9834633d778b429e814c8db98e32e3222537f225c11b70",
+    "Attachments/EoTech/materials/vgui/gfx/VGUI/deserteagle.vtf": "31645e341f1827510661cd5fbb6b60902db0f696774fc088ef545ddcab4caf9d",
+    "Attachments/Sniper Scope/materials/models/weapons/v_models/REVOLVER/acog_d.vmt": "cd507d4399730f75eb8c9f809bea8663ab0a26cec45151fe73680ffb5bb8947e",
+    "Attachments/Sniper Scope/materials/models/weapons/v_models/REVOLVER/acog_lense.vmt": "a87b37fc919b3ae46e99831e6c80ef9ada1cd4128c46aae2931ffa0ab4b9a79e",
+    "Attachments/Sniper Scope/materials/models/weapons/v_models/REVOLVER/eotech_d.vmt": "cf612117c857cbd18724572d7bc33eb1218f2c97f4a01e6c5f81e6d4fdcf6f65",
+    "Attachments/Sniper Scope/materials/models/weapons/v_models/REVOLVER/eotech_lense_d.vmt": "f159194a99846b257ca9d9aa186814556cdc798ddc827de47efb21b749b5b034",
+    "Attachments/Sniper Scope/materials/models/weapons/v_models/REVOLVER/lense_d.vmt": "2c5298e5bd66d411c46508ff37e2955ebb81ee1fb47c7f5981f517e2f3330ecc",
+    "Attachments/Sniper Scope/materials/models/weapons/v_models/REVOLVER/scope.vmt": "fc326e24768196f065796791ba175c40708c0402ae4daccdfc45d128a176a9ba",
+    "Attachments/Sniper Scope/materials/models/weapons/w_models/REVOLVER/acog_d.vmt": "cd507d4399730f75eb8c9f809bea8663ab0a26cec45151fe73680ffb5bb8947e",
+    "Attachments/Sniper Scope/materials/models/weapons/w_models/REVOLVER/acog_lense.vmt": "a87b37fc919b3ae46e99831e6c80ef9ada1cd4128c46aae2931ffa0ab4b9a79e",
+    "Attachments/Sniper Scope/materials/models/weapons/w_models/REVOLVER/eotech_d.vmt": "cf612117c857cbd18724572d7bc33eb1218f2c97f4a01e6c5f81e6d4fdcf6f65",
+    "Attachments/Sniper Scope/materials/models/weapons/w_models/REVOLVER/eotech_lense_d.vmt": "f159194a99846b257ca9d9aa186814556cdc798ddc827de47efb21b749b5b034",
+    "Attachments/Sniper Scope/materials/models/weapons/w_models/REVOLVER/lense_d.vmt": "2c5298e5bd66d411c46508ff37e2955ebb81ee1fb47c7f5981f517e2f3330ecc",
+    "Attachments/Sniper Scope/materials/models/weapons/w_models/REVOLVER/scope.vmt": "fc326e24768196f065796791ba175c40708c0402ae4daccdfc45d128a176a9ba",
+    "Attachments/Sniper Scope/materials/sprites/mr.vtf": "bb3601ab67aab8fe03fab6ff95daa96913052822fce36a6aca294308691d6722",
+    "Attachments/Sniper Scope/materials/vgui/gfx/VGUI/deserteagle.vtf": "b99ac11e8f6b05216721145d98bb8356c4c98d1c3b34a6525897dabc7ecc72e0",
+    "Separated DRAW Anims/draw1/models/weapons/v_pist_deagle.dx80.vtx": "f88114b7c4a93af3142c83282f9c545ad56ea389189f4b553c6a3826445ee5f0",
+    "Separated DRAW Anims/draw1/models/weapons/v_pist_deagle.dx90.vtx": "2ccbb86dae39f2511415df95b8e55749ec71cd2d1fa3e22ee3044a926651b67f",
+    "Separated DRAW Anims/draw1/models/weapons/v_pist_deagle.mdl": "43ede89f9f4c99359574cfd587e0279804a36697962d9d87581a031361b5cfa2",
+    "Separated DRAW Anims/draw1/models/weapons/v_pist_deagle.sw.vtx": "59fb2014c247d5ce4c5b7fa44eaac10bc0ada3cb7f4fe5a2435444ab4a1d6456",
+    "Separated DRAW Anims/draw1/models/weapons/v_pist_deagle.vvd": "c3b3d55461e92738ee40937730c4afde08c28c976da9d06199213f6bcf843b9f",
+    "Separated DRAW Anims/draw2/models/weapons/v_pist_deagle.dx80.vtx": "ce1faecb1ee4c7897c735e879840b20da64d1e907bbc872f799076103b500ff6",
+    "Separated DRAW Anims/draw2/models/weapons/v_pist_deagle.dx90.vtx": "e8323a8f52e5a6a6edb8d1888e75afef67004a625c26d0916a1baaecb29248da",
+    "Separated DRAW Anims/draw2/models/weapons/v_pist_deagle.mdl": "6e180c8b8dd4c1a76c213733c2f2ed78bd69829b18ce3e5fdd8541288029444e",
+    "Separated DRAW Anims/draw2/models/weapons/v_pist_deagle.sw.vtx": "2d1400c53f4621a7f7f398ecd173eae1f9da6a8aa639be3f513a7f35032de776",
+    "Separated DRAW Anims/draw2/models/weapons/v_pist_deagle.vvd": "cb17f1bfd77ae724f9348bdc7a4c0baf67d880710eae43ac8ebe04d547361111"
+  },
+  "source_motion_sha256": {
+    "@idle1": "dea17acfcbd2c9242d4a9bb32d17c8e590d87cd3a13d8e48c96d30c34ccb149b",
+    "@shoot1": "c1e62fd7cae7265da5d1299f0e9c290c69797f779e73b4355a2f2aa67a6a31ce",
+    "@shoot2": "c1e62fd7cae7265da5d1299f0e9c290c69797f779e73b4355a2f2aa67a6a31ce",
+    "@shoot_empty": "c1e62fd7cae7265da5d1299f0e9c290c69797f779e73b4355a2f2aa67a6a31ce",
+    "@reload": "7cf753c1e5a360501570ba0b6572b5ead31ca435d49168a4e62eaa255d7d8ed5",
+    "@draw1": "c84a518bf8ce066be299e8a767e6a636605cb97c67399ea6433e8d201c12e9d8",
+    "@draw2": "15eba049c402857160afb2612fee2eb2f6e7701957e7ffaae051b4f19b424c71"
+  },
+  "separate_draw_packages": {
+    "draw1": {
+      "motion_sha256": {
+        "@idle1": "c75cbfc1173eede503efd315cc1af4cca412fbae1fd431d47ec0da5d9411a1dc",
+        "@shoot1": "29465b7d96b9c3dc8bf54130a0be0d2a796edddad3c51ffd1a1e8ce0e1e7320d",
+        "@shoot2": "29465b7d96b9c3dc8bf54130a0be0d2a796edddad3c51ffd1a1e8ce0e1e7320d",
+        "@shoot_empty": "29465b7d96b9c3dc8bf54130a0be0d2a796edddad3c51ffd1a1e8ce0e1e7320d",
+        "@reload": "81ad11b618769e802c783dd9665338ad1da8d2d7c0c4be374d02cc96ea33d4da",
+        "@draw1": "a03963eadf8ad89a4a45f0a8074ca017d5fe252927279047f7634a7809547ff6"
+      },
+      "imported_clips": [
+        "separate_draw1_idle1",
+        "separate_draw1_shoot1",
+        "separate_draw1_shoot2",
+        "separate_draw1_shoot_empty",
+        "separate_draw1_reload",
+        "separate_draw1_draw1"
+      ]
+    },
+    "draw2": {
+      "motion_sha256": {
+        "@idle1": "b88fe02df4b51acca5b6d982ee44030fff27022b61b2965773d48dfb50210326",
+        "@shoot1": "b8476b3a2d85cb02e46ac6c056491327a88085a44e6432b9f16e722e3f15a5d6",
+        "@shoot2": "b8476b3a2d85cb02e46ac6c056491327a88085a44e6432b9f16e722e3f15a5d6",
+        "@shoot_empty": "b8476b3a2d85cb02e46ac6c056491327a88085a44e6432b9f16e722e3f15a5d6",
+        "@reload": "31bc8bd445e98bd7f6e266c85673342dc489a508725eea9a5f7cdad0181d1218",
+        "@draw2": "17f30fea9b5ad486ccd5fca5953913816a7164c8027403e9f3b2c5d709beaef0"
+      },
+      "imported_clips": [
+        "separate_draw2_idle1",
+        "separate_draw2_shoot1",
+        "separate_draw2_shoot2",
+        "separate_draw2_shoot_empty",
+        "separate_draw2_reload",
+        "separate_draw2_draw2"
+      ]
+    }
+  },
+  "bones": 44,
+  "animations": {
+    "draw1": {
+      "fps": 31.0,
+      "frames": 36,
+      "duration": 1.1290322580645162
+    },
+    "draw2": {
+      "fps": 34.0,
+      "frames": 41,
+      "duration": 1.1764705882352942
+    },
+    "idle1": {
+      "fps": 25.0,
+      "frames": 51,
+      "duration": 2.0
+    },
+    "reload": {
+      "fps": 40.0,
+      "frames": 105,
+      "duration": 2.6
+    },
+    "shoot1": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "shoot2": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "shoot_empty": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "separate_draw1_draw1": {
+      "fps": 31.0,
+      "frames": 36,
+      "duration": 1.1290322580645162
+    },
+    "separate_draw1_idle1": {
+      "fps": 25.0,
+      "frames": 51,
+      "duration": 2.0
+    },
+    "separate_draw1_reload": {
+      "fps": 40.0,
+      "frames": 105,
+      "duration": 2.6
+    },
+    "separate_draw1_shoot1": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "separate_draw1_shoot2": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "separate_draw1_shoot_empty": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "separate_draw2_draw2": {
+      "fps": 34.0,
+      "frames": 41,
+      "duration": 1.1764705882352942
+    },
+    "separate_draw2_idle1": {
+      "fps": 25.0,
+      "frames": 51,
+      "duration": 2.0
+    },
+    "separate_draw2_reload": {
+      "fps": 40.0,
+      "frames": 105,
+      "duration": 2.6
+    },
+    "separate_draw2_shoot1": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "separate_draw2_shoot2": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    },
+    "separate_draw2_shoot_empty": {
+      "fps": 38.0,
+      "frames": 32,
+      "duration": 0.8157894736842105
+    }
+  },
+  "hidden_materials": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "wall_bounds": {
+    "position": [
+      -1.450289011001587,
+      -0.6328726410865784,
+      -0.7066099047660828
+    ],
+    "size": [
+      2.024730920791626,
+      1.079767107963562,
+      1.1434582471847534
+    ]
+  },
+  "arms_source": {
+    "arms_rig.glb": "407d6be3cfee18d8d47318d307a6e759f94ed3a1c27e2ab30dd860862b94172b",
+    "arms_gloves_01.png": "ea03152310ea681f4740d955e4ffddd8278c979ef7ec44f1d415255a36861557"
+  },
+  "arms_binding": {
+    "upper_arm.R": "Right_U_Arm",
+    "forearm.R": "Right_L_Arm",
+    "hand.R": "Right_Hand",
+    "thumb.01.R": "Right1",
+    "thumb.02.R": "Right2",
+    "thumb.03.R": "Right3",
+    "f_index.01.R": "Right4",
+    "f_index.02.R": "Right5",
+    "f_index.03.R": "Right6",
+    "f_middle.01.R": "Right7",
+    "f_middle.02.R": "Right8",
+    "f_middle.03.R": "Right9",
+    "f_ring.01.R": "Right10",
+    "f_ring.02.R": "Right11",
+    "f_ring.03.R": "Right12",
+    "f_pinky.01.R": "Right13",
+    "f_pinky.02.R": "Right14",
+    "f_pinky.03.R": "Right15",
+    "palm.01.R": "Right_Hand",
+    "palm.02.R": "Right_Hand",
+    "palm.03.R": "Right_Hand",
+    "palm.04.R": "Right_Hand",
+    "shoulder.R": "Right_U_Arm",
+    "upper_arm.L": "Left_U_Arm",
+    "forearm.L": "Left_L_Arm",
+    "hand.L": "Left_Hand",
+    "thumb.01.L": "Left1",
+    "thumb.02.L": "Left2",
+    "thumb.03.L": "Left3",
+    "f_index.01.L": "Left4",
+    "f_index.02.L": "Left5",
+    "f_index.03.L": "Left6",
+    "f_middle.01.L": "Left7",
+    "f_middle.02.L": "Left8",
+    "f_middle.03.L": "Left9",
+    "f_ring.01.L": "Left10",
+    "f_ring.02.L": "Left11",
+    "f_ring.03.L": "Left12",
+    "f_pinky.01.L": "Left13",
+    "f_pinky.02.L": "Left14",
+    "f_pinky.03.L": "Left15",
+    "palm.01.L": "Left_Hand",
+    "palm.02.L": "Left_Hand",
+    "palm.03.L": "Left_Hand",
+    "palm.04.L": "Left_Hand",
+    "shoulder.L": "Left_U_Arm"
+  },
+  "weapon_scale_relative_to_hands": 1.35,
+  "framing_change_m": [
+    -0.02,
+    0.03,
+    0.12
+  ],
+  "missing_source_material": "v_hands unused: source hands replaced by creator-selected A-008 arms and gloves",
+  "output_sha256": {
+    "revolver_eotech.glb": "2339f6737fd3244fee97dab5a693bb958c27f322809ac601bda3d316c12027d1",
+    "revolver_eotech_world.glb": "e9d5704c785b11e78f77d4f7737dcb7ed2dc19b36290d279c1ed9794b17e62d6"
+  },
+  "scope": "Creator-authorized local trial; source and derived binaries excluded from Git"
+}

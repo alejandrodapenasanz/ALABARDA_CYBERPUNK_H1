@@ -2,6 +2,7 @@ extends GdUnitTestSuite
 ## D-030/D-036/D-037: solid walls, pass-through enemies and free look with temporary contact pose.
 
 const World = preload("res://tests/support/test_world.gd")
+const SkinnedBounds = preload("res://tests/support/skinned_bounds.gd")
 
 var world: World
 var player: PlayerController
@@ -30,14 +31,13 @@ func _meshes_clear(mask: int = PhysicsLayers.WORLD) -> bool:
     var query := PhysicsShapeQueryParameters3D.new()
     query.collision_mask = mask
     query.exclude = [player.get_rid()]
-    for child in player.weapon.model.get_children():
+    for child in player.weapon.model.find_children("*", "MeshInstance3D", true, false):
         var mesh := child as MeshInstance3D
-        if mesh == null:
-            continue
+        var bounds := SkinnedBounds.local_bounds(mesh)
         var box := BoxShape3D.new()
-        box.size = mesh.get_aabb().size
+        box.size = bounds.size
         query.shape = box
-        query.transform = mesh.global_transform.translated_local(mesh.get_aabb().get_center())
+        query.transform = mesh.global_transform.translated_local(bounds.get_center())
         if not world.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
             return false
     return true

@@ -17,6 +17,7 @@ func _ready() -> void:
     prompt = "F  ·  RECOGER %s EN EL SLOT SELECCIONADO" % data.display_name
     var preview := Weapon.new()
     preview.data = data
+    preview.first_person = false
     add_child(preview)
     preview.process_mode = Node.PROCESS_MODE_DISABLED
     var bounds := AABB()

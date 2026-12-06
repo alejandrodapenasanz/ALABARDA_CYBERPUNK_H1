@@ -1,6 +1,14 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
-## Entrega vigente · D-046 · 2026-12-04 · Codex
+## Entrega vigente · D-047 · 2026-12-06 · preparada para feedback
+
+Revólver EoTech local con esqueleto de 44 huesos y 19 clips; brazos/guantes del pack A-008 adaptados al rig. Arma un 35 % mayor respecto a las manos, encuadre más cercano inspirado en las referencias del creador. Derivados preparados en este PC y excluidos de Git; [hashes y permisos](ASSET_REGISTRY.md), [reproducción y límites](../validation/B05/TEST_HANDOFF.md).
+
+El creador pide expresamente no abrir Godot ni ejecutar más pruebas antes de su feedback. **Importación, pruebas y render de la versión final: NOT_RUN**. Los PASS anteriores describen revisiones anteriores. Siguiente paso: feedback visual del creador abriendo el proyecto, dejando importar el GLB actualizado y equipando el revólver en F5; no modificar su guardado. Preparación local terminada, aprobación técnica/visual pendiente. B5 conserva su estado histórico INTEGRATION_READY, sin nueva validación de esta revisión; B6 NOT_STARTED, sin merge/publicación.
+
+Se conserva el cambio observado en `project.godot` (`import/blender/enabled=false`), fuera del checkpoint de este encargo.
+
+## Entrega anterior · D-046 · 2026-12-04 · Codex
 
 Retro Pc colocado como ordenador central (incluidos teclado y ratón), pistola suministrada colocada en primera persona y cinco diagnósticos animados con cian, magenta, violeta, ámbar y turquesa. C `6770e87638466563044a4a1040383a45096c3845` en B4-B5. La tienda mantiene F y el panel grande. El pack de pistola no incluía la textura del silenciador: metal oscuro propio; se conserva la animación actual del juego.
 

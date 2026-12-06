@@ -1,5 +1,17 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## Entrega vigente D-047 · 2026-12-06 · pendiente de feedback
+
+Revólver EoTech sustituido localmente, rig de 44 huesos y 19 clips preservados, incluidos los dos paquetes de desenfundado alternativos. Brazos y guantes de `assets/psx-first-person-arms-free-game-assets` adaptados al esqueleto original. Arma ampliada un 35 % respecto a las manos y conjunto más cercano a cámara, tomando las imágenes de Counter-Strike: Source aportadas como referencia. Las representaciones de suelo y vitrina usan el arma sin brazos. Mecánicas y tiempos existentes conservados.
+
+**Petición vigente del creador: no abrir Godot ni ejecutar más pruebas antes de su feedback.** Conversión final terminada con Blender 4.5.3/SourceIO 6.1.0; importación, pruebas automáticas y revisión gráfica de estos ajustes finales NOT_RUN. Los resultados inferiores son históricos. B5 conserva su estado anterior INTEGRATION_READY; la revisión local queda CODE_READY sin validación ni aprobación visual. No merge, publicación o inicio B6.
+
+Los derivados están preparados en `resources/local_experiments/revolver_eotech/`; originales y derivados del revólver excluidos de Git. [Permiso y procedencia](../../docs/ASSET_REGISTRY.md), [inventario exacto y hashes](evidence/revolver_20261206/conversion.json), [log de conversión](evidence/revolver_20261206/conversion.stdout.log). Reproducir la conversión si hiciera falta: `blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_revolver_eotech.py -- --sourceio=C:/dev/tools/sourceio-6.1.0`. No se necesita reconvertir en este PC.
+
+Feedback del creador: abrir el proyecto y dejar importar el GLB actualizado, F5 y equipar el revólver; valorar tamaño respecto a manos, encuadre, agarre y animaciones de disparo/recarga/desenfundado. Esta revisión no se ha visto en Godot. No modificar el guardado real para obtener capturas. No ejecutar automáticamente las suites pendientes antes del feedback. Para una futura validación autorizada quedan preparados el runner existente y `tools/art/revolver_probe.gd`.
+
+## Entrega anterior D-046
+
 ## Adenda vigente · D-046 · 2026-12-04 · Codex
 
 **C `6770e87638466563044a4a1040383a45096c3845`**, rama B4-B5, base `2fbc33566f5b357e04fa86b44a2275992d086f69`. Reemplaza el candidato D-044 para esta revisión local. B5 INTEGRATION_READY; aprobación visual y M-01…M-07 pendientes. Documentación/evidencia en P posterior, sin nuevos cambios de runtime.

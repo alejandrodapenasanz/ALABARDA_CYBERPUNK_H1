@@ -1,5 +1,13 @@
 # DECISIONS — registro maestro vigente
 
+## D-047 · Revólver EoTech y brazos existentes · 2026-12-06 · APROBADA como encargo
+
+El creador encarga sustituir el revólver por la variante con mira EoTech de `assets/revolver/`, con su rig y animaciones. Confirma «Sí, tengo permiso para este paquete», incluyendo uso y adaptación de modelo, rig y animaciones. Después pide los brazos de `psx-first-person-arms-free-game-assets`, un arma más grande y proporciones arma/brazos tomando sus imágenes de Counter-Strike: Source como referencia. Las imágenes no se incorporan al juego.
+
+Precisión expresa: «Cuando esté listo no abras godot y gastes tokens haciendo pruebas. Dimelo y te doy feedback». Esta instrucción aplaza importación, pruebas y revisión gráfica de la versión final hasta su feedback; los resultados anteriores no la validan. Incorporación local con fuentes y derivados del revólver fuera de Git y fallback propio. [Registro](ASSET_REGISTRY.md), [entrega](../validation/B05/TEST_HANDOFF.md).
+
+Implementación preparada: esqueleto original de 44 huesos y 19 clips incluidos los paquetes alternativos; brazos/guantes A-008 adaptados a ese rig; arma un 35 % mayor respecto a las manos y encuadre más cercano. Tiempos y eventos del juego conservados. No implica aprobación del resultado visual, cierre B5, merge, publicación ni inicio B6.
+
 ## D-046 · Assets locales de guarida y pistola · 2026-12-04 · APROBADA como encargo
 
 Fuente: el creador pide usar «retro pc» como ordenador central, colocar el asset de `assets/pistola_silenciada/`, colores neón cyberpunk en los gráficos y «Solo pon los assets» para confirmarlos visualmente. Ante la consulta de procedencia responde «ah son de un amigo, tengo la licencia» y encarga continuar hasta acabar. Autoriza esta incorporación local; no es aprobación del resultado visual ni documentación verificable de una licencia de distribución.
