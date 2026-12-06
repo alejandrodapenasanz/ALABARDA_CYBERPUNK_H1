@@ -2,6 +2,8 @@
 
 ## Entrega vigente D-048 · todas las armas con manos · 2026-12-06
 
+C actual `ce40cccc6ef2e13e9203bcb3276f3eb561d45c9d`, rama `B4-B5`; versión preparada para feedback, sin pruebas.
+
 Feedback: revólver y manos desaparecen al recogerlo; se requieren manos con todas las armas. Añadidos brazos/guantes A-008 a pistola, rifle, escopeta, katana, espada-sierra y fallback del revólver, con agarres específicos y rig de 52 huesos. EoTech conserva su propio rig/animaciones. Los brazos acompañan los movimientos actuales de cada arma. Pickups y vitrinas sin brazos.
 
 Corregida la envolvente del revólver: solo arma animada, evitando que los brazos bloqueen el despliegue y dejen el conjunto recogido; margen de render para mallas skinned. Conversión terminada, sin abrir Godot ni ejecutar pruebas. No se certifica que el fallo visual esté resuelto hasta nuevo feedback. [Entrega actual y evidencia](../validation/B05/TEST_HANDOFF.md), [licencias](ASSET_REGISTRY.md). Las secciones inferiores son antecedentes. B5 sin nueva aprobación, B6 NOT_STARTED, sin merge/publicación; `project.godot` conservado fuera del checkpoint.

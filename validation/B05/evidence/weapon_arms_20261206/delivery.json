@@ -22,5 +22,6 @@
   "engine_tests": "NOT_RUN",
   "visual_review": "PENDING_CREATOR_FEEDBACK",
   "constraint": "No Godot launch or tests, as instructed by creator",
-  "unrelated_change_preserved": "project.godot import/blender/enabled=false"
+  "unrelated_change_preserved": "project.godot import/blender/enabled=false",
+  "code_commit": "ce40cccc6ef2e13e9203bcb3276f3eb561d45c9d"
 }
