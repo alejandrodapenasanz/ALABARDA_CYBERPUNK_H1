@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**D-048 · 2026-12-06:** manos A-008 para las seis armas y corrección de desaparición del revólver preparadas para feedback. Sin ejecución de Godot/pruebas por petición expresa. [Entrega](../validation/B05/TEST_HANDOFF.md). B5 sin nueva validación/aprobación, B6 NOT_STARTED, sin merge/publicación.
+
 **Actualización D-047 · 2026-12-06:** revólver EoTech con rig/animaciones y brazos A-008 preparado para feedback; arma mayor y encuadre según referencia del creador. Versión final NOT_RUN por su petición expresa de no abrir Godot ni ejecutar más pruebas. [Entrega](../validation/B05/TEST_HANDOFF.md). Sin aprobación visual, cierre B5 ni inicio B6; no extrapolar los PASS anteriores.
 
 **Actualización D-046 · 2026-12-04:** incorporación local encargada de Retro Pc central, pistola suministrada y diagnósticos neón; C `6770e87`, automáticas Codex 170+182 y gráficos PASS. [Entrega para revisión visual](../validation/B05/TEST_HANDOFF.md). B5 conserva INTEGRATION_READY y manuales pendientes, B4/B5 fuera de main, B6 NOT_STARTED; no se inicia otro lote.

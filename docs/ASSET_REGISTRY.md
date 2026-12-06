@@ -1,5 +1,13 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## A-008 · Brazos y guantes para todas las armas FPS · D-048 · 2026-12-06
+
+Reutilización autorizada expresamente del pack existente de Drillimpact, [PSX First Person Arms](https://drillimpact.itch.io/psx-first-person-arms-free), CC0 1.0 previamente verificada (2026-11-21): modificación, distribución y uso comercial permitidos, sin atribución obligatoria; se conserva el crédito. `tools/art/prepare_weapon_arms.py` usa exclusivamente `arms_rig.glb` y `arms_gloves_01.png` de A-008. Conserva malla/UV/guantes y esqueleto de 52 huesos; adapta gestos de agarre nativos a siete poses: seis armas y la variante de pistola local. Los brazos se mueven con el Model animado existente; no son nuevas recargas articuladas. El EoTech conserva las manos adaptadas a sus animaciones propias. Originales intactos; no incluye datos Source del revólver.
+
+Derivado versionado `resources/viewmodels/arms/weapon_grips.glb`; [hashes de fuente, versión Blender, poses y SHA256 del resultado](../resources/viewmodels/arms/conversion.json). Los personajes sin arma equipada, pickups y vitrinas no muestran brazos. Se amplía la muestra por elección del creador, sin aprobar todavía agarres, acabado o brazo cyborg final. Godot/pruebas/revisión gráfica de esta entrega NOT_RUN.
+
+**A-018 en D-048:** geometría y clips locales conservados; `conversion.json` calcula ahora la envolvente física usando solo la malla del arma, excluyendo los brazos. Las mallas skinned reciben margen de culling en runtime. Esto corrige dos mecanismos que podían ocultar el conjunto; el resultado necesita feedback del creador. Permisos/exclusiones locales de A-018 intactos.
+
 ## A-018 · Revólver EoTech local · D-047 · 2026-12-06
 
 Corrección tras feedback «No se ven las manos llevando el arma»: el conversor anterior seleccionaba un auxiliar de visualización del rig y el GLB no incluía la malla de brazos. Se desactivan esos auxiliares y se selecciona la malla por su modificador Armature. Derivado regenerado con la geometría/UV y guantes reales de A-008; hashes actuales e inventario en [conversion.json](../validation/B05/evidence/revolver_20261206/conversion.json). Los hashes de la primera entrega consignados más abajo son históricos y se conservan en `conversion_1749335.json`. Sin cambio de permisos, escala prevista o clips. Godot/pruebas no ejecutados; pendiente de nuevo feedback visual.

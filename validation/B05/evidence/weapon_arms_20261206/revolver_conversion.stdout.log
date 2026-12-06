@@ -1,0 +1,195 @@
+[DEBUG]--[LOGGING:__init__]: Using BPY logger
+[INFO]--[Source2 Entities:__init__]: Loading keys
+[INFO]--[Source2 Entities:__init__]: Found precomputed keys
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for decalmodulate shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for cable shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_armor shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for eyerefract shader
+[DEBUG]--[MaterialLoader:_collect_handlers]: Skipping DetailSupportMixin: no SHADER name declared
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for infected shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sky shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for lightmappedgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for refract shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for unlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for water shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for modulate shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_faceskin shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for vertexlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_vertexlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for unlittwotexture shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_unlitgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for bms_lightmapped_4wayblend shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for lightmapped_4wayblend shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_lightmappedgeneric shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for lightmappedreflective shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for worldvertextransition shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_pbs shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for splinerope shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for heroes_hair shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for sdk_infected shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for pbr shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for teeth shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source1ShaderBase material handler for eyes shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered GoldSrcShaderBase material handler for goldsrc_shader shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_foliage.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for blend.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for generic.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_eyeball.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_glass.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_static_overlay.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_complex.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_effects.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_lightmappedgeneric.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_vertexlitgeneric.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for pbr.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for hero.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_simple.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for sky.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for eyeball.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for DUMMY shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for simple.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for citadel_overlay.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for complex.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_complex.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_black_unlit.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_glass.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_skin.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_environment.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for steampal_2way_blend_mask.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for environment_layer.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_simple_2way_blend.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for environment_blend.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for static_overlay.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_standard.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for vr_bloody_simple.vfx shader
+[INFO]--[MaterialLoader:_collect_handlers]: Registered Source2ShaderBase material handler for csgo_environment_blend.vfx shader
+[INFO]--[MDL loader:import_model]: Trying to load model: C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)/models/weapons/v_pist_deagle.mdl
+[INFO]--[MDL loader:import_model]: Detected magic: b'IDST', version:44
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/revolver_B.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[KV1:_diag]: models/weapons/V_models/revolver/revolver_B:13:28: info: folded 3 bare numbers into one value ('2 6 12')
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/REVOLVER_B.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "REVOLVER_B" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/REVOLVER_B' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/REVOLVER_B_N.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "REVOLVER_B_N" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/REVOLVER_B_N' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/REVOLVER_B_S.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "REVOLVER_B_S" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/REVOLVER_B_S' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/revolver.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[KV1:_diag]: models/weapons/V_models/revolver/revolver:12:32: info: folded 3 bare numbers into one value ('3 6 12')
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/REVOLVER.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "REVOLVER" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/REVOLVER' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/REVOLVER_N.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "REVOLVER_N" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/REVOLVER_N' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/REVOLVER_S.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "REVOLVER_S" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/REVOLVER_S' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/sightdot.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/revolver/sightdot.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "sightdot" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/revolver/sightdot' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/scope.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[KV1:_diag]: models/weapons/V_models/revolver/scope:9:13: info: folded 3 bare numbers into one value ('.1 .1 .1')
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/scope.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "scope" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/scope' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/scope_n.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "scope_n" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/scope_n' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/scope_s.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "scope_s" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/scope_s' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/lense_d.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/lense_d.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "lense_d" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/lense_d' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/lense_N.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "lense_N" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/lense_N' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/acog_d.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[KV1:_diag]: models/weapons/V_models/revolver/acog_d:9:13: info: folded 3 bare numbers into one value ('.05 .05 .05')
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/acog_d.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "acog_d" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/acog_d' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/acog_n.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "acog_n" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/acog_n' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/acog_s.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "acog_s" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/acog_s' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/acog_lense.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/eotech_d.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[KV1:_diag]: models/weapons/V_models/revolver/eotech_d:9:13: info: folded 3 bare numbers into one value ('.05 .05 .05')
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/eotech_d.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "eotech_d" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/eotech_d' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/eotech_N.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "eotech_N" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/eotech_N' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/eotech_S.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "eotech_S" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/eotech_S' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/V_models/revolver/eotech_lense_d.vmt file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")! (cached provider)
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/eotech_lense_d.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "eotech_lense_d" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/eotech_lense_d' texture to memory
+[DEBUG]--[ContentManager:find_file]: Requesting materials/models/weapons/v_models/REVOLVER/eotech_lense_n.vtf file
+[DEBUG]--[ContentManager:find_file]: Found in LooseFilesContentProvider("C:/dev/ALABARDA_CYBERPUNK_H1/assets/revolver/#Required(Iron Sights)")!
+[INFO]--[Source1::VTF:import_texture]: Loading "eotech_lense_n" texture
+[INFO]--[TextureUtils:create_and_cache_texture]: Save 'models/weapons/v_models/REVOLVER/eotech_lense_n' texture to memory
+[INFO]--[Source1::ModelLoader:import_materials]: Material v_hands not found
+21:52:24 | INFO: Data are loaded, start creating Blender stuff
+21:52:24 | INFO: Blender create Mesh node ArmsMesh
+21:52:25 | INFO: glTF import finished in 0.37s
+INFO Draco mesh compression is available, use library at C:\dev\tools\blender-4.5.3-windows-x64\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+21:52:27 | INFO: Starting glTF 2.0 export
+21:52:27 | INFO: Extracting primitive: studio_1.smd_MESH.001
+21:52:27 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:52:27 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:52:27 | INFO: Primitives created: 5
+21:52:27 | INFO: Finished glTF 2.0 export in 0.16728425025939941 s
+
+21:52:27 | INFO: Starting glTF 2.0 export
+21:52:27 | INFO: Extracting primitive: ArmsMesh
+21:52:28 | INFO: Primitives created: 1
+21:52:28 | INFO: Extracting primitive: studio_1.smd_MESH
+21:52:28 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:52:28 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:52:28 | INFO: Primitives created: 5
+21:52:38 | INFO: Finished glTF 2.0 export in 10.504079341888428 s
+
+REVOLVER_READY {"blender": "4.5.3 LTS", "source_motion_sha256": {"@idle1": "dea17acfcbd2c9242d4a9bb32d17c8e590d87cd3a13d8e48c96d30c34ccb149b", "@shoot1": "c1e62fd7cae7265da5d1299f0e9c290c69797f779e73b4355a2f2aa67a6a31ce", "@shoot2": "c1e62fd7cae7265da5d1299f0e9c290c69797f779e73b4355a2f2aa67a6a31ce", "@shoot_empty": "c1e62fd7cae7265da5d1299f0e9c290c69797f779e73b4355a2f2aa67a6a31ce", "@reload": "7cf753c1e5a360501570ba0b6572b5ead31ca435d49168a4e62eaa255d7d8ed5", "@draw1": "c84a518bf8ce066be299e8a767e6a636605cb97c67399ea6433e8d201c12e9d8", "@draw2": "15eba049c402857160afb2612fee2eb2f6e7701957e7ffaae051b4f19b424c71"}, "separate_draw_packages": {"draw1": {"motion_sha256": {"@idle1": "c75cbfc1173eede503efd315cc1af4cca412fbae1fd431d47ec0da5d9411a1dc", "@shoot1": "29465b7d96b9c3dc8bf54130a0be0d2a796edddad3c51ffd1a1e8ce0e1e7320d", "@shoot2": "29465b7d96b9c3dc8bf54130a0be0d2a796edddad3c51ffd1a1e8ce0e1e7320d", "@shoot_empty": "29465b7d96b9c3dc8bf54130a0be0d2a796edddad3c51ffd1a1e8ce0e1e7320d", "@reload": "81ad11b618769e802c783dd9665338ad1da8d2d7c0c4be374d02cc96ea33d4da", "@draw1": "a03963eadf8ad89a4a45f0a8074ca017d5fe252927279047f7634a7809547ff6"}, "imported_clips": ["separate_draw1_idle1", "separate_draw1_shoot1", "separate_draw1_shoot2", "separate_draw1_shoot_empty", "separate_draw1_reload", "separate_draw1_draw1"]}, "draw2": {"motion_sha256": {"@idle1": "b88fe02df4b51acca5b6d982ee44030fff27022b61b2965773d48dfb50210326", "@shoot1": "b8476b3a2d85cb02e46ac6c056491327a88085a44e6432b9f16e722e3f15a5d6", "@shoot2": "b8476b3a2d85cb02e46ac6c056491327a88085a44e6432b9f16e722e3f15a5d6", "@shoot_empty": "b8476b3a2d85cb02e46ac6c056491327a88085a44e6432b9f16e722e3f15a5d6", "@reload": "31bc8bd445e98bd7f6e266c85673342dc489a508725eea9a5f7cdad0181d1218", "@draw2": "17f30fea9b5ad486ccd5fca5953913816a7164c8027403e9f3b2c5d709beaef0"}, "imported_clips": ["separate_draw2_idle1", "separate_draw2_shoot1", "separate_draw2_shoot2", "separate_draw2_shoot_empty", "separate_draw2_reload", "separate_draw2_draw2"]}}, "bones": 44, "animations": {"draw1": {"fps": 31.0, "frames": 36, "duration": 1.1290322580645162}, "draw2": {"fps": 34.0, "frames": 41, "duration": 1.1764705882352942}, "idle1": {"fps": 25.0, "frames": 51, "duration": 2.0}, "reload": {"fps": 40.0, "frames": 105, "duration": 2.6}, "shoot1": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "shoot2": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "shoot_empty": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "separate_draw1_draw1": {"fps": 31.0, "frames": 36, "duration": 1.1290322580645162}, "separate_draw1_idle1": {"fps": 25.0, "frames": 51, "duration": 2.0}, "separate_draw1_reload": {"fps": 40.0, "frames": 105, "duration": 2.6}, "separate_draw1_shoot1": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "separate_draw1_shoot2": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "separate_draw1_shoot_empty": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "separate_draw2_draw2": {"fps": 34.0, "frames": 41, "duration": 1.1764705882352942}, "separate_draw2_idle1": {"fps": 25.0, "frames": 51, "duration": 2.0}, "separate_draw2_reload": {"fps": 40.0, "frames": 105, "duration": 2.6}, "separate_draw2_shoot1": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "separate_draw2_shoot2": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}, "separate_draw2_shoot_empty": {"fps": 38.0, "frames": 32, "duration": 0.8157894736842105}}, "hidden_materials": [3, 4, 5, 6], "wall_bounds": {"position": [-0.4751257300376892, -0.6157499551773071, -0.4460747539997101], "size": [1.049567699432373, 0.9589332342147827, 0.8829231262207031]}, "wall_bounds_scope": "weapon_mesh_only; arms are visual and covered by the player capsule", "arms_source": {"arms_rig.glb": "407d6be3cfee18d8d47318d307a6e759f94ed3a1c27e2ab30dd860862b94172b", "arms_gloves_01.png": "ea03152310ea681f4740d955e4ffddd8278c979ef7ec44f1d415255a36861557"}, "arms_mesh": {"name": "PSXArmsGloves", "vertices": 758, "polygons": 1176, "binding": "ARMATURE modifier to RevolverRig"}, "arms_binding": {"upper_arm.R": "Right_U_Arm", "forearm.R": "Right_L_Arm", "hand.R": "Right_Hand", "thumb.01.R": "Right1", "thumb.02.R": "Right2", "thumb.03.R": "Right3", "f_index.01.R": "Right4", "f_index.02.R": "Right5", "f_index.03.R": "Right6", "f_middle.01.R": "Right7", "f_middle.02.R": "Right8", "f_middle.03.R": "Right9", "f_ring.01.R": "Right10", "f_ring.02.R": "Right11", "f_ring.03.R": "Right12", "f_pinky.01.R": "Right13", "f_pinky.02.R": "Right14", "f_pinky.03.R": "Right15", "palm.01.R": "Right_Hand", "palm.02.R": "Right_Hand", "palm.03.R": "Right_Hand", "palm.04.R": "Right_Hand", "shoulder.R": "Right_U_Arm", "upper_arm.L": "Left_U_Arm", "forearm.L": "Left_L_Arm", "hand.L": "Left_Hand", "thumb.01.L": "Left1", "thumb.02.L": "Left2", "thumb.03.L": "Left3", "f_index.01.L": "Left4", "f_index.02.L": "Left5", "f_index.03.L": "Left6", "f_middle.01.L": "Left7", "f_middle.02.L": "Left8", "f_middle.03.L": "Left9", "f_ring.01.L": "Left10", "f_ring.02.L": "Left11", "f_ring.03.L": "Left12", "f_pinky.01.L": "Left13", "f_pinky.02.L": "Left14", "f_pinky.03.L": "Left15", "palm.01.L": "Left_Hand", "palm.02.L": "Left_Hand", "palm.03.L": "Left_Hand", "palm.04.L": "Left_Hand", "shoulder.L": "Left_U_Arm"}, "weapon_scale_relative_to_hands": 1.35, "framing_change_m": [-0.02, 0.03, 0.12], "missing_source_material": "v_hands unused: source hands replaced by creator-selected A-008 arms and gloves", "output_sha256": {"revolver_eotech.glb": "7048c3a0c0d10049abe863ec4032e530cffbbf261e99004698e1850509c6f460", "revolver_eotech_world.glb": "e9d5704c785b11e78f77d4f7737dcb7ed2dc19b36290d279c1ed9794b17e62d6"}, "scope": "Creator-authorized local trial; source and derived binaries excluded from Git"}
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+
+Blender quit

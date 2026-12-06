@@ -1,5 +1,11 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+## D-048 · desaparición al equipar y manos universales · 2026-12-06
+
+**Revisión anterior FAIL por feedback del creador:** desaparecen revólver y manos al recogerlo. Logs existentes de sus últimas sesiones sin errores de script; diagnóstico por inspección de código/datos: envolvente del rig incluía brazos y podía impedir volver desde la pose recogida. Se reduce a geometría del arma y se añade margen de culling. Se incorporan los brazos A-008 a las seis armas con agarres específicos. Blender termina ambas conversiones con exit 0; esta operación de producción no acredita comportamiento en Godot.
+
+Importación de motor, estático, suites, render y aprobación visual de la corrección **NOT_RUN**, manteniendo la instrucción de no abrir Godot ni ejecutar pruebas. La regresión de paredes queda adaptada al contrato de geometría del arma (brazos corresponden al cuerpo), sin ejecutarla. [Evidencia de producción](evidence/weapon_arms_20261206/delivery.json). No extrapolar PASS históricos de las entregas inferiores.
+
 ## Feedback y corrección de manos · D-047 · 2026-12-06
 
 **Revisión visual del creador: FAIL en la entrega anterior**, manos ausentes. La inspección de datos del GLB confirma que faltaba la malla de brazos; el conversor elegía una malla auxiliar del rig. Se corrige para seleccionar la malla skinned real y se regenera el asset. Conversión no equivale a validación del juego: Godot, suites y nueva revisión gráfica **NOT_RUN**, pendientes del feedback solicitado. [Conversión actual](evidence/revolver_20261206/conversion_hands_02.stdout.log); el inventario/log anteriores permanecen como evidencia del fallo.

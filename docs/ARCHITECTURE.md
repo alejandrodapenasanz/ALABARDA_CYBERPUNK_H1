@@ -1,5 +1,11 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY y contratos futuros
 
+## Manos compartidas y colisión del arma · D-048 · 2026-12-06
+
+Después de crear Model, Weapon añade `FirstPersonArms` en primera persona si el modelo no aporta ya su propio rig. `first_person_arms.gd` instancia el GLB A-008 de `resources/viewmodels/arms/`, aplica el agarre de WeaponData.id (con variante para la Five-Seven local), avanza la pose y pausa su AnimationPlayer. Los 52 huesos quedan en ese agarre; las animaciones existentes de Model desplazan arma/manos juntas. El EoTech sigue usando su adaptador de 44 huesos y animaciones nativas. Pickups/vitrina permanecen sin brazos.
+
+Los brazos se etiquetan `viewmodel_arms` y pertenecen visualmente al cuerpo, sin ampliar la colisión del arma; la cápsula del jugador sigue vigente. El manifiesto local del EoTech ahora muestrea solo la malla mecánica para WeaponWallGuard, evitando que el alcance de brazos bloquee el despliegue. Margen adicional de culling para meshes skinned. La comprobación de paredes preparada consulta superficies del arma; no se ejecuta por instrucción del creador. Esta revisión no está validada en motor.
+
 ## Revólver opcional con rig · D-047 · 2026-12-06
 
 `revolver_viewmodel.gd` adapta el GLB local al único AnimationPlayer de Weapon: biblioteca `source/*` con 19 clips originales y copias de gameplay ajustadas a WeaponData, con un único evento de impacto. Idle, disparo, recarga y variantes de desenfundado usan huesos; enfundado conserva el desplazamiento del juego porque el paquete no aporta ese clip. Interrumpir un ataque no sobrescribe la recarga automática ya iniciada. Pickups/vitrina usan `first_person = false` y el derivado estático sin brazos; faltando assets locales se conserva el fallback.

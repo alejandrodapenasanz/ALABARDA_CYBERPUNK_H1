@@ -1,5 +1,13 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## Entrega vigente D-048 · brazos en todas las armas · 2026-12-06
+
+El creador reporta desaparición del revólver/manos al equiparlo y pide manos en todas las armas como en CS. La corrección limita la envolvente del revólver a su geometría mecánica, sin brazos, y amplía los límites de culling de las mallas skinned. Todas las armas FPS incorporan brazos/guantes A-008: agarres separados para pistola local/provisional, rifle, escopeta y las dos espadas; el EoTech conserva su rig/19 clips y sus manos propias. Los demás agarres acompañan las animaciones existentes del arma, sin nuevas recargas articuladas.
+
+`resources/viewmodels/arms/weapon_grips.glb` está versionado (A-008 CC0); original intacto. Reproducción de producción: `blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_weapon_arms.py`. El derivado EoTech y su manifiesto local se han regenerado con el conversor existente; quedan fuera de Git según A-018. [Inventario y conversiones](evidence/weapon_arms_20261206/delivery.json), [registro de permisos](../../docs/ASSET_REGISTRY.md).
+
+**Godot, pruebas y revisión gráfica NOT_RUN por petición del creador.** Revisar visualmente al equipar cada arma y al recoger el revólver mirando al suelo, después de que el editor importe los recursos actualizados. La corrección está preparada para feedback; no se concede PASS, VALIDATED o aprobación final. Estado de esta revisión CODE_READY; antecedentes B5 y B6 sin avance, sin merge/publicación. Las secciones inferiores conservan resultados y fallos anteriores.
+
 ## Corrección de manos ausentes · D-047 · 2026-12-06
 
 C actual `959800a2e2225bbe545e2b64d61bf5e25424de1d`; conversión exit 0, GLB con `PSXArmsGloves` y `RevolverEotech` vinculados al mismo skin. Sin pruebas de motor.

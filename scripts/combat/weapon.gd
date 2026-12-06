@@ -12,6 +12,7 @@ signal fired(result: Dictionary)
 const MELEE_RAYS := 7
 const LOCAL_PISTOL := "res://resources/local_experiments/pistol_suppressed/pistol_suppressed.glb"
 const RevolverViewmodel := preload("res://scripts/combat/revolver_viewmodel.gd")
+const FirstPersonArms := preload("res://scripts/combat/first_person_arms.gd")
 
 @export var data: WeaponData
 ## Racks and pickups use a static weapon without first-person hands.
@@ -43,6 +44,8 @@ func _ready() -> void:
     if data == null:
         data = WeaponData.default_data()
     _build_model()
+    if first_person and rigged_viewmodel == null:
+        FirstPersonArms.attach(model, data.id, model.get_meta("local_asset", "") == LOCAL_PISTOL)
     animation_player = AnimationPlayer.new()
     animation_player.name = "AnimationPlayer"
     animation_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE

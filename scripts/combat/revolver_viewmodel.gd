@@ -52,6 +52,12 @@ func attach(weapon: Node3D, model: Node3D) -> bool:
     bounds = AABB(Vector3(p[0], p[1], p[2]), Vector3(s[0], s[1], s[2]))
     model.set_meta("local_asset", SCENE)
     model.set_meta("source_clips", source.get_animation_list())
+    for child in imported.find_children("*", "MeshInstance3D", true, false):
+        var mesh := child as MeshInstance3D
+        # Imported rest bounds do not cover the full movement of the skinned viewmodel.
+        mesh.extra_cull_margin = 2.0
+        if mesh.name == &"PSXArmsGloves":
+            mesh.set_meta("viewmodel_arms", true)
     return true
 
 

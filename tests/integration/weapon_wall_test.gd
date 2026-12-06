@@ -27,12 +27,15 @@ func _frames(count: int) -> void:
 
 
 func _meshes_clear(mask: int = PhysicsLayers.WORLD) -> bool:
-    # Query the visible meshes, independently of the implementation's collision envelope.
+    # Query weapon surfaces independently of the collision envelope. Viewmodel hands belong
+    # to the player's capsule and must not enlarge the weapon's world collision hull.
     var query := PhysicsShapeQueryParameters3D.new()
     query.collision_mask = mask
     query.exclude = [player.get_rid()]
     for child in player.weapon.model.find_children("*", "MeshInstance3D", true, false):
         var mesh := child as MeshInstance3D
+        if mesh.get_meta("viewmodel_arms", false):
+            continue
         var bounds := SkinnedBounds.local_bounds(mesh)
         var box := BoxShape3D.new()
         box.size = bounds.size

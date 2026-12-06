@@ -293,7 +293,9 @@ def main(sourceio):
 
     enlarge_weapon(rig, actions)
 
-    # Evaluate all clips at 120 Hz, including skinned hands and mechanisms, for the wall envelope.
+    # Hands belong to the player's body, not the weapon collision hull. Including their full
+    # reach made the guard tuck/freeze the whole viewmodel out of sight when picking it up.
+    # Keep every mechanical pose of the weapon itself in the world collision envelope.
     low, high = Vector((1e9,) * 3), Vector((-1e9,) * 3)
     for name in actions:
         rig.animation_data.action = bpy.data.actions[name]
@@ -303,7 +305,7 @@ def main(sourceio):
             sample = min(float(frame), end)
             bpy.context.scene.frame_set(int(sample), subframe=sample % 1)
             deps = bpy.context.evaluated_depsgraph_get()
-            for obj in [gun, hands]:
+            for obj in [gun]:
                 evaluated = obj.evaluated_get(deps)
                 for corner in evaluated.bound_box:
                     p = evaluated.matrix_world @ Vector(corner)
@@ -341,6 +343,7 @@ def main(sourceio):
     record = {'blender': bpy.app.version_string, 'source_files': files, 'source_motion_sha256': reference,
               'separate_draw_packages': draw_comparison, 'bones': len(rig.data.bones), 'animations': actions,
               'hidden_materials': sorted(hidden), 'wall_bounds': bounds,
+              'wall_bounds_scope': 'weapon_mesh_only; arms are visual and covered by the player capsule',
               'arms_source': {name: sha(ARMS / name) for name in ['arms_rig.glb', 'arms_gloves_01.png']},
               'arms_mesh': {'name': hands.name, 'vertices': len(hands.data.vertices),
                             'polygons': len(hands.data.polygons), 'binding': 'ARMATURE modifier to RevolverRig'},

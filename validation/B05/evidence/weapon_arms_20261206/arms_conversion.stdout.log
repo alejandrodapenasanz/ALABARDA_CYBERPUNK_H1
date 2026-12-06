@@ -1,0 +1,13 @@
+21:52:09 | INFO: Data are loaded, start creating Blender stuff
+21:52:09 | INFO: Blender create Mesh node ArmsMesh
+21:52:09 | INFO: glTF import finished in 0.39s
+INFO Draco mesh compression is available, use library at C:\dev\tools\blender-4.5.3-windows-x64\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+21:52:10 | INFO: Starting glTF 2.0 export
+21:52:10 | INFO: Extracting primitive: ArmsMesh
+21:52:10 | INFO: Primitives created: 1
+21:52:12 | INFO: Finished glTF 2.0 export in 2.647017478942871 s
+
+WEAPON_ARMS_READY C:\dev\ALABARDA_CYBERPUNK_H1\resources\viewmodels\arms\weapon_grips.glb 7 grips
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+
+Blender quit

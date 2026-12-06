@@ -1,5 +1,11 @@
 # DECISIONS — registro maestro vigente
 
+## D-048 · Manos en todas las armas y desaparición al equipar · 2026-12-06 · APROBADA como encargo
+
+El creador informa que, tras recoger el revólver, desaparecen arma y manos; precisa que todas las armas deben llevar manos como en CS. Autoriza extender los brazos/guantes A-008 existentes a las seis armas en primera persona. El revólver EoTech mantiene su rig y clips; el resto usa agarres específicos con el rig A-008 y acompaña los movimientos existentes de cada arma. No se inventan animaciones de recarga procedentes de los packs donde no existen; estas armas conservan el movimiento de Model y sus eventos.
+
+Diagnóstico por código/datos, sin lanzar Godot: incluir el alcance completo de brazos en la envolvente del revólver podía impedir restaurar la pose normal tras recogerlo mirando al suelo y dejarlo recogido fuera de vista. La envolvente ahora incluye solo la geometría animada del arma; los brazos son visuales y corresponden a la cápsula del jugador. Se añade margen de culling a mallas skinned para no depender de límites de reposo durante la animación. Se mantienen paredes, daños, cadencias, munición y slots. Resultado gráfico pendiente de feedback; no se ejecuta Godot ni pruebas, manteniendo la instrucción del creador. Sin aprobación final, merge/publicación ni inicio B6.
+
 ## D-047 · Revólver EoTech y brazos existentes · 2026-12-06 · APROBADA como encargo
 
 El creador encarga sustituir el revólver por la variante con mira EoTech de `assets/revolver/`, con su rig y animaciones. Confirma «Sí, tengo permiso para este paquete», incluyendo uso y adaptación de modelo, rig y animaciones. Después pide los brazos de `psx-first-person-arms-free-game-assets`, un arma más grande y proporciones arma/brazos tomando sus imágenes de Counter-Strike: Source como referencia. Las imágenes no se incorporan al juego.

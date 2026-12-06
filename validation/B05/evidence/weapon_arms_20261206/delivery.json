@@ -1,0 +1,26 @@
+{
+  "decision": "D-048",
+  "date": "2026-12-06",
+  "creator_feedback": "Revolver and hands disappear on pickup; all weapons must show hands, like CS",
+  "scope": [
+    "weapon-only revolver collision envelope",
+    "skinned mesh culling margin",
+    "A-008 grip poses on all six weapon viewmodels"
+  ],
+  "production": {
+    "blender": "4.5.3 LTS",
+    "arms_conversion_exit": 0,
+    "revolver_conversion_exit": 0,
+    "commands": [
+      "blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_weapon_arms.py",
+      "blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_revolver_eotech.py -- --sourceio=C:/dev/tools/sourceio-6.1.0"
+    ],
+    "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1"
+  },
+  "arms_inventory": "arms_conversion.json",
+  "revolver_inventory": "revolver_conversion.json",
+  "engine_tests": "NOT_RUN",
+  "visual_review": "PENDING_CREATOR_FEEDBACK",
+  "constraint": "No Godot launch or tests, as instructed by creator",
+  "unrelated_change_preserved": "project.godot import/blender/enabled=false"
+}

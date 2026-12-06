@@ -3,7 +3,8 @@ extends RefCounted
 ## D-037: camera turns freely; contact temporarily folds the weapon toward the chest.
 ## Its normal mount, geometry/materials and attack animations are preserved and restored.
 ## Primitive weapons use mesh bounds plus Model translation keys. The local revolver uses the
-## skinned bounds sampled across all source clips during conversion, plus the holster translation.
+## weapon-only skinned bounds sampled across all source clips, plus the holster translation.
+## First-person hands are visual; the player capsule handles the body, not this weapon hull.
 ## Unarmed: the shape is disabled, the body capsule alone collides.
 
 const ANGLE_STEP := 0.02
