@@ -173,7 +173,7 @@ Mientras está abierto, tu personaje no se mueve ni dispara, pero el juego no se
 
 ```text
 B5 · C 2fca678
-M-01 OK/KO:
+M-01: El mouse me deja cambiar de menú superior (firmware armas mejoras entregas contratos), pero no me deja seleccionar diferentes opciones pasos de seda, hoja templada, etc
 M-02 OK/KO:
 M-03 OK/KO:
 M-04 OK/KO:
