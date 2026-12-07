@@ -70,12 +70,12 @@ func test_default_scene_shot_reaches_target_and_updates_feedback() -> void:
     assert_float(game.player.health.health).is_equal(100.0)
 
 
-func test_six_ground_weapons_are_reachable_with_f_and_equip_selected_slot() -> void:
+func test_every_ground_weapon_is_reachable_with_f_and_equip_selected_slot() -> void:
     var pickups: Array[WeaponPickup] = []
     for node in game.get_children():
         if node is WeaponPickup:
             pickups.append(node)
-    assert_int(pickups.size()).is_equal(6)
+    assert_int(pickups.size()).is_equal(WeaponSlots.CATALOG_ORDER.size())
     for pickup in pickups:
         var id := pickup.weapon_id
         var existing := game.player.weapon_slots.loadout.find(id)

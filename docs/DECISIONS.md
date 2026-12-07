@@ -1,5 +1,17 @@
 # DECISIONS — registro maestro vigente
 
+## D-051 · A3000, Uzi, cámaras CCTV y escritorio de portátil vintage · 2026-12-07 · APROBADA como encargo
+
+Fuente: el creador pide actualizar `B4-B5` y anota: (1) nuevo modelo de arma silenciada **Tactical A3000**; (2) **nueva arma Uzi**, «tiene animaciones y muzzle effects. ÚSALES. Sustituye el recoil de las armas actual por las animaciones que tiene el asset»; (3) usar las **cámaras CCTV**; (4) portátil principal = asset *vintage laptop PS1 style*, pantallas alrededor con assets distintos y variados (garaje grunge) que reproduzcan en bucle los GIF `screen_display_*`.
+
+Ejecución (Claude, sin Godot ni Blender en este PC):
+- A3000 sustituye el modelo de la pistola silenciada (id `pistol_suppressed`, datos/balance intactos). Conversor propio Python GoldSrc→GLB (`tools/art/convert_a3000.py`): 42 huesos, manos del pack, 16 clips nativos, sonidos del pack en sus eventos. El disparo usa el clip nativo a su velocidad (ataque/recuperación = primer tramo, resto mientras READY); recarga/desenfundado se ajustan a `WeaponData`. Sustituye el retroceso procedural para esta arma. Fallback: pistola D-046 y cajas.
+- Uzi = **séptima arma** del catálogo (`uzi`), automática, en tienda (1100), suelo de la arena y pared del arsenal (2×4 ganchos). Valores PROVISIONAL propuestos por Claude. **Hallazgo:** la FBX y el `.blend` del pack traen el rig pero **cero fotogramas clave** (acción `uzirigAction` vacía); los clips idle/disparo/recarga/desenfundado se han creado sobre los huesos del propio asset (`tools/art/convert_uzi.py`). Fogonazo con `muzzle.png` del pack. Manos A-008 (pose de pistola) siguiendo el retroceso. Esto amplía D-004 (seis modelos) por instrucción expresa del creador.
+- Cámaras de seguridad con el modelo PS1 CCTV; jugabilidad (cono, alcance, hitbox, estados) sin cambios.
+- Escritorio: portátil vintage central con F y panel grande (D-044 conservado); alrededor Retro Pc, CRT TV, CRT TV-VHS, TV y monitor OFFICE y terminal brick con los cinco GIF en bucle (hojas de sprites). Sin GIF, cada pantalla vuelve a su diagnóstico A-015.
+
+Licencias: portátil y CCTV CC BY 4.0 con autor/URL en el GLB (atribución en THIRD_PARTY_NOTICES). Uzi: pack comprado («Thank you for buying this asset», Todai), texto de licencia no suministrado. A3000 y GIF: autor/URL/licencia **sin documentar**; los GIF parecen fotogramas de una obra audiovisual de terceros: uso local por instrucción del creador, **no publicar** sin aclarar derechos. Godot/pruebas NOT_RUN en este entorno (estático PASS); estado CODE_READY, validación Codex y aprobación visual del creador pendientes. Sin merge a main ni inicio B6.
+
 ## D-050 · Subida de rama y todos los assets actuales · 2026-12-07 · APROBADA como encargo
 
 Fuente: el creador pide «Sube todo a la rama b4-b5. Asegurate de incluir todos los assets. No te compliques ni hagas comprobaciones innecasarias». Autoriza commit/push a la rama remota existente `B4-B5`, incluyendo todos los assets presentes y sus derivados. Sustituye la exclusión Git/envío remoto de A-016/A-017/A-018 y `resources/local_experiments/`; mantiene la trazabilidad y los permisos documentales desconocidos, sin inventar licencias verificadas. Se incluyen Tactical A3000, attrezzo y guns como fuentes suministradas, sin integración nueva en el juego. No se repiten pruebas para este envío; los resultados D-049 conservan su SHA. No autoriza merge a main, aprobación visual/cierre B5 o inicio B6.

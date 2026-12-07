@@ -1,5 +1,17 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## Entrega D-051 · A3000, Uzi, CCTV y escritorio · 2026-12-07 · CODE_READY, Godot NOT_RUN
+
+Claude, PC sin Godot ni Blender. Estático `tools/pipeline/check_godot_static.py` PASS; importación, unitarias, integración y gráficos **NOT_RUN**. Conversiones comprobadas solo con renders por software propios (no son evidencia de Godot).
+
+Qué revisar (Codex primero importación + `tools/run_tests.py`; después el creador):
+1. Pistola silenciada = A3000 con manos del pack: idle, disparos (clip nativo, cadencia sin cambios), recarga con sonidos, desenfundado, guardar. Encuadre: el origen del GLB es el ojo GoldSrc colocado en la cámara.
+2. Uzi (7.ª arma): suelo de la arena (x=9), tienda 1100, pared del arsenal 2×4; fuego mantenido, fogonazo, recarga con cargador y palanca, manos A-008 siguiendo el retroceso. Ajustes de encuadre: `SCALE`/`GRIP_TARGET` en `tools/art/convert_uzi.py` y `viewmodel_offset` en `resources/weapons/uzi.tres`.
+3. Cámaras de seguridad con el modelo CCTV; el piloto del objetivo cambia de color por estado.
+4. Escritorio: portátil vintage central (F abre el panel de siempre) y seis pantallas variadas con los GIF.
+
+Tests actualizados: catálogo 7 armas, precios/mejoras de tienda, 7 etiquetas de pared, recogidas = catálogo, envolvente de pared para todo el catálogo, pistas de rig de nodos (Uzi) y de sonido. Regenerar derivados: `python tools/art/convert_a3000.py`, `python tools/art/convert_uzi.py`, `python tools/art/prepare_screen_displays.py` (numpy + Pillow). Riesgos conocidos: encuadre/escala de la Uzi y del A3000 sin ver en Godot; la mano izquierda de la pose de pistola puede atravesar el cargador al caer; GIF y A3000 sin licencia documentada (no publicar). [Decisión D-051](../../docs/DECISIONS.md).
+
 **Envío D-050 · 2026-12-07:** el creador autoriza subir la rama `B4-B5` con todos los assets actuales, incluidos originales y derivados antes excluidos. Un checkout de esta entrega incluye los GLB EoTech, pistola y Retro Pc necesarios para reproducir D-049; las advertencias inferiores sobre su ausencia del repositorio son históricas. No se repiten pruebas en este envío ni se amplía la cobertura del C probado. Packs nuevos archivados sin integración y licencias documentales pendientes en [registro](../../docs/ASSET_REGISTRY.md).
 
 ## Entrega vigente D-049 · pruebas reales completadas · 2026-12-07

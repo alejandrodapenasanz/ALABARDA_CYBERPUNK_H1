@@ -82,7 +82,7 @@ func test_safehouse_is_built_beside_the_arena_and_out_of_turret_range() -> void:
         assert_float(station.global_position.distance_to(Vector3(15, 0.6, 15))).is_greater(22.0)
     assert_bool(hideout.contains(Hideout.ENTRY_SPAWN)).is_true()
     assert_bool(hideout.contains(Vector3(0, 1, 10))).is_false()  # F5 still starts in the arena
-    assert_int(hideout.wall_labels.size()).is_equal(6)
+    assert_int(hideout.wall_labels.size()).is_equal(7)
     # nothing of the safehouse joins the AI navigation of the sector
     for node in hideout.find_children("*", "StaticBody3D", true, false):
         assert_bool(node.is_in_group(InfiltrationSector.NAV_GROUP)).is_false()

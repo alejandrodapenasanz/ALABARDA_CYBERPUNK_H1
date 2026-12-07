@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"uzi"
+display_name = "UZI"
+kind = 0
+suppressed = false
+damage = 16.0
+range_m = 60.0
+pellets_per_shot = 1
+spread_deg = 0.0
+magazine_size = 32
+attack_anim_s = 0.04
+hit_time_s = 0.01
+recovery_anim_s = 0.05
+reload_anim_s = 1.6
+draw_anim_s = 0.3
+holster_anim_s = 0.2
+melee_reach_m = 2.2
+melee_arc_deg = 60.0
+secondary = 0
+scope_fov = 30.0
+deflect_cone_deg = 120.0
+attack_pose = Vector3(0, 0.015, 0.05)
+reload_pose = Vector3(0, -0.25, 0.05)
+draw_pose = Vector3(0, -0.3, 0.12)
+viewmodel_offset = Vector3(0, 0.12, 0)
+viewmodel_parts = [{"pos": Vector3(0, -0.02, 0.0), "size": Vector3(0.12, 0.14, 0.5), "color": Color(0.0706, 0.0784, 0.0863, 1)}, {"pos": Vector3(0, 0.01, -0.3), "size": Vector3(0.05, 0.05, 0.12), "color": Color(0.1255, 0.1412, 0.1569, 1)}, {"pos": Vector3(-0.01, -0.2, 0.06), "size": Vector3(0.08, 0.26, 0.1), "color": Color(0.05098, 0.05882, 0.06667, 1)}]

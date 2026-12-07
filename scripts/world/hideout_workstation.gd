@@ -1,18 +1,38 @@
 class_name HideoutWorkstation
 extends Node3D
-## A-015: five physical CRTs around a single interactive central computer.
-## Reuses A-001/A-006/A-003 without changing source assets or the shop's input/transactions.
+## A-015: physical screens around a single interactive central computer.
+## D-051: the central computer is the vintage laptop (F, large shop panel unchanged); around it a
+## mismatched garage collection (Retro PC, two CRT TVs, office TV, flat monitor, brick terminal)
+## loops the creator's screen_display GIFs. Without a GIF sheet a screen keeps its A-015 feed.
+## Source assets are never modified; only instances, materials and screen overlays change.
 
 const CRT := preload("res://resources/art_samples/crt/CRTTV.gltf")
 const DESK := preload("res://resources/art_samples/office/desk1_weathered.glb")
 const LOCAL_PC := "res://resources/local_experiments/retro_pc/retro_pc.glb"
+const LAPTOP := "res://resources/art_samples/attrezzo/vintage_laptop_ps1_style.glb"
+const CRT_VHS := "res://resources/art_samples/crt/CRTTVHS.gltf"
+const OFFICE_TV := "res://resources/art_samples/office/TV.glb"
+const OFFICE_MONITOR := "res://resources/art_samples/office/computer_monitor.glb"
+const OFFICE_BRICK := "res://resources/art_samples/office/desktop_brick.glb"
+const OFFICE_TOWER := "res://resources/art_samples/office/computer_tower_alt.glb"
+const OFFICE_DESKTOP := "res://resources/art_samples/office/horizontal_desktop.glb"
+## Laptop: 2.54 model units wide -> ~0.71 m; screen rectangle measured on the source mesh.
+const LAPTOP_SCALE := 0.28
+const LAPTOP_SCREEN := {"center": Vector3(0.0015, 1.139, -1.041), "size": Vector2(1.62, 1.23), "tilt_deg": -18.73}
+## Flat screen rectangles of single-material office models (model units, facing +Z).
+const MONITOR_SCREEN := {"center": Vector3(0.0, 0.3025, 0.256), "size": Vector2(0.478, 0.379), "tilt_deg": 0.0}
+const TV_SCREEN := {"center": Vector3(0.0435, 0.3545, 0.248), "size": Vector2(0.491, 0.409), "tilt_deg": 0.0}
+const BRICK_SCREEN := {"center": Vector3(-0.137, 0.264, 0.112), "size": Vector2(0.404, 0.296), "tilt_deg": -5.9}
 const SCREEN_SIZE := Vector2i(400, 400)
+const LAPTOP_FEED_SIZE := Vector2i(532, 400)
 const UPDATE_INTERVAL := 1.0 / 15.0
 
 @export var animations_enabled := true
 var displays: Array[DiagnosticDisplay] = []
 var viewports: Array[SubViewport] = []
+var loops: Array[ScreenLoop] = []
 var _elapsed := 0.0
+var _loop_time := 0.0
 var _until_update := 0.0
 
 
@@ -33,25 +53,40 @@ func _ready() -> void:
         _cable([Vector3(-1.45 + i * 0.04, 1.05, -0.70), Vector3(-1.45 + i * 0.04, 2.25 + i * 0.04, -0.70),
             Vector3(1.40, 2.25 + i * 0.04, -0.70), Vector3(1.40, 1.12, -0.70)], dark)
     var status := _material(Color("b5a56d"), 0.1)
-    for y in [1.86, 2.08]:
-        _box(Vector3(0, y, -0.52), Vector3(0.54, 0.18, 0.28), dark)
-        for i in range(6):
-            _box(Vector3(-0.19 + i * 0.055, y, -0.375), Vector3(0.028, 0.007, 0.008), keys)
-        _box(Vector3(0.20, y, -0.37), Vector3(0.025, 0.04, 0.012), status)
+    for x in [-0.42, 0.42]:  # D-051: service units moved aside for the wall monitor
+        _box(Vector3(x, 2.2, -0.6), Vector3(0.3, 0.14, 0.24), dark)
+        for i in range(4):
+            _box(Vector3(x - 0.09 + i * 0.05, 2.2, -0.475), Vector3(0.028, 0.007, 0.008), keys)
+        _box(Vector3(x + 0.11, 2.2, -0.47), Vector3(0.025, 0.04, 0.012), status)
     # A shelf supports the two upper monitors. The middle stays open around the main terminal.
     for x in [-1.0, 1.0]:
         _box(Vector3(x, 1.60, -0.16), Vector3(0.86, 0.055, 0.69), metal)
         for offset in [-0.37, 0.37]:
             _box(Vector3(x + offset, 1.25, -0.43), Vector3(0.035, 0.70, 0.035), dark)
-    var has_retro_pc := _retro_pc()
-    if not has_retro_pc:
+    var has_laptop := _laptop()
+    if not has_laptop and not _retro_pc(Vector3(0, 0.91, 0.05), 0.0, 1.0, "Central", ""):
         _monitor("Central", DiagnosticDisplay.Feed.DESKTOP, Vector3(0, 0.95, 0.10), Vector3(1.43, 1.25, 0.64), 0.0, Color("c4c6b5"))
-    _monitor("Cranial", DiagnosticDisplay.Feed.CRANIUM, Vector3(-1.04, 0.94, 0), Vector3(1.12, 1.08, 0.63), 0.12, Color("a0aaa3"))
-    _monitor("Radar", DiagnosticDisplay.Feed.RADAR, Vector3(1.04, 0.94, 0), Vector3(1.12, 1.08, 0.63), -0.12, Color("a9a38e"))
-    _monitor("Arm", DiagnosticDisplay.Feed.HAND, Vector3(-0.99, 1.63, -0.16), Vector3(1.10, 1.06, 0.60), 0.10, Color("abb1a0"))
-    _monitor("Network", DiagnosticDisplay.Feed.NETWORK, Vector3(0.99, 1.63, -0.16), Vector3(1.10, 1.06, 0.60), -0.10, Color("8b9691"))
+    # Garage collection: each surrounding screen is a different model and loops one GIF.
+    if not has_laptop or not _retro_pc(Vector3(-1.08, 0.91, 0.02), 0.22, 0.8, "Arm", "screen_display_1"):
+        _monitor("Cranial", DiagnosticDisplay.Feed.CRANIUM, Vector3(-1.04, 0.94, 0), Vector3(1.12, 1.08, 0.63), 0.12, Color("a0aaa3"))
+    _monitor("Radar", DiagnosticDisplay.Feed.RADAR, Vector3(1.04, 0.94, 0), Vector3(1.12, 1.08, 0.63), -0.15, Color("a9a38e"),
+            "screen_display_2")
+    if not _gltf_screen("Network", CRT_VHS, "Screen", Vector3(-0.99, 1.63, -0.16), Vector3(1.02, 0.98, 0.6), 0.16,
+            Color("9aa39a"), "screen_display_4"):
+        _monitor("Arm", DiagnosticDisplay.Feed.HAND, Vector3(-0.99, 1.63, -0.16), Vector3(1.10, 1.06, 0.60), 0.10, Color("abb1a0"))
+    if not _overlay_screen("OfficeTV", OFFICE_TV, TV_SCREEN, Vector3(0.92, 1.63, -0.2), 0.95, -0.22, "screen_display_3"):
+        _monitor("Network", DiagnosticDisplay.Feed.NETWORK, Vector3(0.99, 1.63, -0.16), Vector3(1.10, 1.06, 0.60), -0.10, Color("8b9691"))
+    # Flat monitor bolted above the laptop, slightly crooked; brick terminal on the floor.
+    _box(Vector3(0, 1.82, -0.66), Vector3(0.12, 0.08, 0.16), metal)
+    _overlay_screen("WallMonitor", OFFICE_MONITOR, MONITOR_SCREEN, Vector3(0, 1.56, -0.45), 1.0, 0.0,
+            "screen_display_5", Vector3(deg_to_rad(-8.0), 0.0, deg_to_rad(1.5)))
+    _overlay_screen("FloorTerminal", OFFICE_BRICK, BRICK_SCREEN, Vector3(-1.95, 0.0, 0.25), 0.8, 0.55,
+            "screen_display_2", Vector3.ZERO, 1.1)
+    _prop(OFFICE_TOWER, Vector3(1.25, 0.0, -0.15), 0.9, -0.1)
+    _prop(OFFICE_DESKTOP, Vector3(1.95, 0.0, 0.1), 0.9, -0.4)
+    _prop(OFFICE_DESKTOP, Vector3(1.92, 0.205 * 0.9, 0.12), 0.85, -0.25)
     # Keyboard, data deck, cable looms. Geometry is own work; no external logos or imagery.
-    if not has_retro_pc:
+    if not has_laptop:
         _box(Vector3(0, 0.925, 0.41), Vector3(0.70, 0.055, 0.24), dark)
         for row in range(4):
             for column in range(12):
@@ -74,6 +109,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
     if animations_enabled:
         _elapsed = fposmod(_elapsed + delta, DiagnosticDisplay.PERIOD)
+        _loop_time = fposmod(_loop_time + delta, 3600.0)
     _until_update -= delta
     if _until_update > 0.0:
         return
@@ -86,6 +122,8 @@ func _process(delta: float) -> void:
     for i in range(displays.size()):
         displays[i].advance(_elapsed)
         viewports[i].render_target_update_mode = SubViewport.UPDATE_ONCE
+    for loop in loops:
+        loop.advance(_loop_time)
 
 
 func set_session_active(active: bool) -> void:
@@ -95,7 +133,8 @@ func set_session_active(active: bool) -> void:
         viewports[0].render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
-func _monitor(label: String, feed: DiagnosticDisplay.Feed, at: Vector3, dimensions: Vector3, yaw: float, tint: Color) -> void:
+func _monitor(label: String, feed: DiagnosticDisplay.Feed, at: Vector3, dimensions: Vector3, yaw: float, tint: Color,
+        sheet := "") -> void:
     var monitor := CRT.instantiate() as Node3D
     monitor.name = label
     monitor.position = at
@@ -103,48 +142,163 @@ func _monitor(label: String, feed: DiagnosticDisplay.Feed, at: Vector3, dimensio
     monitor.rotation.y = yaw
     add_child(monitor)
     _harmonize(monitor, tint)
-    _attach_feed(monitor, label, feed, "Screen")
+    if not _attach_loop(monitor, sheet, "Screen"):
+        _attach_feed(monitor, label, feed, "Screen")
 
 
-func _retro_pc() -> bool:
-    if not ResourceLoader.exists(LOCAL_PC):
-        return false
-    var scene := load(LOCAL_PC) as PackedScene
+func _instance(path: String, label: String) -> Node3D:
+    if not ResourceLoader.exists(path):
+        return null
+    var scene := load(path) as PackedScene
     if scene == null:
+        return null
+    var node := scene.instantiate() as Node3D
+    node.name = label
+    node.set_meta("local_asset", path)
+    add_child(node)
+    return node
+
+
+## D-051 · Central vintage laptop (Claudjr96, CC BY 4.0). Its screen is one face of a single
+## textured mesh, so the shop feed goes on an overlay quad just in front of it.
+func _laptop() -> bool:
+    var laptop := _instance(LAPTOP, "Central")
+    if laptop == null:
         return false
-    var computer := scene.instantiate() as Node3D
-    computer.name = "Central"
-    computer.set_meta("local_asset", LOCAL_PC)
-    computer.position = Vector3(0, 0.91, 0.05)
-    add_child(computer)
-    _harmonize(computer, Color.WHITE, BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
-    _attach_feed(computer, "Central", DiagnosticDisplay.Feed.DESKTOP, "RetroPCScreen")
+    laptop.position = Vector3(0, 0.89, 0.12)
+    laptop.scale = Vector3.ONE * LAPTOP_SCALE
+    _harmonize(laptop, Color("ece6d4"), BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
+    var viewport := _feed_viewport("Central", DiagnosticDisplay.Feed.DESKTOP, LAPTOP_FEED_SIZE)
+    _overlay(laptop, LAPTOP_SCREEN, _screen_material(viewport.get_texture()))
     return true
 
 
-func _attach_feed(monitor: Node3D, label: String, feed: DiagnosticDisplay.Feed, screen_material: String) -> void:
+func _retro_pc(at: Vector3, yaw: float, size: float, label: String, sheet: String) -> bool:
+    var computer := _instance(LOCAL_PC, label)
+    if computer == null:
+        return false
+    computer.position = at
+    computer.rotation.y = yaw
+    computer.scale = Vector3.ONE * size
+    _harmonize(computer, Color.WHITE, BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
+    if not _attach_loop(computer, sheet, "RetroPCScreen"):
+        _attach_feed(computer, label, DiagnosticDisplay.Feed.DESKTOP if label == "Central" else DiagnosticDisplay.Feed.CRANIUM,
+                "RetroPCScreen")
+    return true
+
+
+## Model with its own screen material (A-001 CRTs): the GIF replaces that material only.
+func _gltf_screen(label: String, path: String, screen_material: String, at: Vector3, dimensions: Vector3, yaw: float,
+        tint: Color, sheet: String) -> bool:
+    if ScreenLoop.create(sheet) == null:
+        return false
+    var monitor := _instance(path, label)
+    if monitor == null:
+        return false
+    monitor.position = at
+    monitor.scale = dimensions
+    monitor.rotation.y = yaw
+    _harmonize(monitor, tint)
+    return _attach_loop(monitor, sheet, screen_material)
+
+
+## Single-material office model: the GIF goes on a quad over its measured screen rectangle.
+func _overlay_screen(label: String, path: String, screen: Dictionary, at: Vector3, size: float, yaw: float, sheet: String,
+        tilt := Vector3.ZERO, phase := 0.0) -> bool:
+    var loop := ScreenLoop.create(sheet, phase)
+    if loop == null:
+        return false
+    var node := _instance(path, label)
+    if node == null:
+        return false
+    node.position = at
+    node.scale = Vector3.ONE * size
+    node.rotation = Vector3(tilt.x, yaw, tilt.z)
+    _harmonize(node, Color("d8d4c4"), BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
+    _overlay(node, screen, loop.material)
+    loops.append(loop)
+    return true
+
+
+func _prop(path: String, at: Vector3, size: float, yaw: float) -> void:
+    var node := _instance(path, "Prop")
+    if node == null:
+        return
+    node.position = at
+    node.scale = Vector3.ONE * size
+    node.rotation.y = yaw
+    _harmonize(node, Color("c9c4b2"), BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
+
+
+func _overlay(parent: Node3D, screen: Dictionary, material: Material) -> void:
+    var quad := MeshInstance3D.new()
+    quad.name = "ScreenOverlay"
+    var mesh := QuadMesh.new()
+    mesh.size = screen.size
+    quad.mesh = mesh
+    quad.material_override = material
+    var tilt := deg_to_rad(float(screen.tilt_deg))
+    var normal := Vector3(0, -sin(tilt), cos(tilt))
+    quad.position = screen.center + normal * 0.006 / maxf(parent.scale.x, 0.001)
+    quad.rotation.x = tilt
+    quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(quad)
+
+
+func _attach_loop(monitor: Node3D, sheet: String, screen_material: String) -> bool:
+    if sheet == "":
+        return false
+    var loop := ScreenLoop.create(sheet, loops.size() * 0.37)
+    if loop == null:
+        return false
+    _replace_screen(monitor, screen_material, loop.material)
+    loops.append(loop)
+    return true
+
+
+func _screen_material(texture: Texture2D) -> StandardMaterial3D:
+    var surface := StandardMaterial3D.new()
+    surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    surface.albedo_texture = texture
+    surface.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+    return surface
+
+
+func _feed_viewport(label: String, feed: DiagnosticDisplay.Feed, size: Vector2i = SCREEN_SIZE) -> SubViewport:
     var viewport := SubViewport.new()
     viewport.name = label + "Feed"
-    viewport.size = SCREEN_SIZE
+    viewport.size = size
     viewport.disable_3d = true
     viewport.gui_disable_input = true
     viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
     add_child(viewport)
+    if size.x > SCREEN_SIZE.x:
+        var back := ColorRect.new()
+        back.color = Color("070812")
+        back.size = Vector2(size)
+        back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        viewport.add_child(back)
     var display := DiagnosticDisplay.new()
     display.feed = feed
+    display.position = Vector2((size.x - SCREEN_SIZE.x) * 0.5, 0)
     viewport.add_child(display)
     displays.append(display)
     viewports.append(viewport)
-    var surface := StandardMaterial3D.new()
-    surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    surface.albedo_texture = viewport.get_texture()
-    surface.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+    return viewport
+
+
+func _replace_screen(monitor: Node3D, screen_material: String, surface: Material) -> void:
     # The imported curved glass already has full-frame UVs. Replace only its material, never the case.
     for mesh in monitor.find_children("*", "MeshInstance3D", true, false):
         for i in range(mesh.mesh.get_surface_count()):
             var original: Material = mesh.mesh.surface_get_material(i)
             if original != null and original.resource_name == screen_material:
                 mesh.set_surface_override_material(i, surface)
+
+
+func _attach_feed(monitor: Node3D, label: String, feed: DiagnosticDisplay.Feed, screen_material: String) -> void:
+    var viewport := _feed_viewport(label, feed)
+    _replace_screen(monitor, screen_material, _screen_material(viewport.get_texture()))
 
 
 func _harmonize(root: Node3D, tint: Color, filtering: BaseMaterial3D.TextureFilter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS) -> void:

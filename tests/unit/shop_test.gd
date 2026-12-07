@@ -52,8 +52,8 @@ func test_approved_catalog_is_valid_and_matches_d042() -> void:
     var prices := {}
     for item in catalog.weapons():
         prices[item.id] = item.cost
-    assert_dict(prices).is_equal({"rifle_suppressed": 1500, "chainsword": 1200, "revolver": 1000})
-    assert_int(catalog.upgrades().size()).is_equal(12)
+    assert_dict(prices).is_equal({"rifle_suppressed": 1500, "chainsword": 1200, "revolver": 1000, "uzi": 1100})
+    assert_int(catalog.upgrades().size()).is_equal(14)
     for id in WeaponSlots.CATALOG_ORDER:
         assert_int(catalog.upgrades_for(String(id)).size()).override_failure_message(String(id)).is_equal(2)
     assert_float(catalog.item("pistol_mag").effects[0].value).is_equal(16.0)

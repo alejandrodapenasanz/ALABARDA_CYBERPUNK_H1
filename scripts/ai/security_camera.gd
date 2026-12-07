@@ -7,7 +7,9 @@ extends Node3D
 ##
 ## It can be destroyed by any weapon (its Hitbox is on the HITBOX layer, never in the Aimbot head
 ## group) and its HealthComponent does not credit kills: destroying a camera grants no energy.
-## A neutralized panel disables its linked cameras. Greybox primitives only. Timers use WorldClock.
+## A neutralized panel disables its linked cameras. Timers use WorldClock.
+## D-051: the visual is the PS1 CCTV camera (ivanovartem826, CC BY 4.0) when present; the greybox
+## stays as fallback. Gameplay (cone, range, hitbox, states) is unchanged; the lens shows the state.
 
 signal spotted(camera: SecurityCamera, at: Vector3)
 signal state_changed(camera: SecurityCamera, state: int)
@@ -16,6 +18,10 @@ enum State { ACTIVE, ALERT, DISABLED, DESTROYED }
 
 const DEFAULT_CONFIG := preload("res://resources/ai/security_default.tres")
 const NAMES := ["ACTIVA", "ALERTA", "DESACTIVADA", "DESTRUIDA"]
+const CCTV_MODEL := "res://resources/art_samples/attrezzo/ps1_cctv_camera.glb"
+## Model units -> metres; the lens of the source model looks to -X, so it is turned to -Z.
+const CCTV_SCALE := 0.2
+const LENS_Z := -0.335
 
 @export var config: SecurityConfig
 ## Mount direction (yaw, radians, Godot convention: 0 looks to -Z).
@@ -43,29 +49,21 @@ func _ready() -> void:
     if config == null:
         config = DEFAULT_CONFIG
     add_to_group(&"security_cameras")
-    var mount := MeshInstance3D.new()
-    var mount_mesh := BoxMesh.new()
-    mount_mesh.size = Vector3(0.12, 0.3, 0.12)
-    mount.mesh = mount_mesh
-    mount.position = Vector3(0, 0.18, 0)
-    mount.material_override = _material(Color("26313d"))
-    add_child(mount)
     pivot = Node3D.new()
     pivot.name = "Pivot"
     add_child(pivot)
-    var housing := MeshInstance3D.new()
-    var housing_mesh := BoxMesh.new()
-    housing_mesh.size = Vector3(0.3, 0.26, 0.55)
-    housing.mesh = housing_mesh
-    housing.position = Vector3(0, 0, -0.2)
-    housing.material_override = _material(Color("8fa3b8"))
-    pivot.add_child(housing)
+    var lens_z := LENS_Z
+    var lens_y := -0.106
+    if not _cctv_model():
+        _greybox()
+        lens_z = -0.49
+        lens_y = 0.0
     _lens_material = _material(Color("39d6e8"), true)
     var lens := MeshInstance3D.new()
     var lens_mesh := BoxMesh.new()
-    lens_mesh.size = Vector3(0.16, 0.16, 0.05)
+    lens_mesh.size = Vector3(0.07, 0.07, 0.012) if lens_z == LENS_Z else Vector3(0.16, 0.16, 0.05)
     lens.mesh = lens_mesh
-    lens.position = Vector3(0, 0, -0.49)
+    lens.position = Vector3(0, lens_y, lens_z)
     lens.material_override = _lens_material
     pivot.add_child(lens)
     _cone = MeshInstance3D.new()
@@ -76,7 +74,7 @@ func _ready() -> void:
     cone_mesh.height = cone_length
     _cone.mesh = cone_mesh
     _cone.rotation.x = -PI * 0.5
-    _cone.position = Vector3(0, 0, -0.5 - cone_length * 0.5)
+    _cone.position = Vector3(0, lens_y, lens_z - 0.01 - cone_length * 0.5)
     _cone_material = _material(Color(0.22, 0.84, 0.91, 0.12), true)
     _cone_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     _cone_material.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -104,6 +102,39 @@ func _ready() -> void:
     health.died.connect(destroy)
     _apply_rotation()
     _refresh_look()
+
+
+## Whole CCTV model (mount, housing, cable) turns with the sweep, like a pan head.
+func _cctv_model() -> bool:
+    if not ResourceLoader.exists(CCTV_MODEL):
+        return false
+    var scene := load(CCTV_MODEL) as PackedScene
+    if scene == null:
+        return false
+    var model := scene.instantiate() as Node3D
+    model.name = "CCTV"
+    model.scale = Vector3.ONE * CCTV_SCALE
+    model.rotation.y = -PI * 0.5
+    pivot.add_child(model)
+    set_meta("local_asset", CCTV_MODEL)
+    return true
+
+
+func _greybox() -> void:
+    var mount := MeshInstance3D.new()
+    var mount_mesh := BoxMesh.new()
+    mount_mesh.size = Vector3(0.12, 0.3, 0.12)
+    mount.mesh = mount_mesh
+    mount.position = Vector3(0, 0.18, 0)
+    mount.material_override = _material(Color("26313d"))
+    add_child(mount)
+    var housing := MeshInstance3D.new()
+    var housing_mesh := BoxMesh.new()
+    housing_mesh.size = Vector3(0.3, 0.26, 0.55)
+    housing.mesh = housing_mesh
+    housing.position = Vector3(0, 0, -0.2)
+    housing.material_override = _material(Color("8fa3b8"))
+    pivot.add_child(housing)
 
 
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,120 @@
+{
+  "tool": "tools/art/convert_uzi.py",
+  "decision": "D-051",
+  "source_files": {
+    "assets/guns/RetroPSX_Regular_UZI/bulletTex.png": "acde7a5449e7cf946757c95741c4a4642becd67a10febc4e821b1267cf8a9723",
+    "assets/guns/RetroPSX_Regular_UZI/muzzle.png": "0d7705c98ad749e6a386aab27bd695360853a44d9a2cc4c1b1bfe8943d3e4a5a",
+    "assets/guns/RetroPSX_Regular_UZI/thanks!.txt": "3e057cc1fc03913fb7a01c0cdced08add80ea6d8efb85fb92075f92bdbf2e4f3",
+    "assets/guns/RetroPSX_Regular_UZI/uzi.blend": "607e7db2b7e9ef3be4950c4f04afc91eb9d84b23e6b7ae2d678b86567843288b",
+    "assets/guns/RetroPSX_Regular_UZI/uzi.blend1": "4934170c5f94417f3be3c992d132fc6fc0e4991a462b02e1f0d0cb8239ca791f",
+    "assets/guns/RetroPSX_Regular_UZI/uzi3.fbx": "0c15eda7acc2b441bc5f7e660bcb7d20e0f8b20925316e00d360cb915ad80252",
+    "assets/guns/RetroPSX_Regular_UZI/uzi3_9mm.fbx": "284256525e3879622162129443ace2401fa020f08536f4b29a9d9650189586b0",
+    "assets/guns/RetroPSX_Regular_UZI/uziitchioThumbnail-ezgif.com-optimize.gif": "129ce7c201eaaf1d277d505d4ff391e50f8e006912fbdc794797cad5deb03410",
+    "assets/guns/RetroPSX_Regular_UZI/UziTexture.png": "83092e56c65630851b86abf02555fb6fbb8640cb1d6ed3d77d7a4eb042b81cac"
+  },
+  "source_animation": "uzi3.fbx: no AnimationStack; uzi.blend: action uzirigAction with 0 F-curves",
+  "rig_nodes": [
+    "Cube.007",
+    "Cube.008",
+    "Cube.009",
+    "Cube.010",
+    "Cube.011",
+    "Cube.012",
+    "Cube.013",
+    "Cylinder.003",
+    "Cylinder.007",
+    "Cylinder.008",
+    "Cylinder.009",
+    "Cylinder.010",
+    "Cylinder.011",
+    "Plane.001",
+    "ROOT",
+    "chamber",
+    "mag",
+    "safety",
+    "stock1",
+    "stock2",
+    "trigger",
+    "uzibody.003",
+    "uzibody.004",
+    "uzibody.005",
+    "uzirig"
+  ],
+  "animations": {
+    "idle": {
+      "duration": 2.0,
+      "keys": 5,
+      "nodes": [
+        "Kick",
+        "chamber",
+        "mag",
+        "trigger"
+      ]
+    },
+    "shoot": {
+      "duration": 0.16,
+      "keys": 7,
+      "nodes": [
+        "Kick",
+        "chamber",
+        "mag",
+        "trigger"
+      ]
+    },
+    "reload": {
+      "duration": 1.6,
+      "keys": 13,
+      "nodes": [
+        "Kick",
+        "chamber",
+        "mag",
+        "trigger"
+      ]
+    },
+    "draw": {
+      "duration": 0.6,
+      "keys": 7,
+      "nodes": [
+        "Kick",
+        "chamber",
+        "mag",
+        "trigger"
+      ]
+    }
+  },
+  "animation_authorship": "own work for ALABARDA on the supplied rig (D-051)",
+  "scale": 0.06,
+  "grip_target": [
+    -0.01,
+    -0.2,
+    -0.06
+  ],
+  "muzzle": [
+    -0.01,
+    -0.04580000000000001,
+    -0.5957999999999999
+  ],
+  "arms_pose": "pistol_suppressed",
+  "arms_parent": "Kick",
+  "wall_bounds": {
+    "position": [
+      -0.192547904339848,
+      -0.8787813083854709,
+      -0.5964240232292322
+    ],
+    "size": [
+      0.4075652945184912,
+      0.9620500365620562,
+      0.9425737167042726
+    ]
+  },
+  "wall_bounds_scope": "weapon meshes only, Model space before viewmodel_offset; hands are visual",
+  "world_model": {
+    "length_m": 0.55
+  },
+  "output_sha256": {
+    "uzi.glb": "33171d039e322cebe4f7a1269afb03c554fe8a81768e272709b3d8725622998b",
+    "uzi_world.glb": "2391e84e5cc5bb102b4042bb2f93f787bd89efb221742cb52bd146d7c4b44cac",
+    "muzzle.png": "0d7705c98ad749e6a386aab27bd695360853a44d9a2cc4c1b1bfe8943d3e4a5a"
+  }
+}

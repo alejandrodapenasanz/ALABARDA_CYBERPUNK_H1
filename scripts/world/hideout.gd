@@ -29,9 +29,11 @@ const PANEL_PATH := "res://resources/art_kit/wall_panel.glb"
 const CABINET_PATH := "res://resources/art_kit/service_cabinet.glb"
 const CASE_PATH := "res://resources/art_kit/transit_case.glb"
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
-## Arsenal wall layout: two rows of three weapons (catalog order), local positions.
-const WALL_SLOTS: Array[Vector3] = [Vector3(-5.6, 1.95, 8.55), Vector3(-3.6, 1.95, 8.55), Vector3(-1.6, 1.95, 8.55),
-        Vector3(-5.6, 1.1, 8.55), Vector3(-3.6, 1.1, 8.55), Vector3(-1.6, 1.1, 8.55)]
+## Arsenal wall layout: two rows of four hooks (catalog order), local positions. D-051 adds the Uzi
+## as seventh weapon; the eighth hook stays free.
+const WALL_SLOTS: Array[Vector3] = [Vector3(-6.0, 1.95, 8.55), Vector3(-4.4, 1.95, 8.55), Vector3(-2.8, 1.95, 8.55),
+        Vector3(-1.2, 1.95, 8.55), Vector3(-6.0, 1.1, 8.55), Vector3(-4.4, 1.1, 8.55), Vector3(-2.8, 1.1, 8.55),
+        Vector3(-1.2, 1.1, 8.55)]
 const WALL_STATUS := {"owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE MONTAJE", "": "NO COMPRADA"}
 ## H18 · Showcase data (read-only: trophies/flags are written by future rewards, never here).
 const TROPHIES_PATH := "res://resources/progress/trophies.tres"

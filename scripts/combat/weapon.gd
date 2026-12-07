@@ -6,6 +6,8 @@ extends Node3D
 ## Firearms: hitscan pellets on the hit frame (deterministic spread), magazine + infinite reserve.
 ## Melee: a fan of short rays on the hit frame; each target is damaged once per swing.
 ## Overdrive (H09) scales attack/recovery playback and damage of firearms only.
+## D-051: the A3000 pistol and the Uzi use their imported rigs and clips (RiggedViewmodel) instead
+## of the procedural Model recoil; racks/pickups use their static world GLB.
 
 signal fired(result: Dictionary)
 
@@ -13,6 +15,7 @@ const MELEE_RAYS := 7
 const LOCAL_PISTOL := "res://resources/local_experiments/pistol_suppressed/pistol_suppressed.glb"
 const RevolverViewmodel := preload("res://scripts/combat/revolver_viewmodel.gd")
 const FirstPersonArms := preload("res://scripts/combat/first_person_arms.gd")
+const RiggedViewmodel := preload("res://scripts/combat/rigged_viewmodel.gd")
 
 @export var data: WeaponData
 ## Racks and pickups use a static weapon without first-person hands.
@@ -28,6 +31,8 @@ var exclude: Array[RID] = []
 var shooter: Node = null
 var damage_scale := 1.0
 var _pending_barrels := 1
+var _rig_state := AttackStateMachine.State.READY
+var _audio: AudioStreamPlayer
 
 var damage: float:
     get:
@@ -46,7 +51,8 @@ func _ready() -> void:
     _build_model()
     if first_person and rigged_viewmodel == null:
         FirstPersonArms.attach(model, data.id, model.get_meta("local_asset", "") == LOCAL_PISTOL)
-    if first_person and not data.viewmodel_offset.is_zero_approx():
+    var native_framing: bool = rigged_viewmodel != null and rigged_viewmodel.get("native_framing") == true
+    if first_person and not data.viewmodel_offset.is_zero_approx() and not native_framing:
         for child in model.get_children():
             var visual := child as Node3D
             if visual != null:
@@ -69,6 +75,7 @@ func _ready() -> void:
     attack_machine.hit_frame.connect(_on_hit_frame)
     if rigged_viewmodel != null:
         attack_machine.state_changed.connect(_on_rig_state)
+        animation_player.animation_finished.connect(_on_rig_animation_finished)
         animation_player.play(&"idle")
         animation_player.advance(0.0)
 
@@ -123,9 +130,33 @@ func draw() -> bool:
 
 
 func _on_rig_state(state: int) -> void:
+    var previous := _rig_state
+    _rig_state = state
     if state == AttackStateMachine.State.READY:
         model.position = Vector3.ZERO
+        if rigged_viewmodel.has_method("play_ready"):
+            rigged_viewmodel.play_ready(animation_player, previous == AttackStateMachine.State.RECOVERY)
+        else:
+            animation_player.play(&"idle")
+
+
+## D-051: the native remainder of a shot ("settle") hands over to the idle loop when it ends.
+func _on_rig_animation_finished(anim_name: StringName) -> void:
+    if anim_name == RiggedViewmodel.SETTLE and attack_machine.state == AttackStateMachine.State.READY:
         animation_player.play(&"idle")
+
+
+## D-051: mechanical sounds keyed on the rig clips (A3000 pack events). Own weapon, non-positional.
+func play_viewmodel_sound(path: String) -> void:
+    if not first_person or not ResourceLoader.exists(path):
+        return
+    if _audio == null:
+        _audio = AudioStreamPlayer.new()
+        _audio.name = "ViewmodelAudio"
+        _audio.volume_db = -6.0
+        add_child(_audio)
+    _audio.stream = load(path)
+    _audio.play()
 
 
 func holster() -> bool:
@@ -140,6 +171,8 @@ func set_overdrive(active: bool, rate_scale: float, power_scale: float) -> void:
 
 
 func _on_hit_frame() -> void:
+    if rigged_viewmodel != null and rigged_viewmodel.has_method("on_fire"):
+        rigged_viewmodel.on_fire()
     var result := _fire_pellets(_pending_barrels) if is_firearm() else _melee_sweep()
     _pending_barrels = 1
     fired.emit(result)
@@ -241,6 +274,15 @@ func _build_model() -> void:
                 if count > 0:
                     model.set_meta("local_asset", RevolverViewmodel.WORLD_SCENE)
                     return
+    # D-051: A3000 / Uzi rigs in first person, their static world GLB on racks and pickups.
+    if RiggedViewmodel.has_spec(data.id):
+        if first_person:
+            var adapter := RiggedViewmodel.new()
+            if adapter.attach(self, model, data.id):
+                rigged_viewmodel = adapter
+                return
+        elif _add_scene_meshes(RiggedViewmodel.world_scene(data.id)):
+            return
     # D-046: optional creator-supplied local visual; existing poses/timings and fallback remain.
     if data.id == &"pistol_suppressed" and ResourceLoader.exists(LOCAL_PISTOL):
         var scene := load(LOCAL_PISTOL) as PackedScene
@@ -262,6 +304,20 @@ func _build_model() -> void:
         mesh_instance.material_override = mat
         mesh_instance.position = part.pos
         model.add_child(mesh_instance)
+
+
+func _add_scene_meshes(path: String) -> bool:
+    if path == "":
+        return false
+    var scene := load(path) as PackedScene
+    if scene == null:
+        return false
+    var imported := scene.instantiate()
+    var count := _add_visual_meshes(imported, Transform3D.IDENTITY)
+    imported.free()
+    if count > 0:
+        model.set_meta("local_asset", path)
+    return count > 0
 
 
 ## Flatten only static visual meshes into Model so the existing wall envelope sees every part.

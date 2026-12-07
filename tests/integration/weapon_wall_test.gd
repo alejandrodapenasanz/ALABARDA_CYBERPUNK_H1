@@ -34,7 +34,7 @@ func _meshes_clear(mask: int = PhysicsLayers.WORLD) -> bool:
     query.exclude = [player.get_rid()]
     for child in player.weapon.model.find_children("*", "MeshInstance3D", true, false):
         var mesh := child as MeshInstance3D
-        if mesh.get_meta("viewmodel_arms", false):
+        if mesh.get_meta("viewmodel_arms", false) or mesh.get_meta("viewmodel_effect", false):
             continue
         var bounds := SkinnedBounds.local_bounds(mesh)
         var box := BoxShape3D.new()
@@ -177,7 +177,7 @@ func _equip(id: StringName) -> void:
 func test_every_weapon_envelope_stops_at_wall() -> void:
     world.add_block(Vector3(0, 1.5, -4), Vector3(6, 3, 0.1))
     await _frames(2)
-    for id in [&"katana", &"pistol_suppressed", &"rifle_suppressed", &"chainsword", &"revolver", &"shotgun_double"]:
+    for id in WeaponSlots.CATALOG_ORDER:
         player.global_position = Vector3(0, 0.91, 0)
         player.velocity = Vector3.ZERO
         await _frames(2)

@@ -39,6 +39,7 @@ Datos en `resources/weapons/*.tres`. Tiempos en segundos (ataque / impacto / rec
 | Espada-sierra | Cuerpo a cuerpo | 60 | — | 0,40 / 0,22 / 0,35 / — | Alcance 2,4 m, arco 60° |
 | Revólver | Fuego | 75 | 6 | 0,12 / 0,04 / 0,38 / 1,6 | |
 | Escopeta doble | Fuego | 12 x 8 perdigones | 2 | 0,14 / 0,04 / 0,55 / 1,2 | Dispersión 6°, alcance 30 m; 2 cañones con clic derecho |
+| Uzi (D-051) | Fuego automático (mantener clic) | 16 | 32 | 0,04 / 0,01 / 0,05 / 1,6 | Cadencia ≈667 disp./min, alcance 60 m, sin silenciador, sacar 0,3. Propuesta de Claude, no del creador |
 
 Salud 0–100 y energía 0–150 independientes. Salud automática tras **5 s sin daño** a **5 HP/s**, sin energía; daño reinicia espera, muerto no regenera. E mantenida: **25 HP/s por 25 energía/s**, solo coste de HP recuperado, sin gasto a salud llena, termina al soltar/agotar energía/morir; daño no cancela si sobrevive. Manual activa pausa automática (provisional). **Sin energía pasiva** (D-027): la energía solo sube por bajas confirmadas del jugador, **+15 hasta 150**, y por ascensor; sin curación directa de HP. **Tasas, tiempos y pausa: PROVISIONAL_VALUE / PENDING_PLAYTEST.** F extracción SUPERSEDED. Ascensor: energía 150, HP intacto. Ultimate >=100 energía, consume toda; duración según energía anterior al consumo. [Contrato detallado](HEALTH_ENERGY_CONTRACT.md).
 
@@ -59,7 +60,7 @@ Propuesta de Claude para que el greybox sea jugable; no es balance aprobado (P-0
 
 Común: alerta +50 % de velocidad de detección por nivel (máx. 3), suelo de conciencia 0,5 durante la búsqueda, investigar tras 1,2–1,5 s de sospecha, mirar alrededor 3–3,5 s.
 
-Ruido (`resources/ai/stealth_default.tres`, radio en m): katana 3, pistola silenciada 6, rifle silenciado 9, espada-sierra 12, revólver 35, escopeta doble 40, otra arma 20; pasos andando 1,5 (cada 0,5 s), corriendo 8 (cada 0,35 s); dash 6; aterrizaje 5 si cae a 7 m/s o más; una pared entre medias deja el radio en ×0,5.
+Ruido (`resources/ai/stealth_default.tres`, radio en m): katana 3, pistola silenciada 6, rifle silenciado 9, espada-sierra 12, revólver 35, escopeta doble 40, Uzi 30 (D-051), otra arma 20; pasos andando 1,5 (cada 0,5 s), corriendo 8 (cada 0,35 s); dash 6; aterrizaje 5 si cae a 7 m/s o más; una pared entre medias deja el radio en ×0,5.
 
 Seguridad (`resources/ai/security_default.tres`): cámara 16 m, cono 60°, barrido 90° a 20°/s, rastreo 45°/s (hasta 30° más allá del barrido), inclinación −25°, detección 0,8–2 s, caída 0,5/s, 30 de vida; panel 3 s; aviso local 14 m; corredor solo a paneles a 40 m o menos; cadáveres a 12 m, revisión cada 0,2 s.
 
@@ -94,7 +95,7 @@ Aprobados por el creador como datos de partida (D-042), no como balance final. S
 | SYSTEM | S3 Interferencia | 600 | S1 | Radios de aviso local ×0,7 |
 | SYSTEM | S4 Fantasma de red | 1000 | S2 | La primera alarma general de cada intento se anula sola |
 
-**Catálogo** (`resources/progress/shop_catalog.tres`): rifle silenciado 1500, espada-sierra 1200, revólver 1000.
+**Catálogo** (`resources/progress/shop_catalog.tres`): rifle silenciado 1500, espada-sierra 1200, revólver 1000, Uzi 1100 (D-051, propuesta).
 
 | Arma | Mejoras | Coste | Efecto |
 |---|---|---|---|
@@ -104,6 +105,7 @@ Aprobados por el creador como datos de partida (D-042), no como balance final. S
 | Rifle silenciado | Cerrojo pulido / Cargador ampliado | 450 / 400 | Recuperación ×0,8 / cargador 5 → 7 |
 | Espada-sierra | Cadena dentada / Motor ligero | 450 / 400 | Daño ×1,15 / recuperación ×0,8 |
 | Revólver | Cargador rápido / Cañón pesado | 350 / 450 | Recarga ×0,7 / daño ×1,15 |
+| Uzi (D-051) | Cargador largo / Muelle de recarga | 350 / 300 | Cargador 32 → 40 / recarga ×0,8 |
 
 Con los 2000 créditos iniciales se puede comprar una sola arma y poco más, o varios nodos de firmware; las armas iniciales siempre permiten jugar. Los ingresos por contrato llegan en H21.
 

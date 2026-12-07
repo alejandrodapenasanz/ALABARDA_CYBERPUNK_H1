@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ShopCatalog" load_steps=18 format=3]
+[gd_resource type="Resource" script_class="ShopCatalog" load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/progress/shop_catalog.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/progress/shop_item.gd" id="2"]
@@ -31,6 +31,16 @@ weapon_id = "revolver"
 display_name = "REVÓLVER"
 description = "Revólver de gran calibre."
 cost = 1000
+effects = []
+
+[sub_resource type="Resource" id="uzi"]
+script = ExtResource("2")
+id = "uzi"
+kind = "weapon"
+weapon_id = "uzi"
+display_name = "UZI"
+description = "Subfusil automático compacto."
+cost = 1100
 effects = []
 
 [sub_resource type="Resource" id="katana_carbon"]
@@ -153,6 +163,26 @@ description = "Daño +15%."
 cost = 450
 effects = [{"op": "mul", "stat": "damage", "target": "revolver", "value": 1.15}]
 
+[sub_resource type="Resource" id="uzi_mag"]
+script = ExtResource("2")
+id = "uzi_mag"
+kind = "upgrade"
+weapon_id = "uzi"
+display_name = "CARGADOR LARGO"
+description = "Cargador 32 → 40."
+cost = 350
+effects = [{"op": "set", "stat": "magazine_size", "target": "uzi", "value": 40.0}]
+
+[sub_resource type="Resource" id="uzi_spring"]
+script = ExtResource("2")
+id = "uzi_spring"
+kind = "upgrade"
+weapon_id = "uzi"
+display_name = "MUELLE DE RECARGA"
+description = "Recarga -20%."
+cost = 300
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "uzi", "value": 0.8}]
+
 [resource]
 script = ExtResource("1")
-items = [SubResource("rifle_suppressed"), SubResource("chainsword"), SubResource("revolver"), SubResource("katana_carbon"), SubResource("katana_grip"), SubResource("pistol_mag"), SubResource("pistol_spring"), SubResource("shotgun_choke"), SubResource("shotgun_loader"), SubResource("rifle_bolt"), SubResource("rifle_mag"), SubResource("chainsword_chain"), SubResource("chainsword_motor"), SubResource("revolver_loader"), SubResource("revolver_barrel")]
+items = [SubResource("rifle_suppressed"), SubResource("chainsword"), SubResource("revolver"), SubResource("uzi"), SubResource("katana_carbon"), SubResource("katana_grip"), SubResource("pistol_mag"), SubResource("pistol_spring"), SubResource("shotgun_choke"), SubResource("shotgun_loader"), SubResource("rifle_bolt"), SubResource("rifle_mag"), SubResource("chainsword_chain"), SubResource("chainsword_motor"), SubResource("revolver_loader"), SubResource("revolver_barrel"), SubResource("uzi_mag"), SubResource("uzi_spring")]

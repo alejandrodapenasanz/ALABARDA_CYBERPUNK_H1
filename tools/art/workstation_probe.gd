@@ -3,6 +3,7 @@ extends SceneTree
 ## godot --path . -s res://tools/art/workstation_probe.gd -- --output=C:/absolute/new/evidence
 
 const Fixture := preload("res://tests/support/save_fixture.gd")
+const RiggedViewmodel := preload("res://scripts/combat/rigged_viewmodel.gd")
 var output := ""
 var save_dir := ""
 var game: Node3D
@@ -85,7 +86,7 @@ func _run() -> void:
     var file := FileAccess.open(output.path_join("graphics.json"), FileAccess.WRITE)
     file.store_string(JSON.stringify(record, "  "))
     file.close()
-    var passed := not require_local_assets or (pistol_source == Weapon.LOCAL_PISTOL and central_source == HideoutWorkstation.LOCAL_PC)
+    var passed := not require_local_assets or (pistol_source == RiggedViewmodel.SPECS[&"pistol_suppressed"].scene and central_source == HideoutWorkstation.LAPTOP)
     for value in changed.values():
         passed = passed and value
     game.free()

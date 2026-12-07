@@ -1,5 +1,13 @@
 # Third-party notices — H03/H04 experimental samples
 
+D-051 runtime additions (2026-12-07):
+- "Vintage Laptop – PS1 Style" — Claudjr96, https://sketchfab.com/3d-models/vintage-laptop-ps1-style-71f23f1d8b8344b7ba7ce46b9d4e73e0 , [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copied unchanged to resources/art_samples/attrezzo/; scaled, tinted and given a screen overlay at runtime.
+- "PS1 CCTV Camera" — ivanovartem826, https://sketchfab.com/3d-models/ps1-cctv-camera-d70a860c74f84fedb22d0c6e1d7d8574 , [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copied unchanged; scaled/rotated at runtime with a state light.
+- PSX office pack (valsekamerplant, CC0, credited below): monitor, TV, desktop brick, tower and horizontal desktop copied unchanged. CRT TV-VHS (loafbrr, CC0, credited below) copied unchanged.
+- RetroPSX Regular UZI — Todai, creator-purchased pack; exact license text not supplied. Converted by tools/art/convert_uzi.py; animation clips are original project work on the supplied rig; muzzle sprite copied.
+- Tactical A3000 (GoldSrc model and sounds) — author, source and license not documented. Converted by tools/art/convert_a3000.py for local use on the creator's instruction.
+- screen_display GIFs — provenance not documented; they appear to show frames of a third-party audiovisual work. Local use only on the creator's instruction; do not distribute until rights are cleared.
+
 Upload instruction (2026-12-07, D-050): the creator explicitly requests pushing the branch with all currently supplied assets, including Retro Pc, the suppressed pistol, the revolver and their local derivatives. Their earlier Git exclusions below are historical and superseded by this instruction. Existing credits and documented license uncertainties remain unchanged; authorization to upload does not supply missing license text. New supplied folders Tactical A3000, attrezzo and guns are archived unchanged without runtime integration; author/source/license identification remains pending.
 
 First-person arms for all weapons (2026-12-06, D-048): `resources/viewmodels/arms/weapon_grips.glb` derives only from Drillimpact's CC0 1.0 PSX First Person Arms (existing credit below). Original mesh, UV, gloves and 52-bone rig retained; native grab gestures adapted into weapon-specific grip poses. Generated with `tools/art/prepare_weapon_arms.py`; source/output hashes in the adjacent `conversion.json`. No Source revolver data is included in this shared derivative. Revolver-local license exclusions remain unchanged.

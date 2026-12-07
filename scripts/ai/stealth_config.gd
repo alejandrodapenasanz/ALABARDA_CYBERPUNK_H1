@@ -7,7 +7,7 @@ extends Resource
 
 @export var weapon_radius_m: Dictionary = {
     &"katana": 3.0, &"pistol_suppressed": 6.0, &"rifle_suppressed": 9.0,
-    &"chainsword": 12.0, &"revolver": 35.0, &"shotgun_double": 40.0,
+    &"chainsword": 12.0, &"revolver": 35.0, &"shotgun_double": 40.0, &"uzi": 30.0,
 }
 @export var default_weapon_radius_m := 20.0
 @export var walk_step_radius_m := 1.5

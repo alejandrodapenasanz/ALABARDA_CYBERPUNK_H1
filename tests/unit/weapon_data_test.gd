@@ -1,15 +1,16 @@
 extends GdUnitTestSuite
-## H07 · Weapon catalog data: six approved models (D-004), facts approved in D-005/D-033,
-## B1 default preserved, validation and deterministic shotgun spread.
+## H07 · Weapon catalog data: six approved models (D-004) plus the Uzi (D-051), facts approved in
+## D-005/D-033, B1 default preserved, validation and deterministic shotgun spread.
 
 const Data = preload("res://scripts/combat/weapon_data.gd")
 const WeaponScript = preload("res://scripts/combat/weapon.gd")
 const Slots = preload("res://scripts/player/weapon_slots.gd")
 
 
-func test_catalog_has_six_valid_models() -> void:
-    assert_int(Slots.CATALOG.size()).is_equal(6)
-    assert_int(Slots.CATALOG_ORDER.size()).is_equal(6)
+func test_catalog_has_seven_valid_models() -> void:
+    assert_int(Slots.CATALOG.size()).is_equal(7)
+    assert_int(Slots.CATALOG_ORDER.size()).is_equal(7)
+    assert_str(String(Slots.CATALOG_ORDER[6])).is_equal("uzi")
     for id in Slots.CATALOG_ORDER:
         var data := Slots.data_for(id)
         assert_object(data).is_not_null()
@@ -38,19 +39,21 @@ func test_kinds_magazines_and_secondaries() -> void:
     assert_int(rifle.secondary).is_equal(Data.Secondary.SCOPE)
     assert_bool(rifle.suppressed).is_true()
     assert_bool(Slots.data_for(&"pistol_suppressed").suppressed).is_true()
-    for id in [&"pistol_suppressed", &"rifle_suppressed", &"revolver", &"shotgun_double"]:
+    assert_bool(Slots.data_for(&"uzi").suppressed).is_false()
+    for id in [&"pistol_suppressed", &"rifle_suppressed", &"revolver", &"shotgun_double", &"uzi"]:
         assert_bool(Slots.data_for(id).is_firearm()).is_true()
         assert_int(Slots.data_for(id).magazine_size).is_greater(0)
 
 
 func test_provisional_damage_matches_balance_table() -> void:
     var expected := {&"katana": 35.0, &"pistol_suppressed": 30.0, &"rifle_suppressed": 90.0,
-            &"chainsword": 60.0, &"revolver": 75.0, &"shotgun_double": 12.0}
+            &"chainsword": 60.0, &"revolver": 75.0, &"shotgun_double": 12.0, &"uzi": 16.0}
     for id in expected:
         assert_float(Slots.data_for(id).damage).is_equal(expected[id])
     assert_int(Slots.data_for(&"pistol_suppressed").magazine_size).is_equal(12)
     assert_int(Slots.data_for(&"rifle_suppressed").magazine_size).is_equal(5)
     assert_int(Slots.data_for(&"revolver").magazine_size).is_equal(6)
+    assert_int(Slots.data_for(&"uzi").magazine_size).is_equal(32)
 
 
 func test_default_data_is_the_approved_b1_weapon() -> void:
@@ -121,10 +124,16 @@ func test_animation_tracks_have_a_supported_collision_envelope() -> void:
                 var path := animation.track_get_path(track)
                 if weapon.rigged_viewmodel != null and kind in [Animation.TYPE_POSITION_3D,
                         Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
-                    var target := weapon.get_node(NodePath(path.get_concatenated_names())) as Skeleton3D
+                    # Skinned rigs animate bones; the Uzi rig (D-051) animates its own nodes.
+                    var target := weapon.get_node(NodePath(path.get_concatenated_names())) as Node3D
                     assert_object(target).is_not_null()
-                    assert_int(target.find_bone(path.get_subname(0))).is_greater_equal(0)
+                    assert_bool(weapon.model.is_ancestor_of(target)).is_true()
+                    if path.get_subname_count() > 0:
+                        assert_object(target as Skeleton3D).is_not_null()
+                        assert_int((target as Skeleton3D).find_bone(path.get_subname(0))).is_greater_equal(0)
                     assert_bool(weapon.rigged_viewmodel.bounds.has_volume()).is_true()
+                elif kind == Animation.TYPE_METHOD:
+                    assert_bool(path in [NodePath("AttackStateMachine"), NodePath(".")]).is_true()
                 else:
                     assert_bool(kind == Animation.TYPE_METHOD or (kind == Animation.TYPE_VALUE
                             and path == NodePath("Model:position"))).is_true()

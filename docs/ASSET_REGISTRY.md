@@ -1,5 +1,17 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-051 · A-019…A-023 · 2026-12-07
+
+- **A-019 Tactical A3000** (`assets/Tactical A3000/`): GoldSrc `v_usp.mdl` v10 (42 huesos, 16 secuencias, manos `REF_HANDS`, 11 texturas paleta 8 bits) + 7 WAV. Autor/URL/licencia **UNVERIFIED**; uso local por encargo del creador. Conversor propio `tools/art/convert_a3000.py` (Python, sin Blender): `resources/local_experiments/a3000/` (`a3000.glb`, `a3000_world.glb`, `sound/`, `conversion.json` con hashes). `w_usp.mdl` (nombre interno `w_ump45.mdl`) no se usa. Sustituye a A-017 en FPS/vitrina; A-017 queda como fallback.
+- **A-020 RetroPSX Regular UZI** (`assets/guns/RetroPSX_Regular_UZI/`): Todai, pack comprado según `thanks!.txt`; texto de licencia no suministrado. FBX/.blend sin fotogramas clave (verificado leyendo ambos). `tools/art/convert_uzi.py` → `resources/local_experiments/uzi/`: geometría/rig/textura originales, clips propios sobre ese rig, nodo `Kick` y `Muzzle`, `muzzle.png` copiado. `uzi3_9mm.fbx`, `bulletTex.png`, Desert Eagle y Hudson H9 no se usan.
+- **A-021 Vintage Laptop – PS1 Style**: Claudjr96, Sketchfab, **CC BY 4.0** (metadatos del GLB, LICENSE_VERIFIED a partir del archivo; atribución obligatoria). Copia sin cambios en `resources/art_samples/attrezzo/`.
+- **A-022 PS1 CCTV Camera**: ivanovartem826, Sketchfab, **CC BY 4.0** (metadatos del GLB). Copia sin cambios en `resources/art_samples/attrezzo/`.
+- **A-023 screen_display_1…5.gif**: procedencia **UNVERIFIED**; aparentan fotogramas de una obra audiovisual de terceros. `tools/art/prepare_screen_displays.py` → hojas PNG + duraciones en `resources/local_experiments/screen_displays/`. Uso local por instrucción expresa; **bloqueado para publicación/distribución** hasta aclarar derechos.
+- Reutilizados sin cambios de licencia: A-001 `CRTTVHS.gltf`, A-006 `computer_monitor`, `TV`, `desktop_brick`, `computer_tower_alt`, `horizontal_desktop` (copias en `resources/art_samples/`), A-016 Retro Pc como pantalla secundaria, A-008 brazos (pose pistola) en la Uzi.
+
+Godot/Blender NOT_RUN en este PC; conversión verificada con renders por software propios, sin aprobación técnica ni visual.
+
+
 ## Envío completo de assets · D-050 · 2026-12-07
 
 El creador solicita expresamente subir todo a `B4-B5`, incluidos todos los assets actuales. Se versionan y envían `assets/Retro Pc/`, `assets/pistola_silenciada/`, `assets/revolver/` y los derivados de `resources/local_experiments/`, además de los packs ya versionados. Esta instrucción sustituye sus exclusiones Git anteriores; las declaraciones de licencia y las incógnitas documentales A-016/A-017/A-018 se conservan. No se inventan permisos comerciales o licencias verificadas a partir de la autorización de envío.

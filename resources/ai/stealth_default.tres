@@ -10,7 +10,8 @@ weapon_radius_m = {
 &"pistol_suppressed": 6.0,
 &"revolver": 35.0,
 &"rifle_suppressed": 9.0,
-&"shotgun_double": 40.0
+&"shotgun_double": 40.0,
+&"uzi": 30.0
 }
 default_weapon_radius_m = 20.0
 walk_step_radius_m = 1.5

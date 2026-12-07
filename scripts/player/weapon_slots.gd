@@ -1,6 +1,7 @@
 class_name WeaponSlots
 extends Node
-## H07 · Three free slots (D-026/D-027): any combination of the six weapons, no duplicates of the
+## H07 · Three free slots (D-026/D-027): any combination of the catalog weapons (six approved models
+## plus the Uzi added by the creator in D-051), no duplicates of the
 ## same model (D-033), a slot may be empty. 1/2/3 behaviour:
 ## - unarmed + slot key → draw that slot;
 ## - same equipped slot → holster animation, then unarmed;
@@ -21,9 +22,10 @@ const CATALOG := {
     &"chainsword": "res://resources/weapons/chainsword.tres",
     &"revolver": "res://resources/weapons/revolver.tres",
     &"shotgun_double": "res://resources/weapons/shotgun_double.tres",
+    &"uzi": "res://resources/weapons/uzi.tres",
 }
 const CATALOG_ORDER: Array[StringName] = [&"katana", &"pistol_suppressed", &"rifle_suppressed",
-        &"chainsword", &"revolver", &"shotgun_double"]
+        &"chainsword", &"revolver", &"shotgun_double", &"uzi"]
 const INITIAL_LOADOUT: Array[StringName] = [&"katana", &"pistol_suppressed", &"shotgun_double"]
 ## Provisional (not a creator decision): spawn with slot 2 (pistol) equipped, as B1 did with its weapon.
 const INITIAL_SLOT := 1

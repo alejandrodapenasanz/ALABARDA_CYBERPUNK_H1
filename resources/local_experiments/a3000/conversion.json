@@ -1,0 +1,340 @@
+{
+  "tool": "tools/art/convert_a3000.py",
+  "decision": "D-051",
+  "source_files": {
+    "assets/Tactical A3000/models/v_usp.mdl": "c0963b1eef11b1550402176ff0ceeb6e19c2bb32781ad04f18fa64ee72c8e59c",
+    "assets/Tactical A3000/models/w_usp.mdl": "0a3c4be0900d851c20cc7e6cda731aef7be19157705f86250cef5e08aef3790d",
+    "assets/Tactical A3000/screens/ingame.jpg": "90db42b3db9c4460a76a2d140a35bcdc46ad7d990b1b51a9e244819367dd8e39",
+    "assets/Tactical A3000/screens/ingame2.jpg": "94fb593ed0ea58305535bccb766b5842fa5961179de4227805f041f7f239b96f",
+    "assets/Tactical A3000/screens/ingame3.jpg": "a9ca067eb3fff9d94225db1b602d0f68fbf418e794d5e2bb3f93a6470d4e84a3",
+    "assets/Tactical A3000/screens/ingame4.jpg": "28669f829311eb7569aeb8f02979a933cc0c794ccefe566ec265e838d9c62533",
+    "assets/Tactical A3000/screens/ingame5.jpg": "b1789a5c84159abb640e5c17387ab82a64dcc51726362c7a9f25f57d81c8402f",
+    "assets/Tactical A3000/screens/ingame6.jpg": "f3b8826ff65f056a72ed36407f0f9e917b1d3ea9d0cd7de0f53333b8f5ed6f2b",
+    "assets/Tactical A3000/screens/render.jpg": "efc99e3793140219ffe589df7deb3ec23f86d0fc70c62ffb0c53dacbd5441017",
+    "assets/Tactical A3000/screens/world.jpg": "8632c1f4c140c59fe046ba2adf25c1c52b20191c9dae46c140b4f1c50700ffa5",
+    "assets/Tactical A3000/sound/weapons/usp_draw.wav": "d875a6e6a3614549099195984c3349a9c20172cf1d14436b388cb12baeede756",
+    "assets/Tactical A3000/sound/weapons/usp_magin.wav": "e1bbbde0930eb217e3b7c8410b076566f51c2e324dbad87b151baf482f9f5197",
+    "assets/Tactical A3000/sound/weapons/usp_magout.wav": "4927c97880388cdf4782f422fcfcdf978d0a7c2033b16c18a78e594bdc07ff1a",
+    "assets/Tactical A3000/sound/weapons/usp_slideback.wav": "a84b7cc3f46d1e7b0ca546c2529f698490a0adcf78495df7e6e5504aab33cba7",
+    "assets/Tactical A3000/sound/weapons/usp_sliderelease.wav": "395ac20630f6e0e07bc9fd8fbadd65d200d17e4928877baa1b7c2296dd099d1a",
+    "assets/Tactical A3000/sound/weapons/usp_supoff.wav": "1a9903d2b97544a80f23cbd3fa2c9553cc8aa3a4e7131631e32840ef02d4650b",
+    "assets/Tactical A3000/sound/weapons/usp_supon.wav": "1121b4a206e64b670773c4fa14580fb094dbf1894a82c6595c9c3e686092025a"
+  },
+  "bones": 42,
+  "textures": [
+    "taclight.bmp",
+    "base.bmp",
+    "bullets.bmp",
+    "clip.bmp",
+    "parts.bmp",
+    "slide.bmp",
+    "handfinal256.bmp",
+    "Black.bmp",
+    "map2.bmp",
+    "REDDOT.bmp",
+    "LENS2.bmp"
+  ],
+  "body_parts": [
+    {
+      "name": "studio",
+      "model": "mk24"
+    },
+    {
+      "name": "studio",
+      "model": "REF_HANDS"
+    },
+    {
+      "name": "studio",
+      "model": "addons"
+    },
+    {
+      "name": "studio",
+      "model": "rail"
+    }
+  ],
+  "animations": {
+    "idle": {
+      "fps": 25.0,
+      "frames": 354,
+      "duration": 14.12,
+      "events": []
+    },
+    "shoot1": {
+      "fps": 34.0,
+      "frames": 26,
+      "duration": 0.7352941176470589,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5021,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "shoot2": {
+      "fps": 34.0,
+      "frames": 26,
+      "duration": 0.7352941176470589,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5021,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "shoot3": {
+      "fps": 34.0,
+      "frames": 26,
+      "duration": 0.7352941176470589,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5021,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "shootlast": {
+      "fps": 36.0,
+      "frames": 29,
+      "duration": 0.7777777777777778,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5021,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "reload": {
+      "fps": 38.0,
+      "frames": 105,
+      "duration": 2.736842105263158,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5004,
+          "sound": "usp_slideback.wav",
+          "options": "weapons/usp_slideback.wav"
+        },
+        {
+          "time": 0.4473684210526316,
+          "event": 5004,
+          "sound": "usp_magout.wav",
+          "options": "weapons/usp_magout.wav"
+        },
+        {
+          "time": 1.0526315789473684,
+          "event": 5004,
+          "sound": "usp_magin.wav",
+          "options": "weapons/usp_magin.wav"
+        },
+        {
+          "time": 2.1578947368421053,
+          "event": 5004,
+          "sound": "usp_sliderelease.wav",
+          "options": "weapons/usp_sliderelease.wav"
+        }
+      ]
+    },
+    "draw": {
+      "fps": 42.0,
+      "frames": 44,
+      "duration": 1.0238095238095237,
+      "events": [
+        {
+          "time": 0.07142857142857142,
+          "event": 5004,
+          "sound": "usp_draw.wav",
+          "options": "weapons/usp_draw.wav"
+        }
+      ]
+    },
+    "add_silencer": {
+      "fps": 33.0,
+      "frames": 103,
+      "duration": 3.090909090909091,
+      "events": [
+        {
+          "time": 0.8787878787878788,
+          "event": 5004,
+          "sound": "usp_supon.wav",
+          "options": "weapons/usp_supon.wav"
+        }
+      ]
+    },
+    "idle_unsil": {
+      "fps": 25.0,
+      "frames": 354,
+      "duration": 14.12,
+      "events": []
+    },
+    "shoot1_unsil": {
+      "fps": 34.0,
+      "frames": 26,
+      "duration": 0.7352941176470589,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5001,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "shoot2_unsil": {
+      "fps": 34.0,
+      "frames": 26,
+      "duration": 0.7352941176470589,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5001,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "shoot3_unsil": {
+      "fps": 34.0,
+      "frames": 26,
+      "duration": 0.7352941176470589,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5001,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "shootlast_unsil": {
+      "fps": 36.0,
+      "frames": 29,
+      "duration": 0.7777777777777778,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5001,
+          "sound": "",
+          "options": "11"
+        }
+      ]
+    },
+    "reload_unsil": {
+      "fps": 38.0,
+      "frames": 105,
+      "duration": 2.736842105263158,
+      "events": [
+        {
+          "time": 0.0,
+          "event": 5004,
+          "sound": "usp_slideback.wav",
+          "options": "weapons/usp_slideback.wav"
+        },
+        {
+          "time": 0.4473684210526316,
+          "event": 5004,
+          "sound": "usp_magout.wav",
+          "options": "weapons/usp_magout.wav"
+        },
+        {
+          "time": 1.0526315789473684,
+          "event": 5004,
+          "sound": "usp_magin.wav",
+          "options": "weapons/usp_magin.wav"
+        },
+        {
+          "time": 2.1578947368421053,
+          "event": 5004,
+          "sound": "usp_sliderelease.wav",
+          "options": "weapons/usp_sliderelease.wav"
+        }
+      ]
+    },
+    "draw_unsil": {
+      "fps": 42.0,
+      "frames": 44,
+      "duration": 1.0238095238095237,
+      "events": [
+        {
+          "time": 0.07142857142857142,
+          "event": 5004,
+          "sound": "usp_draw.wav",
+          "options": "weapons/usp_draw.wav"
+        }
+      ]
+    },
+    "detach_silencer": {
+      "fps": 29.0,
+      "frames": 91,
+      "duration": 3.103448275862069,
+      "events": [
+        {
+          "time": 0.8275862068965517,
+          "event": 5004,
+          "sound": "usp_supoff.wav",
+          "options": "weapons/usp_supoff.wav"
+        }
+      ]
+    }
+  },
+  "winding_agreement": {
+    "A3000Weapon/taclight.bmp": 1.0,
+    "A3000Weapon/base.bmp": 1.0,
+    "A3000Weapon/bullets.bmp": 1.0,
+    "A3000Weapon/clip.bmp": 1.0,
+    "A3000Weapon/parts.bmp": 1.0,
+    "A3000Weapon/slide.bmp": 1.0,
+    "A3000Weapon/Black.bmp": 1.0,
+    "A3000Weapon/map2.bmp": 1.0,
+    "A3000Weapon/REDDOT.bmp": 0.996,
+    "A3000Weapon/LENS2.bmp": 1.0,
+    "A3000Hands/handfinal256.bmp": 0.993
+  },
+  "eye_origin": "GLB origin = GoldSrc eye; runtime places it on the camera",
+  "used_clips": [
+    "idle",
+    "shoot1",
+    "shoot2",
+    "shoot3",
+    "shootlast",
+    "reload",
+    "draw"
+  ],
+  "wall_bounds": {
+    "position": [
+      -0.29921501002804757,
+      -0.4362195487266498,
+      -0.6698015613879401
+    ],
+    "size": [
+      0.6913183743983238,
+      0.6113684624014001,
+      0.8453698820637592
+    ]
+  },
+  "wall_bounds_scope": "weapon mesh only, every frame of used_clips, GLB space; hands are visual",
+  "world_model": {
+    "length_m": 0.4,
+    "source_length_m": 0.4926272284047888
+  },
+  "output_sha256": {
+    "a3000.glb": "761342428e33bc62890a5496a2434de3925ba3e8ef2dd361fc11f137e4cc75e1",
+    "a3000_world.glb": "4114c895d2e4d68f073bee7545c0c3b9373196d51d6c9f159b9b69cef3d59dd4"
+  },
+  "sounds": [
+    "usp_draw.wav",
+    "usp_magin.wav",
+    "usp_magout.wav",
+    "usp_slideback.wav",
+    "usp_sliderelease.wav",
+    "usp_supoff.wav",
+    "usp_supon.wav"
+  ]
+}
