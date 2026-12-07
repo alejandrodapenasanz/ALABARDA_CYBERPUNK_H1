@@ -1,5 +1,9 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Envío de rama con assets · D-050 · 2026-12-07
+
+El creador autoriza commit/push de todos los cambios y assets presentes a `origin/B4-B5`. Se levantan las exclusiones Git de originales Retro Pc, pistola y revólver, y de `resources/local_experiments/`; también se archivan Tactical A3000, attrezzo y guns sin integración nueva. Se incluye el ajuste existente `project.godot: import/blender/enabled=false`. No se repiten pruebas para esta subida; D-049 conserva su evidencia exacta. Las indicaciones inferiores de assets solo locales o sin publicación son antecedentes sustituidos por D-050. No merge a main, aprobación artística/cierre B5 ni inicio B6.
+
 ## Entrega vigente D-049 · probada en Godot · 2026-12-07
 
 C `f7202fb15535d14e11e230677af556a5773cdb75`, B4-B5. El creador autorizó Godot; se sustituye la restricción de pruebas anterior. Recogida con F de las seis armas, revólver visible mirando al suelo y tras levantar la vista, manos visibles en las seis y guardar/sacar **PASS en ventana real**. Los 19 clips del revólver, disparos, munición, recarga interrumpida y Overdrive pasan el probe específico. Pistola/manos elevadas juntas 8 cm para mostrar mejor el agarre; no se modifican originales o balance.

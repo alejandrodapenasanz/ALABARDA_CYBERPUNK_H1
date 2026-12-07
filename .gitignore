@@ -1,7 +1,6 @@
 .godot/
 __pycache__/
 *.pyc
-/resources/local_experiments/
 /.venv/
 /venv/
 /reports/
@@ -9,7 +8,4 @@ __pycache__/
 /assets/PSXAmmoBoxes/
 /assets/PSX Electronics Asset Pack/
 
-# Creator-supplied local visual trials (D-046), not public assets.
-/assets/Retro Pc/
-/assets/pistola_silenciada/
-/assets/revolver/
+# D-050: the creator requests uploading all current supplied assets and their derivatives.

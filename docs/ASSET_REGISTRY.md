@@ -1,5 +1,11 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## Envío completo de assets · D-050 · 2026-12-07
+
+El creador solicita expresamente subir todo a `B4-B5`, incluidos todos los assets actuales. Se versionan y envían `assets/Retro Pc/`, `assets/pistola_silenciada/`, `assets/revolver/` y los derivados de `resources/local_experiments/`, además de los packs ya versionados. Esta instrucción sustituye sus exclusiones Git anteriores; las declaraciones de licencia y las incógnitas documentales A-016/A-017/A-018 se conservan. No se inventan permisos comerciales o licencias verificadas a partir de la autorización de envío.
+
+También se incluyen tal como se suministraron **Tactical A3000** (`assets/Tactical A3000/`, 17 archivos), **attrezzo** (`assets/attrezzo/`, 7 archivos) y **guns** (`assets/guns/`, 11 archivos). Autor, URL oficial, versión y licencia exacta pendientes de identificación; únicamente se archivan por encargo explícito, sin integrarlos ni adaptarlos al runtime en esta entrega. Originales intactos. Las entradas inferiores que indican «fuera de Git» describen el estado anterior a D-050.
+
 **Revisión D-049 · 2026-12-07:** pruebas Godot autorizadas por el creador. Sin nueva conversión ni cambios de licencia: se conserva A-008/A-018. La pistola FPS y sus manos se elevan juntas 8 cm mediante `WeaponData.viewmodel_offset` para evitar que el agarre quede cortado por el borde inferior; pickups/vitrina conservan su posición. Es un ajuste de instancia, sin modificar originales ni los GLB. Capturas y alcance de validación en [entrega B05](../validation/B05/TEST_HANDOFF.md); acabado sujeto al creador.
 
 ## A-008 · Brazos y guantes para todas las armas FPS · D-048 · 2026-12-06

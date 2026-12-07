@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-050 · Subida de rama y todos los assets actuales · 2026-12-07 · APROBADA como encargo
+
+Fuente: el creador pide «Sube todo a la rama b4-b5. Asegurate de incluir todos los assets. No te compliques ni hagas comprobaciones innecasarias». Autoriza commit/push a la rama remota existente `B4-B5`, incluyendo todos los assets presentes y sus derivados. Sustituye la exclusión Git/envío remoto de A-016/A-017/A-018 y `resources/local_experiments/`; mantiene la trazabilidad y los permisos documentales desconocidos, sin inventar licencias verificadas. Se incluyen Tactical A3000, attrezzo y guns como fuentes suministradas, sin integración nueva en el juego. No se repiten pruebas para este envío; los resultados D-049 conservan su SHA. No autoriza merge a main, aprobación visual/cierre B5 o inicio B6.
+
 ## D-049 · Pruebas Godot de armas/manos autorizadas · 2026-12-07 · APROBADA como encargo
 
 El creador pide continuar y precisa «ahora si que puedes hacer pruebas con Godot si quieres». Autoriza importar, ejecutar y revisar gráficamente la entrega D-047/D-048, corrigiendo fallos locales. Sustituye la restricción temporal de no ejecutar Godot/pruebas de esas decisiones; no aprueba por inferencia la apariencia o el cierre de B5. Probar recogida del revólver mirando al suelo y recuperación al levantar la vista, presencia de brazos en las seis armas, animaciones/munición y regresiones. Usar guardados aislados; no merge/publicación ni inicio B6.

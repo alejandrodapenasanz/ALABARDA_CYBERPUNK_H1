@@ -1,0 +1,17 @@
+"Vertexlitgeneric"
+{
+	"$baseTexture" "models\weapons\v_models\REVOLVER\acog_d"
+	"$bumpmap" "models\weapons\v_models\REVOLVER\acog_n"
+
+	$envmap env_cubemap
+	$normalmapalphaenvmapmask 1
+$envmapcontrast 1
+$envmaptint .01 .01 .01
+$model 1
+	"$phong" 		"1"
+	"$phongexponent" 	"50"
+	"$phongboost" "2"
+	"$phongfresnelranges" "[3 3 3]"
+$no_draw 1
+     "$nocull"       "1"
+}

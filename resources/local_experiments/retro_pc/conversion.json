@@ -1,0 +1,10 @@
+{
+  "blender": "4.5.3 LTS",
+  "source": "assets/Retro Pc/Retro Pc.glb",
+  "source_sha256": "9b2d1b46363a2075341f08b1ad5b8ed4a7c597c7633f05b2dd3d49419e796ba7",
+  "output": "resources/local_experiments/retro_pc/retro_pc.glb",
+  "output_sha256": "d68b1a00c44131c88ca88a3f9bc1f413b35eb4c96a7890f74d82e283b26ffd14",
+  "meshes": 9,
+  "scope": "Creator-authorized local visual trial; not public redistribution approval",
+  "vertices": 3376
+}

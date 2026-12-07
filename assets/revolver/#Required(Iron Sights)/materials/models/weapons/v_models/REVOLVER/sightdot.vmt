@@ -1,0 +1,7 @@
+"Vertexlitgeneric"
+{
+	"$baseTexture" "models\weapons\v_models\revolver\sightdot"
+         $translucent 1
+         $selfillum 1
+         $additive 1
+}

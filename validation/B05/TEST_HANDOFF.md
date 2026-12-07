@@ -1,5 +1,7 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+**Envío D-050 · 2026-12-07:** el creador autoriza subir la rama `B4-B5` con todos los assets actuales, incluidos originales y derivados antes excluidos. Un checkout de esta entrega incluye los GLB EoTech, pistola y Retro Pc necesarios para reproducir D-049; las advertencias inferiores sobre su ausencia del repositorio son históricas. No se repiten pruebas en este envío ni se amplía la cobertura del C probado. Packs nuevos archivados sin integración y licencias documentales pendientes en [registro](../../docs/ASSET_REGISTRY.md).
+
 ## Entrega vigente D-049 · pruebas reales completadas · 2026-12-07
 
 **C `f7202fb15535d14e11e230677af556a5773cdb75`, rama B4-B5.** D-049 autoriza ahora Godot. Importación, 170/170 unitarias, 182/182 integración, arranque 600 frames, estático y dos probes gráficos reales PASS. Worktree de validación limpio antes/después; guardado real intacto. [Auditoría](evidence/weapon_hands_validation_20261207/final/candidate_audit.json), [resumen/argv/cwd/exit](evidence/weapon_hands_validation_20261207/final/summary.json), [hashes locales](evidence/weapon_hands_validation_20261207/local_assets.json).
