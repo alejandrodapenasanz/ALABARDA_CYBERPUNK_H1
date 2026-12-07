@@ -32,6 +32,7 @@ const SPECS := {
         "idle": &"idle", "shots": [&"shoot"], "last_shot": &"shoot",
         "reload": &"reload", "draws": [&"draw"],
         "eye_origin": false, "arms_pose": &"pistol_suppressed", "arms_parent": &"Kick",
+        "arms_offset": Vector3(0.0, -0.05, -0.12),
         "muzzle": &"Muzzle", "flash_texture": "res://resources/local_experiments/uzi/muzzle.png",
     },
 }
@@ -143,7 +144,8 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     var rest := parent.transform
     model.remove_child(arms)
     parent.add_child(arms)
-    arms.transform = rest.affine_inverse()
+    # arms_offset (Model space) closes the A-008 pistol fist on this gun's grip.
+    arms.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY, spec.get("arms_offset", Vector3.ZERO))
 
 
 func library(data: Resource) -> AnimationLibrary:

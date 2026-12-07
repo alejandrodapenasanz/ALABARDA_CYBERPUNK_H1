@@ -2,6 +2,8 @@
 
 ## Entrega D-051 · A3000, Uzi, CCTV y escritorio · 2026-12-07 · CODE_READY, Godot NOT_RUN
 
+**Actualización 2026-12-07 (corrección encuadre A3000/Uzi):** Godot 4.7.2 ejecutado en este PC. `python tools/run_tests.py` PASS (versión, importación, unitarias, integración 182/182, smoke 170/170). Capturas con `Godot --path . --resolution 1280x720 -s res://tools/art/rig_weapons_probe.gd -- --output=<dir>` (idle, disparo, recarga, vista lateral/superior y mirar al suelo y volver: el montaje se restaura). Pendiente: valoración visual del creador.
+
 Claude, PC sin Godot ni Blender. Estático `tools/pipeline/check_godot_static.py` PASS; importación, unitarias, integración y gráficos **NOT_RUN**. Conversiones comprobadas solo con renders por software propios (no son evidencia de Godot).
 
 Qué revisar (Codex primero importación + `tools/run_tests.py`; después el creador):

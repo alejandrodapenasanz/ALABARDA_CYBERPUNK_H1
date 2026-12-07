@@ -26,6 +26,10 @@ from gltf_writer import GlbWriter
 INCH = 0.0254
 # GoldSrc (X forward, Y left, Z up) -> Godot (X right, Y up, -Z forward)
 BASIS = np.array([[0, -1, 0], [0, 0, 1], [-1, 0, 0]], float)
+# The pack is authored left-handed (gun at +Y, left of the eye); GoldSrc mirrors it with
+# cl_righthand. Same here: the viewmodel root mirrors source Y so the gun sits right of the eye.
+RIGHT_HAND = np.diag([1.0, -1.0, 1.0])
+VIEW_BASIS = BASIS @ RIGHT_HAND
 HAND_PARTS = {'studio_1'}  # body part index 1 holds REF_HANDS
 WORLD_LENGTH_M = 0.40
 # Clips the runtime plays (silencer attached). The *_unsil clips park the silencer behind the eye.
@@ -113,6 +117,11 @@ def to_godot(points):
     return (BASIS @ np.asarray(points).T).T * INCH
 
 
+def to_view(points):
+    """Viewmodel space (right-handed mirror), as the A3000Viewmodel root node places it."""
+    return (VIEW_BASIS @ np.asarray(points).T).T * INCH
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', default=str(Path(__file__).resolve().parents[2]))
@@ -129,7 +138,7 @@ def main():
 
     # --- skinned viewmodel ---------------------------------------------------------------
     w = GlbWriter()
-    origin = w.node('A3000Viewmodel', rotation=matrix_quat(BASIS), scale=(INCH,) * 3)
+    origin = w.node('A3000Viewmodel', rotation=matrix_quat(BASIS), scale=(INCH, -INCH, INCH))
     joints = []
     for i, bone in enumerate(mdl.bones):
         parent = origin if bone['parent'] < 0 else joints[bone['parent']]
@@ -177,7 +186,7 @@ def main():
             for bones_of, pts in local_points:
                 h = np.c_[pts, np.ones(len(pts))]
                 posed = np.einsum('nij,nj->ni', np.array(world)[bones_of], h)[:, :3]
-                g = to_godot(posed)
+                g = to_view(posed)
                 weapon_low = np.minimum(weapon_low, g.min(0))
                 weapon_high = np.maximum(weapon_high, g.max(0))
         clips[seq['name']] = {'fps': seq['fps'], 'frames': seq['frames'],
@@ -233,7 +242,7 @@ def main():
         'eye_origin': 'GLB origin = GoldSrc eye; runtime places it on the camera',
         'used_clips': USED_CLIPS,
         'wall_bounds': {'position': [float(v) for v in weapon_low], 'size': [float(v) for v in weapon_high - weapon_low]},
-        'wall_bounds_scope': 'weapon mesh only, every frame of used_clips, GLB space; hands are visual',
+        'wall_bounds_scope': 'weapon mesh only, every frame of used_clips, GLB space (right-handed mirror); hands are visual',
         'world_model': {'length_m': WORLD_LENGTH_M, 'source_length_m': length},
         'output_sha256': {p.name: sha(p) for p in [viewmodel, world_path]},
         'sounds': sorted(p.name for p in sound_dir.glob('*.wav')),

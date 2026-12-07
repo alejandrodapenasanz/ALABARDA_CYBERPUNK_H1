@@ -51,6 +51,10 @@ func _animation_poses_clear() -> bool:
     animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     var clear := true
     for animation_name in animator.get_animation_list():
+        # D-051: the "source" library holds raw rig clips the runtime never plays (e.g. the
+        # A3000 *_unsil clips park the silencer off-screen); only the default library is played.
+        if String(animation_name).begins_with("source/"):
+            continue
         var animation := animator.get_animation(animation_name)
         animator.play(animation_name)
         for pose in range(21):
@@ -154,8 +158,13 @@ func test_weapon_local_transform_and_animations_stay_unchanged() -> void:
     var animator := player.weapon.animation_player
     animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     animator.play(AttackStateMachine.ANIM_RELOAD)
-    animator.seek(player.weapon.reload_anim_s * 0.5, true)
-    assert_vector(player.weapon.model.position).is_equal_approx(Vector3(0, -0.25, 0.05), Vector3.ONE * 0.00001)
+    var middle := player.weapon.reload_anim_s * 0.5
+    animator.seek(middle, true)
+    # The Model pose is exactly what the reload clip keys (D-051 rigs leave Model at rest).
+    var reload := animator.get_animation(AttackStateMachine.ANIM_RELOAD)
+    var track := reload.find_track(NodePath("Model:position"), Animation.TYPE_VALUE)
+    var expected: Vector3 = reload.value_track_interpolate(track, middle) if track >= 0 else Vector3.ZERO
+    assert_vector(player.weapon.model.position).is_equal_approx(expected, Vector3.ONE * 0.00001)
     animator.stop()
 
 func _equip(id: StringName) -> void:

@@ -83,7 +83,7 @@
     }
   },
   "animation_authorship": "own work for ALABARDA on the supplied rig (D-051)",
-  "scale": 0.06,
+  "scale": 0.045,
   "grip_target": [
     -0.01,
     -0.2,
@@ -91,29 +91,29 @@
   ],
   "muzzle": [
     -0.01,
-    -0.04580000000000001,
-    -0.5957999999999999
+    -0.08435000000000001,
+    -0.46185
   ],
   "arms_pose": "pistol_suppressed",
   "arms_parent": "Kick",
   "wall_bounds": {
     "position": [
-      -0.192547904339848,
-      -0.8787813083854709,
-      -0.5964240232292322
+      -0.151910928254886,
+      -0.44560676133773436,
+      -0.4623180174219243
     ],
     "size": [
-      0.4075652945184912,
-      0.9620500365620562,
-      0.9425737167042726
+      0.2159689136512316,
+      0.4572510039252744,
+      0.7168621250927296
     ]
   },
-  "wall_bounds_scope": "weapon meshes only, Model space before viewmodel_offset; hands are visual",
+  "wall_bounds_scope": "weapon meshes only, Model space before viewmodel_offset; hands and the dropped magazine are visual",
   "world_model": {
     "length_m": 0.55
   },
   "output_sha256": {
-    "uzi.glb": "33171d039e322cebe4f7a1269afb03c554fe8a81768e272709b3d8725622998b",
+    "uzi.glb": "a12e05e9ea9746e1905e36c80a4e5fecccc84416046a9bed52b7515b9d0c8955",
     "uzi_world.glb": "2391e84e5cc5bb102b4042bb2f93f787bd89efb221742cb52bd146d7c4b44cac",
     "muzzle.png": "0d7705c98ad749e6a386aab27bd695360853a44d9a2cc4c1b1bfe8943d3e4a5a"
   }

@@ -24,7 +24,7 @@ from gltf_writer import GlbWriter
 
 # Model-space placement (pre-viewmodel_offset), shared with the pistol grip of A-008 (D-048).
 GRIP_TARGET = np.array([-0.01, -0.20, -0.06])
-SCALE = 0.06                 # source units -> metres (FPS framing, A-008 hand size)
+SCALE = 0.045                # source units -> metres (real Uzi length with the stock out)
 UNIT = 0.01                  # FBX world (uzirig x100, centimetres) -> source units used below
 GRIP_SOURCE = np.array([0.0, -0.75, 1.70])   # centre of the pistol grip, source units
 MUZZLE_SOURCE = np.array([0.0, 1.82, -7.23])  # front face of the barrel (Cylinder.003), source units
@@ -112,7 +112,8 @@ def clips():
     bolt = Track().key(0, (0, 0, 0)).key(1.18, (0, 0, 0)).key(1.3, (0, 0, 0.11)).key(1.36, (0, 0, 0.11)).key(1.42, (0, 0, 0)).key(1.6, (0, 0, 0))
     c['reload'] = {'Kick': k, 'mag': mag, 'chamber': bolt}
     # draw: rise from below the screen, overshoot, rack
-    k = Track().key(0, (0.05, -0.32, 0.1), (right, -55)).key(0.28, (0, 0.01, 0), (right, 4)).key(0.4, turn=(right, 0)).key(0.6, turn=(right, 0))
+    # (kept compact: the wall-guard envelope covers every key, plus the procedural holster)
+    k = Track().key(0, (0.03, -0.12, 0.05), (right, -18)).key(0.28, (0, 0.01, 0), (right, 3)).key(0.4, turn=(right, 0)).key(0.6, turn=(right, 0))
     bolt = Track().key(0, (0, 0, 0)).key(0.32, (0, 0, 0)).key(0.42, (0, 0, 0.11)).key(0.5, (0, 0, 0)).key(0.6, (0, 0, 0))
     c['draw'] = {'Kick': k, 'chamber': bolt}
     # Every clip drives every animated node, so no pose leaks from the previous clip.
@@ -245,7 +246,9 @@ def main():
                     owner = scene.name_of(models[cursor])
                 cursor = scene.parent.get(cursor, 0)
             for index, (p, q) in enumerate(zip(kpos, krot)):
-                move = _interp(sorted(tracks[owner].keys.items()), times[index])[0] if owner else np.zeros(3)
+                # A magazine out of the gun is visual like the hands (it is in the off hand).
+                detached = owner == 'mag'
+                move = _interp(sorted(tracks[owner].keys.items()), times[index])[0] if owner and not detached else np.zeros(3)
                 moved = (_qm(q) @ (pts + move - GRIP_TARGET).T).T + p
                 low = np.minimum(low, moved.min(0))
                 high = np.maximum(high, moved.max(0))
@@ -296,7 +299,7 @@ def main():
         'scale': SCALE, 'grip_target': GRIP_TARGET.tolist(), 'muzzle': muzzle_godot.tolist(),
         'arms_pose': 'pistol_suppressed', 'arms_parent': 'Kick',
         'wall_bounds': {'position': low.tolist(), 'size': (high - low).tolist()},
-        'wall_bounds_scope': 'weapon meshes only, Model space before viewmodel_offset; hands are visual',
+        'wall_bounds_scope': 'weapon meshes only, Model space before viewmodel_offset; hands and the dropped magazine are visual',
         'world_model': {'length_m': WORLD_LENGTH_M},
         'output_sha256': {p.name: sha(p) for p in [glb, world_glb, out / 'muzzle.png']},
     }

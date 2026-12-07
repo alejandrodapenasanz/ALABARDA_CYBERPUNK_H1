@@ -309,7 +309,7 @@
   ],
   "wall_bounds": {
     "position": [
-      -0.29921501002804757,
+      -0.3921033643702762,
       -0.4362195487266498,
       -0.6698015613879401
     ],
@@ -319,13 +319,13 @@
       0.8453698820637592
     ]
   },
-  "wall_bounds_scope": "weapon mesh only, every frame of used_clips, GLB space; hands are visual",
+  "wall_bounds_scope": "weapon mesh only, every frame of used_clips, GLB space (right-handed mirror); hands are visual",
   "world_model": {
     "length_m": 0.4,
     "source_length_m": 0.4926272284047888
   },
   "output_sha256": {
-    "a3000.glb": "761342428e33bc62890a5496a2434de3925ba3e8ef2dd361fc11f137e4cc75e1",
+    "a3000.glb": "115f5f7cba1d3ef3b2a9023bf7954be56c641b8750445a183b82c24105084948",
     "a3000_world.glb": "4114c895d2e4d68f073bee7545c0c3b9373196d51d6c9f159b9b69cef3d59dd4"
   },
   "sounds": [
