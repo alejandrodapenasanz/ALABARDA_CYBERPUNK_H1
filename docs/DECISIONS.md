@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-049 · Pruebas Godot de armas/manos autorizadas · 2026-12-07 · APROBADA como encargo
+
+El creador pide continuar y precisa «ahora si que puedes hacer pruebas con Godot si quieres». Autoriza importar, ejecutar y revisar gráficamente la entrega D-047/D-048, corrigiendo fallos locales. Sustituye la restricción temporal de no ejecutar Godot/pruebas de esas decisiones; no aprueba por inferencia la apariencia o el cierre de B5. Probar recogida del revólver mirando al suelo y recuperación al levantar la vista, presencia de brazos en las seis armas, animaciones/munición y regresiones. Usar guardados aislados; no merge/publicación ni inicio B6.
+
 ## D-048 · Manos en todas las armas y desaparición al equipar · 2026-12-06 · APROBADA como encargo
 
 El creador informa que, tras recoger el revólver, desaparecen arma y manos; precisa que todas las armas deben llevar manos como en CS. Autoriza extender los brazos/guantes A-008 existentes a las seis armas en primera persona. El revólver EoTech mantiene su rig y clips; el resto usa agarres específicos con el rig A-008 y acompaña los movimientos existentes de cada arma. No se inventan animaciones de recarga procedentes de los packs donde no existen; estas armas conservan el movimiento de Model y sus eventos.
