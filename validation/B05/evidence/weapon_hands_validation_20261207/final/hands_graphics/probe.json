@@ -1,0 +1,84 @@
+{
+  "display": "Windows",
+  "failures": [],
+  "godot": "4.7.2-stable (official)",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "status": "PASS",
+  "weapons": [
+    {
+      "after_pickup_pose": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+      "mount_restored": true,
+      "pickup": true,
+      "pickup_visibility": {},
+      "redrawn": true,
+      "rendered": {
+        "arms_pixels": 11196,
+        "weapon_pixels": 12087
+      },
+      "weapon": "katana"
+    },
+    {
+      "after_pickup_pose": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+      "mount_restored": true,
+      "pickup": true,
+      "pickup_visibility": {},
+      "redrawn": true,
+      "rendered": {
+        "arms_pixels": 13008,
+        "weapon_pixels": 18968
+      },
+      "weapon": "pistol_suppressed"
+    },
+    {
+      "after_pickup_pose": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+      "mount_restored": true,
+      "pickup": true,
+      "pickup_visibility": {},
+      "redrawn": true,
+      "rendered": {
+        "arms_pixels": 10160,
+        "weapon_pixels": 67559
+      },
+      "weapon": "rifle_suppressed"
+    },
+    {
+      "after_pickup_pose": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+      "mount_restored": true,
+      "pickup": true,
+      "pickup_visibility": {},
+      "redrawn": true,
+      "rendered": {
+        "arms_pixels": 9127,
+        "weapon_pixels": 31758
+      },
+      "weapon": "chainsword"
+    },
+    {
+      "after_pickup_pose": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.549999)]",
+      "mount_restored": true,
+      "pickup": true,
+      "pickup_visibility": {
+        "arms_pixels": 12974,
+        "weapon_pixels": 13931
+      },
+      "redrawn": true,
+      "rendered": {
+        "arms_pixels": 12932,
+        "weapon_pixels": 13881
+      },
+      "weapon": "revolver"
+    },
+    {
+      "after_pickup_pose": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+      "mount_restored": true,
+      "pickup": true,
+      "pickup_visibility": {},
+      "redrawn": true,
+      "rendered": {
+        "arms_pixels": 11906,
+        "weapon_pixels": 50953
+      },
+      "weapon": "shotgun_double"
+    }
+  ]
+}

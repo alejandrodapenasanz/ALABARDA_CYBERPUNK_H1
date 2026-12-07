@@ -1,0 +1,7 @@
+{
+  "decision": "D-049",
+  "date": "2026-12-07",
+  "source": "Creator explicitly asks to continue and authorizes Godot tests",
+  "scope": "D-047/D-048 weapons, hands and affected regressions; no merge or publication",
+  "baseline_failure": "First new pickup probe disabled PlayerController.input_enabled, which also disables can_act/try_interact. Harness corrected to disable live input callbacks only. Not a game failure."
+}

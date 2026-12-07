@@ -7,11 +7,11 @@
   "H17",
   "H18"
  ],
- "code_commit": "ce40cccc6ef2e13e9203bcb3276f3eb561d45c9d",
+ "code_commit": "f7202fb15535d14e11e230677af556a5773cdb75",
  "previous_approved_commit": "7ca6a09194c394d6a2a7045064c93578b131b25e",
  "branch": "B4-B5",
- "created_at": "2026-12-06T21:57:47.720979+01:00",
- "state": "CODE_READY",
+ "created_at": "2026-12-07T02:42:06.107443+01:00",
+ "state": "INTEGRATION_READY",
  "environment": {
   "os": "Windows 11",
   "godot": "4.7.2.stable.official.ed1daf0bf",
@@ -38,8 +38,7 @@
    ],
    "preconditions": [
     "Candidato limpio en code_commit",
-    "Entorno con tools/pipeline/requirements.txt",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Entorno con tools/pipeline/requirements.txt"
    ],
    "command": {
     "executable": "${PYTHON_BIN}",
@@ -63,8 +62,12 @@
     0
    ],
    "depends_on": [],
-   "log_path": "evidence/revolver_20261206/pending/static.stdout.log",
-   "artifacts": [],
+   "log_path": "evidence/weapon_hands_validation_20261207/final/static.stdout.log",
+   "artifacts": [
+    "evidence/weapon_hands_validation_20261207/final/static.json",
+    "evidence/weapon_hands_validation_20261207/final/static.stderr.log",
+    "evidence/weapon_hands_validation_20261207/final/static_report.json"
+   ],
    "initial_status": "NOT_RUN",
    "manual": null
   },
@@ -86,8 +89,7 @@
    "preconditions": [
     "Worktree limpio en code_commit",
     "GODOT_BIN = Godot 4.7.2 console",
-    "EVIDENCE_DIR nuevo fuera del candidato",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "EVIDENCE_DIR nuevo fuera del candidato"
    ],
    "command": {
     "executable": "${GODOT_BIN}",
@@ -114,8 +116,11 @@
     0
    ],
    "depends_on": [],
-   "log_path": "evidence/revolver_20261206/pending/tests/import.stdout.log",
-   "artifacts": [],
+   "log_path": "evidence/weapon_hands_validation_20261207/final/import.stdout.log",
+   "artifacts": [
+    "evidence/weapon_hands_validation_20261207/final/import.json",
+    "evidence/weapon_hands_validation_20261207/final/import.stderr.log"
+   ],
    "initial_status": "NOT_RUN",
    "manual": null
   },
@@ -135,8 +140,7 @@
     "godot"
    ],
    "preconditions": [
-    "B5-IMPORT PASS en el mismo SHA",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "B5-IMPORT PASS en el mismo SHA"
    ],
    "command": {
     "executable": "${GODOT_BIN}",
@@ -172,8 +176,12 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/revolver_20261206/pending/tests/unit.stdout.log",
-   "artifacts": [],
+   "log_path": "evidence/weapon_hands_validation_20261207/final/unit.stdout.log",
+   "artifacts": [
+    "evidence/weapon_hands_validation_20261207/final/unit.json",
+    "evidence/weapon_hands_validation_20261207/final/unit.stderr.log",
+    "evidence/weapon_hands_validation_20261207/final/unit_reports/report_1/results.xml"
+   ],
    "initial_status": "NOT_RUN",
    "manual": null
   },
@@ -193,8 +201,7 @@
     "godot"
    ],
    "preconditions": [
-    "B5-IMPORT PASS en el mismo SHA",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "B5-IMPORT PASS en el mismo SHA"
    ],
    "command": {
     "executable": "${GODOT_BIN}",
@@ -230,8 +237,12 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/revolver_20261206/pending/tests/integration.stdout.log",
-   "artifacts": [],
+   "log_path": "evidence/weapon_hands_validation_20261207/final/integration.stdout.log",
+   "artifacts": [
+    "evidence/weapon_hands_validation_20261207/final/integration.json",
+    "evidence/weapon_hands_validation_20261207/final/integration.stderr.log",
+    "evidence/weapon_hands_validation_20261207/final/integration_reports/report_1/results.xml"
+   ],
    "initial_status": "NOT_RUN",
    "manual": null
   },
@@ -252,7 +263,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Usar un slot de smoke aislado; nunca el progreso real. El runner de evidencia usa un nombre único y lo elimina después."
    ],
    "command": {
     "executable": "${GODOT_BIN}",
@@ -263,7 +274,9 @@
      "--fixed-fps",
      "60",
      "--quit-after",
-     "600"
+     "600",
+     "--",
+     "--save-slot=validation_d049_smoke"
     ]
    },
    "cwd": ".",
@@ -282,8 +295,11 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/revolver_20261206/pending/tests/game_smoke.stdout.log",
-   "artifacts": [],
+   "log_path": "evidence/weapon_hands_validation_20261207/final/game_smoke.stdout.log",
+   "artifacts": [
+    "evidence/weapon_hands_validation_20261207/final/game_smoke.json",
+    "evidence/weapon_hands_validation_20261207/final/game_smoke.stderr.log"
+   ],
    "initial_status": "NOT_RUN",
    "manual": null
   },
@@ -303,8 +319,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "Ventana real (no headless)",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Ventana real (no headless)"
    ],
    "cwd": ".",
    "expected": "Desde la arena se llega por la puerta GUARIDA de la pared oeste; dentro se distinguen ORDENADOR, ARSENAL, VITRINA, MESA y la zona de ENTREGAS, cada uno con su aviso F",
@@ -362,8 +377,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "Ventana real (no headless)",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Ventana real (no headless)"
    ],
    "cwd": ".",
    "expected": "F abre el ordenador con el cursor visible; pestañas FIRMWARE, ARMAS, MEJORAS, ENTREGAS y CONTRATOS; comprar cobra una vez y crea una entrega EN CAMINO; ESC devuelve el control FPS",
@@ -429,8 +443,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "Ventana real (no headless)",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Ventana real (no headless)"
    ],
    "cwd": ".",
    "expected": "Suena el timbre y aparece el paquete en la puerta; F lo recoge y F lo deja en la mesa; cuatro pasos montan el revólver; alejarse cancela solo el paso en curso; una mejora sin su arma no se puede montar",
@@ -493,8 +506,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "Ventana real (no headless)",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Ventana real (no headless)"
    ],
    "cwd": ".",
    "expected": "La mejora se monta en tres pasos y el USB en uno (barra de progreso); cada instalación reinicia el intento en la guarida y aplica su efecto",
@@ -551,8 +563,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "Ventana real (no headless)",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Ventana real (no headless)"
    ],
    "cwd": ".",
    "expected": "Morir con un paquete en las manos lo devuelve a la puerta; cerrar y reabrir conserva los paquetes en la puerta; el USB se instala después con normalidad",
@@ -608,8 +619,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "Ventana real (no headless)",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Ventana real (no headless)"
    ],
    "cwd": ".",
    "expected": "El arsenal asigna cualquier arma montada a cualquier slot o lo vacía, rechaza duplicados y armas no montadas, guarda la ultimate y lista el firmware instalado; todo persiste al reiniciar y al reabrir",
@@ -679,8 +689,7 @@
    ],
    "preconditions": [
     "B5-IMPORT PASS en el mismo SHA",
-    "Ventana real (no headless)",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Ventana real (no headless)"
    ],
    "cwd": ".",
    "expected": "La vitrina muestra los dos trofeos BLOQUEADOS y los shurikens bloqueados; al salir, la arena, la consola de dificultad, las armas del suelo y el sector funcionan como en B4",
@@ -739,8 +748,7 @@
     "C limpio e importado",
     "Ventana real Compatibility, no headless",
     "EVIDENCE_DIR absoluto nuevo",
-    "Dos GLB locales preparados; hashes exactos en evidence/local_assets_20261204/candidate_audit.json; no incluidos en Git",
-    "D-048: pendiente de feedback del creador; no ejecutar antes por instrucción expresa"
+    "Dos GLB locales preparados; hashes exactos en evidence/local_assets_20261204/candidate_audit.json; no incluidos en Git"
    ],
    "command": {
     "executable": "${GODOT_BIN}",
@@ -776,14 +784,8 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/revolver_20261206/pending/graphics.stdout.log",
-   "artifacts": [
-    "evidence/revolver_20261206/pending/graphics/graphics.json",
-    "evidence/revolver_20261206/pending/graphics/front.png",
-    "evidence/revolver_20261206/pending/graphics/oblique.png",
-    "evidence/revolver_20261206/pending/graphics/shop_panel.png",
-    "evidence/revolver_20261206/pending/graphics/pistol_fps.png"
-   ],
+   "log_path": "evidence/weapon_hands_validation_20261207/pending/workstation_graphics.stdout.log",
+   "artifacts": [],
    "initial_status": "NOT_RUN",
    "manual": null
   },
@@ -802,7 +804,6 @@
     "desktop"
    ],
    "preconditions": [
-    "D-048: esperar feedback del creador antes de ejecutar",
     "Candidato importado y GLB locales con los hashes de evidence/weapon_arms_20261206/revolver_conversion.json",
     "Ventana real para revisión gráfica; no aprobación estética automática"
    ],
@@ -813,10 +814,12 @@
      ".",
      "--resolution",
      "1280x720",
+     "--fixed-fps",
+     "60",
      "-s",
      "res://tools/art/revolver_probe.gd",
      "--",
-     "--output=${EVIDENCE_DIR}/probe"
+     "--output=${EVIDENCE_DIR}/revolver_graphics"
     ]
    },
    "cwd": ".",
@@ -838,9 +841,78 @@
    "depends_on": [
     "B5-IMPORT"
    ],
-   "log_path": "evidence/revolver_20261206/pending/probe.stdout.log",
+   "log_path": "evidence/weapon_hands_validation_20261207/final/revolver_graphics.stdout.log",
    "artifacts": [
-    "evidence/revolver_20261206/pending/probe/probe.json"
+    "evidence/weapon_hands_validation_20261207/final/revolver_graphics.json",
+    "evidence/weapon_hands_validation_20261207/final/revolver_graphics.stderr.log",
+    "evidence/weapon_hands_validation_20261207/final/revolver_graphics/probe.json",
+    "evidence/weapon_hands_validation_20261207/final/revolver_graphics/idle.png",
+    "evidence/weapon_hands_validation_20261207/final/revolver_graphics/reload.png"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B5-WEAPON-HANDS-GRAPHICS",
+   "name": "Recogida y manos visibles en las seis armas",
+   "purpose": "Reproducir F mirando al suelo, restauración de pose y presencia renderizada de manos/arma con la cámara F5",
+   "milestones": [
+    "H16"
+   ],
+   "type": "graphics",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "Candidato importado y GLB locales con los hashes de evidence/weapon_arms_20261206/revolver_conversion.json",
+    "Ventana real para revisión gráfica; no aprobación estética automática"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--path",
+     ".",
+     "--resolution",
+     "1280x720",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://tools/art/weapon_hands_probe.gd",
+     "--",
+     "--output=${EVIDENCE_DIR}/hands_graphics"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Seis armas recogidas, visibles y desenfundadas; revólver visible mirando abajo y al levantar la vista",
+   "pass_criteria": [
+    "Exit 0 y probe.json PASS con seis armas y sin fallos",
+    "Cada arma recupera MOUNT tras recogerla",
+    "Más de 100 píxeles de manos y arma en la máscara de cada pose de reposo",
+    "Revólver visible al recogerlo mirando al suelo",
+    "Enfundado/desenfundado completado en las seis armas"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0",
+    "Fallo de recogida, restauración de pose o visibilidad",
+    "No completa el ciclo de enfundado/desenfundado"
+   ],
+   "timeout_seconds": 120,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B5-IMPORT"
+   ],
+   "log_path": "evidence/weapon_hands_validation_20261207/final/hands_graphics.stdout.log",
+   "artifacts": [
+    "evidence/weapon_hands_validation_20261207/final/hands_graphics.json",
+    "evidence/weapon_hands_validation_20261207/final/hands_graphics/probe.json",
+    "evidence/weapon_hands_validation_20261207/final/hands_graphics/revolver_pickup_down.png",
+    "evidence/weapon_hands_validation_20261207/final/hands_graphics/revolver_idle.png",
+    "evidence/weapon_hands_validation_20261207/final/hands_graphics/pistol_suppressed_idle.png"
    ],
    "initial_status": "NOT_RUN",
    "manual": null

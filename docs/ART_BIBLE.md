@@ -1,5 +1,7 @@
 # ART_BIBLE — GoldSrc-to-Early-Source Cyberpunk
 
+**D-049 · 2026-12-07:** el creador autoriza pruebas reales. Codex comprueba manos/arma visibles con las seis armas y ajusta pistola/manos 8 cm arriba para mostrar el agarre. [Capturas reales](../validation/B05/TEST_HANDOFF.md), sin cambios a las fuentes o licencias. PASS técnico de presencia/animaciones no aprueba el acabado, las poses ni su semejanza con las referencias del creador; esa valoración sigue pendiente.
+
 **D-048 · 2026-12-06:** el creador extiende los brazos/guantes A-008 a todas las armas en primera persona, con su referencia de CS. Agarres específicos para las seis armas, EoTech con sus animaciones propias. Esto no aprueba los agarres ni el acabado cyborg; feedback visual pendiente sin nueva ejecución de Godot. No se sustituye la dirección D-045 ni se impone el estilo PSX al entorno.
 
 **Prueba local D-047 · 2026-12-06:** el creador selecciona el revólver EoTech y los brazos/guantes A-008 existentes. Relación arma/brazos y encuadre toman sus imágenes de Counter-Strike: Source como referencia: arma ampliada ×1,35, conjunto más cercano. Se adaptan brazos al rig y animaciones suministrados; no impone técnicas PSX al resto del juego ni resuelve el acabado cyborg final. [Registro](ASSET_REGISTRY.md). Revisión visual pendiente del creador; por petición expresa no se abre Godot ni se prueban estos ajustes finales.

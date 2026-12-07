@@ -1,5 +1,24 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## Entrega vigente D-049 · pruebas reales completadas · 2026-12-07
+
+**C `f7202fb15535d14e11e230677af556a5773cdb75`, rama B4-B5.** D-049 autoriza ahora Godot. Importación, 170/170 unitarias, 182/182 integración, arranque 600 frames, estático y dos probes gráficos reales PASS. Worktree de validación limpio antes/después; guardado real intacto. [Auditoría](evidence/weapon_hands_validation_20261207/final/candidate_audit.json), [resumen/argv/cwd/exit](evidence/weapon_hands_validation_20261207/final/summary.json), [hashes locales](evidence/weapon_hands_validation_20261207/local_assets.json).
+
+El revólver permanece visible al recogerlo mirando al suelo y recupera su pose habitual al levantar la vista; manos/arma visibles en las seis, guardar/sacar completado. Probe EoTech: 44 huesos, 19 clips, seis disparos, eventos de impacto, recarga/interrupción y Overdrive. Las capturas permitieron detectar el agarre de pistola cortado abajo: se elevan arma/manos juntas 8 cm en FPS. Originales, tamaño del EoTech, balance y representaciones de suelo/vitrina conservados. Capturas normales desde la cámara F5, independientes de las máscaras diagnósticas de visibilidad:
+
+| Caso | Captura |
+|---|---|
+| Revólver recién recogido mirando abajo | [Recogida](evidence/weapon_hands_validation_20261207/final/hands_graphics/revolver_pickup_down.png) |
+| Revólver al levantar la vista | [Revólver](evidence/weapon_hands_validation_20261207/final/hands_graphics/revolver_idle.png) |
+| Pistola con agarre visible | [Pistola](evidence/weapon_hands_validation_20261207/final/hands_graphics/pistol_suppressed_idle.png) |
+| Rifle / escopeta | [Rifle](evidence/weapon_hands_validation_20261207/final/hands_graphics/rifle_suppressed_idle.png), [escopeta](evidence/weapon_hands_validation_20261207/final/hands_graphics/shotgun_double_idle.png) |
+| Katana / espada-sierra | [Katana](evidence/weapon_hands_validation_20261207/final/hands_graphics/katana_idle.png), [espada-sierra](evidence/weapon_hands_validation_20261207/final/hands_graphics/chainsword_idle.png) |
+| Animación de recarga del EoTech | [Recarga](evidence/weapon_hands_validation_20261207/final/revolver_graphics/reload.png) |
+
+**Reproducción:** abrir el proyecto e importar; F5, F en las armas del suelo, levantar la vista, guardar/sacar con el slot y disparar/recargar. Para automatizar sobre C limpio con los derivados locales preparados: comandos exactos en `final/*.json`; [driver usado](evidence/weapon_hands_validation_20261207/run_validation.py), variable `ALABARDA_CANDIDATE_ROOT` para cambiar el worktree y directorio de salida nuevo como argumento. Usa el runner existente para importar/contar suites y un slot único de smoke que elimina después; probes con fixtures aislados. Godot 4.7.2, GdUnit4 6.2.3, Compatibility/NVIDIA RTX 4050.
+
+B5 conserva INTEGRATION_READY, M-01…M-07 y aprobación visual del creador pendientes. No export Windows ni medición de rendimiento. Las manos de las armas no EoTech acompañan los movimientos actuales del Model; no se añaden recargas articuladas propias. No merge/publicación ni inicio B6. Los resultados inferiores conservan su fecha y SHA; los NOT_RUN de D-047/D-048 son históricos.
+
 ## Entrega vigente D-048 · brazos en todas las armas · 2026-12-06
 
 C actual `ce40cccc6ef2e13e9203bcb3276f3eb561d45c9d`, rama `B4-B5`; versión preparada para feedback, sin pruebas.

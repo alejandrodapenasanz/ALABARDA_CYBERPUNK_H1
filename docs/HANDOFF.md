@@ -1,5 +1,13 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Entrega vigente D-049 · probada en Godot · 2026-12-07
+
+C `f7202fb15535d14e11e230677af556a5773cdb75`, B4-B5. El creador autorizó Godot; se sustituye la restricción de pruebas anterior. Recogida con F de las seis armas, revólver visible mirando al suelo y tras levantar la vista, manos visibles en las seis y guardar/sacar **PASS en ventana real**. Los 19 clips del revólver, disparos, munición, recarga interrumpida y Overdrive pasan el probe específico. Pistola/manos elevadas juntas 8 cm para mostrar mejor el agarre; no se modifican originales o balance.
+
+Importación, **170 unitarias + 182 integración**, arranque 600 frames, estático y ambos probes gráficos PASS sobre C en worktree limpio antes/después. Guardado real idéntico por hash. [Resultados](../validation/B05/TEST_RESULTS.md), [capturas y reproducción](../validation/B05/TEST_HANDOFF.md). Derivados locales presentes con hashes registrados; clon sin ellos usa fallbacks y no reproduce la revisión EoTech.
+
+Siguiente paso: feedback visual del creador sobre encuadre/agarres/animaciones. Los otros cinco modelos conservan movimientos de Model y agarres posados; no se certifican nuevas recargas articuladas ni acabado cyborg. B5 INTEGRATION_READY, M-01…M-07 y aprobación artística pendientes; B6 NOT_STARTED. Sin merge/publicación. `project.godot` mantiene el cambio ajeno `import/blender/enabled=false`, fuera del checkpoint. Las entradas inferiores describen estados anteriores.
+
 ## Entrega vigente D-048 · todas las armas con manos · 2026-12-06
 
 C actual `ce40cccc6ef2e13e9203bcb3276f3eb561d45c9d`, rama `B4-B5`; versión preparada para feedback, sin pruebas.

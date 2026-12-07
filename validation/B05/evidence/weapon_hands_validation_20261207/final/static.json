@@ -1,0 +1,18 @@
+{
+  "label": "static",
+  "date": "2026-12-07T02:40:25.108991+01:00",
+  "cwd": "C:\\dev\\ALABARDA_ARMS_C049",
+  "argv": [
+    "C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "tools/pipeline/check_godot_static.py",
+    "--json",
+    "C:\\dev\\ALABARDA_ARMS_20261207\\candidate_02\\static_report.json"
+  ],
+  "powershell": "& 'C:/dev/tools/alabarda-pipeline-v21-venv/Scripts/python.exe' '-X' 'utf8' 'tools/pipeline/check_godot_static.py' '--json' 'C:\\dev\\ALABARDA_ARMS_20261207\\candidate_02\\static_report.json'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

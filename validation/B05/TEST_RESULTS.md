@@ -1,5 +1,27 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+## Resultados vigentes D-049 · Codex · 2026-12-07
+
+C `f7202fb15535d14e11e230677af556a5773cdb75`; worktree `C:/dev/ALABARDA_ARMS_C049` limpio antes/después, derivados locales identificados por hash. Godot 4.7.2.stable.official.ed1daf0bf, GL Compatibility / NVIDIA GeForce RTX 4050 Laptop GPU, GdUnit4 6.2.3. Guardado real sin cambios por hash; pruebas con fixtures y slot único de smoke.
+
+| Comprobación | Resultado | Evidencia |
+|---|---|---|
+| Importación | PASS, exit 0 | [log](evidence/weapon_hands_validation_20261207/final/import.stdout.log) |
+| Unitarias | PASS, 170/170, 0 fallos/errores/omitidos | [JUnit](evidence/weapon_hands_validation_20261207/final/unit_reports/report_1/results.xml) |
+| Integración | PASS, 182/182, 0 fallos/errores/omitidos | [JUnit](evidence/weapon_hands_validation_20261207/final/integration_reports/report_1/results.xml) |
+| Arranque F5 | PASS, 600 frames, exit 0 | [registro](evidence/weapon_hands_validation_20261207/final/game_smoke.json) |
+| Estático | PASS, sin errores; avisos de estilo documentados | [informe](evidence/weapon_hands_validation_20261207/final/static_report.json) |
+| EoTech en ventana real | PASS: 44 huesos/19 clips; disparo, recarga/interrupción, desenfundado y Overdrive | [probe](evidence/weapon_hands_validation_20261207/final/revolver_graphics/probe.json) |
+| Seis armas en ventana real | PASS: recogida F, vuelta a MOUNT, píxeles de manos/arma, guardar/sacar | [probe](evidence/weapon_hands_validation_20261207/final/hands_graphics/probe.json) |
+| Revólver mirando al suelo tras F | PASS: arma y manos visibles; vuelve a pose habitual al levantar la vista | [captura](evidence/weapon_hands_validation_20261207/final/hands_graphics/revolver_pickup_down.png) |
+| Aislamiento | PASS: worktree limpio y hash del progreso real idéntico | [auditoría](evidence/weapon_hands_validation_20261207/final/candidate_audit.json) |
+
+[Resumen y comandos completos](evidence/weapon_hands_validation_20261207/final/summary.json), [driver](evidence/weapon_hands_validation_20261207/run_validation.py), [hashes locales](evidence/weapon_hands_validation_20261207/local_assets.json). Capturas normales revisadas por Codex; las máscaras de color solo comprueban presencia renderizada y no aprueban estética o agarre. La pistola se elevó 8 cm con sus manos tras observar recorte inferior en la [captura anterior](evidence/weapon_hands_validation_20261207/baseline/pistol_before.png); se repitieron todas las comprobaciones sobre el C final.
+
+Historial de esta ejecución: el primer probe nuevo falló porque deshabilitaba `input_enabled`, que también impide interactuar; se corrigió el harness para desactivar solo callbacks de entrada. [Fallo preservado](evidence/weapon_hands_validation_20261207/baseline/fixture_input_disabled_probe.json), [comando](evidence/weapon_hands_validation_20261207/baseline/fixture_input_disabled_graphics.json). No era un fallo del juego. La revisión previa C `d0c5957` pasó 170+182 y probes; [registro](evidence/weapon_hands_validation_20261207/baseline/candidate_01_summary.json). No se ocultan los FAIL visuales anteriores del creador.
+
+Límites: M-01…M-07, aprobación artística, export Windows y rendimiento pendientes; no se repite el probe de escritorio en este encargo. B5 conserva INTEGRATION_READY; no se concede APPROVED ni cierre del lote. No merge/publicación ni inicio B6.
+
 ## D-048 · desaparición al equipar y manos universales · 2026-12-06
 
 **Revisión anterior FAIL por feedback del creador:** desaparecen revólver y manos al recogerlo. Logs existentes de sus últimas sesiones sin errores de script; diagnóstico por inspección de código/datos: envolvente del rig incluía brazos y podía impedir volver desde la pose recogida. Se reduce a geometría del arma y se añade margen de culling. Se incorporan los brazos A-008 a las seis armas con agarres específicos. Blender termina ambas conversiones con exit 0; esta operación de producción no acredita comportamiento en Godot.

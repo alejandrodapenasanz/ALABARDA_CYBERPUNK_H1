@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**D-049 · 2026-12-07:** pruebas Godot autorizadas y completadas sobre C `f7202fb`: importación, 170+182, arranque, estático y probes gráficos del revólver/seis armas PASS; guardado real intacto. Pistola/manos elevadas 8 cm para mostrar el agarre. [Entrega/capturas](../validation/B05/TEST_HANDOFF.md). B5 conserva INTEGRATION_READY y aprobación visual/manuales pendientes; sin merge/publicación ni inicio B6.
+
 **D-048 · 2026-12-06:** manos A-008 para las seis armas y corrección de desaparición del revólver preparadas para feedback. Sin ejecución de Godot/pruebas por petición expresa. [Entrega](../validation/B05/TEST_HANDOFF.md). B5 sin nueva validación/aprobación, B6 NOT_STARTED, sin merge/publicación.
 
 **Actualización D-047 · 2026-12-06:** revólver EoTech con rig/animaciones y brazos A-008 preparado para feedback; arma mayor y encuadre según referencia del creador. Versión final NOT_RUN por su petición expresa de no abrir Godot ni ejecutar más pruebas. [Entrega](../validation/B05/TEST_HANDOFF.md). Sin aprobación visual, cierre B5 ni inicio B6; no extrapolar los PASS anteriores.

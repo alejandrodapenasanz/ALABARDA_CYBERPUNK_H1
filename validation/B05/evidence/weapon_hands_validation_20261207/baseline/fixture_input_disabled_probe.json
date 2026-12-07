@@ -1,0 +1,15 @@
+{
+  "display": "Windows",
+  "failures": [
+    "pickup failed: katana",
+    "pickup failed: pistol_suppressed",
+    "pickup failed: rifle_suppressed",
+    "pickup failed: chainsword",
+    "pickup failed: revolver",
+    "pickup failed: shotgun_double"
+  ],
+  "godot": "4.7.2-stable (official)",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "status": "FAIL",
+  "weapons": []
+}
