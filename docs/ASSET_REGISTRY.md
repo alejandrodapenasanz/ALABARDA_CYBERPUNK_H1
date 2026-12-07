@@ -1,5 +1,7 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+**Revisión D-049 · 2026-12-07:** pruebas Godot autorizadas por el creador. Sin nueva conversión ni cambios de licencia: se conserva A-008/A-018. La pistola FPS y sus manos se elevan juntas 8 cm mediante `WeaponData.viewmodel_offset` para evitar que el agarre quede cortado por el borde inferior; pickups/vitrina conservan su posición. Es un ajuste de instancia, sin modificar originales ni los GLB. Capturas y alcance de validación en [entrega B05](../validation/B05/TEST_HANDOFF.md); acabado sujeto al creador.
+
 ## A-008 · Brazos y guantes para todas las armas FPS · D-048 · 2026-12-06
 
 Reutilización autorizada expresamente del pack existente de Drillimpact, [PSX First Person Arms](https://drillimpact.itch.io/psx-first-person-arms-free), CC0 1.0 previamente verificada (2026-11-21): modificación, distribución y uso comercial permitidos, sin atribución obligatoria; se conserva el crédito. `tools/art/prepare_weapon_arms.py` usa exclusivamente `arms_rig.glb` y `arms_gloves_01.png` de A-008. Conserva malla/UV/guantes y esqueleto de 52 huesos; adapta gestos de agarre nativos a siete poses: seis armas y la variante de pistola local. Los brazos se mueven con el Model animado existente; no son nuevas recargas articuladas. El EoTech conserva las manos adaptadas a sus animaciones propias. Originales intactos; no incluye datos Source del revólver.

@@ -2,8 +2,8 @@ class_name WeaponData
 extends Resource
 ## H07 · Data for one weapon model. Every number is PROVISIONAL_VALUE / PENDING_PLAYTEST
 ## (docs/BALANCE_PROVISIONAL.md) except magazine/barrel facts approved in D-004/D-005.
-## Viewmodels are primitive boxes (no external asset): each part is {pos, size, color}.
-## All animations translate only "Model:position" so the D-030 wall envelope stays exact.
+## Fallback viewmodels use boxes: each part is {pos, size, color}; imported visuals are optional.
+## Legacy poses translate Model; rig adapters provide their own bone tracks and collision envelope.
 
 enum Kind { FIREARM, MELEE }
 enum Secondary { NONE, SCOPE, DOUBLE_BARREL, DEFLECT }
@@ -34,6 +34,8 @@ enum Secondary { NONE, SCOPE, DOUBLE_BARREL, DEFLECT }
 @export var reload_pose := Vector3(0, -0.25, 0.05)
 @export var draw_pose := Vector3(0, -0.3, 0.12)
 @export var viewmodel_parts: Array = []
+## FPS-only framing shared by weapon geometry and its hands; world previews keep their placement.
+@export var viewmodel_offset := Vector3.ZERO
 
 const B1_PARTS := [
     {"pos": Vector3(0, -0.04, 0), "size": Vector3(0.22, 0.20, 0.44), "color": Color("202932")},

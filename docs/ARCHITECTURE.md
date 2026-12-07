@@ -1,5 +1,9 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY y contratos futuros
 
+## Ajuste y prueba gráfica · D-049 · 2026-12-07
+
+`WeaponData.viewmodel_offset` permite ajustar juntos los hijos visuales de Model en primera persona, manteniendo las animaciones de Model y la envolvente del arma coherentes. Pistola: +0,08 m en Y para mostrar el agarre; resto: cero. No afecta pickups/vitrina. `tools/art/weapon_hands_probe.gd` reproduce F sobre las seis armas, recuperación de pose tras mirar al suelo, enfundado/desenfundado y presencia renderizada de manos/arma mediante máscaras diagnósticas, con el guardado aislado y capturas normales independientes. D-049 autoriza ahora ejecutar motor y pruebas.
+
 ## Manos compartidas y colisión del arma · D-048 · 2026-12-06
 
 Después de crear Model, Weapon añade `FirstPersonArms` en primera persona si el modelo no aporta ya su propio rig. `first_person_arms.gd` instancia el GLB A-008 de `resources/viewmodels/arms/`, aplica el agarre de WeaponData.id (con variante para la Five-Seven local), avanza la pose y pausa su AnimationPlayer. Los 52 huesos quedan en ese agarre; las animaciones existentes de Model desplazan arma/manos juntas. El EoTech sigue usando su adaptador de 44 huesos y animaciones nativas. Pickups/vitrina permanecen sin brazos.

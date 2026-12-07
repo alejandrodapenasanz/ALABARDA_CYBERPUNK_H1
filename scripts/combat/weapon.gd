@@ -46,6 +46,13 @@ func _ready() -> void:
     _build_model()
     if first_person and rigged_viewmodel == null:
         FirstPersonArms.attach(model, data.id, model.get_meta("local_asset", "") == LOCAL_PISTOL)
+    if first_person and not data.viewmodel_offset.is_zero_approx():
+        for child in model.get_children():
+            var visual := child as Node3D
+            if visual != null:
+                visual.position += data.viewmodel_offset
+        if rigged_viewmodel != null:
+            rigged_viewmodel.bounds.position += data.viewmodel_offset
     animation_player = AnimationPlayer.new()
     animation_player.name = "AnimationPlayer"
     animation_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
