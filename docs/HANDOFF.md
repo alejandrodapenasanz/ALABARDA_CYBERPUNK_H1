@@ -1,5 +1,9 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Subida completa solicitada · 2026-12-08
+
+El creador reitera el encargo de subir todo a GitHub en `B4-B5`, incluidos todos los assets presentes. Se añaden los packs de NPC, SHADER, CANDLE, televisores y cuatro packs de armas descritos en [ASSET_REGISTRY](ASSET_REGISTRY.md), junto con los 12 cambios existentes de importación de texturas A3000/Uzi. Los originales se archivan íntegros, sin nueva integración en el juego. Pruebas NOT_RUN para esta subida; no cambia la validación ni la aprobación de B5. El commit de esta nota identifica la entrega; se mantiene `main` sin cambios.
+
 ## Envío de rama con assets · D-050 · 2026-12-07
 
 El creador autoriza commit/push de todos los cambios y assets presentes a `origin/B4-B5`. Se levantan las exclusiones Git de originales Retro Pc, pistola y revólver, y de `resources/local_experiments/`; también se archivan Tactical A3000, attrezzo y guns sin integración nueva. Se incluye el ajuste existente `project.godot: import/blender/enabled=false`. No se repiten pruebas para esta subida; D-049 conserva su evidencia exacta. Las indicaciones inferiores de assets solo locales o sin publicación son antecedentes sustituidos por D-050. No merge a main, aprobación artística/cierre B5 ni inicio B6.

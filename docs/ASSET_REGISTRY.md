@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## Envío completo reiterado por el creador · 2026-12-08
+
+Se archivan íntegros en `B4-B5` los nuevos packs suministrados: `assets/NPC/Modern Rebel Soldier Character/`, `assets/SHADER/`, `assets/attrezzo/CANDLE/`, `assets/attrezzo/ps1 style retro tv/`, `assets/guns/AsVal/`, `assets/guns/PSXPistolPack[FIXED]/`, `assets/guns/VihrSR-3/` y `assets/guns/VsVin/`. Se incluyen modelos, texturas, fuentes editables, copias de respaldo y previews tal como están presentes. Sin adaptación ni integración nueva en runtime; `assets/.gdignore` se conserva. Autor, versión, URL oficial, licencia exacta, atribución y permisos de modificación/distribución/uso comercial pendientes de documentar (UNVERIFIED); el encargo de envío no acredita licencias ni aprobación visual. También se incluyen los cambios existentes en los 12 metadatos de importación PNG de A3000/Uzi, sin modificar las imágenes originales. No se ejecutan pruebas para esta subida.
+
 ## D-051 · A-019…A-023 · 2026-12-07
 
 - **A-019 Tactical A3000** (`assets/Tactical A3000/`): GoldSrc `v_usp.mdl` v10 (42 huesos, 16 secuencias, manos `REF_HANDS`, 11 texturas paleta 8 bits) + 7 WAV. Autor/URL/licencia **UNVERIFIED**; uso local por encargo del creador. Conversor propio `tools/art/convert_a3000.py` (Python, sin Blender): `resources/local_experiments/a3000/` (`a3000.glb`, `a3000_world.glb`, `sound/`, `conversion.json` con hashes). `w_usp.mdl` (nombre interno `w_ump45.mdl`) no se usa. Sustituye a A-017 en FPS/vitrina; A-017 queda como fallback.
