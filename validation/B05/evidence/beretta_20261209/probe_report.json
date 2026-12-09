@@ -1,0 +1,710 @@
+{
+  "pistol_suppressed": {
+    "after_empty_reload": {
+      "ammo": 12,
+      "idle": "idle",
+      "locked": false,
+      "reload": "reload"
+    },
+    "after_look": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+    "animations": {
+      "attack": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine",
+          "AttackStateMachine"
+        ],
+        "length": 0.1,
+        "tracks": 7
+      },
+      "draw": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine",
+          "."
+        ],
+        "length": 0.25,
+        "tracks": 7
+      },
+      "holster": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine",
+          "Model:position"
+        ],
+        "length": 0.2,
+        "tracks": 7
+      },
+      "idle": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine"
+        ],
+        "length": 2.0,
+        "tracks": 6
+      },
+      "recovery": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine"
+        ],
+        "length": 0.13,
+        "tracks": 6
+      },
+      "reload": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "."
+        ],
+        "length": 0.9,
+        "tracks": 7
+      },
+      "source/draw": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine"
+        ],
+        "length": 0.5,
+        "tracks": 6
+      },
+      "source/idle": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine"
+        ],
+        "length": 2.0,
+        "tracks": 6
+      },
+      "source/idle_empty": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine"
+        ],
+        "length": 2.0,
+        "tracks": 6
+      },
+      "source/reload": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer"
+        ],
+        "length": 1.35000002384186,
+        "tracks": 6
+      },
+      "source/reload_empty": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer"
+        ],
+        "length": 1.5,
+        "tracks": 6
+      },
+      "source/shoot": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine"
+        ],
+        "length": 0.219999998807907,
+        "tracks": 6
+      },
+      "source/shootlast": {
+        "first": [
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+          "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine"
+        ],
+        "length": 0.219999998807907,
+        "tracks": 6
+      }
+    },
+    "idle_clip": "idle_empty",
+    "idle_transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+    "local_asset": "res://resources/local_experiments/beretta_m9/beretta_m9.glb",
+    "looking_down": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+    "mount_restored": true,
+    "nodes": [
+      {
+        "class": "Node3D",
+        "path": "Model/Local_pistol_suppressed",
+        "pos": "(-0.05, 0.19, -0.02)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick",
+        "pos": "(-0.01, -0.198535, -0.06)",
+        "rot": "(0.172321, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Frame",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Slide",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Hammer",
+        "pos": "(0.0, 0.05905, 0.015934)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Trigger",
+        "pos": "(0.0, 0.042178, -0.054363)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Magazine",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/Muzzle",
+        "pos": "(0.0, 0.068985, -0.333208)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/FirstPersonArms",
+        "pos": "(0.01, 0.15, -0.06)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/FirstPersonArms/ArmsRig",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Skeleton3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D/FirstPersonArmsGloves",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "PhysicalBoneSimulator3D",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D/@PhysicalBoneSimulator3D@70",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "AnimationPlayer",
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/FirstPersonArms/AnimationPlayer",
+        "pos": "",
+        "rot": "",
+        "scale": ""
+      }
+    ],
+    "reload_clip": "reload_empty",
+    "rigged": true,
+    "skeletons": [
+      {
+        "bones": 52,
+        "path": "Model/Local_pistol_suppressed/BerettaViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D"
+      }
+    ],
+    "slide_locked_idle": false,
+    "weapon_transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]"
+  },
+  "uzi": {
+    "after_look": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+    "animations": {
+      "attack": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber",
+          "AttackStateMachine"
+        ],
+        "length": 0.04,
+        "tracks": 6
+      },
+      "draw": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag"
+        ],
+        "length": 0.3,
+        "tracks": 5
+      },
+      "holster": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber",
+          "Model:position"
+        ],
+        "length": 0.2,
+        "tracks": 6
+      },
+      "idle": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber"
+        ],
+        "length": 2.0,
+        "tracks": 5
+      },
+      "recovery": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber"
+        ],
+        "length": 0.05,
+        "tracks": 5
+      },
+      "reload": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger"
+        ],
+        "length": 1.6,
+        "tracks": 5
+      },
+      "settle": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber"
+        ],
+        "length": 0.0799999964237213,
+        "tracks": 5
+      },
+      "source/draw": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag"
+        ],
+        "length": 0.600000023841858,
+        "tracks": 5
+      },
+      "source/idle": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber"
+        ],
+        "length": 2.0,
+        "tracks": 5
+      },
+      "source/reload": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger"
+        ],
+        "length": 1.60000002384186,
+        "tracks": 5
+      },
+      "source/shoot": {
+        "first": [
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+          "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber"
+        ],
+        "length": 0.159999996423721,
+        "tracks": 5
+      }
+    },
+    "idle_transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+    "local_asset": "res://resources/local_experiments/uzi/uzi.glb",
+    "looking_down": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+    "mount_restored": true,
+    "nodes": [
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi",
+        "pos": "(-0.04, 0.19, -0.03)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick",
+        "pos": "(-0.01, -0.2, -0.06)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource",
+        "pos": "(0.0, 0.03375, -0.0765)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(0.00045, 0.00045, 0.00045)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig",
+        "pos": "(0.090037, 298.6354, 164.9796)",
+        "rot": "(-90.0, 0.0, 0.0)",
+        "scale": "(100.0, 100.0, 100.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(90.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag",
+        "pos": "(0.0, -6.224812, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag/Cube_007",
+        "pos": "(-0.0009, 3.238457, -1.649796)",
+        "rot": "(-90.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/mag/Cube_007/Cube_013",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003",
+        "pos": "(-0.0009, -2.986354, -1.649795)",
+        "rot": "(-90.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003/Cylinder_003",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003/Cylinder_009",
+        "pos": "(0.0, 3.899768, 2.721944)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(0.277083, 0.277083, 0.151848)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003/Cylinder_011",
+        "pos": "(0.0, -5.582797, 3.683917)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(0.639006, 0.639006, 0.639006)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003/uzibody_004",
+        "pos": "(0.0, -7.399736, 2.089385)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.167849, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003/Cube_009",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003/Cylinder_010",
+        "pos": "(0.369508, -1.919256, 0.597181)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(0.594548, 0.594548, 0.510901)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/uzibody_003/Cylinder_007",
+        "pos": "(0.003232, 1.60706, 3.094591)",
+        "rot": "(0.000028, -0.000027, -89.99998)",
+        "scale": "(0.317681, 0.317681, 0.216466)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger",
+        "pos": "(0.0, -2.008366, -1.11692)",
+        "rot": "(-27.57565, 180.0, -180.0)",
+        "scale": "(1.0, 1.0, 0.999998)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/trigger/Cube_010",
+        "pos": "(-0.0009, 0.023029, 0.1533)",
+        "rot": "(71.40782, -0.000014, -0.0)",
+        "scale": "(0.128346, 0.154133, 0.154132)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber",
+        "pos": "(-0.673392, -1.281407, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber/uzibody_005",
+        "pos": "(0.106096, 0.633992, 0.032827)",
+        "rot": "(-90.0, 0.0, 0.0)",
+        "scale": "(2.388913, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/chamber/Cube_012",
+        "pos": "(-0.178427, 0.48313, -4.571472)",
+        "rot": "(-90.0, 0.0, 0.0)",
+        "scale": "(0.208826, 0.13943, 0.08111)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/safety",
+        "pos": "(-0.0, -2.939896, 2.214786)",
+        "rot": "(0.000027, -90.00001, 89.99999)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/safety/Cube_008",
+        "pos": "(0.0187, 1.311711, 0.0009)",
+        "rot": "(0.0, 89.99998, 0.0)",
+        "scale": "(0.257918, 0.430715, 0.430715)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/stock1",
+        "pos": "(-0.0, -1.390484, 5.037601)",
+        "rot": "(0.000014, -89.99999, 89.60951)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/stock1/Cylinder_008",
+        "pos": "(-0.022907, 0.009968, 0.0)",
+        "rot": "(14.0705, -90.00001, -180.0)",
+        "scale": "(0.902147, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/stock1/stock2",
+        "pos": "(-0.416603, 2.479466, 0.0)",
+        "rot": "(0.0, 0.0, 0.441709)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/stock1/stock2/Cube_011",
+        "pos": "(-0.051722, 0.077795, 0.000956)",
+        "rot": "(-13.22843, 89.99416, 0.007824)",
+        "scale": "(0.769948, 1.0, 1.000001)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/UziSource/uzirig/ROOT/stock1/stock2/Cube_011/Plane_001",
+        "pos": "(0.084728, -2.378085, -2.911392)",
+        "rot": "(0.005793, 90.00699, 117.3549)",
+        "scale": "(0.140509, 0.140509, 0.182492)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/Muzzle",
+        "pos": "(0.0, 0.11565, -0.40185)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/Muzzle/MuzzleFlash",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/Muzzle/MuzzleFlash/FlashQuads",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "OmniLight3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/Muzzle/MuzzleFlash/@OmniLight3D@551",
+        "pos": "(0.0, 0.0, -0.08)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/FirstPersonArms",
+        "pos": "(0.01, 0.15, -0.06)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Node3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/FirstPersonArms/ArmsRig",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "Skeleton3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "MeshInstance3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D/FirstPersonArmsGloves",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "PhysicalBoneSimulator3D",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D/@PhysicalBoneSimulator3D@550",
+        "pos": "(0.0, 0.0, 0.0)",
+        "rot": "(0.0, 0.0, 0.0)",
+        "scale": "(1.0, 1.0, 1.0)"
+      },
+      {
+        "class": "AnimationPlayer",
+        "path": "Model/Local_uzi/UziViewmodel/Kick/FirstPersonArms/AnimationPlayer",
+        "pos": "",
+        "rot": "",
+        "scale": ""
+      }
+    ],
+    "rigged": true,
+    "skeletons": [
+      {
+        "bones": 52,
+        "path": "Model/Local_uzi/UziViewmodel/Kick/FirstPersonArms/ArmsRig/Skeleton3D"
+      }
+    ],
+    "weapon_transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.549999)]"
+  }
+}

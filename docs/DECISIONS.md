@@ -1,5 +1,16 @@
 # DECISIONS — registro maestro vigente
 
+## D-052 · Beretta M9 como pistola silenciada, carpetas GUNS/PROPS y revisión de packs nuevos · 2026-12-09 · APROBADA como encargo
+
+Fuente: el creador pide poner en mayúsculas las carpetas de `assets/guns` y `assets/attrezzo` (esta con otro nombre, por ser objetos variados que no son armas), que la pistola principal silenciada sea la **Beretta M9 del PSX Pistol Pack** con la corredera hacia atrás al disparar si el pack la anima, y revisar televisores, NPC y los fusiles AS Val / VSS Vintorez / SR-3 Vikhr.
+
+Ejecución (Claude, con Godot 4.7.2 en este PC):
+- `assets/guns` → `assets/GUNS`, `assets/attrezzo` → `assets/PROPS`, subcarpetas en mayúsculas sin espacios ni corchetes (`PSX_PISTOL_PACK`, `PS1_RETRO_TV`, `AS_VAL`, `VS_VIN`, `VIHR_SR-3`, `RETROPSX_REGULAR_UZI`, `DEFAULT_PISTOL`, `SCREEN_DISPLAYS`). Archivos internos intactos; rutas de conversores/manifiestos actualizadas. `resources/art_samples/attrezzo/` (copia importada por el juego) no cambia.
+- **Hallazgo:** `Baretta9M.fbx` no trae animación (sin AnimationStack ni skin); la imagen *PistolsMainSlidesBack* es una vista fija. Corredera, cargador y martillo/gatillo son piezas separadas: `tools/art/convert_beretta.py` crea clips propios sobre ellas. Corredera atrás y adelante en cada disparo; queda **bloqueada atrás con el último cartucho** (`idle_empty`) y la recarga en vacío (`reload_empty`) la libera. Brazos A-008 con agarre de pistola, sonidos mecánicos A3000 reutilizados.
+- A3000 (D-051) deja de usarse en la pistola; sus archivos se conservan. Datos/balance de la pistola intactos salvo `viewmodel_offset` (encuadre).
+- Pruebas: importación, 170 unitarias + 182 integración, arranque y probe gráfico PASS. Aprobación visual pendiente del creador. Sin merge a main ni inicio B6.
+
+
 ## D-051 · A3000, Uzi, cámaras CCTV y escritorio de portátil vintage · 2026-12-07 · APROBADA como encargo
 
 Fuente: el creador pide actualizar `B4-B5` y anota: (1) nuevo modelo de arma silenciada **Tactical A3000**; (2) **nueva arma Uzi**, «tiene animaciones y muzzle effects. ÚSALES. Sustituye el recoil de las armas actual por las animaciones que tiene el asset»; (3) usar las **cámaras CCTV**; (4) portátil principal = asset *vintage laptop PS1 style*, pantallas alrededor con assets distintos y variados (garaje grunge) que reproduzcan en bucle los GIF `screen_display_*`.

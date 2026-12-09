@@ -1,29 +1,34 @@
 extends RefCounted
-## D-051 · Imported-rig viewmodel for the A3000 pistol and the Uzi. One AnimationPlayer drives
-## bones/nodes and gameplay events, exactly like the revolver adapter (D-047).
+## D-051/D-052 · Imported-rig viewmodel for the suppressed pistol (Beretta M9, D-052) and the Uzi.
+## One AnimationPlayer drives bones/nodes and gameplay events, exactly like the revolver adapter (D-047).
 ## The asset's own clips replace the procedural Model recoil:
 ## - shots play at NATIVE speed: attack + recovery are the first slice of the shoot clip, and the
 ##   remainder ("settle") plays while READY, so a new shot can cut it like in classic FPS games.
 ##   Cadence therefore still comes only from WeaponData (D-005);
 ## - reload/draw are retimed to WeaponData, so balance values are unchanged;
-## - native MDL sound events are keyed on the retimed clips (A3000 mechanical sounds).
+## - sound events from the manifest are keyed on the retimed clips (mechanical sounds);
+## - D-052 slide lock: after the last round the pistol idles with the slide back ("idle_empty")
+##   and reloads with "reload_empty", which releases it. Drawing the gun clears the lock.
 ## Without the local GLB/manifest attach() returns false and Weapon keeps its previous fallback.
 
 const MuzzleFlash := preload("res://scripts/combat/muzzle_flash.gd")
 const FirstPersonArms := preload("res://scripts/combat/first_person_arms.gd")
 const MOUNT_ORIGIN := Vector3(0.32, -0.28, -0.55)  # WeaponSlots.MOUNT, kept here to avoid a cycle
 const SETTLE := &"settle"
+const RELOAD_STATE := 3  # AttackStateMachine.State.RELOAD, kept here to avoid a cycle
 
 const SPECS := {
+    # D-052: Beretta M9 of the PSX Pistol Pack replaces the A3000 (D-051) as suppressed pistol.
     &"pistol_suppressed": {
-        "scene": "res://resources/local_experiments/a3000/a3000.glb",
-        "world": "res://resources/local_experiments/a3000/a3000_world.glb",
-        "manifest": "res://resources/local_experiments/a3000/conversion.json",
+        "scene": "res://resources/local_experiments/beretta_m9/beretta_m9.glb",
+        "world": "res://resources/local_experiments/beretta_m9/beretta_m9_world.glb",
+        "manifest": "res://resources/local_experiments/beretta_m9/conversion.json",
         "sounds": "res://resources/local_experiments/a3000/sound/",
-        "idle": &"idle", "shots": [&"shoot1", &"shoot2", &"shoot3"], "last_shot": &"shootlast",
+        "idle": &"idle", "shots": [&"shoot"], "last_shot": &"shootlast",
         "reload": &"reload", "draws": [&"draw"],
-        # GoldSrc viewmodel: GLB origin is the eye, placed on the camera.
-        "eye_origin": true, "hands": [&"A3000Hands"],
+        "idle_empty": &"idle_empty", "reload_empty": &"reload_empty",
+        "eye_origin": false, "arms_pose": &"pistol_suppressed", "arms_parent": &"Kick",
+        "arms_offset": Vector3(0.0, -0.05, -0.12),
     },
     &"uzi": {
         "scene": "res://resources/local_experiments/uzi/uzi.glb",
@@ -47,7 +52,10 @@ var native_framing := false
 var shot_index := 0
 var draw_index := 0
 var flash: Node3D
+## D-052: slide held back after the last round, until a reload or a draw.
+var slide_locked := false
 var _weapon: Node3D
+var _data: Resource
 
 
 static func has_spec(id: StringName) -> bool:
@@ -130,6 +138,9 @@ func _required_clips() -> Array:
     var names: Array = [spec.idle, spec.reload, spec.last_shot]
     names.append_array(spec.shots)
     names.append_array(spec.draws)
+    for key in ["idle_empty", "reload_empty"]:
+        if spec.has(key):
+            names.append(spec[key])
     return names
 
 
@@ -149,12 +160,15 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
 
 
 func library(data: Resource) -> AnimationLibrary:
+    _data = data
     var result := AnimationLibrary.new()
     var idle := clip(spec.idle, source.get_animation(spec.idle).length)
     idle.loop_mode = Animation.LOOP_LINEAR
+    idle.set_meta("source_clip", spec.idle)
     result.add_animation(&"idle", idle)
     var reload := clip(spec.reload, data.reload_anim_s)
     _key_sounds(reload, spec.reload, data.reload_anim_s)
+    reload.set_meta("source_clip", spec.reload)
     result.add_animation(&"reload", reload)
     result.add_animation(&"draw", _draw_clip(spec.draws[0], data))
     var holster := clip(spec.idle, data.holster_anim_s, 0.0, 0.0)
@@ -172,6 +186,7 @@ func prepare_attack(animator: AnimationPlayer, data: Resource, last_round: bool)
     var name: StringName = spec.last_shot if last_round else shots[shot_index % shots.size()]
     shot_index += 1
     _attack(animator.get_animation_library(&""), data, name)
+    _set_slide_locked(animator, last_round)
 
 
 func prepare_draw(animator: AnimationPlayer, data: Resource) -> void:
@@ -180,6 +195,56 @@ func prepare_draw(animator: AnimationPlayer, data: Resource) -> void:
     library.remove_animation(&"draw")
     library.add_animation(&"draw", _draw_clip(draws[draw_index % draws.size()], data))
     draw_index += 1
+    _set_slide_locked(animator, false)
+
+
+## D-052: called by Weapon on every state change, before the READY clip is chosen. The empty
+## reload releases the slide; clips are only swapped while they are not the one playing.
+## AttackStateMachine emits the new state before playing its clip: entering RELOAD the chosen
+## reload (empty or not) is about to start, so only the following idle changes.
+func on_state(animator: AnimationPlayer, state: int) -> void:
+    if not spec.has("idle_empty") or _data == null:
+        return
+    if state == RELOAD_STATE:
+        slide_locked = false
+        _swap(animator, &"idle", spec.idle, 0.0)
+        return
+    _sync_slide(animator)
+
+
+func _set_slide_locked(animator: AnimationPlayer, locked: bool) -> void:
+    slide_locked = locked
+    _sync_slide(animator)
+
+
+func _sync_slide(animator: AnimationPlayer) -> void:
+    if not spec.has("idle_empty") or _data == null:
+        return
+    _swap(animator, &"idle", spec.idle_empty if slide_locked else spec.idle, 0.0)
+    _swap(animator, &"reload", spec.reload_empty if slide_locked else spec.reload, _data.reload_anim_s)
+
+
+## Replaces a default-library clip unless it is the one playing. duration 0 = native looped idle.
+func _swap(animator: AnimationPlayer, key: StringName, source_name: StringName, duration: float) -> void:
+    if source_name == &"" or not source.has_animation(source_name):
+        return
+    var library := animator.get_animation_library(&"")
+    if library == null or (animator.is_playing() and animator.current_animation == String(key)):
+        return
+    var current := library.get_animation(key) if library.has_animation(key) else null
+    if current != null and current.get_meta("source_clip", &"") == source_name:
+        return
+    var animation: Animation
+    if duration <= 0.0:
+        animation = clip(source_name, source.get_animation(source_name).length)
+        animation.loop_mode = Animation.LOOP_LINEAR
+    else:
+        animation = clip(source_name, duration)
+        _key_sounds(animation, source_name, duration)
+    animation.set_meta("source_clip", source_name)
+    if library.has_animation(key):
+        library.remove_animation(key)
+    library.add_animation(key, animation)
 
 
 ## READY after a shot: finish the native shoot clip (Weapon switches to idle when it ends; no

@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-09 · D-052:** Beretta M9 (PSX Pistol Pack) sustituye a la A3000 como pistola silenciada, con clips propios por piezas: corredera en cada disparo, bloqueada tras el último cartucho y liberada en la recarga en vacío. Carpetas `assets/GUNS` y `assets/PROPS`. Godot 4.7.2 en este PC: 170+182, importación, arranque y probe PASS; aprobación visual pendiente. [Decisión](docs/DECISIONS.md).
+
 **2026-12-07 · D-051:** A3000 sustituye el modelo de la pistola silenciada con sus animaciones; Uzi como 7.ª arma automática (clips propios sobre su rig: el pack no trae fotogramas clave) con fogonazo; cámaras CCTV; portátil vintage central y pantallas variadas con GIF en bucle. Conversores Python en `tools/art/`. Claude sin Godot: estático PASS, resto NOT_RUN; CODE_READY. A3000/GIF sin licencia documentada: no publicar. [Decisión](docs/DECISIONS.md), [registro](docs/ASSET_REGISTRY.md).
 
 **2026-12-07 · D-050:** el creador encarga subir todo a la rama remota `B4-B5`, incluidos todos los assets actuales, sin pruebas ni comprobaciones innecesarias. Autoriza versionar y enviar originales suministrados y derivados de `resources/local_experiments/`, sustituyendo sus exclusiones Git anteriores. También se incluyen los packs nuevos Tactical A3000, attrezzo y guns tal como se suministran, sin incorporarlos al runtime. Esta autorización de envío no aporta licencias documentales nuevas ni aprobación artística/B5. Sin merge a main ni inicio B6. [Registro](docs/ASSET_REGISTRY.md).

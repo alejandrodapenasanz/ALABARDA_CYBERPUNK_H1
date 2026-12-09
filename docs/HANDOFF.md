@@ -1,5 +1,10 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Entrega D-052 · Beretta M9 · 2026-12-09
+
+Pistola silenciada = Beretta M9 del PSX Pistol Pack con corredera animada (ciclo en cada disparo, bloqueo con el último cartucho y liberación en la recarga en vacío); carpetas `assets/GUNS` y `assets/PROPS`. Godot 4.7.2: importación, 170 unitarias + 182 integración, arranque y `tools/art/rig_weapons_probe.gd` PASS. [Capturas](../validation/B05/evidence/beretta_20261209/), [decisión](DECISIONS.md), [registro](ASSET_REGISTRY.md). Siguiente paso: el creador revisa en F5 (tecla 2) el encuadre y el agarre, dispara 12 veces y deja que recargue. Licencia del pack UNVERIFIED. B5 INTEGRATION_READY, sin merge ni B6.
+
+
 ## Subida completa solicitada · 2026-12-08
 
 El creador reitera el encargo de subir todo a GitHub en `B4-B5`, incluidos todos los assets presentes. Se añaden los packs de NPC, SHADER, CANDLE, televisores y cuatro packs de armas descritos en [ASSET_REGISTRY](ASSET_REGISTRY.md), junto con los 12 cambios existentes de importación de texturas A3000/Uzi. Los originales se archivan íntegros, sin nueva integración en el juego. Pruebas NOT_RUN para esta subida; no cambia la validación ni la aprobación de B5. El commit de esta nota identifica la entrega; se mantiene `main` sin cambios.

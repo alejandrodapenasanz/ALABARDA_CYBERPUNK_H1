@@ -1,5 +1,6 @@
 extends SceneTree
-## D-051 · Rendered FPS captures of the A3000 and Uzi rigs (idle, shot, reload) plus a JSON dump
+## D-051/D-052 · Rendered FPS captures of the Beretta and Uzi rigs (idle, shot, reload; Beretta also
+## last shot with the slide locked and the empty reload) plus a JSON dump
 ## of the imported hierarchy and retargeted tracks. Isolated save. Usage:
 ## Godot --path . --resolution 1280x720 -s res://tools/art/rig_weapons_probe.gd -- --output=<dir>
 
@@ -47,6 +48,27 @@ func _run() -> void:
         await _frames(2)
         await _capture("%s_shot.png" % id)
         await _frames(30)
+        if id == &"pistol_suppressed":
+            # D-052: last round -> slide locked back while idle -> empty reload releases it.
+            weapon.attack_machine.ammo = 1
+            weapon.trigger()
+            await _frames(3)
+            await _capture("%s_lastshot.png" % id)
+            await _wait(0.6)
+            report[id]["slide_locked_idle"] = weapon.rigged_viewmodel.slide_locked
+            report[id]["idle_clip"] = str(weapon.animation_player.get_animation(&"idle").get_meta("source_clip", &""))
+            await _capture("%s_locked_idle.png" % id)
+            await _side_view(player, "%s_locked_side.png" % id, Vector3(2.0, -0.3, -0.5), Vector3(0, PI * 0.5, 0))
+            weapon.request_reload()
+            report[id]["reload_clip"] = str(weapon.animation_player.get_animation(&"reload").get_meta("source_clip", &""))
+            for t in [0.3, 0.85]:
+                await _wait((0.3 if t == 0.3 else 0.55) * weapon.data.reload_anim_s)
+                await _capture("%s_reload_empty_%d.png" % [id, int(t * 100)])
+            await _frames(40)
+            report[id]["after_empty_reload"] = {"locked": weapon.rigged_viewmodel.slide_locked,
+                "idle": str(weapon.animation_player.get_animation(&"idle").get_meta("source_clip", &"")),
+                "reload": str(weapon.animation_player.get_animation(&"reload").get_meta("source_clip", &"")),
+                "ammo": weapon.attack_machine.ammo}
         weapon.attack_machine.ammo = 1
         weapon.request_reload()
         for t in [0.25, 0.5, 0.8]:

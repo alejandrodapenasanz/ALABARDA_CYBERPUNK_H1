@@ -1,6 +1,6 @@
 """D-051 · RetroPSX Regular UZI (Todai, purchased pack) -> Godot viewmodel GLB + world GLB.
 
-The supplied `assets/guns/RetroPSX_Regular_UZI/` pack is read only. Its FBX and .blend carry the
+The supplied `assets/GUNS/RETROPSX_REGULAR_UZI/` pack is read only. Its FBX and .blend carry the
 rig (ROOT, chamber, mag, trigger, stock1/2, safety) but zero keyframes: the single action in
 uzi.blend is empty. The clips below are authored here ON THAT RIG (own work, D-051), plus a
 `Kick` node pivoting at the grip so the A-008 hands follow the gun. The muzzle sprite of the pack
@@ -130,7 +130,7 @@ def main():
     parser.add_argument('--root', default=str(Path(__file__).resolve().parents[2]))
     args = parser.parse_args()
     root = Path(args.root)
-    source = root / 'assets/guns/RetroPSX_Regular_UZI'
+    source = root / 'assets/GUNS/RETROPSX_REGULAR_UZI'
     out = root / 'resources/local_experiments/uzi'
     out.mkdir(parents=True, exist_ok=True)
     scene = Scene((source / 'uzi3.fbx').read_bytes())

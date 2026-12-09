@@ -6,7 +6,7 @@ extends Node3D
 ## Firearms: hitscan pellets on the hit frame (deterministic spread), magazine + infinite reserve.
 ## Melee: a fan of short rays on the hit frame; each target is damaged once per swing.
 ## Overdrive (H09) scales attack/recovery playback and damage of firearms only.
-## D-051: the A3000 pistol and the Uzi use their imported rigs and clips (RiggedViewmodel) instead
+## D-051/D-052: the suppressed pistol (Beretta M9) and the Uzi use their imported rigs and clips (RiggedViewmodel) instead
 ## of the procedural Model recoil; racks/pickups use their static world GLB.
 
 signal fired(result: Dictionary)
@@ -132,6 +132,8 @@ func draw() -> bool:
 func _on_rig_state(state: int) -> void:
     var previous := _rig_state
     _rig_state = state
+    if rigged_viewmodel.has_method("on_state"):
+        rigged_viewmodel.on_state(animation_player, state)
     if state == AttackStateMachine.State.READY:
         model.position = Vector3.ZERO
         if rigged_viewmodel.has_method("play_ready"):
@@ -146,7 +148,7 @@ func _on_rig_animation_finished(anim_name: StringName) -> void:
         animation_player.play(&"idle")
 
 
-## D-051: mechanical sounds keyed on the rig clips (A3000 pack events). Own weapon, non-positional.
+## D-051: mechanical sounds keyed on the rig clips (A3000 pack WAVs, reused by the Beretta). Own weapon, non-positional.
 func play_viewmodel_sound(path: String) -> void:
     if not first_person or not ResourceLoader.exists(path):
         return
@@ -274,7 +276,7 @@ func _build_model() -> void:
                 if count > 0:
                     model.set_meta("local_asset", RevolverViewmodel.WORLD_SCENE)
                     return
-    # D-051: A3000 / Uzi rigs in first person, their static world GLB on racks and pickups.
+    # D-051/D-052: Beretta / Uzi rigs in first person, their static world GLB on racks and pickups.
     if RiggedViewmodel.has_spec(data.id):
         if first_person:
             var adapter := RiggedViewmodel.new()

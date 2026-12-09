@@ -1,4 +1,4 @@
-"""D-051 · Looping GIFs of assets/attrezzo/screen_displays -> Godot sprite sheets.
+"""D-051 · Looping GIFs of assets/PROPS/SCREEN_DISPLAYS -> Godot sprite sheets.
 
 Godot does not import GIF. Each GIF becomes one PNG grid plus per-frame durations in
 resources/local_experiments/screen_displays/screen_displays.json. Frames are fitted into
@@ -23,7 +23,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', default=str(Path(__file__).resolve().parents[2]))
     root = Path(parser.parse_args().root)
-    source = root / 'assets/attrezzo/screen_displays'
+    source = root / 'assets/PROPS/SCREEN_DISPLAYS'
     out = root / 'resources/local_experiments/screen_displays'
     out.mkdir(parents=True, exist_ok=True)
     manifest = {'tool': 'tools/art/prepare_screen_displays.py', 'decision': 'D-051', 'sheets': {}}

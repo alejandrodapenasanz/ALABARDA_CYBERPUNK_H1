@@ -2,15 +2,15 @@
   "tool": "tools/art/convert_uzi.py",
   "decision": "D-051",
   "source_files": {
-    "assets/guns/RetroPSX_Regular_UZI/bulletTex.png": "acde7a5449e7cf946757c95741c4a4642becd67a10febc4e821b1267cf8a9723",
-    "assets/guns/RetroPSX_Regular_UZI/muzzle.png": "0d7705c98ad749e6a386aab27bd695360853a44d9a2cc4c1b1bfe8943d3e4a5a",
-    "assets/guns/RetroPSX_Regular_UZI/thanks!.txt": "3e057cc1fc03913fb7a01c0cdced08add80ea6d8efb85fb92075f92bdbf2e4f3",
-    "assets/guns/RetroPSX_Regular_UZI/uzi.blend": "607e7db2b7e9ef3be4950c4f04afc91eb9d84b23e6b7ae2d678b86567843288b",
-    "assets/guns/RetroPSX_Regular_UZI/uzi.blend1": "4934170c5f94417f3be3c992d132fc6fc0e4991a462b02e1f0d0cb8239ca791f",
-    "assets/guns/RetroPSX_Regular_UZI/uzi3.fbx": "0c15eda7acc2b441bc5f7e660bcb7d20e0f8b20925316e00d360cb915ad80252",
-    "assets/guns/RetroPSX_Regular_UZI/uzi3_9mm.fbx": "284256525e3879622162129443ace2401fa020f08536f4b29a9d9650189586b0",
-    "assets/guns/RetroPSX_Regular_UZI/uziitchioThumbnail-ezgif.com-optimize.gif": "129ce7c201eaaf1d277d505d4ff391e50f8e006912fbdc794797cad5deb03410",
-    "assets/guns/RetroPSX_Regular_UZI/UziTexture.png": "83092e56c65630851b86abf02555fb6fbb8640cb1d6ed3d77d7a4eb042b81cac"
+    "assets/GUNS/RETROPSX_REGULAR_UZI/bulletTex.png": "acde7a5449e7cf946757c95741c4a4642becd67a10febc4e821b1267cf8a9723",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/muzzle.png": "0d7705c98ad749e6a386aab27bd695360853a44d9a2cc4c1b1bfe8943d3e4a5a",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/thanks!.txt": "3e057cc1fc03913fb7a01c0cdced08add80ea6d8efb85fb92075f92bdbf2e4f3",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/uzi.blend": "607e7db2b7e9ef3be4950c4f04afc91eb9d84b23e6b7ae2d678b86567843288b",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/uzi.blend1": "4934170c5f94417f3be3c992d132fc6fc0e4991a462b02e1f0d0cb8239ca791f",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/uzi3.fbx": "0c15eda7acc2b441bc5f7e660bcb7d20e0f8b20925316e00d360cb915ad80252",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/uzi3_9mm.fbx": "284256525e3879622162129443ace2401fa020f08536f4b29a9d9650189586b0",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/uziitchioThumbnail-ezgif.com-optimize.gif": "129ce7c201eaaf1d277d505d4ff391e50f8e006912fbdc794797cad5deb03410",
+    "assets/GUNS/RETROPSX_REGULAR_UZI/UziTexture.png": "83092e56c65630851b86abf02555fb6fbb8640cb1d6ed3d77d7a4eb042b81cac"
   },
   "source_animation": "uzi3.fbx: no AnimationStack; uzi.blend: action uzirigAction with 0 F-curves",
   "rig_nodes": [

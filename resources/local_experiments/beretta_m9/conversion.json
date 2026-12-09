@@ -1,0 +1,174 @@
+{
+  "tool": "tools/art/convert_beretta.py",
+  "decision": "D-052",
+  "source_files": {
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Baretta9M.fbx": "0b74046233d284c1e0901c246c6cc3b8dde85e5374392519262149c412fbdb77",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Baretta9M.mtl": "7064228fff8955c8df78a827b4d6de0eaae41334d05c3ef3fdfc96886e7812ba",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Baretta9M.obj": "d1658f430262a3e293d84c3f79570bd3d27b8072be41ef260a3be46e31133ee8",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Textures/9mm.jpg": "f48c47bbc04b3d50130fc8b2e9e28e21e3e6e6fa76855568e7455cf707e1fe76",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Textures/BarettaBackRef.png": "c77d68010d9a586a9230858580749152d411821e7225c9656339e8000e2552ba",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Textures/BarettaFrontRef.png": "0b419a98817f1644e4b7911b214dc7ce95666d9b1399e20f79407af8b6bb04d0",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Textures/BarettaMag.jpg": "f69649e02f924d18c5d1fb552030b6b7ea865abf9f25ddbf2600b59cfaae9a7e",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Textures/BarettaRef.jpg": "744cd1b729d708e8e559556fe979f0e8543986ef99f495f0ffa0113da18f12bd",
+    "assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/Textures/BarettaText.jpg": "aa28441ac60e648e380d0ed52458992da95c08e3b903285959c4e001096279b1"
+  },
+  "source_animation": "Baretta9M.fbx: no AnimationStack, no skin; seven rigid meshes. Images/PistolsMainSlidesBack.png is a still preview, not an animation.",
+  "unused_source_meshes": [
+    "Magazine (loose preview magazine)",
+    "9MM (loose preview round)"
+  ],
+  "nodes": [
+    "Kick",
+    "Frame",
+    "Slide",
+    "Hammer",
+    "Trigger",
+    "Magazine",
+    "Muzzle"
+  ],
+  "animations": {
+    "idle": {
+      "duration": 2.0,
+      "keys": 5,
+      "nodes": [
+        "Hammer",
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "idle_empty": {
+      "duration": 2.0,
+      "keys": 5,
+      "nodes": [
+        "Hammer",
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "shoot": {
+      "duration": 0.22,
+      "keys": 11,
+      "nodes": [
+        "Hammer",
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "shootlast": {
+      "duration": 0.22,
+      "keys": 10,
+      "nodes": [
+        "Hammer",
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "reload": {
+      "duration": 1.35,
+      "keys": 11,
+      "nodes": [
+        "Hammer",
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ],
+      "events": [
+        {
+          "time": 0.3,
+          "sound": "usp_magout.wav"
+        },
+        {
+          "time": 0.95,
+          "sound": "usp_magin.wav"
+        }
+      ]
+    },
+    "reload_empty": {
+      "duration": 1.5,
+      "keys": 13,
+      "nodes": [
+        "Hammer",
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ],
+      "events": [
+        {
+          "time": 0.3,
+          "sound": "usp_magout.wav"
+        },
+        {
+          "time": 0.95,
+          "sound": "usp_magin.wav"
+        },
+        {
+          "time": 1.2,
+          "sound": "usp_sliderelease.wav"
+        }
+      ]
+    },
+    "draw": {
+      "duration": 0.5,
+      "keys": 4,
+      "nodes": [
+        "Hammer",
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ],
+      "events": [
+        {
+          "time": 0.05,
+          "sound": "usp_draw.wav"
+        }
+      ]
+    }
+  },
+  "animation_authorship": "own work for ALABARDA on the supplied pieces (D-052)",
+  "sounds": "res://resources/local_experiments/a3000/sound/ (A-019 local WAVs, same UNVERIFIED status)",
+  "scale": 0.0009372937480794088,
+  "grip_target": [
+    -0.01,
+    -0.2,
+    -0.06
+  ],
+  "muzzle": [
+    -0.01,
+    -0.13101518014135555,
+    -0.3932079274422298
+  ],
+  "slide_travel_m": 0.032,
+  "arms_pose": "pistol_suppressed",
+  "arms_parent": "Kick",
+  "wall_bounds": {
+    "position": [
+      -0.0752427636817904,
+      -0.4688300539640259,
+      -0.3952891613880496
+    ],
+    "size": [
+      0.14343210749050544,
+      0.45772460303945045,
+      0.437127313535338
+    ]
+  },
+  "wall_bounds_scope": "local AABB corners of the weapon pieces, Model space before viewmodel_offset; magazine included over its whole reload path; hands are visual",
+  "world_model": {
+    "length_m": 0.36966424128103115
+  },
+  "output_sha256": {
+    "beretta_m9.glb": "eccfc95a402467efc16dc9cbfbbf670ae878dca96aa1a03e5fccf4b4c3bc503e",
+    "beretta_m9_world.glb": "fe90fcf6ad02de0f0c6d5e8dc82ed080458f45c3b7a91b3319ccdc76e7089faa"
+  }
+}
