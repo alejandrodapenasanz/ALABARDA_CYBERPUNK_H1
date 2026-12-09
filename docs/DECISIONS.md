@@ -1,5 +1,16 @@
 # DECISIONS — registro maestro vigente
 
+## D-054 · psx_shader: aspecto único entre PS1 y PS2 · 2026-12-09 · APROBADA como encargo
+
+Fuente: el creador considera el aspecto de D-053 «demasiado PS1» y pide algo entre PS1 y PS2. Tras probar presets, aprueba el intermedio, pide más grano y algo más de pixelado, y ordena dejar solo ese shader con el nombre `psx_shader`.
+
+Ejecución (Claude, Godot 4.7.2):
+- `resources/shaders/psx/psx.gdshader` pasa a `psx_shader.gdshader`; sus valores por defecto y los de `psx_screen.gdshader` son los del nuevo aspecto. Se elimina el preset PS1 y la tecla F9; **F10** sigue activando o desactivando el efecto.
+- Material: Gouraud (`vertex_lighting`, ya presente en D-053), texturas con perspectiva correcta (`affine` 0) y filtro bilineal (nuevo modo `texture_filter` 2 con `albedo_tex_smooth`), snap de vértices 0,25 sobre rejilla ×2, color de 24 bits sin tramado.
+- Pantalla: píxel ×2,5, color de 6 bits con tramado 0,3, grano 0,07, viñeta 0,2.
+- Pruebas: importación, unit, integración y arranque PASS. Aprobación visual: el creador valida el aspecto en el juego.
+
+
 ## D-053 · Aspecto PSX en el juego, pistola a una mano y más grande · 2026-12-09 · APROBADA como encargo
 
 Fuente: el creador indica que la pistola sigue siendo enana, que una pistola se sujeta con una mano, que los assets «se importan fatal», y pide aplicar a **su juego** (no al mapa de ejemplo del cementerio) el shader PSX de `assets/SHADER`. **Sustituye parcialmente a D-045** en lo relativo a no aplicar técnicas PSX: el creador las pide expresamente.

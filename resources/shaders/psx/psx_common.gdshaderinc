@@ -1,19 +1,21 @@
 // D-053 · PSX material, ALABARDA's own implementation of the parameter set documented in the README
 // of "PSX - Godot Shader" (Francisco Cidade, CC0). The pack's shader code was not present in
 // assets/SHADER (its files hold other content), so this is written from that documentation only.
-// Same uniform names: the original psx*.gdshader files can replace the four variants unchanged.
+// D-054 · Defaults are the psx_shader look (PS1-PS2 middle ground); albedo_tex_smooth is extra.
 
 uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enable, hint_default_white;
+// Same texture as albedo_tex with smooth filtering, for texture_filter = Bilinear (PS2-like).
+uniform sampler2D albedo_tex_smooth : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
 uniform vec4 albedo_color : source_color = vec4(1.0);
 uniform float vertex_color_mix : hint_range(0.0, 1.0) = 0.0;
-uniform int texture_filter : hint_enum("Nearest", "N64 3-point") = 0;
+uniform int texture_filter : hint_enum("Nearest", "N64 3-point", "Bilinear") = 2;
 uniform vec2 uv_scale = vec2(1.0);
 uniform vec2 uv_offset = vec2(0.0);
 uniform vec2 uv_scroll = vec2(0.0);
-uniform float affine : hint_range(0.0, 1.0) = 1.0;
+uniform float affine : hint_range(0.0, 1.0) = 0.0;
 uniform float affine_limit : hint_range(0.0, 8.0) = 8.0;
-uniform float pixel_size : hint_range(1.0, 8.0) = 3.0;
-uniform float snap_strength : hint_range(0.0, 1.0) = 1.0;
+uniform float pixel_size : hint_range(1.0, 8.0) = 2.0;
+uniform float snap_strength : hint_range(0.0, 1.0) = 0.25;
 uniform float jitter : hint_range(0.0, 4.0) = 0.0;
 uniform float jitter_rate : hint_range(1.0, 60.0) = 12.0;
 uniform float lit : hint_range(0.0, 1.0) = 1.0;
@@ -27,8 +29,8 @@ uniform float fog_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 fog_color : source_color = vec4(0.05, 0.05, 0.08, 1.0);
 uniform float fog_start = 10.0;
 uniform float fog_end = 60.0;
-uniform float color_bits : hint_range(1.0, 8.0) = 5.0;
-uniform float dither_amount : hint_range(0.0, 1.0) = 0.5;
+uniform float color_bits : hint_range(1.0, 8.0) = 8.0;
+uniform float dither_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float cutout : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 affine_uv;   // (uv * w, w): interpolated perspective-correctly, divided = affine uv
@@ -75,6 +77,9 @@ void vertex() {
 vec4 psx_sample(vec2 uv) {
 	if (texture_filter == 0) {
 		return texture(albedo_tex, uv);
+	}
+	if (texture_filter == 2) {
+		return texture(albedo_tex_smooth, uv);
 	}
 	// N64 three-point filter on hard texels.
 	vec2 size = vec2(textureSize(albedo_tex, 0));

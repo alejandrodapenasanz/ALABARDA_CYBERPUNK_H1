@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-09 · D-054:** `psx_shader` sustituye al aspecto PS1 de D-053: término medio PS1–PS2 (Gouraud, texturas bilineales con perspectiva correcta, snap leve, pantalla ×2,5 con grano). Un solo aspecto, sin presets; F10 activa/desactiva. [Decisión](docs/DECISIONS.md).
+
 **2026-12-09 · D-053:** aspecto PSX en el juego por encargo del creador (sustituye a D-045 en ese punto): `PsxLook`, efecto de pantalla y material PSX en modelos importados, F10 activa/desactiva. Shaders propios en `resources/shaders/psx/` con los parámetros del pack CC0, cuyo código falta en `assets/SHADER`. Beretta ×1,5 a una mano. Pruebas PASS. [Decisión](docs/DECISIONS.md).
 
 **2026-12-09 · D-052:** Beretta M9 (PSX Pistol Pack) sustituye a la A3000 como pistola silenciada, con clips propios por piezas: corredera en cada disparo, bloqueada tras el último cartucho y liberada en la recarga en vacío. Carpetas `assets/GUNS` y `assets/PROPS`. Godot 4.7.2 en este PC: 170+182, importación, arranque y probe PASS; aprobación visual pendiente. [Decisión](docs/DECISIONS.md).

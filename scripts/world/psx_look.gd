@@ -3,25 +3,27 @@ extends Node
 ## D-053 · PlayStation-style look for the game (creator request), on top of D-045.
 ## - Screen effect (psx_screen.gdshader) on everything, in a CanvasLayer drawn below the HUD,
 ##   so text and prompts stay crisp.
-## - PSX material (vertex snap, affine textures, per-vertex light, 15-bit color) on the materials
-##   that come INSIDE imported models (weapons, arms, props). Materials created or assigned by
+## - PSX material (psx_shader: per-vertex light, bilinear textures, light vertex snap) on the
+##   materials that come INSIDE imported models (weapons, arms, props). Materials created or assigned by
 ##   scripts (greybox level, animated screens, highlights, muzzle flash, material_override) are
 ##   never touched: gameplay code keeps and compares those objects.
-## F10 toggles the whole look at runtime. Shaders: res://resources/shaders/psx/ (same parameter
-## names as the CC0 "PSX - Godot Shader" pack, so its original files can replace them).
+## F10 toggles the whole look at runtime.
+## Shaders: res://resources/shaders/psx/ (same parameter names as the CC0 "PSX - Godot Shader"
+## pack, so its original files can replace them).
 
 const SHADERS := "res://resources/shaders/psx/"
-const PIXEL_SIZE := 3.0
 const TOGGLE_KEY := KEY_F10
 
-## Parameters shared by every converted material (PS1 feel, kept readable).
-const MATERIAL_DEFAULTS := {
-    "pixel_size": PIXEL_SIZE, "snap_strength": 1.0, "affine": 0.6, "affine_limit": 2.0,
-    "color_bits": 5.0, "dither_amount": 0.5, "lit": 1.0,
+## D-054 · psx_shader: the only look, between PS1 and PS2. Gouraud shading (render_mode
+## vertex_lighting), perspective-correct bilinear textures, slight vertex wobble, 24-bit material
+## color; screen at pixel x2.5 with light 6-bit banding, grain and vignette.
+const MATERIAL_PARAMS := {
+    "pixel_size": 2.0, "snap_strength": 0.25, "affine": 0.0, "affine_limit": 2.0,
+    "texture_filter": 2, "color_bits": 8.0, "dither_amount": 0.0, "lit": 1.0,
 }
-const SCREEN_DEFAULTS := {
-    "screen_amount": 1.0, "screen_pixel_size": PIXEL_SIZE, "screen_color_bits": 5.0,
-    "screen_dither": 0.5, "grain": 0.02, "vignette": 0.25,
+const SCREEN_PARAMS := {
+    "screen_amount": 1.0, "screen_pixel_size": 2.5, "screen_color_bits": 6.0,
+    "screen_dither": 0.3, "grain": 0.07, "vignette": 0.2,
 }
 
 static var enabled := true
@@ -36,7 +38,7 @@ var _pending: Array[Node] = []
 
 func _ready() -> void:
     name = "PsxLook"
-    for variant in ["psx", "psx_double_sided", "psx_transparent", "psx_additive"]:
+    for variant in ["psx_shader", "psx_double_sided", "psx_transparent", "psx_additive"]:
         _shaders[variant] = load(SHADERS + variant + ".gdshader")
     _layer = CanvasLayer.new()
     _layer.name = "PsxScreen"
@@ -48,8 +50,8 @@ func _ready() -> void:
     screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var material := ShaderMaterial.new()
     material.shader = load(SHADERS + "psx_screen.gdshader")
-    for key in SCREEN_DEFAULTS:
-        material.set_shader_parameter(key, SCREEN_DEFAULTS[key])
+    for key in SCREEN_PARAMS:
+        material.set_shader_parameter(key, SCREEN_PARAMS[key])
     screen.material = material
     _layer.add_child(screen)
     get_tree().node_added.connect(_on_node_added)
@@ -136,7 +138,7 @@ func _psx_material(source: Material) -> ShaderMaterial:
         return _converted[base]
     if base.no_depth_test or base.billboard_mode == BaseMaterial3D.BILLBOARD_PARTICLES:
         return null
-    var variant := "psx"
+    var variant := "psx_shader"
     if base.blend_mode == BaseMaterial3D.BLEND_MODE_ADD:
         variant = "psx_additive"
     elif base.transparency in [BaseMaterial3D.TRANSPARENCY_ALPHA, BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS]:
@@ -145,10 +147,11 @@ func _psx_material(source: Material) -> ShaderMaterial:
         variant = "psx_double_sided"
     var result := ShaderMaterial.new()
     result.shader = _shaders[variant]
-    for key in MATERIAL_DEFAULTS:
-        result.set_shader_parameter(key, MATERIAL_DEFAULTS[key])
+    for key in MATERIAL_PARAMS:
+        result.set_shader_parameter(key, MATERIAL_PARAMS[key])
     if base.albedo_texture != null:
         result.set_shader_parameter("albedo_tex", base.albedo_texture)
+        result.set_shader_parameter("albedo_tex_smooth", base.albedo_texture)
     result.set_shader_parameter("albedo_color", base.albedo_color)
     result.set_shader_parameter("vertex_color_mix", 1.0 if base.vertex_color_use_as_albedo else 0.0)
     result.set_shader_parameter("uv_scale", Vector2(base.uv1_scale.x, base.uv1_scale.y))

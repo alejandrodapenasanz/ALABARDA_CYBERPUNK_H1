@@ -6,11 +6,11 @@ shader_type canvas_item;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
 uniform float screen_amount : hint_range(0.0, 1.0) = 1.0;
-uniform float screen_pixel_size : hint_range(1.0, 8.0) = 3.0;
-uniform float screen_color_bits : hint_range(1.0, 8.0) = 5.0;
-uniform float screen_dither : hint_range(0.0, 1.0) = 0.5;
-uniform float grain : hint_range(0.0, 0.3) = 0.0;
-uniform float vignette : hint_range(0.0, 1.0) = 0.0;
+uniform float screen_pixel_size : hint_range(1.0, 8.0) = 2.5;
+uniform float screen_color_bits : hint_range(1.0, 8.0) = 6.0;
+uniform float screen_dither : hint_range(0.0, 1.0) = 0.3;
+uniform float grain : hint_range(0.0, 0.3) = 0.07;
+uniform float vignette : hint_range(0.0, 1.0) = 0.2;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
