@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-09 · D-053:** aspecto PSX en el juego por encargo del creador (sustituye a D-045 en ese punto): `PsxLook`, efecto de pantalla y material PSX en modelos importados, F10 activa/desactiva. Shaders propios en `resources/shaders/psx/` con los parámetros del pack CC0, cuyo código falta en `assets/SHADER`. Beretta ×1,5 a una mano. Pruebas PASS. [Decisión](docs/DECISIONS.md).
+
 **2026-12-09 · D-052:** Beretta M9 (PSX Pistol Pack) sustituye a la A3000 como pistola silenciada, con clips propios por piezas: corredera en cada disparo, bloqueada tras el último cartucho y liberada en la recarga en vacío. Carpetas `assets/GUNS` y `assets/PROPS`. Godot 4.7.2 en este PC: 170+182, importación, arranque y probe PASS; aprobación visual pendiente. [Decisión](docs/DECISIONS.md).
 
 **2026-12-07 · D-051:** A3000 sustituye el modelo de la pistola silenciada con sus animaciones; Uzi como 7.ª arma automática (clips propios sobre su rig: el pack no trae fotogramas clave) con fogonazo; cámaras CCTV; portátil vintage central y pantallas variadas con GIF en bucle. Conversores Python en `tools/art/`. Claude sin Godot: estático PASS, resto NOT_RUN; CODE_READY. A3000/GIF sin licencia documentada: no publicar. [Decisión](docs/DECISIONS.md), [registro](docs/ASSET_REGISTRY.md).

@@ -35,6 +35,8 @@ func _run() -> void:
         await _equip(player, id)
         var weapon := player.weapon
         report[id] = _describe(weapon)
+        report[id]["left_arm_folded"] = not weapon.model.find_children("*", "Skeleton3D", true, false).filter(
+                func(s): return s.get_meta("left_arm_folded", false)).is_empty()
         player.global_position = Vector3(0, 0.91, 0)
         player.rotation = Vector3.ZERO
         player.camera.rotation = Vector3.ZERO

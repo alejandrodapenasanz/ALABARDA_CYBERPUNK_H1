@@ -10,6 +10,7 @@ extends Node3D
 ## wall, showcase and workbench. The B4 arena terminal/USB consoles moved there (they stood inside the
 ## turret's range). F5 still starts in the arena; a restart asked from inside the safehouse (firmware
 ## installed) respawns the player at the safehouse entrance.
+## D-053 · PsxLook gives the whole game the PlayStation look requested by the creator (F10 toggles).
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
@@ -55,6 +56,8 @@ var navigation: NavigationRegion3D
 
 
 func _ready() -> void:
+    # D-053 · PSX look (screen effect + PSX material on imported models); F10 toggles it.
+    add_child(PsxLook.new())
     game_state = GameState.open(save_path)
     run_state = RunState.start(game_state)
     _setup_environment()

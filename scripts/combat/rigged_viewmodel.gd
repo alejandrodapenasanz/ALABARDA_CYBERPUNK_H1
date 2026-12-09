@@ -28,7 +28,7 @@ const SPECS := {
         "reload": &"reload", "draws": [&"draw"],
         "idle_empty": &"idle_empty", "reload_empty": &"reload_empty",
         "eye_origin": false, "arms_pose": &"pistol_suppressed", "arms_parent": &"Kick",
-        "arms_offset": Vector3(0.0, -0.05, -0.12),
+        "arms_offset": Vector3(0.0, -0.05, -0.12), "one_hand": true,
     },
     &"uzi": {
         "scene": "res://resources/local_experiments/uzi/uzi.glb",
@@ -157,6 +157,19 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     parent.add_child(arms)
     # arms_offset (Model space) closes the A-008 pistol fist on this gun's grip.
     arms.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY, spec.get("arms_offset", Vector3.ZERO))
+    if spec.get("one_hand", false):
+        _fold_left_arm(arms)
+
+
+## D-052: a pistol is held with one hand. The A-008 grip poses are two-handed (authored in
+## Blender), so the left arm is folded into its shoulder, which sits outside the view.
+static func _fold_left_arm(arms: Node3D) -> void:
+    for skeleton in arms.find_children("*", "Skeleton3D", true, false):
+        var bone: int = skeleton.find_bone("shoulder.L")
+        if bone < 0:
+            continue
+        skeleton.set_bone_pose_scale(bone, Vector3.ONE * 0.001)
+        skeleton.set_meta("left_arm_folded", true)
 
 
 func library(data: Resource) -> AnimationLibrary:

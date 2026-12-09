@@ -1,5 +1,16 @@
 # DECISIONS — registro maestro vigente
 
+## D-053 · Aspecto PSX en el juego, pistola a una mano y más grande · 2026-12-09 · APROBADA como encargo
+
+Fuente: el creador indica que la pistola sigue siendo enana, que una pistola se sujeta con una mano, que los assets «se importan fatal», y pide aplicar a **su juego** (no al mapa de ejemplo del cementerio) el shader PSX de `assets/SHADER`. **Sustituye parcialmente a D-045** en lo relativo a no aplicar técnicas PSX: el creador las pide expresamente.
+
+Ejecución (Claude, Godot 4.7.2):
+- `assets/SHADER` solo conserva README, licencia (CC0, Francisco Cidade), `demo.gd` y la escena de ejemplo: **el código de los shaders no está** (los `.gdshader`/`.tres` contienen modelos). Implementación propia en `resources/shaders/psx/` a partir de la documentación del README, con los **mismos nombres de parámetros**, para poder sustituirla por los archivos originales.
+- `scripts/world/psx_look.gd`: efecto de pantalla bajo el HUD (píxel ×3, color de 15 bits, tramado 4×4, grano y viñeta suaves) y material PSX (snap de vértices, texturas afines, luz por vértice) en los materiales internos de los modelos importados. Los materiales creados por scripts (`material_override`, overrides de superficie: greybox, pantallas, resaltados, fogonazo) no se tocan. **F10** lo activa o desactiva.
+- Beretta ×1,5 en primera persona (el modelo del suelo y de la vitrina mantiene el tamaño real), material mate como lo importa Godot (antes metalizado 0,35, de ahí el aspecto blanquecino), **brazo izquierdo plegado** (agarre a una mano) y nuevo encuadre. Comparación del FBX importado por Godot frente al GLB propio: misma geometría, UV y texturas.
+- Pruebas: importación, 170 + 182, arranque, estático y probe gráfico PASS. Aprobación visual pendiente.
+
+
 ## D-052 · Beretta M9 como pistola silenciada, carpetas GUNS/PROPS y revisión de packs nuevos · 2026-12-09 · APROBADA como encargo
 
 Fuente: el creador pide poner en mayúsculas las carpetas de `assets/guns` y `assets/attrezzo` (esta con otro nombre, por ser objetos variados que no son armas), que la pistola principal silenciada sea la **Beretta M9 del PSX Pistol Pack** con la corredera hacia atrás al disparar si el pack la anima, y revisar televisores, NPC y los fusiles AS Val / VSS Vintorez / SR-3 Vikhr.

@@ -137,7 +137,7 @@
   },
   "animation_authorship": "own work for ALABARDA on the supplied pieces (D-052)",
   "sounds": "res://resources/local_experiments/a3000/sound/ (A-019 local WAVs, same UNVERIFIED status)",
-  "scale": 0.0009372937480794088,
+  "scale": 0.0014059406221191132,
   "grip_target": [
     -0.01,
     -0.2,
@@ -145,30 +145,33 @@
   ],
   "muzzle": [
     -0.01,
-    -0.13101518014135555,
-    -0.3932079274422298
+    -0.09652277021203329,
+    -0.5598118911633447
   ],
   "slide_travel_m": 0.032,
   "arms_pose": "pistol_suppressed",
   "arms_parent": "Kick",
+  "one_hand": true,
   "wall_bounds": {
     "position": [
-      -0.0752427636817904,
-      -0.4688300539640259,
-      -0.3952891613880496
+      -0.10036414552268559,
+      -0.5432450809460387,
+      -0.5629337420820744
     ],
     "size": [
-      0.14343210749050544,
-      0.45772460303945045,
-      0.437127313535338
+      0.1839815174037089,
+      0.6390869045591756,
+      0.6310742429807253
     ]
   },
   "wall_bounds_scope": "local AABB corners of the weapon pieces, Model space before viewmodel_offset; magazine included over its whole reload path; hands are visual",
   "world_model": {
     "length_m": 0.36966424128103115
   },
+  "view_scale": 1.5,
+  "material": "matte (metallic 0, roughness 0.9), as Godot imports the FBX",
   "output_sha256": {
-    "beretta_m9.glb": "eccfc95a402467efc16dc9cbfbbf670ae878dca96aa1a03e5fccf4b4c3bc503e",
-    "beretta_m9_world.glb": "fe90fcf6ad02de0f0c6d5e8dc82ed080458f45c3b7a91b3319ccdc76e7089faa"
+    "beretta_m9.glb": "ce3090c049c59ae657fd535839c67639453738846360f8ba4142690140b8f241",
+    "beretta_m9_world.glb": "931d94c13dda78b2136e4ee84b554ce8790bcd280a4c963e78683a36ef3bf778"
   }
 }

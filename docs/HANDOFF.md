@@ -1,5 +1,10 @@
 # HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
 
+## Entrega D-053 · aspecto PSX y pistola a una mano · 2026-12-09
+
+Efecto PSX en todo el juego (F10 activa/desactiva), Beretta más grande y a una mano. Godot 4.7.2: importación, 170 + 182, arranque, estático y probe PASS. [Capturas](../validation/B05/evidence/psx_onehand_20261209/). Pendiente: el creador vuelve a descargar «PSX - Godot Shader» (faltan sus shaders en `assets/SHADER`) y revisa en F5 el aspecto y la pistola. Sin merge ni B6.
+
+
 ## Entrega D-052 · Beretta M9 · 2026-12-09
 
 Pistola silenciada = Beretta M9 del PSX Pistol Pack con corredera animada (ciclo en cada disparo, bloqueo con el último cartucho y liberación en la recarga en vacío); carpetas `assets/GUNS` y `assets/PROPS`. Godot 4.7.2: importación, 170 unitarias + 182 integración, arranque y `tools/art/rig_weapons_probe.gd` PASS. [Capturas](../validation/B05/evidence/beretta_20261209/), [decisión](DECISIONS.md), [registro](ASSET_REGISTRY.md). Siguiente paso: el creador revisa en F5 (tecla 2) el encuadre y el agarre, dispara 12 veces y deja que recargue. Licencia del pack UNVERIFIED. B5 INTEGRATION_READY, sin merge ni B6.

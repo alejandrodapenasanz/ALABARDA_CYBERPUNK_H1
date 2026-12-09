@@ -1,5 +1,11 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-053 · PSX - Godot Shader · 2026-12-09
+
+- **A-025 PSX - Godot Shader** (`assets/SHADER/`): Francisco Cidade, **CC0 1.0** según su LICENSE (incluido, con el nombre de archivo cambiado, en `ember.png`); modelos de ejemplo Kenney Graveyard Kit CC0. En el repositorio faltan los archivos de shader: los nombres no corresponden a su contenido. `resources/shaders/psx/` es implementación propia a partir del README (mismos parámetros). Pendiente: volver a descargar el pack desde itch.io y sustituir esos cinco archivos. El ejemplo del cementerio no se usa.
+- A-024 Beretta: vista ×1,5, material mate y una sola mano (D-053).
+
+
 ## D-052 · A-024 Beretta M9 · carpetas GUNS/PROPS · revisión de packs · 2026-12-09
 
 - **Renombrado:** `assets/guns/` → `assets/GUNS/` y `assets/attrezzo/` → `assets/PROPS/`, con subcarpetas en mayúsculas (`PSX_PISTOL_PACK`, `PS1_RETRO_TV`, `AS_VAL`, `VS_VIN`, `VIHR_SR-3`, `RETROPSX_REGULAR_UZI`, `DEFAULT_PISTOL`, `SCREEN_DISPLAYS`; `CANDLE` sin cambios). Las rutas de este registro se han actualizado; los textos históricos que dicen «attrezzo»/«guns» se refieren a estas carpetas.

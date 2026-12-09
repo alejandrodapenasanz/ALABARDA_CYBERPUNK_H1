@@ -27,6 +27,9 @@ PACK = 'assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M'
 # Model-space placement (pre-viewmodel_offset), shared with the A-008 pistol grip (D-048) and the Uzi.
 GRIP_TARGET = np.array([-0.01, -0.20, -0.06])
 REAL_LENGTH_M = 0.217                         # Beretta 92FS / M9 overall length without suppressor
+# The A-008 hands are large: at real size the pistol reads as a toy (creator feedback D-052, like
+# the revolver x1.35 in D-047). Viewmodel only; the world model keeps the real size.
+VIEW_SCALE = 1.5
 GRIP_SOURCE = np.array([-76.0, 95.0, 0.0])    # centre of the grip, FBX world units
 MUZZLE_SOURCE = np.array([279.5, 168.6, 0.0])  # front face of the suppressor, FBX world units
 HAMMER_PIVOT = np.array([-93.0, 158.0, 0.0])
@@ -176,7 +179,7 @@ def main():
     body = part('Body')
     slide = part('Slide')
     length_src = max(body[0][:, 0].max(), slide[0][:, 0].max()) - min(body[0][:, 0].min(), slide[0][:, 0].min())
-    scale = REAL_LENGTH_M / float(length_src)
+    scale = REAL_LENGTH_M / float(length_src) * VIEW_SCALE
 
     def to_kick(points):
         """FBX world -> Kick space (Kick sits on GRIP_TARGET in Model space)."""
@@ -215,7 +218,7 @@ def main():
             key = id(rgba)
             if key not in mat_index:
                 tex = writer.texture(rgba, 'Beretta_%s' % name.replace('.', '_'), nearest=False)
-                mat_index[key] = writer.material('Beretta_%s' % name.replace('.', '_'), tex, roughness=0.55, metallic=0.35)
+                mat_index[key] = writer.material('Beretta_%s' % name.replace('.', '_'), tex, roughness=0.9, metallic=0.0)
         prims_by_node = {}
         for node, (pivot, sets) in pieces.items():
             prims = []
@@ -292,7 +295,7 @@ def main():
     allp = np.concatenate([p['positions'] for p in prims])
     centre = (allp.min(0) + allp.max(0)) / 2
     for p in prims:
-        p['positions'] = p['positions'] - centre
+        p['positions'] = (p['positions'] - centre) / VIEW_SCALE
     ww.node('BerettaWorld', mesh=ww.mesh('BerettaWorld', prims))
     world_glb = out / 'beretta_m9_world.glb'
     ww.save(world_glb, extras={'source': 'PSX Pistol Pack - Baretta9M (rest pose)', 'decision': 'D-052'})
@@ -309,10 +312,11 @@ def main():
         'sounds': SOUNDS + ' (A-019 local WAVs, same UNVERIFIED status)',
         'scale': scale, 'grip_target': GRIP_TARGET.tolist(), 'muzzle': (muzzle + GRIP_TARGET).tolist(),
         'slide_travel_m': SLIDE_TRAVEL_M,
-        'arms_pose': 'pistol_suppressed', 'arms_parent': 'Kick',
+        'arms_pose': 'pistol_suppressed', 'arms_parent': 'Kick', 'one_hand': True,
         'wall_bounds': {'position': low.tolist(), 'size': (high - low).tolist()},
         'wall_bounds_scope': 'local AABB corners of the weapon pieces, Model space before viewmodel_offset; magazine included over its whole reload path; hands are visual',
-        'world_model': {'length_m': float((allp.max(0) - allp.min(0))[2])},
+        'world_model': {'length_m': float((allp.max(0) - allp.min(0))[2]) / VIEW_SCALE},
+        'view_scale': VIEW_SCALE, 'material': 'matte (metallic 0, roughness 0.9), as Godot imports the FBX',
         'output_sha256': {p.name: sha(p) for p in [glb, world_glb]},
     }
     (out / 'conversion.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
