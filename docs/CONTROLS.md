@@ -15,7 +15,7 @@
 | Salto/sprint | Espacio/Shift actuales | Continuidad H1; remapeo futuro |
 | Recargar | R (D-033) + automática al vaciar | En el juego actual R recarga (D-033); el reinicio de blancos con R pertenece solo a la fixture histórica H1 |
 | Ultimate | Q (D-033) | Implementada en B2 (H09); requiere 100 de energía |
-| Menú/pausa/cursor | Escape libera cursor en el juego actual | No pausa actualmente; detalle pendiente H16/H22 |
+| Menú/pausa/cursor | **Esc = menú de pausa** (D-055) | B7/H22: Esc congela el mundo y abre MENÚ / OPCIONES / CONTROLES; Esc de nuevo reanuda. Ya no hay «Esc libera el ratón»: el menú muestra el cursor |
 | Extracción | No existe | F mantenida para extraer SUPERSEDED; F pasa a interacción (D-027) |
 
 ## Dash
@@ -70,3 +70,15 @@ Sin teclas nuevas: todo usa **F** (interactuar) y **E** solo cura. La terminal d
 - **Montaje:** F en la mesa empieza el paso siguiente (arma 4 pasos, mejora 3, USB 1). Alejarse más de 3 m, abrir una terminal o morir cancela solo ese paso. Un paquete bloqueado (mejora sin su arma montada, USB sin sus prerrequisitos) se retira de la mesa con F. Instalar una mejora o un USB reinicia el intento al momento para aplicarlo.
 - **Arsenal:** SLOT 1/2/3 asignan cualquier arma montada a cualquier slot o lo vacían (sin duplicados); ULTIMATE elige la equipada (Q la activa); FIRMWARE solo muestra lo instalado. El cambio se aplica al momento y se guarda.
 - **Reiniciar dentro de la guarida** reaparece en su entrada.
+
+
+## Pausa, opciones, ayuda y remapeo — B7 (H22, D-055)
+
+- **Esc** abre el menú de pausa y congela el mundo (también el reloj del contrato). Con el ORDENADOR o el ARSENAL abiertos, Esc los cierra como antes y no abre la pausa.
+- **Menú:** ↑/↓ o W/S eligen, ←/→ o A/D cambian un valor (o la pestaña si la fila no tiene valor), TAB pasa de pestaña, F/INTRO/ESPACIO aceptan, Esc continúa. **Ratón:** clic en una pestaña la abre; clic en una fila la acepta; en un valor, clic izquierdo sube y derecho baja.
+- **MENÚ:** CONTINUAR · ABANDONAR CONTRATO (solo dentro de un contrato; sin pago, vuelve a la guarida; pide confirmación) · SALIR DEL JUEGO (pide confirmación; el progreso ya está guardado).
+- **OPCIONES:** sensibilidad del ratón (×0,25–×3), volumen (0–100 %), campo de visión (60–100°), ventana / pantalla completa, resolución (1280×720, 1600×900, 1920×1080), efecto PSX, ayuda en pantalla, subtítulos de sonido (el timbre de las entregas), restablecer.
+- **CONTROLES:** remapeo de las 13 acciones de teclado (mover, correr, saltar, interactuar, curar, recargar, ultimate, slots). Se rechaza una tecla ya usada por otra acción y las reservadas **Esc, F1, F10, INTRO y TAB**. Clic izquierdo/derecho quedan en el ratón. El dash sigue siendo el doble toque de la tecla de dirección que se haya asignado. Las teclas de navegación del ordenador/arsenal no cambian.
+- **F1** muestra u oculta la ayuda en pantalla; **F10** activa o desactiva el efecto PSX. Ambos se guardan.
+- **Primera vez:** mientras no exista el archivo de opciones, la ayuda empieza con una línea de bienvenida que indica el camino (guarida → ordenador → contrato). Desaparece al guardar cualquier opción. Abrir el juego no escribe ningún archivo.
+- Las opciones se guardan en `settings.cfg`, junto a la partida (`%APPDATA%\Godotpp_userdata\ALABARDA -- Cyberpunk\saves\`), separadas del progreso. Un archivo dañado o manipulado vuelve a los valores por defecto.

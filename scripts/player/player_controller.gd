@@ -37,6 +37,9 @@ const DEFAULT_CONFIG := preload("res://resources/player/movement_default.tres")
 const INTERACTABLE_GROUP := &"interactable"
 const WallGuard = preload("res://scripts/player/weapon_wall_guard.gd")
 const DEFAULT_FOV := 75.0
+## H22 · Options: field of view out of the scope (GameSettings.fov) and mouse sensitivity multiplier.
+var base_fov := DEFAULT_FOV
+var sensitivity_scale := 1.0
 const STEALTH_DEFAULT := preload("res://resources/ai/stealth_default.tres")
 
 @export var config: PlayerMovementConfig
@@ -106,7 +109,7 @@ func _ready() -> void:
     health.died.connect(_on_died)
     manual_heal = ManualHeal.new(health, energy, energy.config)
     ultimate.setup(self, energy.config)
-    camera.fov = DEFAULT_FOV
+    camera.fov = base_fov
     hitbox.deflector = self
     var excluded: Array[RID] = [get_rid(), hitbox.get_rid()]
     weapon_slots.equipped_changed.connect(_on_weapon_equipped)
@@ -120,6 +123,15 @@ func _ready() -> void:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## H22 · Applies the player options (FOV keeps the scope zoom if it is active).
+func apply_settings(settings: GameSettings) -> void:
+    var scoped := camera != null and is_scoped()
+    base_fov = settings.fov
+    sensitivity_scale = settings.mouse_sensitivity
+    if camera != null and not scoped:
+        camera.fov = base_fov
+
+
 func apply_config() -> void:
     dash.configure(config.dash_duration_s, config.dash_cooldown_s, config.dash_speed_mps)
     double_tap.window_s = config.double_tap_window_s
@@ -131,9 +143,6 @@ func apply_config() -> void:
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         look(event.relative)
-        return
-    if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
         return
     if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
             and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and capture_mouse_on_ready:
@@ -162,7 +171,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func look(relative: Vector2) -> void:
-    var sensitivity := config.mouse_sensitivity * camera.fov / DEFAULT_FOV  # slower while scoped
+    var sensitivity := config.mouse_sensitivity * sensitivity_scale * camera.fov / base_fov  # slower while scoped
     ultimate.manual_look(Vector2(-relative.x, -relative.y) * sensitivity)
     var target_pitch := clampf(pitch - relative.y * sensitivity, -1.45, 1.45)
     wall_guard.turn(-relative.x * sensitivity, target_pitch - pitch)
@@ -329,11 +338,11 @@ func set_secondary_held(held: bool) -> void:
     if secondary_held and weapon.data.secondary == WeaponData.Secondary.SCOPE:
         var state := weapon.attack_machine.state
         scoped = state != AttackStateMachine.State.RELOAD and state != AttackStateMachine.State.DRAW
-    camera.fov = weapon.data.scope_fov if scoped else DEFAULT_FOV
+    camera.fov = weapon.data.scope_fov if scoped else base_fov
 
 
 func is_scoped() -> bool:
-    return not is_equal_approx(camera.fov, DEFAULT_FOV)
+    return not is_equal_approx(camera.fov, base_fov)
 
 
 func is_deflecting() -> bool:

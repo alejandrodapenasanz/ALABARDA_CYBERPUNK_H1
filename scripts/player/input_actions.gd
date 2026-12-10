@@ -4,7 +4,8 @@ extends RefCounted
 ## keeps raw keys and Q dash. Current bindings follow docs/CONTROLS.md:
 ## WASD move, double tap dash (D-025), Shift sprint, Space jump, F interact (D-027),
 ## E hold to heal (H08), left click fire, right click weapon secondary (D-033),
-## R reload, Q ultimate, 1/2/3 weapon slots (D-033). Pause has NO approved binding.
+## R reload, Q ultimate, 1/2/3 weapon slots (D-033). Esc = pause menu, F1 = help, F10 = PSX look (D-055,
+## owned by the game shell, never remappable). Keyboard actions can be remapped in the pause menu (GameSettings).
 
 const MOVE_FORWARD := &"move_forward"
 const MOVE_BACK := &"move_back"

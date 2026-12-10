@@ -32,6 +32,8 @@ var floor := 1
 var outcome: int = Outcome.ACTIVE
 var started_msec := 0
 var ended_msec := 0
+var paused_msec := 0
+var _paused_at := -1
 var floor_1_detected := false
 var general_alarm := false
 var floor_2_cleared := false
@@ -123,9 +125,22 @@ func abandon() -> bool:
     return true
 
 
+## Contract time, without the time spent in the pause menu (H22).
 func elapsed_s() -> float:
     var end := ended_msec if ended_msec > 0 else Time.get_ticks_msec()
-    return maxf(0.0, (end - started_msec) / 1000.0)
+    var paused := paused_msec + (Time.get_ticks_msec() - _paused_at if _paused_at >= 0 else 0)
+    return maxf(0.0, (end - started_msec - paused) / 1000.0)
+
+
+func pause_clock() -> void:
+    if _paused_at < 0 and is_active():
+        _paused_at = Time.get_ticks_msec()
+
+
+func resume_clock() -> void:
+    if _paused_at >= 0:
+        paused_msec += Time.get_ticks_msec() - _paused_at
+        _paused_at = -1
 
 
 ## Status of one objective: "done", "failed" or "pending" (still achievable).

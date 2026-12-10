@@ -63,6 +63,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
     var key := event as InputEventKey
     if key != null and key.pressed and not key.echo and key.keycode == TOGGLE_KEY:
         set_enabled(not enabled)
+        if GameSettings.current != null:  # H22 · F10 and the options menu share the saved value
+            GameSettings.current.psx_enabled = enabled
+            GameSettings.current.save()
         get_viewport().set_input_as_handled()
 
 

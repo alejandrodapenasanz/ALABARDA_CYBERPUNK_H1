@@ -150,7 +150,9 @@ func ring_bell(key: String) -> void:
     if bell_player != null:
         bell_player.play()
     bell_rang.emit(key)
-    notice.emit("♪ DING-DONG · PAQUETE EN LA PUERTA DE LA GUARIDA: %s" % game_state.delivery_name(key), 3.0)
+    # H22 · sound caption (option SUBTÍTULOS DE SONIDO); the arrival notice is always shown
+    var caption := "♪ DING-DONG · " if GameSettings.captions_enabled() else ""
+    notice.emit("%sPAQUETE EN LA PUERTA DE LA GUARIDA: %s" % [caption, game_state.delivery_name(key)], 3.0)
 
 
 func _build_bell() -> void:

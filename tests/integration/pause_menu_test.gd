@@ -1,0 +1,231 @@
+extends GdUnitTestSuite
+## B7 · H22 · Pause menu in the real game (D-055): Esc pauses the world and Esc resumes, nothing reaches
+## the player while paused, options apply at once and persist, remapping works in play, the terminal
+## keeps its own Esc, abandoning the contract pays nothing and goes to the safehouse, quitting asks for
+## confirmation, F1 toggles the help and the contract clock skips the pause.
+
+const World = preload("res://tests/support/test_world.gd")
+const Fixture = preload("res://tests/support/save_fixture.gd")
+const Main = preload("res://scripts/main.gd")
+
+var save_dir := ""
+var nodes: Array[Node] = []
+var reloads := 0
+var quits := 0
+
+
+func before_test() -> void:
+    World.release_all()
+    Main.respawn_in_hideout = false
+    Main.contract_session = {}
+    reloads = 0
+    quits = 0
+    save_dir = Fixture.new_dir("pause_menu")
+
+
+func after_test() -> void:
+    get_tree().paused = false
+    World.release_all()
+    Main.respawn_in_hideout = false
+    Main.contract_session = {}
+    GameSettings.defaults().apply_bindings()
+    GameSettings.current = null
+    PsxLook.enabled = true
+    for node in nodes:
+        if is_instance_valid(node):
+            node.free()
+    nodes.clear()
+    Fixture.cleanup(save_dir)
+
+
+func _frames(count: int) -> void:
+    for i in range(count):
+        await get_tree().process_frame
+
+
+func _press(code: Key) -> void:
+    Input.parse_input_event(World.key_event(code, true))
+    Input.parse_input_event(World.key_event(code, false))
+    Input.flush_buffered_events()
+    await get_tree().process_frame
+
+
+func _game(in_contract: bool = false) -> Node:
+    Main.contract_session = {"active": true} if in_contract else {}
+    var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+    var game := scene.instantiate()
+    game.capture_mouse_on_start = false
+    game.save_path = Fixture.path_in(save_dir)
+    game.reload_hook = func(): reloads += 1
+    game.quit_hook = func(): quits += 1
+    add_child(game)
+    nodes.append(game)
+    await _frames(5)
+    return game
+
+
+func test_escape_pauses_and_resumes_the_world() -> void:
+    var game = await _game()
+    var menu: PauseMenu = game.pause_menu
+    await _press(KEY_ESCAPE)
+    assert_bool(menu.is_open()).is_true()
+    assert_bool(get_tree().paused).is_true()
+    assert_str(menu.text()).contains("CONTINUAR")
+    assert_str(menu.text()).not_contains("ABANDONAR")  # no contract in progress
+    # the world does not move or receive input while paused
+    var position: Vector3 = game.player.global_position
+    var slot: int = game.player.weapon_slots.selected_slot
+    await _press(KEY_2)
+    Input.parse_input_event(World.key_event(KEY_W, true))
+    await _frames(10)
+    Input.parse_input_event(World.key_event(KEY_W, false))
+    assert_that(game.player.global_position).is_equal(position)
+    assert_int(game.player.weapon_slots.selected_slot).is_equal(slot)
+    await _press(KEY_ESCAPE)
+    assert_bool(menu.is_open()).is_false()
+    assert_bool(get_tree().paused).is_false()
+    # CONTINUAR also resumes
+    menu.open()
+    menu.confirm()
+    assert_bool(get_tree().paused).is_false()
+
+
+func test_terminal_keeps_its_own_escape() -> void:
+    var game = await _game()
+    game.terminal.open(ShopTerminal.SHOP)
+    await _press(KEY_ESCAPE)
+    assert_bool(game.terminal.is_open()).is_false()
+    assert_bool(game.pause_menu.is_open()).is_false()
+    assert_bool(get_tree().paused).is_false()
+    game.terminal.open(ShopTerminal.SHOP)
+    assert_bool(game.pause_menu.open()).is_false()
+    game.terminal.close()
+
+
+func test_options_apply_at_once_and_persist() -> void:
+    var game = await _game()
+    var menu: PauseMenu = game.pause_menu
+    menu.open()
+    menu.select_tab(PauseMenu.TABS.find("OPCIONES"))
+    var listing := menu.text()
+    for text in ["SENSIBILIDAD", "VOLUMEN", "CAMPO DE VISIÓN", "VENTANA", "RESOLUCIÓN", "EFECTO PSX", "AYUDA", "SUBTÍTULOS"]:
+        assert_str(listing).contains(text)
+    # FOV: two steps up → 85
+    menu.cursor = PauseMenu.OPTIONS.find("fov")
+    await _press(KEY_RIGHT)
+    await _press(KEY_D)
+    assert_float(game.player.camera.fov).is_equal(85.0)
+    assert_float(game.player.base_fov).is_equal(85.0)
+    # sensitivity, volume, PSX, help
+    menu.cursor = PauseMenu.OPTIONS.find("mouse_sensitivity")
+    menu.adjust(1)
+    assert_float(game.player.sensitivity_scale).is_equal(1.25)
+    menu.cursor = PauseMenu.OPTIONS.find("master_volume")
+    for i in range(8):
+        menu.adjust(-1)
+    assert_bool(AudioServer.is_bus_mute(0)).is_true()
+    menu.cursor = PauseMenu.OPTIONS.find("psx_enabled")
+    menu.confirm()
+    assert_bool(PsxLook.enabled).is_false()
+    assert_bool(game.psx_look.screen.get_parent().visible).is_false()
+    menu.cursor = PauseMenu.OPTIONS.find("help_visible")
+    menu.confirm()
+    assert_bool(game.help_label.visible).is_false()
+    menu.close()
+    # saved next to the save file and read by the next attempt
+    var reopened = await _game()
+    assert_float(reopened.player.base_fov).is_equal(85.0)
+    assert_float(reopened.player.sensitivity_scale).is_equal(1.25)
+    assert_bool(reopened.help_label.visible).is_false()
+    assert_bool(PsxLook.enabled).is_false()
+    # reset
+    reopened.pause_menu.open()
+    reopened.pause_menu.select_tab(1)
+    reopened.pause_menu.cursor = PauseMenu.OPTIONS.size()  # RESTABLECER OPCIONES
+    reopened.pause_menu.confirm()
+    assert_float(reopened.player.base_fov).is_equal(75.0)
+    assert_bool(AudioServer.is_bus_mute(0)).is_false()
+    assert_bool(PsxLook.enabled).is_true()
+    reopened.pause_menu.close()
+
+
+func test_remapping_in_play() -> void:
+    var game = await _game()
+    var menu: PauseMenu = game.pause_menu
+    menu.open()
+    menu.select_tab(PauseMenu.TABS.find("CONTROLES"))
+    assert_str(menu.text()).contains("INTERACTUAR")
+    menu.cursor = GameSettings.REMAPPABLE.find(InputActions.RELOAD)
+    await _press(KEY_ENTER)
+    assert_str(String(menu.capturing)).is_equal("reload")
+    await _press(KEY_F)  # already INTERACTUAR
+    assert_str(menu.message).contains("ya usada por INTERACTUAR")
+    assert_int(game.settings.bindings[InputActions.RELOAD]).is_equal(KEY_R)
+    menu.confirm()
+    await _press(KEY_ESCAPE)  # cancels the capture, keeps the menu open
+    assert_bool(menu.is_open()).is_true()
+    assert_str(menu.message).contains("cancelado")
+    menu.confirm()
+    await _press(KEY_T)
+    assert_int(game.settings.bindings[InputActions.RELOAD]).is_equal(KEY_T)
+    assert_str(menu.text()).contains("RECARGAR")
+    menu.close()
+    var t := InputEventKey.new()
+    t.keycode = KEY_T
+    assert_bool(t.is_action(InputActions.RELOAD)).is_true()
+    var reopened = await _game()
+    assert_int(reopened.settings.bindings[InputActions.RELOAD]).is_equal(KEY_T)
+
+
+func test_abandon_contract_pays_nothing_and_returns_home() -> void:
+    var game = await _game(true)
+    var menu: PauseMenu = game.pause_menu
+    menu.open()
+    assert_str(menu.text()).contains("ABANDONAR CONTRATO")
+    menu.cursor = 1
+    menu.confirm()
+    assert_bool(menu.is_open()).is_true()  # first press only arms it
+    assert_str(menu.message).contains("sin pago")
+    assert_int(reloads).is_equal(0)
+    menu.confirm()
+    assert_bool(get_tree().paused).is_false()
+    assert_int(game.contract.run.outcome).is_equal(ContractRun.Outcome.ABANDONED)
+    assert_int(reloads).is_equal(1)
+    assert_bool(Main.contract_session.is_empty()).is_true()
+    assert_int(game.game_state.credits()).is_equal(2000)
+    assert_bool(Main.respawn_in_hideout).is_true()
+
+
+func test_quit_asks_for_confirmation() -> void:
+    var game = await _game()
+    var menu: PauseMenu = game.pause_menu
+    menu.open()
+    menu.cursor = 1  # SALIR DEL JUEGO (no contract)
+    menu.confirm()
+    assert_int(quits).is_equal(0)
+    menu.move_cursor(-1)  # moving away disarms it
+    menu.move_cursor(1)
+    menu.confirm()
+    assert_int(quits).is_equal(0)
+    menu.confirm()
+    assert_int(quits).is_equal(1)
+    assert_bool(get_tree().paused).is_false()
+
+
+func test_f1_toggles_help_and_contract_clock_skips_the_pause() -> void:
+    var game = await _game(true)
+    assert_bool(game.help_label.visible).is_true()
+    assert_str(game.help_label.text).contains("BIENVENIDO")  # first launch onboarding
+    await _press(KEY_F1)
+    assert_bool(game.help_label.visible).is_false()
+    await _press(KEY_F1)
+    assert_bool(game.help_label.visible).is_true()
+    var run: ContractRun = game.contract.run
+    game.pause_menu.open()
+    var before := run.elapsed_s()
+    await _frames(30)
+    await get_tree().create_timer(0.5, true, false, true).timeout
+    assert_float(run.elapsed_s() - before).is_less(0.05)
+    game.pause_menu.close()
+    var second = await _game()
+    assert_str(second.help_label.text).not_contains("BIENVENIDO")  # gone once an option was saved (F1)

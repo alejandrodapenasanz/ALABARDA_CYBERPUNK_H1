@@ -71,12 +71,25 @@ var contract_result: Dictionary = {}
 var result_panel: ContractResultPanel
 ## Test hook replacing the scene reload of a new attempt (see _reload_scene).
 var reload_hook: Callable
+## B7 · H22 · Options (GameSettings next to the save), pause menu, on-screen help and PSX look.
+var settings: GameSettings
+var pause_menu: PauseMenu
+var help_label: Label
+var psx_look: PsxLook
+## Tests replace the real quit (get_tree().quit) to observe it.
+var quit_hook: Callable
 
 
 func _ready() -> void:
-    # D-053 · PSX look (screen effect + PSX material on imported models); F10 toggles it.
-    add_child(PsxLook.new())
     game_state = GameState.open(save_path)
+    # H22 · options live next to the save: an isolated test save never reads the player's real options
+    settings = GameSettings.load_from(GameSettings.path_for_save(game_state.store.path))
+    GameSettings.current = settings
+    PsxLook.enabled = settings.psx_enabled
+    settings.apply_bindings()
+    # D-053 · PSX look (screen effect + PSX material on imported models); F10 toggles it.
+    psx_look = PsxLook.new()
+    add_child(psx_look)
     run_state = RunState.start(game_state)
     _setup_environment()
     _setup_range()
@@ -135,6 +148,7 @@ func _ready() -> void:
         _setup_contract()
     navigation = InfiltrationSector.bake_navigation(self)
     _setup_hud()
+    apply_settings()
     hideout.terminal = terminal
     hideout.arsenal = arsenal
     var networks: Array[SecurityNetwork] = [sector.network]
@@ -589,12 +603,36 @@ func _setup_hud() -> void:
     marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(marker_layer)
-    var help := _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
-    help.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
+    help_label = _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
+    help_label.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
             + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
             + "ARMAS EN EL SUELO: F recoger en el slot seleccionado  |  CONSOLA ULTIMATES: F cambiar / Q activar\n" \
             + "CONSOLA DIFICULTAD: F cambiar (reinicia el intento)  |  GUARIDA (puerta oeste): ORDENADOR / ARSENAL / MESA con F\n" \
-            + "RATÓN mirar  |  ESC liberar ratón  |  ALABARDA // ZONA DE ENTRENAMIENTO"
+            + "RATÓN mirar  |  ESC pausa y opciones  |  F1 ocultar esta ayuda  |  F10 efecto PSX"
+    if settings.first_launch:
+        # H22 · onboarding while no options file exists (opening the game writes nothing, B4); it goes away
+        # once the player saves any option (F1, F10 or the pause menu)
+        help_label.text = "BIENVENIDO A ALABARDA · entra en la GUARIDA (puerta oeste) y acepta un contrato en el ORDENADOR\n" \
+                + help_label.text
+    pause_menu = PauseMenu.new()
+    pause_menu.settings = settings
+    pause_menu.recapture_mouse = capture_mouse_on_start
+    pause_menu.can_open = func() -> bool: return not terminal.is_open() and not arsenal.is_open()
+    pause_menu.in_contract = func() -> bool: return contract != null and contract.run.is_active()
+    pause_menu.settings_changed.connect(apply_settings)
+    pause_menu.opened.connect(func():
+        if contract != null:
+            contract.run.pause_clock())
+    pause_menu.resumed.connect(func():
+        if contract != null:
+            contract.run.resume_clock())
+    pause_menu.abandon_requested.connect(abandon_contract)
+    pause_menu.quit_requested.connect(func():
+        if quit_hook.is_valid():
+            quit_hook.call()
+        else:
+            get_tree().quit())
+    layer.add_child(pause_menu)
     var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
     crosshair.text = "+"
     crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -646,6 +684,25 @@ func _on_player_died() -> void:
     var where := "  //  el contrato vuelve a la PLANTA 1" if contract != null else ""
     _feedback("HAS MUERTO%s  //  reinicio en %d s" % [where, int(RESTART_AFTER_DEATH_S)], RESTART_AFTER_DEATH_S + 1.0)
     restart_left = RESTART_AFTER_DEATH_S
+
+
+## H22 · Applies the options to the player, audio, window, PSX look and help (bindings are applied
+## by GameSettings itself when they change).
+func apply_settings() -> void:
+    player.apply_settings(settings)
+    settings.apply_audio()
+    settings.apply_window()
+    if psx_look != null and PsxLook.enabled != settings.psx_enabled:
+        psx_look.set_enabled(settings.psx_enabled)
+    help_label.visible = settings.help_visible
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+    if event.pressed and not event.echo and event.keycode == KEY_F1:
+        settings.help_visible = not settings.help_visible
+        settings.save()
+        apply_settings()
+        get_viewport().set_input_as_handled()
 
 
 func _feedback(message: String, duration: float) -> void:
