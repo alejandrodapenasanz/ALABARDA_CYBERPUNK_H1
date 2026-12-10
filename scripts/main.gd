@@ -20,6 +20,8 @@ const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd
 const CONSOLE_SCRIPT := preload("res://scripts/interaction/action_console.gd")
 const Hazards := preload("res://scripts/world/environment_hazards.gd")
 const RESTART_AFTER_DEATH_S := 3.0
+## B6 · Seconds the victory breakdown stays on screen before returning to the safehouse (F skips).
+const RETURN_AFTER_WIN_S := 8.0
 
 ## B5 · Set right before a restart issued from the safehouse; read (and cleared) by the next attempt.
 static var respawn_in_hideout := false
@@ -62,6 +64,10 @@ var navigation: NavigationRegion3D
 ## B6 · Contract of this attempt (null outside a contract session).
 var contract: YakuzaContract
 var hud_contract: Label
+## B6 · Countdown back to the safehouse after a victory (-1 = none).
+var contract_return_left := -1.0
+## B6 · Result of the victory transaction (shown on the HUD and checked by tests).
+var contract_result: Dictionary = {}
 ## Test hook replacing the scene reload of a new attempt (see _reload_scene).
 var reload_hook: Callable
 
@@ -181,7 +187,9 @@ func _setup_contract() -> void:
     contract.elevator_refused.connect(func(_floor_index: int): _feedback("EL ASCENSOR NO RESPONDE", 1.5))
     contract.objective_failed.connect(func(id: String):
         _feedback("OBJETIVO PERDIDO: %s" % contract.objective_name(id), 2.5))
-    contract.boss_fight_started.connect(func(): _feedback("SALA DEL JEFE", 2.0))
+    contract.boss_fight_started.connect(func(): _feedback("SALA DEL JEFE · %s" % contract.boss.config.display_name, 2.0))
+    contract.boss.phase_changed.connect(func(_phase: int): _feedback("¡EL JEFE CAMBIA DE FASE!", 2.0))
+    contract.won.connect(_on_contract_won)
     player.kill_confirmed.connect(func(_victim: HealthComponent, _gained: float): contract.run.add_kill())
 
 
@@ -205,6 +213,25 @@ func start_contract(difficulty: String = "") -> Dictionary:
     _feedback("CONTRATO YAKUZA ACEPTADO · %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name, 2.0)
     restart_left = 1.0
     return {"ok": true, "code": "OK"}
+
+
+## B6 · H20/H21 · Boss defeated: one autosaved transaction (trophies, shuriken flag, payout, record), keyed
+## by the attempt id so it can never pay twice; then back to the safehouse.
+func _on_contract_won(run: ContractRun) -> void:
+    var breakdown := contract_breakdown(run)
+    contract_result = game_state.complete_contract(run.attempt_id, run.difficulty_id, breakdown,
+            {"seconds": int(run.elapsed_s()), "kills": run.kills})
+    contract_result["breakdown"] = breakdown
+    if contract_result.ok:
+        _feedback("CONTRATO COMPLETADO · TROFEO Y SHURIKENS (arma futura) DESBLOQUEADOS · +%d cr" % contract_result.delta, RETURN_AFTER_WIN_S)
+    else:
+        _feedback("CONTRATO COMPLETADO · NO SE PUDO GUARDAR (%s)" % contract_result.code, RETURN_AFTER_WIN_S)
+    contract_return_left = RETURN_AFTER_WIN_S
+
+
+## Payout of a won run (H21 fills it from the contract economy). {} = no credits.
+func contract_breakdown(_run: ContractRun) -> Dictionary:
+    return {}
 
 
 ## B6 · Leaves the contract without reward and goes back to the safehouse entrance.
@@ -313,6 +340,10 @@ func _process(delta: float) -> void:
     hud_progress.text = progress_text()
     hud_prompt.text = prompt_of(player.focused_interactable)
     _update_head_markers()
+    if contract_return_left > 0.0:
+        contract_return_left -= delta
+        if contract_return_left <= 0.0:
+            end_contract_session()
     if restart_left > 0.0:
         restart_left -= delta
         if restart_left <= 0.0:

@@ -545,3 +545,46 @@ func contract_start_blocker() -> String:
 
 func _result(ok: bool, code: String) -> Dictionary:
     return {"ok": ok, "code": code, "delta": 0, "duplicate": false}
+
+
+# --- B6 · H20/H21 Contract victory --------------------------------------------------------------
+
+const CONTRACT_TROPHY := "yakuza_contract"
+const BOSS_TROPHY := "yakuza_boss"
+const SHURIKEN_FLAG := "shuriken_unlocked"
+
+
+## Victory of ONE contract attempt, in one autosaved transaction keyed by the attempt id: trophies (contract
+## and boss), the future-shuriken flag (never a playable weapon, D-010), the record of won contracts and the
+## payout credits of `breakdown` ({base, bonuses, total}; {} = no credits). Repeating the same attempt id pays
+## nothing (idempotent), a defeat never calls this, and nothing here touches HP, energy or weapons.
+## `info` adds {seconds, kills} to the record shown on the PC.
+func complete_contract(attempt_id: String, difficulty: String, breakdown: Dictionary = {}, info: Dictionary = {}) -> Dictionary:
+    if attempt_id == "":
+        return _result(false, "INVALID_ATTEMPT")
+    return transact("contract-win-" + attempt_id, "contract_win", difficulty, func(draft: SaveData) -> Dictionary:
+        if not SaveData.DIFFICULTIES.has(difficulty):
+            return {"ok": false, "code": "UNKNOWN_DIFFICULTY"}
+        var total := int(breakdown.get("total", 0))
+        if total < 0:
+            return {"ok": false, "code": "INVALID_AMOUNT"}
+        var first_boss := not draft.trophies.has(BOSS_TROPHY)
+        for trophy in [CONTRACT_TROPHY, BOSS_TROPHY]:
+            if not draft.trophies.has(trophy):
+                draft.trophies.append(trophy)
+        draft.flags[SHURIKEN_FLAG] = true
+        draft.credits += total
+        draft.contracts.completed = int(draft.contracts.completed) + 1
+        draft.contracts.by_difficulty[difficulty] = int(draft.contracts.by_difficulty.get(difficulty, 0)) + 1
+        draft.contracts.last = {"attempt": attempt_id, "difficulty": difficulty,
+                "base": int(breakdown.get("base", 0)), "bonuses": (breakdown.get("bonuses", []) as Array).duplicate(true),
+                "total": total, "seconds": int(info.get("seconds", 0)), "kills": int(info.get("kills", 0))}
+        return {"ok": true, "delta": total, "code": "FIRST_BOSS" if first_boss else "OK"})
+
+
+func contracts_completed() -> int:
+    return int(data.contracts.get("completed", 0))
+
+
+func last_contract() -> Dictionary:
+    return data.contracts.get("last", {})

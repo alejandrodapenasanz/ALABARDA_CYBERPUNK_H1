@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BossConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/boss_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "OYABUN KAGE"
+max_health = 900.0
+phase_2_threshold = 0.5
+intro_s = 1.2
+phase_transition_s = 1.5
+move_speed_mps = 4.0
+phase_2_move_speed_mps = 5.5
+shuriken_damage = 12.0
+shuriken_speed_mps = 18.0
+phase_2_shuriken_speed_mps = 22.0
+fan_count = 3
+phase_2_fan_count = 5
+fan_spread_deg = 30.0
+phase_2_fan_spread_deg = 50.0
+burst_count = 3
+phase_2_burst_count = 5
+burst_interval_s = 0.25
+phase_2_burst_interval_s = 0.18
+windup_s = 0.8
+phase_2_windup_s = 0.6
+aim_freeze_s = 0.25
+recovery_s = 1.4
+phase_2_recovery_s = 0.9
+dash_windup_s = 0.6
+dash_speed_mps = 14.0
+slash_range_m = 2.6
+slash_damage = 25.0
+slash_windup_s = 0.55
+slash_cone_deg = 100.0
+phase_1_patterns = Array[String](["fan", "burst"])
+phase_2_patterns = Array[String](["fan", "dash", "burst", "fan"])

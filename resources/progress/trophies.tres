@@ -7,7 +7,7 @@
 script = ExtResource("2")
 id = "yakuza_contract"
 display_name = "SELLO DEL CONTRATO YAKUZA"
-locked_hint = "Completa el contrato Yakuza (llega en B6)"
+locked_hint = "Completa el contrato Yakuza en cualquier dificultad"
 unlock_flag = ""
 unlock_name = ""
 
@@ -15,7 +15,7 @@ unlock_name = ""
 script = ExtResource("2")
 id = "yakuza_boss"
 display_name = "TROFEO DEL JEFE YAKUZA"
-locked_hint = "Derrota al jefe del contrato Yakuza (llega en B6-B7)"
+locked_hint = "Derrota al jefe Yakuza en la planta 3 del contrato"
 unlock_flag = "shuriken_unlocked"
 unlock_name = "SHURIKENS (arma futura, todavía no jugable)"
 

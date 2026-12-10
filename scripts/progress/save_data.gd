@@ -18,8 +18,11 @@ extends RefCounted
 ## Schema 0 = any older dictionary without schema_version (pre-versioned format: credits +
 ## owned_weapons list); it is migrated, never rejected. A newer schema is refused (never downgraded).
 ## Starting values approved by the creator as PROVISIONAL (D-042): 2000 credits, initial weapons.
+## B6 (H20/H21) · schema 3 adds `contracts`: {completed, by_difficulty{easy,normal,hard}, last{}} — the
+## record of won contracts (the last breakdown is shown on the PC). Rewards themselves are the trophies,
+## flags and credits written by GameState.complete_contract in the same transaction.
 
-const SCHEMA_VERSION := 2
+const SCHEMA_VERSION := 3
 const STARTING_CREDITS := 2000
 const LEDGER_LIMIT := 128
 const DIFFICULTIES: Array[String] = ["easy", "normal", "hard"]
@@ -64,8 +67,13 @@ var flags: Dictionary = {}
 var transactions: Array = []
 var deliveries: Array = []
 var delivery_seq := 0
+var contracts: Dictionary = empty_contract_record()
 ## Filled by parse(): what was migrated/repaired while reading (shown as notices, never silent).
 var repairs: PackedStringArray = []
+
+
+static func empty_contract_record() -> Dictionary:
+    return {"completed": 0, "by_difficulty": {"easy": 0, "normal": 0, "hard": 0}, "last": {}}
 
 
 static func initial_weapon_ids() -> Array[String]:
@@ -100,6 +108,7 @@ func duplicate_data() -> SaveData:
     copy.transactions = transactions.duplicate(true)
     copy.deliveries = deliveries.duplicate(true)
     copy.delivery_seq = delivery_seq
+    copy.contracts = contracts.duplicate(true)
     return copy
 
 
@@ -119,6 +128,7 @@ func to_dict() -> Dictionary:
         "transactions": transactions.duplicate(true),
         "deliveries": deliveries.duplicate(true),
         "delivery_seq": delivery_seq,
+        "contracts": contracts.duplicate(true),
     }
 
 
@@ -304,6 +314,12 @@ static func _migrate(from_version: int, dict: Dictionary) -> Dictionary:
             out.deliveries = []
             out.delivery_seq = 0
             return {"ok": true, "dict": out}
+        2:
+            # B6 · schema 3 adds the record of won contracts (none yet).
+            var out: Dictionary = dict.duplicate(true)
+            out.schema_version = 3
+            out.contracts = empty_contract_record()
+            return {"ok": true, "dict": out}
     return {"ok": false, "error": "NO_MIGRATION_FROM %d" % from_version}
 
 
@@ -360,6 +376,13 @@ static func _from_current(dict: Dictionary) -> Dictionary:
             return _fail("deliveries entries need key, kind, item, stage, step and seq")
         data.deliveries.append({"key": entry.key, "kind": entry.kind, "item": entry.item, "stage": entry.stage,
                 "step": int(entry.step), "seq": int(entry.seq)})
+    var record: Variant = dict.get("contracts")
+    var record_error := _check_contracts(record)
+    if record_error != "":
+        return _fail("contracts: %s" % record_error)
+    data.contracts = {"completed": int(record.completed), "by_difficulty": {}, "last": (record.last as Dictionary).duplicate(true)}
+    for difficulty in DIFFICULTIES:
+        data.contracts.by_difficulty[difficulty] = int(record.by_difficulty.get(difficulty, 0))
     # The three initial weapons can never be lost: guarantees the game stays playable without credits.
     for id in initial_weapon_ids():
         if data.item_state(data.weapons, id) != OWNED:
@@ -379,6 +402,22 @@ static func _check_items(table: Variant, states: Array[String]) -> String:
             return "%s has an invalid state" % id
         if not _is_whole(entry.get("paid")) or int(entry.get("paid")) < 0:
             return "%s paid must be a whole number >= 0" % id
+    return ""
+
+
+static func _check_contracts(record: Variant) -> String:
+    if not record is Dictionary:
+        return "must be an object"
+    if not _is_whole(record.get("completed")) or int(record.get("completed")) < 0:
+        return "completed must be a whole number >= 0"
+    var by: Variant = record.get("by_difficulty")
+    if not by is Dictionary:
+        return "by_difficulty must be an object"
+    for key in by:
+        if not DIFFICULTIES.has(key) or not _is_whole(by[key]) or int(by[key]) < 0:
+            return "by_difficulty has an invalid entry %s" % key
+    if not record.get("last") is Dictionary:
+        return "last must be an object"
     return ""
 
 

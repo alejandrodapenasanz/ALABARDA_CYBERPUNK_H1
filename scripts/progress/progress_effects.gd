@@ -115,6 +115,16 @@ func archetype(base: EnemyArchetype) -> EnemyArchetype:
     return data
 
 
+## B6 · H20 · The boss follows the same difficulty scales as the guards (health, damage). Firmware has no
+## boss-specific effect. Copy only: the base Resource is never modified.
+func boss(base: Resource) -> Resource:
+    var data: Resource = base.duplicate(true)
+    data.set(&"max_health", float(base.get(&"max_health")) * difficulty.enemy_health_scale)
+    data.set(&"shuriken_damage", float(base.get(&"shuriken_damage")) * difficulty.enemy_damage_scale)
+    data.set(&"slash_damage", float(base.get(&"slash_damage")) * difficulty.enemy_damage_scale)
+    return data
+
+
 func security(base: SecurityConfig) -> SecurityConfig:
     var data: SecurityConfig = base.duplicate(true)
     var detect := difficulty.camera_detect_time_scale * global("camera_detect_time")

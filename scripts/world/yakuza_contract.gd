@@ -17,6 +17,8 @@ signal floor_changed(floor_index: int, floor_title: String)
 signal elevator_refused(floor_index: int)
 signal objective_failed(objective_id: String)
 signal boss_fight_started
+## H20 · Boss defeated on an active run: the contract is WON (exactly once per attempt).
+signal won(run: ContractRun)
 
 const FLOOR_ORIGINS: Array[Vector3] = [Vector3(140, 0, 0), Vector3(220, 0, 0), Vector3(300, 0, 0)]
 const FLOOR_TITLES: Array[String] = ["OFICINAS · INFILTRACIÓN", "SERVIDORES · COMBATE", "ANTESALA · JEFE YAKUZA"]
@@ -35,6 +37,8 @@ var run: ContractRun
 var effects: RefCounted
 var player: PlayerController
 var floors: Array[ContractFloor] = []
+## H20 · Boss of the floor-3 arena.
+var boss: YakuzaBoss
 
 
 func _ready() -> void:
@@ -50,6 +54,7 @@ func _ready() -> void:
     _build_floor_1(floors[0])
     _build_floor_2(floors[1])
     _build_floor_3(floors[2])
+    _spawn_boss(floors[2])
     for floor_node in floors:
         floor_node.network.general_alarm_raised.connect(_on_general_alarm)
         floor_node.network.alarm_ghosted.connect(_on_alarm_ghosted.bind(floor_node))
@@ -141,8 +146,7 @@ func _physics_process(_delta: float) -> void:
     if run == null or not run.is_active() or player == null:
         return
     if run.floor == ContractRun.FLOOR_COUNT and not run.boss_fight_started and in_arena(player.global_position):
-        run.start_boss_fight()
-        boss_fight_started.emit()
+        _start_boss_fight()
     if run.boss_fight_started and player.is_healing():
         var before := run.boss_fight_healed
         run.mark_boss_heal()
@@ -165,6 +169,38 @@ func hud_text() -> String:
 
 func objective_name(id: String) -> String:
     return OBJECTIVE_NAMES.get(id, id)
+
+
+## H20 · The fight starts when the player crosses the gate (or hits the boss from the antechamber).
+func _start_boss_fight() -> void:
+    if run.boss_fight_started or run.floor != ContractRun.FLOOR_COUNT:
+        return
+    run.start_boss_fight()
+    if boss != null:
+        boss.activate(player)
+    boss_fight_started.emit()
+
+
+func _spawn_boss(f: ContractFloor) -> void:
+    boss = YakuzaBoss.new()
+    boss.name = "YakuzaBoss"
+    var data: Resource = YakuzaBoss.DEFAULT_CONFIG
+    boss.config = effects.boss(data) if effects != null else data
+    boss.target = player
+    boss.position = Vector3(0, 0.1, -18.5)
+    f.add_child(boss)
+    for local in [Vector3(0, 0, -18.5), Vector3(-10, 0, -10), Vector3(10, 0, -10), Vector3(-10, 0, -20), Vector3(10, 0, -20)]:
+        boss.anchors.append(f.to_world(local))
+    boss.activated.connect(_start_boss_fight)
+    boss.defeated.connect(_on_boss_defeated)
+
+
+## Boss down: the contract is won once (a player death afterwards changes nothing, ContractRun).
+func _on_boss_defeated(_boss: YakuzaBoss) -> void:
+    if run.win():
+        if player != null and not player.is_dead():
+            player.health.invulnerable = true  # nothing left can turn the victory into a defeat
+        won.emit(run)
 
 
 func in_arena(world_pos: Vector3) -> bool:
