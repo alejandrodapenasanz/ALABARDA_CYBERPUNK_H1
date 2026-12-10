@@ -1,6 +1,6 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**2026-12-10 · D-055:** el creador encarga B6 y B7 en la nueva rama `B6-B7` y resuelve P-011 (1 arma basta), P-013 (ascensores solo suben), la economía H21 y la pausa con Esc. B6 (H19 contrato de tres plantas, H20 jefe de dos fases, H21 economía) INTEGRATION_READY: [entrega](../validation/B06/TEST_HANDOFF.md). Sin merge a `main` ni publicación.
+**2026-12-10 · D-055:** el creador encarga B6 y B7 en la nueva rama `B6-B7` y resuelve P-011 (1 arma basta), P-013 (ascensores solo suben), la economía H21 y la pausa con Esc. B6 (H19 contrato de tres plantas, H20 jefe de dos fases, H21 economía) INTEGRATION_READY: [entrega](../validation/B06/TEST_HANDOFF.md). B7 (H22 pausa, opciones, remapeo, ayuda, matriz E2E y rendimiento) INTEGRATION_READY: [entrega](../validation/B07/TEST_HANDOFF.md). Sin merge a `main` ni publicación.
 
 **D-049 · 2026-12-07:** pruebas Godot autorizadas y completadas sobre C `f7202fb`: importación, 170+182, arranque, estático y probes gráficos del revólver/seis armas PASS; guardado real intacto. Pistola/manos elevadas 8 cm para mostrar el agarre. [Entrega/capturas](../validation/B05/TEST_HANDOFF.md). B5 conserva INTEGRATION_READY y aprobación visual/manuales pendientes; sin merge/publicación ni inicio B6.
 
@@ -41,7 +41,7 @@ B5 permanece INTEGRATION_READY; B4/B5 no fusionados en main. No se inicia, reabr
 | B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | APPROVED · D-043 · 2026-12-03, C `6e43603`, 147+153 PASS sobre C limpio (Claude), M-01…M-06 OK; en la rama `B4-B5`, sin fusionar en main |
 | B5 | H16, H17, H18 | Guarida y equipamiento | B4 | INTEGRATION_READY · 2026-12-03, rama `B4-B5`, C `2fca678`, 170+181 PASS sobre C limpio (Claude); falta intento Codex y M-01…M-07 del creador ([paquete](../validation/B05/TEST_HANDOFF.md)) |
 | B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | INTEGRATION_READY · rama `B6-B7` (D-055) |
-| B7 | H22 | Integración y UX | B6 | NOT_STARTED |
+| B7 | H22 | Integración y UX | B6 | INTEGRATION_READY · rama `B6-B7` (D-055) |
 | B8 | H23, H24 | Pulido y publicación Windows | B7 | NOT_STARTED |
 
 H02 es auditoría previa fuera de lotes. B0 identifica infraestructura ya aprobada, no una nueva aprobación ni un paquete retroactivo. Dentro de cada lote se conserva orden y checkpoint por hito. [Workflow](DEVELOPMENT_WORKFLOW.md) define puertas, solape autorizado, SHA y roles.
@@ -72,7 +72,7 @@ D-029 registra para el futuro la cámara de muerte en tercera persona, elevada y
 | H19 | [Contrato Yakuza: tres plantas + ascensores](../prompts/H19_CONTRATO_YAKUZA_TRES_PLANTAS_ASCENSORES.md) | B6 | INTEGRATION_READY | H18 |
 | H20 | [Jefe Yakuza: dos fases y recompensa](../prompts/H20_JEFE_YAKUZA_DOS_FASES_Y_RECOMPENSA.md) | B6 | INTEGRATION_READY | H19 |
 | H21 | [Economía de contratos y objetivos secundarios](../prompts/H21_ECONOMIA_DE_CONTRATOS_Y_OBJETIVOS_SECUNDARIOS.md) | B6 | INTEGRATION_READY | H20 |
-| H22 | [Integración, dificultad, UX y accesibilidad básica](../prompts/H22_INTEGRACION_DIFICULTAD_UX_Y_ACCESIBILIDAD_BAS.md) | B7 | NOT_STARTED | H21 |
+| H22 | [Integración, dificultad, UX y accesibilidad básica](../prompts/H22_INTEGRACION_DIFICULTAD_UX_Y_ACCESIBILIDAD_BAS.md) | B7 | INTEGRATION_READY | H21 |
 | H23 | [Pulido artístico/audio/animación y rendimiento](../prompts/H23_PULIDO_ARTISTICO_AUDIO_ANIMACION_Y_RENDIMIENT.md) | B8 | NOT_STARTED | H22 |
 | H24 | [Release candidate Windows + auditoría final](../prompts/H24_RELEASE_CANDIDATE_WINDOWS_AUDITORIA_FINAL.md) | B8 | NOT_STARTED | H23 |
 

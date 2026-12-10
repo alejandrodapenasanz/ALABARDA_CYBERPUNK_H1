@@ -61,6 +61,13 @@ Ascensores dejan HP intacto. Bajas del jugador aportan energía una sola vez sin
 - **Recompensa:** trofeos del contrato y del jefe en la vitrina y bandera de shurikens (arma futura, no jugable, D-010). No cura ni da HP.
 - **Pago:** base por dificultad más bonus de los objetivos secundarios conseguidos en esa victoria (fantasma en planta 1, sin alarma general, planta 2 limpia, jefe sin curarte con E). Derrota o abandono pagan 0. Cada victoria nueva vuelve a pagar. Tras ganar se muestra el desglose y se vuelve a la guarida (8 s o F/ENTER).
 
+## Pausa, opciones y accesibilidad básica — B7 (D-055)
+
+- Esc pausa el mundo en cualquier momento salvo con el ordenador o el arsenal abiertos; el tiempo del contrato no corre en pausa.
+- Abandonar el contrato desde la pausa no paga nada y lleva a la guarida; morir sigue reiniciando en la planta 1.
+- Opciones guardadas aparte del progreso: sensibilidad, volumen, campo de visión, ventana/resolución, efecto PSX, ayuda en pantalla y rótulo del sonido del timbre. Teclado remapeable salvo Esc, F1, F10, INTRO y TAB; el ratón no se remapea.
+- La primera vez la ayuda indica el camino: guarida → ordenador → contrato.
+
 ## Presentación y pendientes
 
 GoldSrc-to-Early-Source Cyberpunk (D-045), familia Early-2000s Cyberpunk / Y2K Techno-Grunge: fidelidad ligeramente superior a Condition Zero e inferior a Source, detalle ambiental/CRT/herramientas/cableado, legibilidad y efectos sutiles opcionales según [ART_BIBLE](ART_BIBLE.md). Sin límites PS1, simplificación extrema ni nearest global. D-019/D-020/D-021 conservan su referencia experimental histórica aprobada, sin validar assets finales ni nuevas escenas D-045. HUD salud roja/energía azul con etiquetas y feedback distintos.

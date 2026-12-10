@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.8724 - Compatibility - Using Device: Intel - Intel(R) Graphics
+
+arena (F5 start)             avg   1.74 ms  p95   2.50 ms  max   3.35 ms   574.3 fps
+safehouse                    avg   1.70 ms  p95   2.74 ms  max   6.01 ms   588.5 fps
+contract floor 1             avg   1.69 ms  p95   2.88 ms  max   5.42 ms   593.1 fps
+contract floor 2             avg   1.67 ms  p95   2.82 ms  max   5.65 ms   597.6 fps
+contract floor 3 (boss fight) avg   1.37 ms  p95   2.40 ms  max   6.28 ms   727.8 fps

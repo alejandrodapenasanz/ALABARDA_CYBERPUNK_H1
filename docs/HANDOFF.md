@@ -1,4 +1,8 @@
-# HANDOFF — B6 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
+# HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
+
+## Entrega B7 · D-055 · 2026-12-10
+
+H22: Esc pausa el mundo con MENÚ / OPCIONES / CONTROLES (abandonar contrato sin pago, salir), opciones persistentes en `settings.cfg` junto a la partida, remapeo de teclado, ayuda F1 con bienvenida, rótulo del timbre, matriz E2E en las tres dificultades e informe de rendimiento. C `0824f21`: estático, importación, 193 + 223, arranque y manifest PASS en worktree limpio. [Entrega](../validation/B07/TEST_HANDOFF.md), [pruebas del creador](../validation/B07/CREATOR_CHECKLIST.md). Sin merge ni push.
 
 ## Entrega B6 · D-055 · 2026-12-10
 

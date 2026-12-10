@@ -1,0 +1,21 @@
+{
+  "label": "game_smoke",
+  "date": "2026-12-10T09:06:20.687677+01:00",
+  "cwd": "C:\\dev\\ALABARDA_B7_0824f21",
+  "argv": [
+    "C:\\Users\\Z156166\\Documents\\Godot_v4.7.2-stable_win64.exe (1)\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "C:\\dev\\ALABARDA_B7_0824f21",
+    "--fixed-fps",
+    "60",
+    "--quit-after",
+    "600"
+  ],
+  "powershell": "& 'C:\\Users\\Z156166\\Documents\\Godot_v4.7.2-stable_win64.exe (1)\\Godot_v4.7.2-stable_win64_console.exe' '--headless' '--path' 'C:\\dev\\ALABARDA_B7_0824f21' '--fixed-fps' '60' '--quit-after' '600'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26200-SP0",
+  "engine_errors": [],
+  "status": "PASS",
+  "meaning": "Default game scene loads and runs 600 frames headless without script/engine errors; not a gameplay check"
+}

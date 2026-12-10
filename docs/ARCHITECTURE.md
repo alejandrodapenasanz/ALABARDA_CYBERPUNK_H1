@@ -1,4 +1,4 @@
-# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 INTEGRATION_READY (rama B6-B7) y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 y B7 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
 ## Ajuste y prueba gráfica · D-049 · 2026-12-07
 
@@ -46,6 +46,18 @@ Las descripciones inferiores de `modern_psx_lab.tscn`, nearest+mips, textura pro
 HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y confirma HP/coste en una operación coherente. H06 prueba su interfaz con dobles, no implementa energía ni E. H08 registra orden de eventos de daño, baja, regeneración de salud y curación y verifica simultaneidad; no existe pasiva energética (D-027). Evento de baja atribuido al jugador idempotente; H10 conecta IA real. Ascensor H19 repone energía150/HPintacto. Contrato detallado y parámetros: [salud/energía](HEALTH_ENERGY_CONTRACT.md), [balance](BALANCE_PROVISIONAL.md), [controles](CONTROLS.md).
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
+
+## B7 (H22) · INTEGRATION_READY · 2026-12-10 · rama `B6-B7`
+
+**Opciones.** `GameSettings` (`scripts/progress/game_settings.gd`, RefCounted) carga y guarda `settings.cfg` en la carpeta de la partida (`GameSettings.path_for_save(store.path)`), así una partida de test aislada nunca lee ni escribe las opciones reales. Setters validados, `step(option, ±1)`, `remap(action, keycode)` (códigos OK / RESERVED / IN_USE:<acción> / NOT_REMAPPABLE) y `apply_bindings/apply_audio/apply_window` (la ventana se omite con `DisplayServer` headless). `GameSettings.current` es la instancia activa (la leen `PsxLook` y `DeliveryBay`). Abrir no escribe; solo `save()`.
+
+**Pausa.** `PauseMenu` (`scripts/ui/pause_menu.gd`) con `PROCESS_MODE_ALWAYS`, dentro de la capa del HUD. Escucha Esc en `_unhandled_input` (los paneles que consumen Esc, como el terminal, tienen prioridad) y usa `SceneTree.paused`. Señales `opened/resumed/settings_changed/abandon_requested/quit_requested`; `main.gd` conecta `apply_settings()`, el reloj del contrato (`ContractRun.pause_clock/resume_clock`), `abandon_contract()` y la salida (`quit_hook` en tests).
+
+**Jugador.** `PlayerController.base_fov` y `sensitivity_scale` sustituyen al FOV fijo (`DEFAULT_FOV` queda como valor por defecto); la mira del rifle sigue usando `scope_fov`. El jugador ya no trata Esc.
+
+**Rendimiento.** `tools/perf_probe.gd` (SceneTree, ventana real): tiempo de frame medio/p95/máximo, FPS, draw calls y objetos en arena, guarida y plantas 1–3, con vsync desactivado y guardado aislado.
+
+**Pruebas.** `tests/unit/game_settings_test.gd`, `tests/integration/pause_menu_test.gd`, `tests/integration/e2e_matrix_test.gd` (bucle completo con recargas reales en las tres dificultades).
 
 ## B6 (H19/H20/H21) · INTEGRATION_READY · 2026-12-10 · rama `B6-B7`
 

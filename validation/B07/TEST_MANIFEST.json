@@ -1,0 +1,797 @@
+{
+ "schema_version": "1.0.0",
+ "is_template": false,
+ "batch_id": "B7",
+ "milestones": [
+  "H22"
+ ],
+ "code_commit": "0824f2118517f50b522d798d42b674d9d7449d56",
+ "previous_approved_commit": "a3407e297c0ea07d2f86cd2fee593689675fcb50",
+ "branch": "B6-B7",
+ "created_at": "2026-12-10T09:07:08.137028+01:00",
+ "state": "INTEGRATION_READY",
+ "environment": {
+  "os": "Windows 11",
+  "godot": "4.7.2.stable.official",
+  "python": ">=3.11",
+  "framework": "GdUnit4 6.2.3",
+  "blender": null,
+  "renderer": "GL Compatibility"
+ },
+ "tests": [
+  {
+   "id": "B7-STATIC",
+   "name": "Análisis estático GDScript y escenas",
+   "purpose": "Sintaxis, class_name duplicados y referencias res:// sin Godot (B7: opciones, pausa, probe)",
+   "milestones": [
+    "H22"
+   ],
+   "type": "static",
+   "critical": false,
+   "owner": "CODEX",
+   "requires": [
+    "python"
+   ],
+   "preconditions": [
+    "Candidato limpio en code_commit",
+    "Entorno con tools/pipeline/requirements.txt"
+   ],
+   "command": {
+    "executable": "${PYTHON_BIN}",
+    "args": [
+     "-X",
+     "utf8",
+     "tools/pipeline/check_godot_static.py"
+    ]
+   },
+   "cwd": ".",
+   "expected": "status PASS sin errores nuevos",
+   "pass_criteria": [
+    "Exit 0",
+    "errors vacío"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error nuevo"
+   ],
+   "timeout_seconds": 120,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/static.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/static.stderr.log"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B7-IMPORT",
+   "name": "Importación headless",
+   "purpose": "Godot importa GameSettings, PauseMenu, perf_probe y los tests de B7 sin errores",
+   "milestones": [
+    "H22"
+   ],
+   "type": "import",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "Worktree limpio en code_commit",
+    "GODOT_BIN = Godot 4.7.2 console",
+    "EVIDENCE_DIR nuevo fuera del candidato"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--editor",
+     "--import",
+     "--quit"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Sin SCRIPT ERROR, Parse Error ni recursos ausentes",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin errores de motor en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, timeout o error de motor"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/import.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/import.json",
+    "evidence/attempt_01/import.stderr.log"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B7-UNIT",
+   "name": "Unitarias del juego",
+   "purpose": "GameSettings: defaults sin archivo, ida y vuelta, límites, archivo dañado/manipulado, pasos, remapeo sin duplicados ni reservadas, InputMap; base B1–B6",
+   "milestones": [
+    "H22"
+   ],
+   "type": "unit",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/unit",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/unit_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "193 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 193 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/unit.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/unit.json",
+    "evidence/attempt_01/unit.stderr.log",
+    "evidence/attempt_01/unit_reports/report_1/results.xml"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B7-INTEGRATION",
+   "name": "Integración del juego",
+   "purpose": "Pausa en el juego (mundo congelado, Esc del terminal, opciones, remapeo, abandonar, salir, F1, reloj del contrato) y matriz E2E en las tres dificultades con recargas reales; base B1–B6",
+   "milestones": [
+    "H22"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/integration",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/integration_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "223 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 223 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 900,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/integration.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/integration.json",
+    "evidence/attempt_01/integration.stderr.log",
+    "evidence/attempt_01/integration_reports/report_1/results.xml"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B7-SMOKE",
+   "name": "Arranque F5 headless",
+   "purpose": "La escena principal (arena + guarida + sector) corre 600 frames",
+   "milestones": [
+    "H22"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Usar un slot de smoke aislado; nunca el progreso real. El runner de evidencia usa un nombre único y lo elimina después."
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "--quit-after",
+     "600",
+     "--",
+     "--save-slot=validation_d049_smoke"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Exit 0 sin errores de motor",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin SCRIPT ERROR/ERROR: en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error de motor"
+   ],
+   "timeout_seconds": 180,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/game_smoke.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/game_smoke.json",
+    "evidence/attempt_01/game_smoke.stderr.log"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B7-PERF",
+   "name": "Informe de rendimiento en ventana real",
+   "purpose": "H22: tiempo de frame, FPS, draw calls y objetos en arena, guarida y plantas 1-3 del contrato (jefe activo)",
+   "milestones": [
+    "H22"
+   ],
+   "type": "graphics",
+   "critical": false,
+   "owner": "CODEX",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--path",
+     ".",
+     "--resolution",
+     "1280x720",
+     "-s",
+     "res://tools/perf_probe.gd",
+     "--",
+     "--output=${EVIDENCE_DIR}/perf"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Exit 0 y perf_report.json con cinco escenas",
+   "pass_criteria": [
+    "Exit 0",
+    "perf_report.json con 5 escenas y 300 frames cada una",
+    "Sin errores de motor"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, informe ausente o errores de motor"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/perf_01/perf.stdout.log",
+   "artifacts": [
+    "evidence/perf_01/perf_report.json",
+    "evidence/perf_01/perf.stderr.log"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "M-01-PAUSE",
+   "name": "Pausa y reanudar",
+   "purpose": "H22/D-055: Esc congela el mundo y reanuda",
+   "milestones": [
+    "H22"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Mundo congelado sin entrada; el ordenador conserva su Esc",
+   "pass_criteria": [
+    "Torreta y blancos parados",
+    "El jugador no se mueve ni dispara",
+    "Esc reanuda",
+    "Esc del ordenador no abre la pausa"
+   ],
+   "fail_criteria": [
+    "El mundo sigue, entrada al jugador o pausa sobre el ordenador"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-01-PAUSE.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b7",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots",
+     "ESC pausa / continuar",
+     "F1 ayuda",
+     "F10 efecto PSX",
+     "TAB pestaña del menú"
+    ],
+    "initial_state": "Partida en la arena",
+    "steps": [
+     "1. Esc",
+     "2. Pulsar W, 1, 2 y clic",
+     "3. Esc",
+     "4. Abrir el ORDENADOR y pulsar Esc"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-02-OPTIONS",
+   "name": "Opciones",
+   "purpose": "H22: sensibilidad, FOV, volumen, ventana, resolución y PSX aplicados y persistentes",
+   "milestones": [
+    "H22"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Cada opción se aplica al momento y se conserva",
+   "pass_criteria": [
+    "Cambios visibles al momento",
+    "Se conservan al reabrir",
+    "Restablecer vuelve a los valores iniciales"
+   ],
+   "fail_criteria": [
+    "Opción sin efecto o perdida al reabrir"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-02-OPTIONS.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b7",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots",
+     "ESC pausa / continuar",
+     "F1 ayuda",
+     "F10 efecto PSX",
+     "TAB pestaña del menú"
+    ],
+    "initial_state": "Menú de pausa, pestaña OPCIONES",
+    "steps": [
+     "1. Cambiar sensibilidad y FOV",
+     "2. Volumen a 0 % y de vuelta",
+     "3. Pantalla completa y resoluciones",
+     "4. Efecto PSX",
+     "5. Cerrar y reabrir",
+     "6. Restablecer"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-03-REMAP",
+   "name": "Remapeo",
+   "purpose": "H22: remapeo con rechazo de duplicados y reservadas",
+   "milestones": [
+    "H22"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "La tecla nueva funciona y no hay conflictos",
+   "pass_criteria": [
+    "Rechazos con mensaje",
+    "T recarga",
+    "Dash con la tecla nueva"
+   ],
+   "fail_criteria": [
+    "Dos acciones en una tecla o tecla sin efecto"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-03-REMAP.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b7",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots",
+     "ESC pausa / continuar",
+     "F1 ayuda",
+     "F10 efecto PSX",
+     "TAB pestaña del menú"
+    ],
+    "initial_state": "Menú de pausa, pestaña CONTROLES",
+    "steps": [
+     "1. RECARGAR a F: rechazado",
+     "2. RECARGAR a T y recargar en partida",
+     "3. Probar Esc/F1: rechazado",
+     "4. Cambiar AVANZAR y probar el dash",
+     "5. Restablecer"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-04-HELP",
+   "name": "Ayuda, bienvenida y subtítulos",
+   "purpose": "H22: onboarding, F1 y rótulo del timbre",
+   "milestones": [
+    "H22"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "La bienvenida orienta; F1 alterna; el rótulo sigue la opción",
+   "pass_criteria": [
+    "Bienvenida visible y luego ausente",
+    "F1 alterna",
+    "Rótulo ♪ DING-DONG según la opción"
+   ],
+   "fail_criteria": [
+    "Ayuda que no se oculta o rótulo que no cambia"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-04-HELP.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b7",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots",
+     "ESC pausa / continuar",
+     "F1 ayuda",
+     "F10 efecto PSX",
+     "TAB pestaña del menú"
+    ],
+    "initial_state": "Sin settings.cfg",
+    "steps": [
+     "1. Leer la bienvenida",
+     "2. F1 dos veces",
+     "3. Comprar con subtítulos activados y desactivados"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-05-ABANDON-QUIT",
+   "name": "Abandonar contrato y salir",
+   "purpose": "H22: abandonar sin pago y salir con confirmación",
+   "milestones": [
+    "H22"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Vuelta a la guarida sin pago; el juego se cierra y conserva el progreso",
+   "pass_criteria": [
+    "Pide confirmación",
+    "Créditos iguales",
+    "Progreso conservado"
+   ],
+   "fail_criteria": [
+    "Sale sin confirmar, cobra o pierde progreso"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-05-ABANDON-QUIT.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b7",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots",
+     "ESC pausa / continuar",
+     "F1 ayuda",
+     "F10 efecto PSX",
+     "TAB pestaña del menú"
+    ],
+    "initial_state": "Contrato aceptado, planta 1",
+    "steps": [
+     "1. Esc, ABANDONAR CONTRATO dos veces",
+     "2. Comprobar guarida y créditos",
+     "3. Esc, SALIR DEL JUEGO dos veces",
+     "4. Reabrir"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-06-FULL-RUN",
+   "name": "Partida completa",
+   "purpose": "H22: bucle completo sin bloqueos",
+   "milestones": [
+    "H22"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Bucle completo sin bloqueos; el tiempo final no cuenta la pausa",
+   "pass_criteria": [
+    "Sin bloqueos",
+    "Tiempo sin la pausa"
+   ],
+   "fail_criteria": [
+    "Bloqueo, pérdida de control o tiempo con la pausa"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-06-FULL-RUN.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b7",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots",
+     "ESC pausa / continuar",
+     "F1 ayuda",
+     "F10 efecto PSX",
+     "TAB pestaña del menú"
+    ],
+    "initial_state": "Guarida",
+    "steps": [
+     "1. Arsenal: armas y ultimate",
+     "2. Aceptar y ganar un contrato",
+     "3. Pausar durante el jefe",
+     "4. Valorar bloqueos y orientación"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-07-LEGIBILITY",
+   "name": "Legibilidad",
+   "purpose": "H22/D-045: HUD y menús legibles a varias resoluciones",
+   "milestones": [
+    "H22"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B7-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Todo legible sin tapar la acción",
+   "pass_criteria": [
+    "Textos legibles",
+    "Sin solapes graves"
+   ],
+   "fail_criteria": [
+    "Texto ilegible o que tapa la acción"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B7-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-07-LEGIBILITY.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b7",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots",
+     "ESC pausa / continuar",
+     "F1 ayuda",
+     "F10 efecto PSX",
+     "TAB pestaña del menú"
+    ],
+    "initial_state": "Partida en curso",
+    "steps": [
+     "1. 1280×720",
+     "2. 1920×1080 o pantalla completa",
+     "3. Revisar HUD, pausa, ordenador y panel de resultado"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  }
+ ]
+}

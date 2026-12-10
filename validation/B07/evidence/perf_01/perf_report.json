@@ -1,0 +1,62 @@
+{
+  "adapter": "Intel(R) Graphics",
+  "cpu": "Intel(R) Core(TM) Ultra 5 135U",
+  "date": "2026-12-10T09:06:39",
+  "godot": "4.7.2-stable (official)",
+  "os": "Windows",
+  "psx_enabled": true,
+  "renderer": "opengl3",
+  "scenes": [
+    {
+      "avg_draw_calls": 252,
+      "avg_fps": 574.3,
+      "avg_ms": 1.74,
+      "avg_objects": 930,
+      "frames": 300,
+      "max_ms": 3.35,
+      "p95_ms": 2.5,
+      "scene": "arena (F5 start)"
+    },
+    {
+      "avg_draw_calls": 174,
+      "avg_fps": 588.5,
+      "avg_ms": 1.7,
+      "avg_objects": 852,
+      "frames": 300,
+      "max_ms": 6.01,
+      "p95_ms": 2.74,
+      "scene": "safehouse"
+    },
+    {
+      "avg_draw_calls": 136,
+      "avg_fps": 593.1,
+      "avg_ms": 1.69,
+      "avg_objects": 962,
+      "frames": 300,
+      "max_ms": 5.42,
+      "p95_ms": 2.88,
+      "scene": "contract floor 1"
+    },
+    {
+      "avg_draw_calls": 135,
+      "avg_fps": 597.6,
+      "avg_ms": 1.67,
+      "avg_objects": 970,
+      "frames": 300,
+      "max_ms": 5.65,
+      "p95_ms": 2.82,
+      "scene": "contract floor 2"
+    },
+    {
+      "avg_draw_calls": 47,
+      "avg_fps": 727.8,
+      "avg_ms": 1.37,
+      "avg_objects": 852,
+      "frames": 300,
+      "max_ms": 6.28,
+      "p95_ms": 2.4,
+      "scene": "contract floor 3 (boss fight)"
+    }
+  ],
+  "window": "(1280, 720)"
+}

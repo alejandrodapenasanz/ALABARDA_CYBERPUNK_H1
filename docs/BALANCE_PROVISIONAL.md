@@ -159,6 +159,19 @@ Propuestos por Claude. La economía la aceptó el creador como datos de partida 
 
 Los cuatro objetivos son compatibles en una misma partida (sigilo en la planta 1, combate en la 2). Solo paga la victoria; morir o abandonar paga 0; repetir el contrato vuelve a pagar.
 
+## Matriz de dificultad y opciones B7 (H22) · sin cambios de cifras
+
+H22 no cambia ningún valor (no hay playtest, P-001). `e2e_matrix_test` comprueba que todo escala en el mismo sentido:
+
+| Dato | Fácil | Normal | Difícil |
+|---|---|---|---|
+| Vida de enemigos y jefe (`enemy_health_scale`) | ×0,75 | ×1 | ×1,25 |
+| Daño de enemigos y jefe (`enemy_damage_scale`) | ×0,6 | ×1 | ×1,4 |
+| Vida del jefe | 675 | 900 | 1125 |
+| Pago base / máximo | 800 / 1775 | 1200 / 2500 | 1700 / 3520 |
+
+Opciones (`GameSettings`, por defecto): sensibilidad ×1 (×0,25–×3, paso 0,25), volumen 80 % (paso 10 %), FOV 75° (60–100°, paso 5°), ventana 1280×720, efecto PSX activado, ayuda visible, subtítulos de sonido activados.
+
 ## Relaciones para los tests futuros
 
 - Manual: `hp_real = min(hp_faltante, tasa_hp*dt, energia_disponible*tasa_hp/tasa_energia)`; coste `hp_real*tasa_energia/tasa_hp`. Tasas inválidas/no finitas se rechazan en configuración. Sin redondeo que regale salud, negativos ni consumo con HP lleno. Aislar fuentes de energía en unitarias; integrar simultaneidad en H08.
