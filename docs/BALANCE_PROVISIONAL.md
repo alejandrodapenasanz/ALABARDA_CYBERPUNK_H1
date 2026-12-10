@@ -123,6 +123,42 @@ Propuestos por Claude (P-021), sin aprobar. No cambian precios, perks ni balance
 | Distancia que cancela el paso | 3 m (`cancel_distance_m`) |
 | Reinicio del intento tras instalar mejora o firmware | 1,5 s |
 
+## Contrato Yakuza, jefe y economía B6 (H19–H21) · todos PROVISIONAL_VALUE / PENDING_PLAYTEST
+
+Propuestos por Claude. La economía la aceptó el creador como datos de partida (D-055), no como balance final. La dificultad escala el jefe con los mismos factores que a los enemigos (`ProgressEffects.boss`: vida × `enemy_health_scale` 0,75 / 1 / 1,25; daño × `enemy_damage_scale` 0,6 / 1 / 1,4).
+
+| Contrato (`scripts/world/yakuza_contract.gd`) | Dato |
+|---|---|
+| Planta 1 · oficinas (infiltración) | 36 × 30 m · 4 guardias (2 ligeros, 1 pesado, 1 a distancia) · 2 paneles · 2 cámaras |
+| Planta 2 · sala de servidores (combate) | 40 × 32 m · 6 guardias · 1 panel · 1 cámara |
+| Planta 3 · antesala + arena del jefe | 2 guardias en la antesala · arena con 4 pilares · el combate empieza al cruzar la puerta (z local < 5) |
+| Ascensor | solo sube (D-055); energía a 150; salud sin cambios (D-024); la alarma general persiste entre plantas (D-003) |
+| Morir dentro del contrato | reinicio en la planta 1 en 1 s; el contrato sigue activo |
+| Vuelta a la guarida tras ganar | 8 s (`RETURN_AFTER_WIN_S`), F/ENTER lo adelanta |
+
+| Jefe «OYABUN KAGE» (`resources/enemies/yakuza_boss.tres`) | Fase 1 | Fase 2 (≤ 50 % de vida) |
+|---|---|---|
+| Vida (Normal) | 900 | — |
+| Ciclo de patrones | abanico, ráfaga | abanico, embestida, ráfaga, abanico |
+| Shurikens del abanico / apertura | 3 · 30° | 5 · 50° |
+| Ráfaga | 3 shurikens cada 0,25 s | 5 cada 0,18 s |
+| Velocidad del shuriken | 18 m/s | 22 m/s |
+| Aviso previo (telegraph) / recuperación | 0,8 s / 1,4 s | 0,6 s / 0,9 s |
+| Desplazamiento | 4 m/s | 5,5 m/s |
+| Daño | shuriken 12 · tajo 25 (alcance 2,6 m, cono 100°, aviso 0,55 s) | igual |
+| Embestida | — | aviso 0,6 s, 14 m/s |
+| Otros | entrada 1,2 s; transición invulnerable 1,5 s; la mira se congela 0,25 s antes de lanzar | |
+
+| Economía (`resources/progress/contract_yakuza.tres`) | Fácil | Normal | Difícil |
+|---|---|---|---|
+| Pago base | 800 | 1200 | 1700 |
+| Escala de bonus | ×0,75 | ×1 | ×1,4 |
+| Fantasma en la planta 1 (400) | 300 | 400 | 560 |
+| Sin alarma general (300) · Planta 2 limpia (300) · Jefe sin curarte (300) | 225 c/u | 300 c/u | 420 c/u |
+| Máximo posible | 1775 | 2500 | 3520 |
+
+Los cuatro objetivos son compatibles en una misma partida (sigilo en la planta 1, combate en la 2). Solo paga la victoria; morir o abandonar paga 0; repetir el contrato vuelve a pagar.
+
 ## Relaciones para los tests futuros
 
 - Manual: `hp_real = min(hp_faltante, tasa_hp*dt, energia_disponible*tasa_hp/tasa_energia)`; coste `hp_real*tasa_energia/tasa_hp`. Tasas inválidas/no finitas se rechazan en configuración. Sin redondeo que regale salud, negativos ni consumo con HP lleno. Aislar fuentes de energía en unitarias; integrar simultaneidad en H08.

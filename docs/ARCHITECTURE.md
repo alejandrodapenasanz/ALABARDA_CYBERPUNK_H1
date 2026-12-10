@@ -1,4 +1,4 @@
-# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY y contratos futuros
+# ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
 ## Ajuste y prueba gráfica · D-049 · 2026-12-07
 
@@ -46,6 +46,18 @@ Las descripciones inferiores de `modern_psx_lab.tscn`, nearest+mips, textura pro
 HealthSystem no necesita conocer EnergySystem: coordinador consulta ambos y confirma HP/coste en una operación coherente. H06 prueba su interfaz con dobles, no implementa energía ni E. H08 registra orden de eventos de daño, baja, regeneración de salud y curación y verifica simultaneidad; no existe pasiva energética (D-027). Evento de baja atribuido al jugador idempotente; H10 conecta IA real. Ascensor H19 repone energía150/HPintacto. Contrato detallado y parámetros: [salud/energía](HEALTH_ENERGY_CONTRACT.md), [balance](BALANCE_PROVISIONAL.md), [controles](CONTROLS.md).
 
 El esquema1 de BalanceProfile H03 no implementa estos contratos. Campos de extracción **SUPERSEDED** para el nuevo diseño se conservan byte a byte ahora; adaptación versionada en H06/H08/H09, sin reescribir PASS históricos. No confundir nombres conceptuales futuros con recursos existentes.
+
+## B6 (H19/H20/H21) · INTEGRATION_READY · 2026-12-10 · rama `B6-B7`
+
+**Sesión de contrato.** `Main.contract_session` (estática, sobrevive a la recarga de escena como `respawn_in_hideout`) indica que el siguiente intento se construye dentro del contrato. Aceptarlo en el tablón CONTRATOS del terminal (`ShopTerminal.contract_requested`) guarda la dificultad, comprueba `GameState.contract_start_blocker()` (P-011) y recarga la escena. Morir dentro reinicia en la planta 1; ganar o abandonar llama a `end_contract_session()` y el siguiente intento aparece en la guarida. Los tests sustituyen la recarga con `reload_hook`.
+
+**Contrato.** `YakuzaContract` (`scripts/world/yakuza_contract.gd`) construye las tres plantas como `ContractFloor` (`scripts/world/contract_floor.gd`) lejos de la arena (x 140/220/300). Cada planta tiene su propia `SecurityNetwork`; solo la planta actual está activa (`PROCESS_MODE_DISABLED` y oculta en las demás, de modo que sus cuerpos físicos no existen). `ContractRun` (`scripts/progress/contract_run.gd`, RefCounted puro) lleva el estado del intento: planta, resultado (ACTIVE/WON/FAILED/ABANDONED), historial de plantas, bajas y las marcas de los cuatro objetivos. `ride_elevator` solo acepta la planta siguiente (P-013).
+
+**Jefe.** `YakuzaBoss` (`scripts/ai/yakuza_boss.gd`) es una máquina de estados INACTIVE → INTRO → IDLE/WINDUP/ATTACK/RECOVERY → TRANSITION → … → DEAD, con `step(delta)` público y `WorldClock` (Dead Eye). Datos en `BossConfig` (`resources/enemies/yakuza_boss.tres`) escalados por `ProgressEffects.boss`. Los shurikens (`scripts/combat/shuriken.gd`) son `DamageProjectile`. Cada ataque se anuncia con líneas, disco y visor visibles antes de lanzar.
+
+**Recompensa y economía.** `ContractConfig` + `ContractObjective` (`scripts/progress/contract_config.gd`, `resources/progress/contract_yakuza.tres`) calculan el pago sin efectos secundarios. `GameState.complete_contract(attempt_id, difficulty, breakdown, info)` es una transacción idempotente (`contract-win-<id>`) que paga, añade trofeos y la bandera `shuriken_unlocked` y guarda el historial en `SaveData.contracts` (schema 3, migración 2→3). `ContractResultPanel` (`scripts/ui/contract_result_panel.gd`) muestra el desglose tras la victoria.
+
+**Pruebas.** `tests/unit/contract_run_test.gd`, `contract_reward_test.gd`, `contract_config_test.gd`; `tests/integration/contract_test.gd`, `boss_test.gd`, `boss_game_test.gd`, `contract_economy_test.gd`; caso de tablón en `hideout_test.gd`. `check_godot_static.py` trata como aviso los `.gd/.tscn/.tres` binarios del pack `assets/SHADER`.
 
 ## B5 (H16/H17/H18) · INTEGRATION_READY · 2026-12-03
 

@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**2026-12-10 · D-055:** el creador encarga B6 y B7 en la nueva rama `B6-B7` y resuelve P-011 (1 arma basta), P-013 (ascensores solo suben), la economía H21 y la pausa con Esc. B6 (H19 contrato de tres plantas, H20 jefe de dos fases, H21 economía) INTEGRATION_READY: [entrega](../validation/B06/TEST_HANDOFF.md). Sin merge a `main` ni publicación.
+
 **D-049 · 2026-12-07:** pruebas Godot autorizadas y completadas sobre C `f7202fb`: importación, 170+182, arranque, estático y probes gráficos del revólver/seis armas PASS; guardado real intacto. Pistola/manos elevadas 8 cm para mostrar el agarre. [Entrega/capturas](../validation/B05/TEST_HANDOFF.md). B5 conserva INTEGRATION_READY y aprobación visual/manuales pendientes; sin merge/publicación ni inicio B6.
 
 **D-048 · 2026-12-06:** manos A-008 para las seis armas y corrección de desaparición del revólver preparadas para feedback. Sin ejecución de Godot/pruebas por petición expresa. [Entrega](../validation/B05/TEST_HANDOFF.md). B5 sin nueva validación/aprobación, B6 NOT_STARTED, sin merge/publicación.
@@ -38,7 +40,7 @@ B5 permanece INTEGRATION_READY; B4/B5 no fusionados en main. No se inicia, reabr
 | B3 | H10, H11, H12 | Enemigos, percepción y sigilo | B2 | APPROVED · D-041, C `3d7885a`, 92+136 PASS Codex, M-01…M-05 OK; [aprobación](https://github.com/alejandrodapenasanz/ALABARDA_CYBERPUNK_H1/blob/ba72feac72b5b43945a54c9e1482f0ebcdbed6a9/validation/B03/APPROVAL.md) |
 | B4 | H13, H14, H15 | Persistencia, firmware y economía | B3 | APPROVED · D-043 · 2026-12-03, C `6e43603`, 147+153 PASS sobre C limpio (Claude), M-01…M-06 OK; en la rama `B4-B5`, sin fusionar en main |
 | B5 | H16, H17, H18 | Guarida y equipamiento | B4 | INTEGRATION_READY · 2026-12-03, rama `B4-B5`, C `2fca678`, 170+181 PASS sobre C limpio (Claude); falta intento Codex y M-01…M-07 del creador ([paquete](../validation/B05/TEST_HANDOFF.md)) |
-| B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | NOT_STARTED |
+| B6 | H19, H20, H21 | Contrato, boss y recompensas | B5 | INTEGRATION_READY · rama `B6-B7` (D-055) |
 | B7 | H22 | Integración y UX | B6 | NOT_STARTED |
 | B8 | H23, H24 | Pulido y publicación Windows | B7 | NOT_STARTED |
 
@@ -67,9 +69,9 @@ D-029 registra para el futuro la cámara de muerte en tercera persona, elevada y
 | H16 | [Guarida y ordenador/terminal](../prompts/H16_GUARIDA_Y_ORDENADOR_TERMINAL.md) | B5 | INTEGRATION_READY | H15 |
 | H17 | [Entregas físicas, montaje y USB](../prompts/H17_ENTREGAS_FISICAS_MONTAJE_Y_USB.md) | B5 | INTEGRATION_READY | H16 |
 | H18 | [Arsenal, selección de 3 armas y vitrina](../prompts/H18_ARSENAL_SELECCION_DE_3_ARMAS_Y_VITRINA.md) | B5 | INTEGRATION_READY | H17 |
-| H19 | [Contrato Yakuza: tres plantas + ascensores](../prompts/H19_CONTRATO_YAKUZA_TRES_PLANTAS_ASCENSORES.md) | B6 | NOT_STARTED | H18 |
-| H20 | [Jefe Yakuza: dos fases y recompensa](../prompts/H20_JEFE_YAKUZA_DOS_FASES_Y_RECOMPENSA.md) | B6 | NOT_STARTED | H19 |
-| H21 | [Economía de contratos y objetivos secundarios](../prompts/H21_ECONOMIA_DE_CONTRATOS_Y_OBJETIVOS_SECUNDARIOS.md) | B6 | NOT_STARTED | H20 |
+| H19 | [Contrato Yakuza: tres plantas + ascensores](../prompts/H19_CONTRATO_YAKUZA_TRES_PLANTAS_ASCENSORES.md) | B6 | INTEGRATION_READY | H18 |
+| H20 | [Jefe Yakuza: dos fases y recompensa](../prompts/H20_JEFE_YAKUZA_DOS_FASES_Y_RECOMPENSA.md) | B6 | INTEGRATION_READY | H19 |
+| H21 | [Economía de contratos y objetivos secundarios](../prompts/H21_ECONOMIA_DE_CONTRATOS_Y_OBJETIVOS_SECUNDARIOS.md) | B6 | INTEGRATION_READY | H20 |
 | H22 | [Integración, dificultad, UX y accesibilidad básica](../prompts/H22_INTEGRACION_DIFICULTAD_UX_Y_ACCESIBILIDAD_BAS.md) | B7 | NOT_STARTED | H21 |
 | H23 | [Pulido artístico/audio/animación y rendimiento](../prompts/H23_PULIDO_ARTISTICO_AUDIO_ANIMACION_Y_RENDIMIENT.md) | B8 | NOT_STARTED | H22 |
 | H24 | [Release candidate Windows + auditoría final](../prompts/H24_RELEASE_CANDIDATE_WINDOWS_AUDITORIA_FINAL.md) | B8 | NOT_STARTED | H23 |

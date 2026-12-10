@@ -1,0 +1,756 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mSet write reports to C:\Users\Z156166\Documents\me\ALABARDA_CYBERPUNK_H1\validation\B06\evidence\attempt_01\integration_reports[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+Scanning for test suites in: res://tests/integration
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_f_on_the_weapon_wall_opens_the_arsenal_and_esc_returns_to_the_fps[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_f_on_the_weapon_wall_opens_the_arsenal_and_esc_returns_to_the_fps[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 339ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_any_usable_weapon_goes_into_any_slot_at_once_and_persists[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_any_usable_weapon_goes_into_any_slot_at_once_and_persists[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 946ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_duplicates_pending_and_unbought_weapons_are_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_duplicates_pending_and_unbought_weapons_are_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 614ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_slots_are_robust_now_and_in_the_next_attempt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_slots_are_robust_now_and_in_the_next_attempt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ultimate_choice_applies_now_and_persists[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ultimate_choice_applies_now_and_persists[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 157ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_firmware_tab_only_lists_installed_perks_and_activates_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_firmware_tab_only_lists_installed_perks_and_activates_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 32ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_showcase_follows_saved_trophies_and_never_grants_them[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_showcase_follows_saved_trophies_and_never_grants_them[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 293ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_saved_loadout_and_combat_contract_in_the_three_difficulties[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_saved_loadout_and_combat_contract_in_the_three_difficulties[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 553ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_test_saves_never_touch_the_real_progress_file[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/arsenal_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_test_saves_never_touch_the_real_progress_file[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 244ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19s 223ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fight_starts_only_at_the_arena_gate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fight_starts_only_at_the_arena_gate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 790ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_victory_awards_trophies_and_flag_once_and_returns_to_the_safehouse[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_victory_awards_trophies_and_flag_once_and_returns_to_the_safehouse[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 853ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_defeat_records_nothing_and_the_retry_boss_is_clean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_defeat_records_nothing_and_the_retry_boss_is_clean[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 492ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boss_is_beatable_in_the_three_difficulties[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boss_is_beatable_in_the_three_difficulties[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9s 431ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14s 622ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/boss_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_config_is_valid_and_bad_values_are_rejected[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_config_is_valid_and_bad_values_are_rejected[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_inactive_boss_does_nothing_until_activated_or_hit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_inactive_boss_does_nothing_until_activated_or_hit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 105ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_phase_changes_once_at_the_threshold_with_an_invulnerable_transition[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_phase_changes_once_at_the_threshold_with_an_invulnerable_transition[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 84ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_patterns_are_deterministic_telegraphed_and_change_in_phase_2[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_patterns_are_deterministic_telegraphed_and_change_in_phase_2[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 6ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fan_hits_an_exposed_player_with_shurikens[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fan_hits_an_exposed_player_with_shurikens[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 265ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shurikens_stop_on_a_pillar_and_never_pass_through[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shurikens_stop_on_a_pillar_and_never_pass_through[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 255ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aim_freezes_before_release_so_a_sidestep_dodges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aim_freezes_before_release_so_a_sidestep_dodges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 196ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_close_player_gets_a_telegraphed_slash[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_close_player_gets_a_telegraphed_slash[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 149ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_halves_the_boss_timers[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_halves_the_boss_timers[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_death_is_single_clears_shurikens_and_pays_the_kill_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_death_is_single_clears_shurikens_and_pays_the_kill_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 354ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_difficulty_scales_a_copy_of_the_boss[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/boss_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_difficulty_scales_a_copy_of_the_boss[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 578ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/combat_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitscan_head_and_body_zones[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitscan_head_and_body_zones[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitscan_blocked_by_wall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hitscan_blocked_by_wall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_armored_target_and_dead_target_hitboxes_disabled[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_armored_target_and_dead_target_hitboxes_disabled[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_hits_hitbox_once_and_frees[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_hits_hitbox_once_and_frees[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fast_projectile_does_not_tunnel_through_thin_wall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fast_projectile_does_not_tunnel_through_thin_wall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_expires_after_lifetime[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_expires_after_lifetime[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 10ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_attack_cycle_is_driven_by_animation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_attack_cycle_is_driven_by_animation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_cadence_without_animation_progress[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_cadence_without_animation_progress[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_magazine_reloads_by_animation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_empty_magazine_reloads_by_animation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interrupt_cancels_attack_without_hit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interrupt_cancels_attack_without_hit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapon_hit_frame_fires_hitscan[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapon_hit_frame_fires_hitscan[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_fire_damages_target_but_never_itself[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_fire_damages_target_but_never_itself[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 51ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_regen_and_projectile_damage[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_regen_and_projectile_damage[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_death_is_single_and_disables_control[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/combat_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_death_is_single_and_disables_control[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 51ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 14 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 270ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_victory_pays_the_breakdown_once_and_shows_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_victory_pays_the_breakdown_once_and_shows_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 386ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_detection_alarm_and_healing_remove_their_bonus[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_detection_alarm_and_healing_remove_their_bonus[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 204ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_defeat_and_abandon_pay_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_defeat_and_abandon_pay_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 815ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_new_victory_pays_again_and_the_board_shows_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_economy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_new_victory_pays_again_and_the_board_shows_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 507ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7s 937ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/contract_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contract_attempt_builds_three_closed_floors_and_starts_on_floor_1[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contract_attempt_builds_three_closed_floors_and_starts_on_floor_1[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 681ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_outside_a_contract_session_nothing_is_built[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_outside_a_contract_session_nothing_is_built[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 992ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floors_are_closed_rooms[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floors_are_closed_rooms[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 949ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floor_1_guards_patrol_on_the_baked_navigation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floor_1_guards_patrol_on_the_baked_navigation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 861ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb27_real_elevator_sets_energy_150_and_keeps_health[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb27_real_elevator_sets_energy_150_and_keeps_health[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 387ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_elevators_only_go_up_and_reach_the_boss_floor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_elevators_only_go_up_and_reach_the_boss_floor[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 929ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_f_on_the_elevator_panel_rides_and_e_never_does[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_f_on_the_elevator_panel_rides_and_e_never_does[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 838ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_death_fails_the_attempt_and_the_next_attempt_restarts_on_floor_1[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_death_fails_the_attempt_and_the_next_attempt_restarts_on_floor_1[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 681ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_abandon_returns_to_the_safehouse_without_reward[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_abandon_returns_to_the_safehouse_without_reward[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_p011_start_needs_one_weapon_and_saves_the_chosen_difficulty[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_p011_start_needs_one_weapon_and_saves_the_chosen_difficulty[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 58ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floor_1_detection_fails_the_ghost_objective[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floor_1_detection_fails_the_ghost_objective[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 265ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_general_alarm_follows_the_player_to_the_next_floors[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_general_alarm_follows_the_player_to_the_next_floors[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 237ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_difficulties_scale_the_contract_guards[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/contract_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_difficulties_scale_the_contract_guards[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9s 453ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28s 479ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/deflect_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_katana_stance_deflects_front_bullet_toward_crosshair[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_katana_stance_deflects_front_bullet_toward_crosshair[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 67ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_without_stance_the_bullet_hits[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_without_stance_the_bullet_hits[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 40ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bullet_from_behind_is_not_deflected[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bullet_from_behind_is_not_deflected[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 67ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_other_weapons_do_not_deflect[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_other_weapons_do_not_deflect[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 71ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_non_deflectable_projectile_still_hits[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_non_deflectable_projectile_still_hits[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 49ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_deflected_bullet_never_returns_to_player[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/deflect_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_deflected_bullet_never_returns_to_player[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 40ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 382ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_purchase_rings_the_doorbell_and_the_package_waits_at_the_door[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_purchase_rings_the_doorbell_and_the_package_waits_at_the_door[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 146ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_f_carries_drops_and_places_on_the_bench_while_e_still_heals[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_f_carries_drops_and_places_on_the_bench_while_e_still_heals[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 745ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapon_assembly_steps_cancel_resume_after_reopen_and_finish[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapon_assembly_steps_cancel_resume_after_reopen_and_finish[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 847ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closing_the_game_while_carrying_returns_the_package_to_the_door_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closing_the_game_while_carrying_returns_the_package_to_the_door_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 282ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_upgrade_waits_for_its_weapon_then_applies_from_the_next_attempt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_upgrade_waits_for_its_weapon_then_applies_from_the_next_attempt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 94ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bought_firmware_has_no_effect_until_its_usb_is_installed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bought_firmware_has_no_effect_until_its_usb_is_installed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 827ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_entregas_tab_lists_the_queue_in_order_with_where_each_package_is[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/delivery_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_entregas_tab_lists_the_queue_in_order_with_where_each_package_is[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 707ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14s 710ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/enemy_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_archetypes_have_readable_bodies_hitboxes_and_aimbot_heads[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_archetypes_have_readable_bodies_hitboxes_and_aimbot_heads[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_patrol_walks_navmesh_around_wall_between_points[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_patrol_walks_navmesh_around_wall_between_points[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_vision_needs_cone_range_and_clear_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_vision_needs_cone_range_and_clear_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 69ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unreachable_goal_reports_no_route_and_never_crosses_walls[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unreachable_goal_reports_no_route_and_never_crosses_walls[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 69ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_tank_armor_absorbs_then_breaks_visibly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_tank_armor_absorbs_then_breaks_visibly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranged_telegraphs_then_fires_projectile_that_hits_a_still_player[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranged_telegraphs_then_fires_projectile_that_hits_a_still_player[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 55ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranged_shot_can_be_dodged_after_aim_freezes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranged_shot_can_be_dodged_after_aim_freezes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 44ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_windup_is_visible_and_dodgeable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_windup_is_visible_and_dodgeable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 96ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_katana_deflects_enemy_shot_and_kill_rewards_energy_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_katana_deflects_enemy_shot_and_kill_rewards_energy_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 133ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_kill_rewards_once_and_corpse_stops_acting[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_kill_rewards_once_and_corpse_stops_acting[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 73ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_damage_from_behind_reveals_the_player[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_damage_from_behind_reveals_the_player[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 73ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_world_clock_halves_enemy_movement_and_timers[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_world_clock_halves_enemy_movement_and_timers[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_archetypes_engage_together_and_each_kill_pays_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/enemy_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_archetypes_engage_together_and_each_kill_pays_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 100ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 991ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hold_e_heals_with_real_input_and_spends_energy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hold_e_heals_with_real_input_and_spends_energy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 100ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb15_e_heals_next_to_object_and_never_interacts[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb15_e_heals_next_to_object_and_never_interacts[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 59ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb18_player_kill_rewards_energy_once_per_life[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb18_player_kill_rewards_energy_once_per_life[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 76ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kills_by_other_sources_are_not_credited[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kills_by_other_sources_are_not_credited[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 35ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_deflected_bullet_kill_is_credited_to_player[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_deflected_bullet_kill_is_credited_to_player[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 59ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb26_dead_player_gains_no_energy_and_cannot_heal[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb26_dead_player_gains_no_energy_and_cannot_heal[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 46ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb27_elevator_interface_keeps_health[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb27_elevator_interface_keeps_health[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 38ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb28_no_f_extraction_and_no_passive_energy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb28_no_f_extraction_and_no_passive_energy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 66ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_live_frame_order_pauses_auto_regen_from_the_first_heal_frame[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/energy_heal_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_live_frame_order_pauses_auto_regen_from_the_first_heal_frame[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 50ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 613ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_installed_perks_change_player_weapons_and_noise_respec_restores[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_installed_perks_change_player_weapons_and_noise_respec_restores[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 205ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bought_but_not_installed_firmware_has_no_effect_in_game[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_bought_but_not_installed_firmware_has_no_effect_in_game[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 41ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_tactical_reload_refills_holstered_firearm_only_with_a4[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_tactical_reload_refills_holstered_firearm_only_with_a4[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 137ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_perforante_firearm_breaks_tank_armor_faster[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_perforante_firearm_breaks_tank_armor_faster[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 80ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_network_ghost_cancels_first_general_alarm_once_per_attempt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_network_ghost_cancels_first_general_alarm_once_per_attempt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 88ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_security_effects_scale_sector_configs[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_security_effects_scale_sector_configs[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 60ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pc_buys_then_delivered_usb_installs_on_the_bench_and_restart_applies[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pc_buys_then_delivered_usb_installs_on_the_bench_and_restart_applies[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_terminal_swallows_world_keys_and_respec_needs_two_presses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/firmware_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_terminal_swallows_world_keys_and_respec_needs_two_presses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 993ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 693ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/hideout_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_safehouse_is_built_beside_the_arena_and_out_of_turret_range[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_safehouse_is_built_beside_the_arena_and_out_of_turret_range[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 457ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_walking_west_through_the_arena_door_enters_the_safehouse[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_walking_west_through_the_arena_door_enters_the_safehouse[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 984ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_west_wall_still_blocks_outside_the_door[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_west_wall_still_blocks_outside_the_door[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 792ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_inside_takes_no_turret_fire[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_inside_takes_no_turret_fire[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 957ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pc_opens_with_f_only_at_close_range_and_shows_its_prompt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pc_opens_with_f_only_at_close_range_and_shows_its_prompt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 227ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_wall_between_player_and_pc_blocks_the_interaction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_wall_between_player_and_pc_blocks_the_interaction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 227ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_only_the_central_monitor_opens_the_shop_and_session_clears_on_exit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_only_the_central_monitor_opens_the_shop_and_session_clears_on_exit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 204ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_terminal_frees_the_mouse_blocks_the_world_and_restores_the_fps[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_terminal_frees_the_mouse_blocks_the_world_and_restores_the_fps[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 307ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mouse_click_selects_then_confirms_a_purchase_through_the_b4_transaction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mouse_click_selects_then_confirms_a_purchase_through_the_b4_transaction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 542ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wheel_scrolls_and_keyboard_still_works[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wheel_scrolls_and_keyboard_still_works[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 494ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contract_board_offers_the_yakuza_contract_at_three_difficulties[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contract_board_offers_the_yakuza_contract_at_three_difficulties[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 635ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arena_terminal_consoles_were_moved_to_the_safehouse[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arena_terminal_consoles_were_moved_to_the_safehouse[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 515ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_restart_requested_inside_respawns_at_the_safehouse_entrance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/hideout_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_restart_requested_inside_respawns_at_the_safehouse_entrance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 994ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17s 404ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_scene_uses_shared_player_and_interaction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_scene_uses_shared_player_and_interaction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 109ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_scene_health_damage_and_regen_update_hud[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_scene_health_damage_and_regen_update_hud[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 880ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_scene_shot_reaches_target_and_updates_feedback[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_default_scene_shot_reaches_target_and_updates_feedback[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 402ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_ground_weapon_is_reachable_with_f_and_equip_selected_slot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_ground_weapon_is_reachable_with_f_and_equip_selected_slot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 155ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ultimate_selector_updates_name_and_prompt_for_each_ability[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ultimate_selector_updates_name_and_prompt_for_each_ability[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 396ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_b3_sector_three_archetypes_patrol_on_baked_navigation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_b3_sector_three_archetypes_patrol_on_baked_navigation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 586ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_b3_security_layout_and_alarm_does_not_persist_across_retry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_b3_security_layout_and_alarm_does_not_persist_across_retry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 588ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_b3_sector_cameras_see_their_area_and_panels_are_reachable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/main_scene_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_b3_sector_cameras_see_their_area_and_panels_are_reachable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 592ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9s 761ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_player_rests_on_floor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_player_rests_on_floor[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 74ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_w_moves_forward_with_real_input[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_w_moves_forward_with_real_input[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 58ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_sprint_is_faster_than_walk[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_sprint_is_faster_than_walk[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 62ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_jump_from_floor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_jump_from_floor[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 60ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_mouse_look_clamps_pitch_and_turns_body[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct05_mouse_look_clamps_pitch_and_turns_body[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct01_each_direction_dashes_in_its_world_direction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct01_each_direction_dashes_in_its_world_direction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct01_dash_follows_body_yaw[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct01_dash_follows_body_yaw[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 44ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct01_real_key_double_tap_triggers_one_dash[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct01_real_key_double_tap_triggers_one_dash[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 46ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct02_slow_or_mixed_presses_do_not_dash[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct02_slow_or_mixed_presses_do_not_dash[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 31ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct03_echo_and_pair_in_cooldown_do_not_dash_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct03_echo_and_pair_in_cooldown_do_not_dash_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 47ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct04_dash_into_wall_never_passes_geometry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct04_dash_into_wall_never_passes_geometry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 92ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct04_disabled_state_blocks_dash_movement_and_interaction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct04_disabled_state_blocks_dash_movement_and_interaction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 71ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct06_f_interacts_and_e_never_does_even_near_object[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct06_f_interacts_and_e_never_does_even_near_object[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 56ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct06_wall_and_distance_block_interaction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/player_movement_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct06_wall_and_distance_block_interaction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 70ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 14 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 831ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/progress_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ai_stealth_and_kill_reward_in_three_profiles[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ai_stealth_and_kill_reward_in_three_profiles[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 183ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_hit_on_player_scales_with_difficulty[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_hit_on_player_scales_with_difficulty[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 175ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sector_uses_saved_difficulty_and_retry_keeps_progress[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sector_uses_saved_difficulty_and_retry_keeps_progress[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 960ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_difficulty_console_saves_setting_without_touching_progress[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_difficulty_console_saves_setting_without_touching_progress[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 808ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opening_the_game_does_not_create_a_save_file[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/progress_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opening_the_game_does_not_create_a_save_file[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 711ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 4s 870ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/security_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_camera_sees_inside_cone_only_and_walls_block_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_camera_sees_inside_cone_only_and_walls_block_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 54ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_camera_sweeps_and_tracks_the_player[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_camera_sweeps_and_tracks_the_player[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 87ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_alarm_arms_from_camera_and_triggers_exactly_once_globally[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_alarm_arms_from_camera_and_triggers_exactly_once_globally[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 74ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_neutralize_with_f_before_trigger_disables_panel_and_linked_cameras[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_neutralize_with_f_before_trigger_disables_panel_and_linked_cameras[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 80ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_destroyed_camera_stops_watching_and_grants_no_energy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_destroyed_camera_stops_watching_and_grants_no_energy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_patrol_finds_corpse_once_alerts_and_runs_to_raise_the_alarm[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_patrol_finds_corpse_once_alerts_and_runs_to_raise_the_alarm[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 32ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ally_communication_and_tanks_never_run_and_killing_the_runner_stops_the_alarm[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ally_communication_and_tanks_never_run_and_killing_the_runner_stops_the_alarm[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 51ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_local_alert_is_reversible_but_general_alarm_blocks_stealth_recovery[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/security_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_local_alert_is_reversible_but_general_alarm_blocks_stealth_recovery[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 136ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 575ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapons_tab_shows_initials_and_buys_without_handing_over[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapons_tab_shows_initials_and_buys_without_handing_over[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 669ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_upgrades_tab_buys_once_and_installed_upgrade_applies_next_attempt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_upgrades_tab_buys_once_and_installed_upgrade_applies_next_attempt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 673ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_locked_upgrade_is_refused_without_charge_from_the_terminal[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_locked_upgrade_is_refused_without_charge_from_the_terminal[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 656ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arena_floor_weapons_stay_free_without_ownership[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/shop_game_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arena_floor_weapons_stay_free_without_ownership[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 632ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 7s 653ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/stealth_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_suppressed_pistol_is_heard_close_but_not_far_and_revolver_carries[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_suppressed_pistol_is_heard_close_but_not_far_and_revolver_carries[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 143ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_attenuates_noise_between_source_and_listener[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_attenuates_noise_between_source_and_listener[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 31ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_walking_is_quiet_and_sprinting_is_heard[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_walking_is_quiet_and_sprinting_is_heard[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 98ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_break_contact_behind_cover_then_search_and_conditioned_return[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_break_contact_behind_cover_then_search_and_conditioned_return[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 54ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reacquisition_during_search_and_new_clue_cancels_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reacquisition_during_search_and_new_clue_cancels_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 63ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_enemy_stops_listening[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/stealth_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_enemy_stops_listening[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 84ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 503ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb23_threshold_99_100_and_hp_independent[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb23_threshold_99_100_and_hp_independent[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 55ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb24_consumes_all_and_duration_uses_energy_before[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb24_consumes_all_and_duration_uses_energy_before[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_only_one_ultimate_active_and_no_switch_while_active[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_only_one_ultimate_active_and_no_switch_while_active[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 41ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ultimate_ends_after_duration_and_restores[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ultimate_ends_after_duration_and_restores[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 79ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_slows_projectiles_but_not_player[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_slows_projectiles_but_not_player[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 107ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_works_with_melee_too[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_works_with_melee_too[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 92ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb26_death_ends_ultimate_and_restores_clock[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sb26_death_ends_ultimate_and_restores_clock[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_leaving_tree_restores_world_clock[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_leaving_tree_restores_world_clock[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 71ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mouse_releases_target_then_reacquires_another_without_ending_ultimate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mouse_releases_target_then_reacquires_another_without_ending_ultimate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 44ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_tracks_moving_head_and_releases_dead_target[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_tracks_moving_head_and_releases_dead_target[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 132ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_training_motion_respects_world_clock_and_head_shares_health_appearance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_training_motion_respects_world_clock_and_head_shares_health_appearance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 25ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_turns_toward_visible_head_without_firing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_turns_toward_visible_head_without_firing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 30ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_respects_occlusion[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_respects_occlusion[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_ignores_heads_outside_cone_and_dead_targets[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aimbot_ignores_heads_outside_cone_and_dead_targets[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overdrive_buffs_firearms_only_and_restores[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overdrive_buffs_firearms_only_and_restores[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 57ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overdrive_power_does_not_scale_with_energy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overdrive_power_does_not_scale_with_energy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overdrive_applies_to_firearm_assigned_during_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overdrive_applies_to_firearm_assigned_during_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 68ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_heal_and_ultimate_share_energy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ultimates_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_heal_and_ultimate_share_energy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 39ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 94ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/weapons_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_weapon_smoke_damages_target[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_weapon_smoke_damages_target[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 112ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shotgun_both_barrels_and_single_shell[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shotgun_both_barrels_and_single_shell[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_secondary_does_nothing_on_weapons_without_double_barrel[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_secondary_does_nothing_on_weapons_without_double_barrel[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 60ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_partial_reload_and_infinite_reserve[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_partial_reload_and_infinite_reserve[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 57ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fire_is_blocked_during_reload[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fire_is_blocked_during_reload[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 62ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interrupted_reload_adds_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_interrupted_reload_adds_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 27ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_needs_no_ammo_and_never_reloads[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_needs_no_ammo_and_never_reloads[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 29ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_reach_is_limited[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_reach_is_limited[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_hits_each_target_once_per_swing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_melee_hits_each_target_once_per_swing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_headshots_use_the_head_zone_multiplier[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_headshots_use_the_head_zone_multiplier[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 143ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shotgun_spread_loses_pellets_at_long_range[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapons_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shotgun_spread_loses_pellets_at_long_range[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 601ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct07_initial_loadout_and_spawn_slot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct07_initial_loadout_and_spawn_slot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 66ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct07_same_slot_holsters_then_draws[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct07_same_slot_holsters_then_draws[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 75ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct08_direct_switch_has_no_unarmed_step[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct08_direct_switch_has_no_unarmed_step[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 92ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct09_presses_mid_transition_are_ignored[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct09_presses_mid_transition_are_ignored[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct09_empty_slot_does_not_block[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct09_empty_slot_does_not_block[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 82ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_duplicates_are_rejected[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_duplicates_are_rejected[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_melee_weapons_are_allowed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_three_melee_weapons_are_allowed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 69ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct10_ammo_persists_per_weapon_and_reload_is_cancelled_by_switch[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ct10_ammo_persists_per_weapon_and_reload_is_cancelled_by_switch[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_switch_is_refused_when_longer_weapon_would_cross_wall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_switch_is_refused_when_longer_weapon_would_cross_wall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 97ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_armory_cycles_equipped_slot_without_duplicates[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_armory_cycles_equipped_slot_without_duplicates[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 218ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rifle_scope_while_held_and_slower_look[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rifle_scope_while_held_and_slower_look[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 76ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_player_cannot_switch_or_reload[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_player_cannot_switch_or_reload[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 45ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_selected_slot_survives_holster_and_receives_pickup[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_selected_slot_survives_holster_and_receives_pickup[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 163ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pickup_rejects_duplicate_busy_dead_and_wall_without_losing_loadout[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_slots_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pickup_rejects_duplicate_busy_dead_and_wall_without_losing_loadout[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 52ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 14 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 308ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dash_stops_weapon_at_wall_including_recoil_and_reload[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dash_stops_weapon_at_wall_including_recoil_and_reload[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 69ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_strafe_stops_weapon_but_can_slide_and_back_away[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_strafe_stops_weapon_but_can_slide_and_back_away[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 106ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fast_yaw_folds_weapon_instead_of_locking_camera_at_thin_wall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fast_yaw_folds_weapon_instead_of_locking_camera_at_thin_wall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 58ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pitch_folds_weapon_at_ceiling_without_limiting_camera[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pitch_folds_weapon_at_ceiling_without_limiting_camera[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 54ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagonal_movement_against_corner_keeps_animated_meshes_clear[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_diagonal_movement_against_corner_keeps_animated_meshes_clear[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 97ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_forward_weapon_fits_narrow_corridor_without_enlarging_body_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_forward_weapon_fits_narrow_corridor_without_enlarging_body_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 99ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapon_local_transform_and_animations_stay_unchanged[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapon_local_transform_and_animations_stay_unchanged[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 40ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_weapon_envelope_stops_at_wall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_weapon_envelope_stops_at_wall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 117ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unarmed_disables_weapon_envelope[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unarmed_disables_weapon_envelope[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapons_pass_into_enemy_while_body_still_collides[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_weapons_pass_into_enemy_while_body_still_collides[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 382ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_does_not_block_mouse_or_assisted_turn[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_does_not_block_mouse_or_assisted_turn[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_overlap_never_disables_wall_blocking[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_overlap_never_disables_wall_blocking[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 676ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_point_blank_damage_still_works_with_weapon_inside_enemy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_point_blank_damage_still_works_with_weapon_inside_enemy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 95ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_all_weapons_allow_full_turn_with_back_against_wall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_all_weapons_allow_full_turn_with_back_against_wall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 26s 532ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_pose_restores_mount_and_keeps_animation_envelope_clear[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/weapon_wall_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_contact_pose_restores_mount_and_keeps_animation_envelope_clear[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 298ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 15 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 29s 752ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 214 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (22/22)[0m
+[38;2;233;150;122mExecuted test cases : (214/214)[0m
+[38;2;233;150;122mTotal execution time: 2min 46s 850ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:%5CUsers/Z156166/Documents/me/ALABARDA_CYBERPUNK_H1/validation/B06/evidence/attempt_01/integration_reports/report_1/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:%5CUsers/Z156166/Documents/me/ALABARDA_CYBERPUNK_H1/validation/B06/evidence/attempt_01/integration_reports/report_1/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources

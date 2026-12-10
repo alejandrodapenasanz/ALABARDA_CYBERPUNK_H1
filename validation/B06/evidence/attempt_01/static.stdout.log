@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "gd_files": 131,
+  "text_resources": 34,
+  "errors": [],
+  "known_accepted": 19,
+  "lint_warnings": [
+    "assets/SHADER/demo.gd: not a UTF-8 text GDScript (binary file), skipped",
+    "scripts/art_reference/modern_psx_lab.gd:81: expression is not asigned, and hence it can be removed (expression-not-assigned)",
+    "scripts/combat/rigged_viewmodel.gd:134: Function \"attach\" has more than 6 return statements (max-returns)",
+    "scripts/combat/weapon.gd:37: Definition out of order in global scope (class-definitions-order)",
+    "scripts/combat/weapon.gd:40: Definition out of order in global scope (class-definitions-order)",
+    "scripts/combat/weapon.gd:43: Definition out of order in global scope (class-definitions-order)",
+    "scripts/combat/weapon_data.gd:40: Definition out of order in global scope (class-definitions-order)",
+    "scripts/player/player_controller.gd:1: \"Class global scope\" has more than 20 public methods (functions) (max-public-methods)",
+    "scripts/player/player_controller.gd:159: Function \"_unhandled_input\" has more than 6 return statements (max-returns)",
+    "scripts/player/player_controller.gd:70: Definition out of order in global scope (class-definitions-order)",
+    "scripts/player/player_controller.gd:79: Definition out of order in global scope (class-definitions-order)",
+    "scripts/player/player_controller.gd:83: Definition out of order in global scope (class-definitions-order)",
+    "scripts/progress/contract_run.gd:150: Function \"objective_status\" has more than 6 return statements (max-returns)",
+    "scripts/progress/game_state.gd:1: \"Class global scope\" has more than 20 public methods (functions) (max-public-methods)",
+    "scripts/progress/game_state.gd:30: Definition out of order in global scope (class-definitions-order)",
+    "scripts/progress/game_state.gd:32: Definition out of order in global scope (class-definitions-order)",
+    "scripts/progress/game_state.gd:311: Definition out of order in global scope (class-definitions-order)",
+    "scripts/progress/game_state.gd:552: Definition out of order in global scope (class-definitions-order)",
+    "scripts/progress/game_state.gd:553: Definition out of order in global scope (class-definitions-order)",
+    "scripts/progress/game_state.gd:554: Definition out of order in global scope (class-definitions-order)",
+    "scripts/progress/save_store.gd:113: Function \"save\" has more than 6 return statements (max-returns)",
+    "assets/SHADER/example.tscn: not a UTF-8 text resource (binary file), skipped",
+    "assets/SHADER/psx_material.tres: not a UTF-8 text resource (binary file), skipped"
+  ],
+  "scope": "Static only, no Godot. PASS never implies import/test/VALIDATED."
+}

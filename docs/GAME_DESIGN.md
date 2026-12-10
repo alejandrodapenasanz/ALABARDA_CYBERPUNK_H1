@@ -53,6 +53,14 @@ Conservar posición, escala, encuadre y aspecto del arma; cuando toque la pared 
 
 Ascensores dejan HP intacto. Bajas del jugador aportan energía una sola vez sin premio extra por arquetipo. No persistir daño/alertas del intento como progreso; política detallada de reinicio/guardado P-005. Firmware sigue instalación USB y respec, sin añadir efectos nuevos sobre las barras por intuición.
 
+## Contrato Yakuza, jefe y pago — B6 (D-055) · valores provisionales
+
+- **Entrada:** tablón CONTRATOS del ordenador de la guarida; se elige dificultad y se sale con al menos 1 arma (P-011). El contrato empieza en la planta 1 del siguiente intento.
+- **Tres plantas:** 1 oficinas, pensada para infiltración (paneles y cámaras); 2 sala de servidores, pensada para combate; 3 antesala y arena del jefe. Cada planta termina en un ascensor que **solo sube** (P-013), recarga la energía a 150 y no cura. La alarma general se arrastra a las plantas siguientes (D-003). Morir reinicia el contrato en la planta 1.
+- **Jefe:** se activa al cruzar la puerta de la arena. Fase 1 lanza abanicos y ráfagas de shurikens; al 50 % de vida hace una transición invulnerable breve y pasa a fase 2, más rápida, con abanicos más abiertos y una embestida con tajo. Todos los ataques se avisan antes (líneas, disco y visor). Los pilares sirven de cobertura.
+- **Recompensa:** trofeos del contrato y del jefe en la vitrina y bandera de shurikens (arma futura, no jugable, D-010). No cura ni da HP.
+- **Pago:** base por dificultad más bonus de los objetivos secundarios conseguidos en esa victoria (fantasma en planta 1, sin alarma general, planta 2 limpia, jefe sin curarte con E). Derrota o abandono pagan 0. Cada victoria nueva vuelve a pagar. Tras ganar se muestra el desglose y se vuelve a la guarida (8 s o F/ENTER).
+
 ## Presentación y pendientes
 
 GoldSrc-to-Early-Source Cyberpunk (D-045), familia Early-2000s Cyberpunk / Y2K Techno-Grunge: fidelidad ligeramente superior a Condition Zero e inferior a Source, detalle ambiental/CRT/herramientas/cableado, legibilidad y efectos sutiles opcionales según [ART_BIBLE](ART_BIBLE.md). Sin límites PS1, simplificación extrema ni nearest global. D-019/D-020/D-021 conservan su referencia experimental histórica aprobada, sin validar assets finales ni nuevas escenas D-045. HUD salud roja/energía azul con etiquetas y feedback distintos.

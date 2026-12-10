@@ -1,5 +1,19 @@
 # DECISIONS — registro maestro vigente
 
+## D-055 · Lotes B6 y B7 en la rama `B6-B7`; P-011, P-013, economía H21 y pausa · 2026-12-10 · APROBADA como encargo
+
+Fuente: el creador pide «Crea una nueva rama (B6-B7) y haz sobre esa rama b6 y b7». Antes de implementar, Claude le pregunta los pendientes que bloquean B6/B7 y el creador elige las cuatro opciones recomendadas:
+
+- **P-011 · salida al contrato:** basta con **1 arma** en los slots; con 0 el tablón rechaza el contrato (`NO_WEAPONS`). Los slots vacíos siguen sin bloquear al jugador.
+- **P-013 · ascensores:** **solo suben** (1→2→3). No hay retorno a plantas anteriores. El ascensor recarga la energía a 150 y no cambia la salud (D-024).
+- **Economía H21 (propuesta de Claude, datos PROVISIONAL_VALUE / PENDING_PLAYTEST):** pago base Fácil 800 / Normal 1200 / Difícil 1700; bonus «Fantasma en la planta 1» +400, «Sin alarma general» +300, «Planta 2 limpia» +300, «Jefe sin curarte» +300, escalados ×0,75 / ×1 / ×1,4 por dificultad. Solo cobra la victoria; morir o abandonar paga 0; cada nueva victoria vuelve a pagar. Datos en `resources/progress/contract_yakuza.tres`.
+- **Pausa (H22):** Esc congela el mundo y abre un menú con Continuar, Opciones (sensibilidad, volumen, ventana/resolución, FOV, efecto PSX, subtítulos, remapeo), Abandonar contrato (sin pago) y Salir; Esc de nuevo reanuda. Sustituye el uso anterior de Esc para liberar el ratón.
+
+Alcance: rama `B6-B7` creada desde `main` `1bbb68d`; un commit por hito (H19 `2eda145`, H20 `6574a7e`, H21 `a3407e2`, H22 posterior). Paquetes `validation/B06` y `validation/B07`. Estado máximo INTEGRATION_READY: sin autoaprobación, merge a `main` ni push sin permiso expreso. Balance, arte del contrato y del jefe y patrones definitivos siguen pendientes de playtest (P-001, P-003, P-004).
+
+Recompensa del jefe (H20, según prompt y D-010): trofeos `yakuza_contract` y `yakuza_boss` en la vitrina y bandera `shuriken_unlocked` (arma futura, **no jugable**). Una sola transacción idempotente por intento (`contract-win-<id>`): no se paga dos veces la misma victoria. Guardado schema 3 con historial de contratos (migración 2→3).
+
+
 ## D-054 · psx_shader: aspecto único entre PS1 y PS2 · 2026-12-09 · APROBADA como encargo
 
 Fuente: el creador considera el aspecto de D-053 «demasiado PS1» y pide algo entre PS1 y PS2. Tras probar presets, aprueba el intermedio, pide más grano y algo más de pixelado, y ordena dejar solo ese shader con el nombre `psx_shader`.
@@ -164,7 +178,7 @@ Ultimates conservan D-009: Dead Eye global 50%/jugador normal, Aimbot cabezas vi
 | ID | Estado | Contenido y puerta |
 |---|---|---|
 | P-001 | PENDIENTE / PENDING_PLAYTEST | Daño/HP enemigos, curación, regeneración, ultimates, dash, dificultad; las tasas anteriores no son balance final |
-| P-002 | RESUELTA para B4 por D-042 · valores PENDING_PLAYTEST | Lista, costes, efectos y dependencias de perks, precios de armas y mejoras físicas aprobados como datos provisionales editables. Siguen pendientes la economía de contratos/recompensas (H21) y el balance final |
+| P-002 | RESUELTA para B4 por D-042 · valores PENDING_PLAYTEST | Lista, costes, efectos y dependencias de perks, precios de armas y mejoras físicas aprobados como datos provisionales editables. Economía de contratos H21 fijada como datos provisionales por D-055; sigue pendiente el balance final |
 | P-003 | PENDIENTE | Objetivos, densidad, rutas detalladas, patrones boss y parámetros IA. B3 aprobado por D-041 como implementación probada, sin fijar balance ni diseño final del contrato: parámetros por arquetipo, ruido y seguridad en [BALANCE_PROVISIONAL](BALANCE_PROVISIONAL.md), alcance de alertas en [GAME_DESIGN](GAME_DESIGN.md), sector greybox de prueba (no el contrato Yakuza H19) |
 | P-004 | PENDIENTE parcialmente | Arte final, licencias individuales, presupuestos, animaciones; D-045 dirección aprobada; D-017 identidad sustituida y D-019–D-021 referencia experimental histórica aprobada; revisión visual D-045 pendiente; pipeline Blender H04 validada |
 | P-005 | PENDIENTE parcialmente | Controles restantes, UX, guardado intermedio/recuperación; E exclusiva resuelta, interacción F (D-027); R recarga, Q ultimate y clic derecho por arma resueltos (D-033); pausa pendiente. Guardado, estado inicial y recuperación concretados por D-042 (B4); falta decidir la recuperación de compras entregadas pero no montadas (H17) |
@@ -173,9 +187,9 @@ Ultimates conservan D-009: Dead Eye global 50%/jugador normal, Aimbot cabezas vi
 | P-008 | RESUELTA APROBADA | Firmware solo después de instalar USB, D-006 |
 | P-009 | RESUELTA APROBADA | Alarma general bloquea sigilo resto del intento, D-003 |
 | P-010 | RESUELTA APROBADA | Dead Eye global con cualquier arma; compatibilidad solo bonus, D-009 |
-| P-011 | RESUELTA parcialmente | Sin duplicados del mismo modelo (D-033). Un slot vacío no bloquea al jugador. B5/H18 permite guardar slots vacíos en el arsenal pero **no decide** si se puede salir al contrato con menos de tres armas: sigue pendiente para el creador (salida al contrato en B6) |
+| P-011 | RESUELTA APROBADA · D-055 | Sin duplicados del mismo modelo (D-033). Un slot vacío no bloquea al jugador. Salida al contrato con **al menos 1 arma**; con 0 se rechaza (D-055) |
 | P-012 | RESUELTA | Matriz de tres dificultades a partir de H13; H05/H10 usan perfiles existentes |
-| P-013 | RESUELTA parcialmente / PENDIENTE | Ascensor NO cambia HP (D-024); retorno entre plantas sigue pendiente H19 |
+| P-013 | RESUELTA APROBADA · D-055 | Ascensor NO cambia HP (D-024); recarga energía a 150; **solo sube**, sin retorno a plantas anteriores (D-055) |
 | P-014 | SUPERSEDED para extracción | Liberar F/mínimo/energía temporal ya no son requisito H08. Tiempos/disparador de remates pasan a P-017 |
 | P-015 | RESUELTA APROBADA · 2026-11-23 | Interacción con F, distinta de E (D-027). Antes: pendiente, sin asignar R/F por intuición |
 | P-016 | RESUELTA APROBADA · 2026-11-23 | 1/2/3 son slots libres sin categoría; etiquetas melee/primaria/secundaria retiradas (D-027) |

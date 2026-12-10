@@ -1,0 +1,727 @@
+{
+ "schema_version": "1.0.0",
+ "is_template": false,
+ "batch_id": "B6",
+ "milestones": [
+  "H19",
+  "H20",
+  "H21"
+ ],
+ "code_commit": "a3407e297c0ea07d2f86cd2fee593689675fcb50",
+ "previous_approved_commit": "1bbb68df8249589557c055ae53e8194f32745aeb",
+ "branch": "B6-B7",
+ "created_at": "2026-12-10T08:40:48.095074+01:00",
+ "state": "INTEGRATION_READY",
+ "environment": {
+  "os": "Windows 11",
+  "godot": "4.7.2.stable.official",
+  "python": ">=3.11",
+  "framework": "GdUnit4 6.2.3",
+  "blender": null,
+  "renderer": "GL Compatibility"
+ },
+ "tests": [
+  {
+   "id": "B6-STATIC",
+   "name": "Análisis estático GDScript y escenas",
+   "purpose": "Sintaxis, class_name duplicados y referencias res:// sin Godot (B6: contrato, jefe, economía)",
+   "milestones": [
+    "H19",
+    "H20",
+    "H21"
+   ],
+   "type": "static",
+   "critical": false,
+   "owner": "CODEX",
+   "requires": [
+    "python"
+   ],
+   "preconditions": [
+    "Candidato limpio en code_commit",
+    "Entorno con tools/pipeline/requirements.txt"
+   ],
+   "command": {
+    "executable": "${PYTHON_BIN}",
+    "args": [
+     "-X",
+     "utf8",
+     "tools/pipeline/check_godot_static.py"
+    ]
+   },
+   "cwd": ".",
+   "expected": "status PASS sin errores nuevos",
+   "pass_criteria": [
+    "Exit 0",
+    "errors vacío"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error nuevo"
+   ],
+   "timeout_seconds": 120,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/static.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/static.stderr.log"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B6-IMPORT",
+   "name": "Importación headless",
+   "purpose": "Godot importa los scripts y Resources de B6 (contrato, plantas, jefe, shurikens, economía, panel) sin errores",
+   "milestones": [
+    "H19",
+    "H20",
+    "H21"
+   ],
+   "type": "import",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "Worktree limpio en code_commit",
+    "GODOT_BIN = Godot 4.7.2 console",
+    "EVIDENCE_DIR nuevo fuera del candidato"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--editor",
+     "--import",
+     "--quit"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Sin SCRIPT ERROR, Parse Error ni recursos ausentes",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin errores de motor en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, timeout o error de motor"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [],
+   "log_path": "evidence/attempt_01/import.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/import.json",
+    "evidence/attempt_01/import.stderr.log"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B6-UNIT",
+   "name": "Unitarias del juego",
+   "purpose": "ContractRun (solo sube, objetivos, victoria en planta 3), recompensa idempotente y esquema 3 con migración 2→3, economía D-055 (cálculo, validación, objetivos compatibles, solo la victoria paga); base B1–B5",
+   "milestones": [
+    "H19",
+    "H20",
+    "H21"
+   ],
+   "type": "unit",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/unit",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/unit_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "186 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 186 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 300,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/unit.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/unit.json",
+    "evidence/attempt_01/unit.stderr.log",
+    "evidence/attempt_01/unit_reports/report_1/results.xml"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B6-INTEGRATION",
+   "name": "Integración del juego",
+   "purpose": "Contrato en el juego (plantas, ascensores, alarma arrastrada, objetivos, muerte, P-011), jefe (estados, fases, patrones, avisos, Dead Eye), recompensa una vez y vuelta a la guarida, pago y panel, derrota/abandono 0, repetición, tablón; base B1–B5",
+   "milestones": [
+    "H19",
+    "H20",
+    "H21"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA"
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "-s",
+     "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+     "-a",
+     "res://tests/integration",
+     "--ignoreHeadlessMode",
+     "-rd",
+     "${EVIDENCE_DIR}/integration_reports"
+    ]
+   },
+   "cwd": ".",
+   "expected": "214 tests, 0 fallos/errores/omitidos",
+   "pass_criteria": [
+    "Exit 0",
+    "results.xml con exactamente 214 testcase sin failure/error/skipped",
+    "Sin errores de motor al salir"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0, recuento distinto, fallo, error, omitido o error de motor al salir"
+   ],
+   "timeout_seconds": 900,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/integration.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/integration.json",
+    "evidence/attempt_01/integration.stderr.log",
+    "evidence/attempt_01/integration_reports/report_1/results.xml"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "B6-SMOKE",
+   "name": "Arranque F5 headless",
+   "purpose": "La escena principal (arena + guarida + sector) corre 600 frames",
+   "milestones": [
+    "H19",
+    "H20",
+    "H21"
+   ],
+   "type": "integration",
+   "critical": true,
+   "owner": "CODEX",
+   "requires": [
+    "godot"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Usar un slot de smoke aislado; nunca el progreso real. El runner de evidencia usa un nombre único y lo elimina después."
+   ],
+   "command": {
+    "executable": "${GODOT_BIN}",
+    "args": [
+     "--headless",
+     "--path",
+     ".",
+     "--fixed-fps",
+     "60",
+     "--quit-after",
+     "600",
+     "--",
+     "--save-slot=validation_d049_smoke"
+    ]
+   },
+   "cwd": ".",
+   "expected": "Exit 0 sin errores de motor",
+   "pass_criteria": [
+    "Exit 0",
+    "Sin SCRIPT ERROR/ERROR: en los logs"
+   ],
+   "fail_criteria": [
+    "Exit distinto de 0 o error de motor"
+   ],
+   "timeout_seconds": 180,
+   "expected_exit_codes": [
+    0
+   ],
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/attempt_01/game_smoke.stdout.log",
+   "artifacts": [
+    "evidence/attempt_01/game_smoke.json",
+    "evidence/attempt_01/game_smoke.stderr.log"
+   ],
+   "initial_status": "NOT_RUN",
+   "manual": null
+  },
+  {
+   "id": "M-01-ACCEPT",
+   "name": "Aceptar el contrato",
+   "purpose": "H19/H21: tablón CONTRATOS con pago, objetivos e historial; P-011",
+   "milestones": [
+    "H19",
+    "H21"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "El contrato empieza en la planta 1 en un segundo",
+   "pass_criteria": [
+    "Fácil 800/1775, Normal 1200/2500, Difícil 1700/3520",
+    "Con 0 armas: CONTRATO RECHAZADO",
+    "Aparece en la planta 1"
+   ],
+   "fail_criteria": [
+    "Pagos distintos, contrato con 0 armas o no empieza"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-01-ACCEPT.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b6",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots"
+    ],
+    "initial_state": "Partida con al menos un arma en los slots, en la guarida",
+    "steps": [
+     "1. F en el ordenador, pestaña CONTRATOS",
+     "2. Comprobar base/máximo por dificultad, objetivos e historial",
+     "3. Opcional: vaciar los slots en el ARSENAL y aceptar: rechazado",
+     "4. Equipar un arma y aceptar Normal"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-02-FLOOR-1",
+   "name": "Planta 1 en sigilo",
+   "purpose": "H19: oficinas legibles y sigilo posible",
+   "milestones": [
+    "H19"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Se puede llegar al ascensor sin ser detectado",
+   "pass_criteria": [
+    "HUD con planta y objetivos",
+    "Ruta de sigilo posible",
+    "Ser visto falla solo FANTASMA EN LA PLANTA 1"
+   ],
+   "fail_criteria": [
+    "Planta ilegible, sigilo imposible o atascos"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-02-FLOOR-1.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b6",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots"
+    ],
+    "initial_state": "Contrato Normal recién aceptado, planta 1",
+    "steps": [
+     "1. Leer el HUD del contrato",
+     "2. Cruzar la planta sin ser visto",
+     "3. F en la cabina del ascensor"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-03-FLOOR-2",
+   "name": "Planta 2 y ascensores",
+   "purpose": "H19: combate en servidores; ascensores solo suben, energía 150, salud igual",
+   "milestones": [
+    "H19",
+    "H21"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "PLANTA 2 LIMPIA fallado si quedan guardias; no hay vuelta atrás",
+   "pass_criteria": [
+    "Energía 150, salud igual",
+    "Objetivo marcado según los guardias vivos",
+    "Sin forma de bajar"
+   ],
+   "fail_criteria": [
+    "Cura al subir, objetivo mal marcado o se puede bajar"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-03-FLOOR-2.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b6",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots"
+    ],
+    "initial_state": "Recién llegado a la planta 2",
+    "steps": [
+     "1. Comprobar energía 150 y salud sin cambios",
+     "2. Combatir usando los racks",
+     "3. Tomar el ascensor con guardias vivos"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-04-BOSS",
+   "name": "Jefe de dos fases",
+   "purpose": "H20: avisos legibles, fase 2 distinta, Dead Eye",
+   "milestones": [
+    "H20"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Ataques avisados; fase 2 más rápida con embestida",
+   "pass_criteria": [
+    "Líneas, disco y visor antes de cada ataque",
+    "Pausa invulnerable breve y cambio de patrón",
+    "Dead Eye ralentiza jefe y shurikens"
+   ],
+   "fail_criteria": [
+    "Ataques sin aviso, sin fase 2 o Dead Eye sin efecto"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-04-BOSS.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b6",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots"
+    ],
+    "initial_state": "Planta 3, antes de la puerta de la arena",
+    "steps": [
+     "1. Cruzar la puerta",
+     "2. Observar los avisos de cada ataque",
+     "3. Bajarle a la mitad",
+     "4. Usar Dead Eye"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-05-VICTORY",
+   "name": "Victoria, pago y vuelta",
+   "purpose": "H20/H21: desglose, pago exacto, trofeos, persistencia",
+   "milestones": [
+    "H20",
+    "H21"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Créditos suben exactamente el total; trofeos e historial persisten",
+   "pass_criteria": [
+    "Panel con base, objetivos OK/X, total",
+    "Vuelta a la guarida",
+    "Dos trofeos y aviso de shurikens no jugables",
+    "Todo persiste al reabrir"
+   ],
+   "fail_criteria": [
+    "Pago distinto del panel, sin trofeos o pérdida al reabrir"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-05-VICTORY.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b6",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots"
+    ],
+    "initial_state": "Jefe casi derrotado",
+    "steps": [
+     "1. Derrotar al jefe",
+     "2. Leer el panel",
+     "3. F o esperar 8 s",
+     "4. Ver la vitrina y CONTRATOS",
+     "5. Cerrar y reabrir"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-06-DEFEAT",
+   "name": "Derrota y reintento",
+   "purpose": "H19/H20/H21: morir reinicia en planta 1 y no paga",
+   "milestones": [
+    "H19",
+    "H20",
+    "H21"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "Reinicio limpio sin pago",
+   "pass_criteria": [
+    "Planta 1",
+    "Créditos iguales"
+   ],
+   "fail_criteria": [
+    "Cobro, planta distinta o estado arrastrado"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-06-DEFEAT.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b6",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots"
+    ],
+    "initial_state": "Contrato aceptado",
+    "steps": [
+     "1. Morir en cualquier planta",
+     "2. Comprobar planta 1, jefe nuevo y créditos sin cambios"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  },
+  {
+   "id": "M-07-DIFFICULTY",
+   "name": "Otra dificultad y repetición",
+   "purpose": "H20/H21: jefe y pago escalan; repetir vuelve a pagar",
+   "milestones": [
+    "H20",
+    "H21"
+   ],
+   "type": "manual",
+   "critical": true,
+   "owner": "CREATOR",
+   "requires": [
+    "godot",
+    "desktop"
+   ],
+   "preconditions": [
+    "B6-IMPORT PASS en el mismo SHA",
+    "Ventana real (no headless)"
+   ],
+   "cwd": ".",
+   "expected": "El pago sigue la tabla; trofeos sin duplicar",
+   "pass_criteria": [
+    "Pago según M-01",
+    "Segunda victoria paga",
+    "Trofeos no duplicados"
+   ],
+   "fail_criteria": [
+    "Pago incorrecto o trofeos duplicados"
+   ],
+   "timeout_seconds": 1800,
+   "depends_on": [
+    "B6-IMPORT"
+   ],
+   "log_path": "evidence/manual/M-07-DIFFICULTY.md",
+   "artifacts": [],
+   "initial_status": "NOT_RUN",
+   "manual": {
+    "scene": "scenes/main.tscn",
+    "open": "Juego normal scenes/main.tscn (F5)",
+    "run": "F5 en el editor (usa progress.json; copiar antes la carpeta saves). Alternativa: \"<Godot_v4.7.2-stable_win64.exe>\" --path . -- --save-slot=manual_b6",
+    "controls": [
+     "WASD mover",
+     "ratón mirar",
+     "clic izquierdo atacar",
+     "clic derecho alternativo del arma",
+     "R recargar",
+     "F interactuar / ascensor / saltar el desglose",
+     "E curar",
+     "Q ultimate",
+     "1/2/3 slots"
+    ],
+    "initial_state": "Un contrato ya completado",
+    "steps": [
+     "1. Ganar el contrato en Fácil o Difícil",
+     "2. Comparar aguante y pago",
+     "3. Comprobar trofeos"
+    ],
+    "repeat": "Cerrar el juego y mover fuera de %APPDATA%/Godot/app_userdata/ALABARDA -- Cyberpunk/saves/ el archivo de la ranura con sus .bak/.tmp/.corrupt-N; al relanzar empieza una partida nueva de 2000 créditos"
+   }
+  }
+ ]
+}

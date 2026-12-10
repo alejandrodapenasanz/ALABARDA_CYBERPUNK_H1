@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-10 · D-055:** el creador encarga B6 y B7 en la rama `B6-B7`. P-011 (1 arma basta), P-013 (ascensores solo suben), economía H21 y pausa con Esc resueltas por el creador. B6 INTEGRATION_READY (C `a3407e2`, 186+214 PASS): [entrega](validation/B06/TEST_HANDOFF.md). Sin merge a `main` ni push sin permiso.
+
 **2026-12-09 · D-054:** `psx_shader` sustituye al aspecto PS1 de D-053: término medio PS1–PS2 (Gouraud, texturas bilineales con perspectiva correcta, snap leve, pantalla ×2,5 con grano). Un solo aspecto, sin presets; F10 activa/desactiva. [Decisión](docs/DECISIONS.md).
 
 **2026-12-09 · D-053:** aspecto PSX en el juego por encargo del creador (sustituye a D-045 en ese punto): `PsxLook`, efecto de pantalla y material PSX en modelos importados, F10 activa/desactiva. Shaders propios en `resources/shaders/psx/` con los parámetros del pack CC0, cuyo código falta en `assets/SHADER`. Beretta ×1,5 a una mano. Pruebas PASS. [Decisión](docs/DECISIONS.md).

@@ -1,4 +1,8 @@
-# HANDOFF — B5 INTEGRATION_READY en la rama B4-B5
+# HANDOFF — B6 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
+
+## Entrega B6 · D-055 · 2026-12-10
+
+Rama `B6-B7` desde `main` `1bbb68d`. Contrato Yakuza de tres plantas con ascensores que solo suben (H19), jefe «OYABUN KAGE» de dos fases con shurikens y recompensa única (H20), y pago base + bonus de objetivos secundarios con panel de resultado (H21). C `a3407e2`: estático, importación, 186 + 214, arranque y manifest PASS en worktree limpio. [Entrega](../validation/B06/TEST_HANDOFF.md), [pruebas del creador](../validation/B06/CREATOR_CHECKLIST.md). Sin merge ni push.
 
 ## Entrega D-053 · aspecto PSX y pistola a una mano · 2026-12-09
 
