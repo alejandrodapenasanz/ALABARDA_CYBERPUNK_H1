@@ -11,6 +11,9 @@ extends Node3D
 ## turret's range). F5 still starts in the arena; a restart asked from inside the safehouse (firmware
 ## installed) respawns the player at the safehouse entrance.
 ## D-053 · PsxLook gives the whole game the PlayStation look requested by the creator (F10 toggles).
+## B6 · H19 · The safehouse computer (CONTRATOS) starts the Yakuza contract: `contract_session` survives the
+## scene reload, so the next attempt builds the three-floor YakuzaContract and spawns the player on floor 1.
+## Dying inside restarts the contract on floor 1 (D-011); abandoning (or finishing) returns to the safehouse.
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
@@ -20,6 +23,9 @@ const RESTART_AFTER_DEATH_S := 3.0
 
 ## B5 · Set right before a restart issued from the safehouse; read (and cleared) by the next attempt.
 static var respawn_in_hideout := false
+## B6 · Active contract session ({} = none, {"active": true} = the next attempts are the Yakuza contract).
+## Only for this run of the program: closing the game mid-contract simply loses that attempt (no reward).
+static var contract_session: Dictionary = {}
 
 @export var capture_mouse_on_start := true
 ## B4 · Save file of this game ("" = user://saves/progress.json or --save-slot). Tests set an isolated path.
@@ -53,6 +59,11 @@ var energy_label: Label
 var restart_left := -1.0
 var sector: InfiltrationSector
 var navigation: NavigationRegion3D
+## B6 · Contract of this attempt (null outside a contract session).
+var contract: YakuzaContract
+var hud_contract: Label
+## Test hook replacing the scene reload of a new attempt (see _reload_scene).
+var reload_hook: Callable
 
 
 func _ready() -> void:
@@ -113,16 +124,23 @@ func _ready() -> void:
     sector.name = "InfiltrationSector"
     sector.effects = run_state.effects
     add_child(sector)
+    if contract_session.get("active", false):
+        _setup_contract()
     navigation = InfiltrationSector.bake_navigation(self)
     _setup_hud()
     hideout.terminal = terminal
     hideout.arsenal = arsenal
-    sector.network.general_alarm_raised.connect(func(_origin: Vector3):
-        _feedback("¡ALARMA GENERAL! El sigilo no se recupera en este intento", 3.0))
-    sector.network.alarm_ghosted.connect(func(_panel: AlarmPanel):
-        _feedback("FANTASMA DE RED: alarma general anulada (una vez por intento)", 3.0))
-    sector.network.runner_assigned.connect(func(_enemy: Enemy, _panel: AlarmPanel):
-        _feedback("UN GUARDIA CORRE A DAR LA ALARMA", 1.5))
+    var networks: Array[SecurityNetwork] = [sector.network]
+    if contract != null:
+        for floor_node in contract.floors:
+            networks.append(floor_node.network)
+    for network in networks:
+        network.general_alarm_raised.connect(func(_origin: Vector3):
+            _feedback("¡ALARMA GENERAL! El sigilo no se recupera en este intento", 3.0))
+        network.alarm_ghosted.connect(func(_panel: AlarmPanel):
+            _feedback("FANTASMA DE RED: alarma general anulada (una vez por intento)", 3.0))
+        network.runner_assigned.connect(func(_enemy: Enemy, _panel: AlarmPanel):
+            _feedback("UN GUARDIA CORRE A DAR LA ALARMA", 1.5))
     player.health.health_changed.connect(_on_health_changed)
     player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAÑO -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
     player.weapon_slots.loadout_changed.connect(_connect_weapons)
@@ -143,8 +161,66 @@ func _ready() -> void:
     _on_energy_changed(player.energy.energy, player.energy.max_energy)
     if not game_state.notices.is_empty():
         _feedback("GUARDADO · " + " · ".join(game_state.notices), 8.0)
+    elif contract != null:
+        _feedback("CONTRATO YAKUZA · PLANTA 1 · %s" % DifficultyProfile.load_profile(run_state.difficulty_id).display_name, 3.0)
     elif resumed_in_hideout:
         _feedback("INTENTO REINICIADO EN LA GUARIDA · cambios aplicados", 2.5)
+
+
+## B6 · H19 · Builds the contract tower for this attempt and puts the player on floor 1.
+func _setup_contract() -> void:
+    contract = YakuzaContract.new()
+    contract.run = ContractRun.start(run_state.difficulty_id)
+    contract.effects = run_state.effects
+    contract.player = player
+    add_child(contract)
+    contract.place_player()
+    contract.floor_changed.connect(func(floor_index: int, floor_title: String):
+        _feedback("PLANTA %d · %s · ENERGÍA %d (salud sin cambios)" % [floor_index, floor_title,
+                roundi(player.energy.energy)], 3.0))
+    contract.elevator_refused.connect(func(_floor_index: int): _feedback("EL ASCENSOR NO RESPONDE", 1.5))
+    contract.objective_failed.connect(func(id: String):
+        _feedback("OBJETIVO PERDIDO: %s" % contract.objective_name(id), 2.5))
+    contract.boss_fight_started.connect(func(): _feedback("SALA DEL JEFE", 2.0))
+    player.kill_confirmed.connect(func(_victim: HealthComponent, _gained: float): contract.run.add_kill())
+
+
+## B6 · H19 · Contract board of the safehouse PC: starts the Yakuza contract at `difficulty` (saved as the
+## setting first, like the difficulty console). P-011 (D-055): at least one weapon in the saved loadout.
+## Returns {ok, code}. The contract starts on the next attempt (scene reload), on floor 1.
+func start_contract(difficulty: String = "") -> Dictionary:
+    if contract != null and contract.run.is_active():
+        return {"ok": false, "code": "CONTRACT_ACTIVE"}
+    if player.carried != null and is_instance_valid(player.carried):
+        return {"ok": false, "code": "HANDS_FULL"}
+    var blocker := game_state.contract_start_blocker()
+    if blocker != "":
+        return {"ok": false, "code": blocker}
+    if difficulty != "" and difficulty != game_state.data.difficulty:
+        var changed := game_state.set_difficulty(difficulty)
+        if not changed.ok:
+            return {"ok": false, "code": changed.code}
+    contract_session = {"active": true}
+    respawn_in_hideout = false
+    _feedback("CONTRATO YAKUZA ACEPTADO · %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name, 2.0)
+    restart_left = 1.0
+    return {"ok": true, "code": "OK"}
+
+
+## B6 · Leaves the contract without reward and goes back to the safehouse entrance.
+func abandon_contract() -> bool:
+    if contract == null:
+        return false
+    contract.run.abandon()
+    end_contract_session()
+    return true
+
+
+## Ends the session: the next attempt starts at the safehouse entrance (contract not built).
+func end_contract_session() -> void:
+    contract_session = {}
+    respawn_in_hideout = true
+    _reload_scene()
 
 
 ## B4 · F on the difficulty console: next profile, saved as a setting (progress untouched); the attempt
@@ -168,6 +244,16 @@ func _console_label(target: Node3D, text: String) -> void:
     target.add_child(label)
 
 
+## B6 · Contract accepted on the PC: close the terminal and start it (or explain why not).
+func _on_contract_requested(difficulty: String) -> void:
+    var result := start_contract(difficulty)
+    if not result.ok:
+        _feedback("CONTRATO RECHAZADO: %s" % {"NO_WEAPONS": "equipa al menos un arma en el ARSENAL",
+                "HANDS_FULL": "suelta el paquete primero"}.get(result.code, result.code), 2.5)
+        return
+    terminal.close()
+
+
 ## Installed firmware / respec apply from the next attempt (single application point, no orphan buffs).
 func _on_terminal_closed(effects_changed: bool) -> void:
     hideout.refresh_wall()
@@ -184,9 +270,24 @@ func _on_delivery_effects_changed(_key: String) -> void:
 
 
 ## Restarts the attempt (new scene instance). From inside the safehouse the player comes back there.
+## During a contract session the new attempt is the contract again, from floor 1.
 func restart_attempt() -> void:
-    respawn_in_hideout = hideout != null and hideout.contains(player.global_position)
-    get_tree().reload_current_scene()
+    respawn_in_hideout = contract == null and hideout != null and hideout.contains(player.global_position)
+    _reload_scene()
+
+
+## Every new attempt is a reload of this scene. Tests instantiate the game as a child of their runner, so
+## they replace the reload with `reload_hook` and build the next attempt themselves.
+func _reload_scene() -> void:
+    if reload_hook.is_valid():
+        reload_hook.call()
+        return
+    get_tree().reload_current_scene.call_deferred()
+
+
+## Security network the player is in (HUD): the contract floor or the B3 sector.
+func active_network() -> SecurityNetwork:
+    return contract.current_network() if contract != null else sector.network
 
 
 func progress_text() -> String:
@@ -207,7 +308,8 @@ func _process(delta: float) -> void:
     hud_slots.text = slots_text()
     hud_ultimate.text = ultimate_text()
     hud_stealth.text = stealth_text()
-    hud_alarm.text = sector.network.alarm_text()
+    hud_alarm.text = active_network().alarm_text()
+    hud_contract.text = contract.hud_text() if contract != null else ""
     hud_progress.text = progress_text()
     hud_prompt.text = prompt_of(player.focused_interactable)
     _update_head_markers()
@@ -235,7 +337,7 @@ func weapon_status() -> String:
 ## H11/H12 · Stealth status of the sector: worst enemy state, OCULTO when nobody is alerted (stealth
 ## recovered) and PERDIDO for the rest of the attempt after a general alarm (SecurityNetwork).
 func stealth_text() -> String:
-    return sector.network.stealth_text()
+    return active_network().stealth_text()
 
 
 func ultimate_text() -> String:
@@ -432,11 +534,13 @@ func _setup_hud() -> void:
     hud_stealth = _label(root, Vector2(900, 16), 22, Color("ffc23d"))
     hud_alarm = _label(root, Vector2(900, 46), 22, Color("ff4a4a"))
     hud_progress = _label(root, Vector2(900, 76), 18, Color("9fe8b0"))
+    hud_contract = _label(root, Vector2(860, 104), 17, Color("ffcf6a"))
     terminal = ShopTerminal.new()
     terminal.game_state = game_state
     terminal.player = player
     root.add_child(terminal)
     terminal.closed.connect(_on_terminal_closed)
+    terminal.contract_requested.connect(_on_contract_requested)
     arsenal = ArsenalPanel.new()
     arsenal.game_state = game_state
     arsenal.player = player
@@ -497,7 +601,10 @@ func _on_weapon_fired(result: Dictionary) -> void:
 
 
 func _on_player_died() -> void:
-    _feedback("HAS MUERTO  //  reinicio en %d s" % int(RESTART_AFTER_DEATH_S), RESTART_AFTER_DEATH_S + 1.0)
+    if contract != null and not contract.run.fail():
+        return  # the contract was already won (or left): its own flow returns to the safehouse
+    var where := "  //  el contrato vuelve a la PLANTA 1" if contract != null else ""
+    _feedback("HAS MUERTO%s  //  reinicio en %d s" % [where, int(RESTART_AFTER_DEATH_S)], RESTART_AFTER_DEATH_S + 1.0)
     restart_left = RESTART_AFTER_DEATH_S
 
 

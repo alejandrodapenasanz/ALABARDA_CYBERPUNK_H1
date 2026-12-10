@@ -17,6 +17,8 @@ extends Control
 signal opened(mode: String)
 signal closed(effects_changed: bool)
 signal message(text: String)
+## B6 · The player accepted the Yakuza contract at this difficulty (the game starts it).
+signal contract_requested(difficulty: String)
 
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const SHOP := "shop"
@@ -173,15 +175,19 @@ func _extra_rows(tab_name: String) -> Array:
     return []
 
 
-## H16 · Contract board. The Yakuza contract (H19, B6) does not exist yet: it is shown as unavailable and
-## nothing here starts a mission. Whether a contract may start with fewer than three weapons is P-011.
+## B6 · H19 · Contract board: the Yakuza contract at each difficulty. Choosing one asks the game to start
+## it (`contract_requested`); the game saves the difficulty and checks P-011 (D-055: one weapon is enough,
+## zero is refused). The contract starts on floor 1 of the next attempt.
 func _contract_rows() -> Array:
-    var result: Array = [
-        {"text": "── CONTRATOS DISPONIBLES ──", "selectable": false},
-        {"text": "YAKUZA · TORRE DE TRES PLANTAS      NO DISPONIBLE · llega en B6 (H19)", "selectable": true,
-                "action": func(): _say("CONTRATO YAKUZA: todavía no existe (B6). La salida lleva a la zona de entrenamiento.")},
-        {"text": "── PREPARACIÓN ──", "selectable": false},
-    ]
+    var result: Array = [{"text": "── CONTRATO YAKUZA · TORRE DE TRES PLANTAS ──", "selectable": false}]
+    for difficulty in SaveData.DIFFICULTIES:
+        var profile := DifficultyProfile.load_profile(difficulty)
+        var current := "  (dificultad actual)" if difficulty == game_state.data.difficulty else ""
+        result.append({"text": "ACEPTAR CONTRATO · %s%s" % [profile.display_name, current], "selectable": true,
+                "action": _request_contract.bind(difficulty)})
+    result.append({"text": "Planta 1 infiltración · planta 2 combate · planta 3 jefe. Morir reinicia en la planta 1.",
+            "selectable": false})
+    result.append({"text": "── PREPARACIÓN ──", "selectable": false})
     var names := PackedStringArray()
     var filled := 0
     if player != null:
@@ -190,10 +196,16 @@ func _contract_rows() -> Array:
             if player.weapon_slots.loadout[slot] != &"":
                 filled += 1
     result.append({"text": "ARMAS EN LOS SLOTS (%d/3): %s" % [filled, "  ".join(names)], "selectable": false})
-    result.append({"text": "Salir con menos de 3 armas: PENDIENTE de decisión del creador (P-011)", "selectable": false})
-    result.append({"text": "── SALIDA DE LA GUARIDA ──", "selectable": false})
-    result.append({"text": "Puerta este → ZONA DE ENTRENAMIENTO y SECTOR DE INFILTRACIÓN B3 (pruebas)", "selectable": false})
+    result.append({"text": "Basta con 1 arma para salir (P-011, D-055); con 0 el contrato se rechaza", "selectable": false})
     return result
+
+
+func _request_contract(difficulty: String) -> void:
+    if game_state.contract_start_blocker() != "":
+        _say("CONTRATO RECHAZADO: equipa al menos un arma en el ARSENAL")
+        return
+    _say("CONTRATO YAKUZA ACEPTADO · %s" % DifficultyProfile.load_profile(difficulty).display_name)
+    contract_requested.emit(difficulty)
 
 
 ## H17 · The persistent delivery queue in purchase order, with where each package is now.

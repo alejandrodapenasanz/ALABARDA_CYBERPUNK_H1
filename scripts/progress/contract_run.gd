@@ -1,0 +1,161 @@
+class_name ContractRun
+extends RefCounted
+## B6 · H19/H21 · State of ONE attempt of the Yakuza contract. Like RunState it lives with the scene and
+## is never serialized: death, retry or abandon reload the scene and start a fresh ContractRun on floor 1
+## (D-011), so floors, alarms, objectives and the boss never leak between attempts.
+##
+## Floors only go up (P-013 resolved by D-055): 1 infiltration → 2 combat → 3 boss antechamber + arena.
+## Outcome is single and final: ACTIVE → WON (boss defeated) or FAILED (player died) or ABANDONED.
+## Whatever happens first wins; later events change nothing (victory and death in the same frame
+## cannot both count, and a won contract can never become a failure).
+##
+## H21 · Secondary objectives are measured here, never inferred from the save:
+##   ghost_floor_1     floor 1 left without any enemy reaching COMBAT and without a camera spotting you
+##   no_general_alarm  no general alarm raised on any floor (a firmware S4 cancellation does not count)
+##   floor_2_cleared   every floor-2 enemy dead when the floor-2 elevator is taken
+##   boss_no_heal      boss defeated without manual healing (E) during the boss fight
+## They are compatible with each other (stealth on floor 1, combat on floor 2): no contradictory pairs.
+
+enum Outcome { ACTIVE, WON, FAILED, ABANDONED }
+
+const FLOOR_COUNT := 3
+const GHOST_FLOOR_1 := "ghost_floor_1"
+const NO_GENERAL_ALARM := "no_general_alarm"
+const FLOOR_2_CLEARED := "floor_2_cleared"
+const BOSS_NO_HEAL := "boss_no_heal"
+const OBJECTIVE_IDS: Array[String] = [GHOST_FLOOR_1, NO_GENERAL_ALARM, FLOOR_2_CLEARED, BOSS_NO_HEAL]
+
+var attempt_id := ""
+var contract_id := "yakuza"
+var difficulty_id := SaveData.DEFAULT_DIFFICULTY
+var floor := 1
+var outcome: int = Outcome.ACTIVE
+var started_msec := 0
+var ended_msec := 0
+var floor_1_detected := false
+var general_alarm := false
+var floor_2_cleared := false
+var boss_fight_started := false
+var boss_fight_healed := false
+var kills := 0
+## Order of floor arrivals (1, 2, 3): proves no floor was skipped or revisited.
+var floor_history: Array[int] = [1]
+
+
+static func start(difficulty: String, id: String = "") -> ContractRun:
+    var run := ContractRun.new()
+    run.difficulty_id = difficulty if SaveData.DIFFICULTIES.has(difficulty) else SaveData.DEFAULT_DIFFICULTY
+    run.started_msec = Time.get_ticks_msec()
+    run.attempt_id = id if id != "" else "%d-%d-%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec(), randi()]
+    return run
+
+
+func is_active() -> bool:
+    return outcome == Outcome.ACTIVE
+
+
+## Next floor reachable by the elevator of the current floor (0 = none: the last floor has no elevator up).
+func next_floor() -> int:
+    return floor + 1 if floor < FLOOR_COUNT else 0
+
+
+## Elevator ride: only to the next floor up (P-013, D-055). Returns false (nothing changes) otherwise.
+## `floor_2_enemies_alive` is read when leaving floor 2 (objective floor_2_cleared).
+func ride_elevator(to_floor: int, floor_2_enemies_alive: int = -1) -> bool:
+    if not is_active() or next_floor() == 0 or to_floor != next_floor():
+        return false
+    if floor == 2:
+        floor_2_cleared = floor_2_enemies_alive == 0
+    floor = to_floor
+    floor_history.append(to_floor)
+    return true
+
+
+## Enemy combat / camera spot on floor 1 (only counts while still on floor 1).
+func mark_detected(on_floor: int) -> void:
+    if is_active() and on_floor == 1 and floor == 1:
+        floor_1_detected = true
+
+
+func mark_general_alarm() -> void:
+    if is_active():
+        general_alarm = true
+
+
+func start_boss_fight() -> void:
+    if is_active() and floor == FLOOR_COUNT:
+        boss_fight_started = true
+
+
+## Called every frame the player heals with E while the boss fight is on.
+func mark_boss_heal() -> void:
+    if is_active() and boss_fight_started:
+        boss_fight_healed = true
+
+
+func add_kill() -> void:
+    if is_active():
+        kills += 1
+
+
+## Boss defeated. Only from ACTIVE and only on the last floor. Returns true the first time.
+func win() -> bool:
+    if not is_active() or floor != FLOOR_COUNT:
+        return false
+    outcome = Outcome.WON
+    ended_msec = Time.get_ticks_msec()
+    return true
+
+
+func fail() -> bool:
+    if not is_active():
+        return false
+    outcome = Outcome.FAILED
+    ended_msec = Time.get_ticks_msec()
+    return true
+
+
+func abandon() -> bool:
+    if not is_active():
+        return false
+    outcome = Outcome.ABANDONED
+    ended_msec = Time.get_ticks_msec()
+    return true
+
+
+func elapsed_s() -> float:
+    var end := ended_msec if ended_msec > 0 else Time.get_ticks_msec()
+    return maxf(0.0, (end - started_msec) / 1000.0)
+
+
+## Status of one objective: "done", "failed" or "pending" (still achievable).
+func objective_status(id: String) -> String:
+    match id:
+        GHOST_FLOOR_1:
+            if floor_1_detected:
+                return "failed"
+            return "done" if floor > 1 else "pending"
+        NO_GENERAL_ALARM:
+            if general_alarm:
+                return "failed"
+            return "done" if outcome == Outcome.WON else "pending"
+        FLOOR_2_CLEARED:
+            if floor > 2:
+                return "done" if floor_2_cleared else "failed"
+            return "pending"
+        BOSS_NO_HEAL:
+            if boss_fight_healed:
+                return "failed"
+            return "done" if outcome == Outcome.WON else "pending"
+    return "failed"
+
+
+## Objectives achieved. Only meaningful (and only ever paid) after a victory.
+func completed_objectives() -> Array[String]:
+    var result: Array[String] = []
+    if outcome != Outcome.WON:
+        return result
+    for id in OBJECTIVE_IDS:
+        if objective_status(id) == "done":
+            result.append(id)
+    return result

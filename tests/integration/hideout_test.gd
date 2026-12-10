@@ -16,6 +16,7 @@ func before_test() -> void:
     World.release_all()
     WorldClock.reset()
     Main.respawn_in_hideout = false
+    Main.contract_session = {}
     save_dir = Fixture.new_dir("hideout")
 
 
@@ -253,19 +254,26 @@ func test_wheel_scrolls_and_keyboard_still_works() -> void:
     terminal.close()
 
 
-func test_contract_board_shows_no_contract_and_starts_nothing() -> void:
+## B6 · H19 replaces the B5 expectation "board without a contract": the board now offers the Yakuza
+## contract at each difficulty and accepting it schedules the contract attempt (P-011: one weapon is enough).
+func test_contract_board_offers_the_yakuza_contract_at_three_difficulties() -> void:
     var game = await _game()
+    game.reload_hook = func(): pass
     var terminal: ShopTerminal = game.terminal
     terminal.open(ShopTerminal.SHOP)
     terminal.select_tab(terminal.tabs().find("CONTRATOS"))
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
-    for text in ["YAKUZA", "NO DISPONIBLE", "P-011", "(3/3)", "ZONA DE ENTRENAMIENTO"]:
+    for text in ["YAKUZA", "FÁCIL", "NORMAL", "DIFÍCIL", "(3/3)", "P-011"]:
         assert_str(listing).contains(text)
-    terminal.confirm()
-    assert_str(terminal.last_message).contains("todavía no existe")
     assert_int(game.game_state.credits()).is_equal(2000)
-    assert_float(game.restart_left).is_less_equal(0.0)
-    terminal.close()
+    terminal.confirm()  # first selectable row: FÁCIL
+    assert_bool(terminal.is_open()).is_false()
+    assert_bool(Main.contract_session.get("active", false)).is_true()
+    assert_str(game.game_state.data.difficulty).is_equal("easy")
+    assert_int(game.game_state.credits()).is_equal(2000)  # accepting costs nothing
+    assert_float(game.restart_left).is_greater(0.0)
+    game.restart_left = -1.0
+    Main.contract_session = {}
 
 
 func test_arena_terminal_consoles_were_moved_to_the_safehouse() -> void:

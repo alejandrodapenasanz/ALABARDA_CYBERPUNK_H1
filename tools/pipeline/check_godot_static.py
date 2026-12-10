@@ -76,7 +76,13 @@ def check_gd(files, errors, warnings):
     config = load_lint_config()
     classes = {}
     for f in files:
-        code = f.read_text(encoding='utf-8-sig')
+        try:
+            code = f.read_text(encoding='utf-8-sig')
+        except UnicodeDecodeError:
+            # B6 · a supplied pack ships a binary file named *.gd (assets/SHADER/demo.gd is a PNG): not a
+            # script of ours, reported instead of crashing the whole check.
+            warnings.append(f'{rel(f)}: not a UTF-8 text GDScript (binary file), skipped')
+            continue
         try:
             parser.parse(code)
         except Exception as exc:  # lark raises several exception types
@@ -158,7 +164,11 @@ def main():
     res = sorted(iter_files(paths, {'.tscn', '.tres'}))
     check_gd(gd, errors, warnings)
     for f in res:
-        check_text_resource(f, errors)
+        try:
+            check_text_resource(f, errors)
+        except UnicodeDecodeError:
+            # B6 · same supplied pack: assets/SHADER/example.tscn (PNG) and psx_material.tres (glTF).
+            warnings.append(f'{rel(f)}: not a UTF-8 text resource (binary file), skipped')
     check_project(errors)
     baseline = load_baseline()
     known = [e for e in errors if any(e.startswith(p) for p in baseline)]

@@ -532,5 +532,16 @@ func has_trophy(id: String) -> bool:
     return data.trophies.has(id)
 
 
+# --- B6 · H19 Contract start ---------------------------------------------------------------------
+
+## Why the Yakuza contract cannot start with the saved loadout ("" = it can). P-011 resolved by D-055:
+## one usable weapon is enough; zero weapons is refused. Empty slots stay allowed in the arsenal.
+func contract_start_blocker() -> String:
+    for id in saved_loadout():
+        if id != &"":
+            return ""
+    return "NO_WEAPONS"
+
+
 func _result(ok: bool, code: String) -> Dictionary:
     return {"ok": ok, "code": code, "delta": 0, "duplicate": false}
