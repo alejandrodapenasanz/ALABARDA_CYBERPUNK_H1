@@ -20,6 +20,7 @@ signal boss_fight_started
 ## H20 · Boss defeated on an active run: the contract is WON (exactly once per attempt).
 signal won(run: ContractRun)
 
+const CONFIG_PATH := "res://resources/progress/contract_yakuza.tres"
 const FLOOR_ORIGINS: Array[Vector3] = [Vector3(140, 0, 0), Vector3(220, 0, 0), Vector3(300, 0, 0)]
 const FLOOR_TITLES: Array[String] = ["OFICINAS · INFILTRACIÓN", "SERVIDORES · COMBATE", "ANTESALA · JEFE YAKUZA"]
 ## Short names of the secondary objectives (HUD); the economy data (H21) carries the full texts.
@@ -39,10 +40,14 @@ var player: PlayerController
 var floors: Array[ContractFloor] = []
 ## H20 · Boss of the floor-3 arena.
 var boss: YakuzaBoss
+## H21 · Economy of this contract (base pay, objectives and bonuses).
+var config: ContractConfig
 
 
 func _ready() -> void:
     name = "YakuzaContract"
+    if config == null:
+        config = load(CONFIG_PATH)
     if run == null:
         run = ContractRun.start(SaveData.DEFAULT_DIFFICULTY)
     for i in range(FLOOR_ORIGINS.size()):
@@ -168,7 +173,8 @@ func hud_text() -> String:
 
 
 func objective_name(id: String) -> String:
-    return OBJECTIVE_NAMES.get(id, id)
+    var entry := config.objective(id) if config != null else null
+    return entry.display_name if entry != null else OBJECTIVE_NAMES.get(id, id)
 
 
 ## H20 · The fight starts when the player crosses the gate (or hits the boss from the antechamber).

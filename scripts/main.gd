@@ -68,6 +68,7 @@ var hud_contract: Label
 var contract_return_left := -1.0
 ## B6 · Result of the victory transaction (shown on the HUD and checked by tests).
 var contract_result: Dictionary = {}
+var result_panel: ContractResultPanel
 ## Test hook replacing the scene reload of a new attempt (see _reload_scene).
 var reload_hook: Callable
 
@@ -227,11 +228,13 @@ func _on_contract_won(run: ContractRun) -> void:
     else:
         _feedback("CONTRATO COMPLETADO · NO SE PUDO GUARDAR (%s)" % contract_result.code, RETURN_AFTER_WIN_S)
     contract_return_left = RETURN_AFTER_WIN_S
+    result_panel.show_result(run, contract.config, breakdown, game_state.credits(), contract_result.ok)
 
 
-## Payout of a won run (H21 fills it from the contract economy). {} = no credits.
-func contract_breakdown(_run: ContractRun) -> Dictionary:
-    return {}
+## H21 · Payout of a won run: base of its difficulty + bonuses of the objectives achieved in THIS attempt
+## (ContractConfig, PROVISIONAL D-055). Only called on victory: a defeat or abandon pays nothing.
+func contract_breakdown(run: ContractRun) -> Dictionary:
+    return contract.config.payout(run.difficulty_id, run.completed_objectives())
 
 
 ## B6 · Leaves the contract without reward and goes back to the safehouse entrance.
@@ -576,6 +579,12 @@ func _setup_hud() -> void:
     arsenal.game_state = game_state
     arsenal.player = player
     root.add_child(arsenal)
+    result_panel = ContractResultPanel.new()
+    root.add_child(result_panel)
+    result_panel.continue_requested.connect(func():
+        if contract_return_left > 0.0:
+            contract_return_left = -1.0
+            end_contract_session())
     marker_layer = Control.new()
     marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -20,6 +20,8 @@ signal message(text: String)
 ## B6 · The player accepted the Yakuza contract at this difficulty (the game starts it).
 signal contract_requested(difficulty: String)
 
+const CONTRACT_CONFIG_PATH := "res://resources/progress/contract_yakuza.tres"
+
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const SHOP := "shop"
 const ROWS_VISIBLE := 14
@@ -179,11 +181,13 @@ func _extra_rows(tab_name: String) -> Array:
 ## it (`contract_requested`); the game saves the difficulty and checks P-011 (D-055: one weapon is enough,
 ## zero is refused). The contract starts on floor 1 of the next attempt.
 func _contract_rows() -> Array:
+    var config: ContractConfig = load(CONTRACT_CONFIG_PATH)
     var result: Array = [{"text": "── CONTRATO YAKUZA · TORRE DE TRES PLANTAS ──", "selectable": false}]
     for difficulty in SaveData.DIFFICULTIES:
         var profile := DifficultyProfile.load_profile(difficulty)
         var current := "  (dificultad actual)" if difficulty == game_state.data.difficulty else ""
-        result.append({"text": "ACEPTAR CONTRATO · %s%s" % [profile.display_name, current], "selectable": true,
+        result.append({"text": "ACEPTAR CONTRATO · %-8s base %d cr · máx %d cr%s" % [profile.display_name,
+                config.base_for(difficulty), config.max_payout(difficulty), current], "selectable": true,
                 "action": _request_contract.bind(difficulty)})
     result.append({"text": "Planta 1 infiltración · planta 2 combate · planta 3 jefe. Morir reinicia en la planta 1.",
             "selectable": false})
@@ -197,6 +201,21 @@ func _contract_rows() -> Array:
                 filled += 1
     result.append({"text": "ARMAS EN LOS SLOTS (%d/3): %s" % [filled, "  ".join(names)], "selectable": false})
     result.append({"text": "Basta con 1 arma para salir (P-011, D-055); con 0 el contrato se rechaza", "selectable": false})
+    result.append({"text": "── OBJETIVOS SECUNDARIOS (bonus en Normal; Fácil ×0,75 · Difícil ×1,4) ──", "selectable": false})
+    for objective in config.objectives:
+        result.append({"text": "+%d  %s: %s" % [objective.bonus, objective.display_name, objective.description],
+                "selectable": false})
+    result.append({"text": "Solo cobra la victoria; morir o abandonar paga 0. Cada nueva victoria vuelve a pagar.", "selectable": false})
+    result.append({"text": "── HISTORIAL · %d contratos completados ──" % game_state.contracts_completed(), "selectable": false})
+    var last := game_state.last_contract()
+    if last.is_empty():
+        result.append({"text": "Aún no has completado ningún contrato.", "selectable": false})
+    else:
+        var seconds := int(last.get("seconds", 0))
+        result.append({"text": "ÚLTIMO: %s · base %d + bonus %d = %d cr · %02d:%02d · %d bajas" % [
+                DifficultyProfile.load_profile(last.difficulty).display_name, int(last.base),
+                int(last.total) - int(last.base), int(last.total), seconds / 60, seconds % 60, int(last.get("kills", 0))],
+                "selectable": false})
     return result
 
 

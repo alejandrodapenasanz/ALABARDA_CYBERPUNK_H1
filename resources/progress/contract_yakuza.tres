@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ContractConfig" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/contract_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/progress/contract_objective.gd" id="2"]
+
+[sub_resource type="Resource" id="ghost_floor_1"]
+script = ExtResource("2")
+id = "ghost_floor_1"
+display_name = "FANTASMA EN LA PLANTA 1"
+description = "Llega al ascensor de la planta 1 sin que ningún guardia entre en combate ni una cámara te detecte"
+kind = 0
+bonus = 400
+
+[sub_resource type="Resource" id="no_general_alarm"]
+script = ExtResource("2")
+id = "no_general_alarm"
+display_name = "SIN ALARMA GENERAL"
+description = "Completa el contrato sin que se dispare ninguna alarma general"
+kind = 0
+bonus = 300
+
+[sub_resource type="Resource" id="floor_2_cleared"]
+script = ExtResource("2")
+id = "floor_2_cleared"
+display_name = "PLANTA 2 LIMPIA"
+description = "Abate a todos los guardias de la planta 2 antes de tomar su ascensor"
+kind = 1
+bonus = 300
+
+[sub_resource type="Resource" id="boss_no_heal"]
+script = ExtResource("2")
+id = "boss_no_heal"
+display_name = "JEFE SIN CURARTE"
+description = "Derrota al jefe sin curarte con E durante el combate"
+kind = 1
+bonus = 300
+
+[resource]
+script = ExtResource("1")
+id = "yakuza"
+display_name = "CONTRATO YAKUZA"
+base_pay = {
+"easy": 800,
+"hard": 1700,
+"normal": 1200
+}
+bonus_scale = {
+"easy": 0.75,
+"hard": 1.4,
+"normal": 1.0
+}
+objectives = [SubResource("ghost_floor_1"), SubResource("no_general_alarm"), SubResource("floor_2_cleared"), SubResource("boss_no_heal")]
