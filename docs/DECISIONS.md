@@ -1,5 +1,13 @@
 # DECISIONS — registro maestro vigente
 
+## D-056 · Mejora local de texturas de la Beretta mediante Blender · 2026-12-11 · APROBADA como encargo
+
+El creador pide mejorar las texturas de la Beretta M9 de `assets/GUNS/PSX_PISTOL_PACK` y encarga a Codex controlar Blender y realizar el trabajo completo. Alcance: inspección de la fuente, materiales/texturas, fuente editable Blender, integración y comprobación en Godot. Conservar geometría, encuadre a una mano, animaciones y mecánicas; mantener el aspecto global D-054. Es una revisión local en `B6-B7`, no el inicio de B8 ni aprobación visual. Sin merge ni push.
+
+Precisión posterior del creador: pide hacer también la animación de la corredera en Blender. Los siete clips existentes (creados con scripts en D-052) se conservan como acciones editables en el `.blend`; se prepara una secuencia NLA con disparo, último cartucho, bloqueo y recarga en vacío, marcadores y render de revisión. La corredera recorre 32 mm; el comportamiento del juego existente se comprueba y no se cambia su cadencia.
+
+El atlas suministrado mide 422×148; el mismo paquete conserva las imágenes lateral (1280×850), frontal (193×600) y trasera (215×653) usadas para construirlo. Blender reconstruye un atlas de 2110×740 registrado sobre las mismas UV, con margen de color alrededor de las islas. Silenciador y gatillo reciben material oscuro propio para evitar fragmentos de la foto lateral; ninguna malla cambia. Godot importa el atlas sin pérdidas y con mipmaps. Los siete clips y los datos de geometría/UV/normales permanecen idénticos por bytes. A-024 conserva procedencia/licencia documental UNVERIFIED y uso local por encargo; no se atribuyen derechos nuevos ni se descargan imágenes externas. Pruebas y resultado final en HANDOFF.
+
 ## D-055 · Lotes B6 y B7 en la rama `B6-B7`; P-011, P-013, economía H21 y pausa · 2026-12-10 · APROBADA como encargo
 
 Fuente: el creador pide «Crea una nueva rama (B6-B7) y haz sobre esa rama b6 y b7». Antes de implementar, Claude le pregunta los pendientes que bloquean B6/B7 y el creador elige las cuatro opciones recomendadas:

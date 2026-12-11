@@ -155,6 +155,8 @@ EVENTS = {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', default=str(Path(__file__).resolve().parents[2]))
+    parser.add_argument('--original-textures', action='store_true',
+                        help='Use the supplied small atlas instead of the D-056 Blender derivative')
     args = parser.parse_args()
     root = Path(args.root)
     source = root / PACK
@@ -189,7 +191,10 @@ def main():
         'Material.006': np.asarray(Image.open(source / 'Textures/9mm.jpg').convert('RGB')),
         'Material.009': np.asarray(Image.open(source / 'Textures/BarettaMag.jpg').convert('RGB')),
     }
-    gun_texture = np.asarray(Image.open(source / 'Textures/BarettaText.jpg').convert('RGB'))
+    enhanced_atlas = root / 'art_sources/beretta_m9/beretta_albedo.png'
+    atlas_path = enhanced_atlas if enhanced_atlas.is_file() and not args.original_textures else source / 'Textures/BarettaText.jpg'
+    enhanced_materials = atlas_path == enhanced_atlas
+    gun_texture = np.asarray(Image.open(atlas_path).convert('RGB'))
     for name in ['Material.007', 'Material.008', 'Material.010', 'Material.011']:
         textures[name] = gun_texture
 
@@ -219,11 +224,12 @@ def main():
             if key not in mat_index:
                 tex = writer.texture(rgba, 'Beretta_%s' % name.replace('.', '_'), nearest=False)
                 mat_index[key] = writer.material('Beretta_%s' % name.replace('.', '_'), tex, roughness=0.9, metallic=0.0)
+        metal_index = writer.material('Beretta_DarkMetal_D056', color=(.035, .04, .045, 1), roughness=.85) if enhanced_materials else None
         prims_by_node = {}
         for node, (pivot, sets) in pieces.items():
             prims = []
             offset = to_kick(pivot)[0]
-            for P, N, UV, mats in sets:
+            for set_index, (P, N, UV, mats) in enumerate(sets):
                 Pk = to_kick(P) - (0 if flat else offset)
                 Nk = (ROT @ N.T).T
                 Nk /= np.maximum(np.linalg.norm(Nk, axis=1, keepdims=True), 1e-9)
@@ -231,7 +237,8 @@ def main():
                     sel = np.repeat(mats == name, 3)
                     prims.append({'positions': Pk[sel], 'normals': Nk[sel], 'uvs': UV[sel],
                                   'indices': np.arange(int(sel.sum())).reshape(-1, 3),
-                                  'material': mat_index[id(textures[name])]})
+                                  'material': metal_index if enhanced_materials and (node == 'Trigger' or (node == 'Frame' and set_index == 1))
+                                              else mat_index[id(textures[name])]})
             prims_by_node[node] = (offset, prims)
         return prims_by_node
 
@@ -317,6 +324,8 @@ def main():
         'wall_bounds_scope': 'local AABB corners of the weapon pieces, Model space before viewmodel_offset; magazine included over its whole reload path; hands are visual',
         'world_model': {'length_m': float((allp.max(0) - allp.min(0))[2]) / VIEW_SCALE},
         'view_scale': VIEW_SCALE, 'material': 'matte (metallic 0, roughness 0.9), as Godot imports the FBX',
+        'albedo_atlas': {'path': str(atlas_path.relative_to(root)).replace('\\', '/'),
+                         'sha256': sha(atlas_path), 'size': list(gun_texture.shape[1::-1])},
         'output_sha256': {p.name: sha(p) for p in [glb, world_glb]},
     }
     (out / 'conversion.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-11 · D-056:** revisión local de texturas de la Beretta por encargo del creador, usando Blender 5.3.1 en `B6-B7`. Atlas reconstruido desde imágenes mayores del mismo pack (422×148 → 2110×740), material propio oscuro para silenciador/gatillo, fuente editable `art_sources/beretta_m9/beretta_m9.blend`. Conservar geometría, UV, siete clips, mecánicas y aspecto global D-054. [Entrega y pruebas](validation/B05/texture_review_20261211/TEST_HANDOFF.md). Aprobación visual pendiente; no inicia B8, sin merge ni push.
+
 **2026-12-10 · D-055:** el creador encarga B6 y B7 en la rama `B6-B7`. P-011 (1 arma basta), P-013 (ascensores solo suben), economía H21 y pausa con Esc resueltas por el creador. B6 INTEGRATION_READY (C `a3407e2`, 186+214 PASS): [entrega](validation/B06/TEST_HANDOFF.md). B7 INTEGRATION_READY (C `0824f21`, 193+223 PASS; Esc = pausa, ya no libera el ratón): [entrega](validation/B07/TEST_HANDOFF.md). Sin merge a `main` ni push sin permiso.
 
 **2026-12-09 · D-054:** `psx_shader` sustituye al aspecto PS1 de D-053: término medio PS1–PS2 (Gouraud, texturas bilineales con perspectiva correcta, snap leve, pantalla ×2,5 con grano). Un solo aspecto, sin presets; F10 activa/desactiva. [Decisión](docs/DECISIONS.md).

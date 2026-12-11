@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-056 · A-024 · revisión de texturas con Blender · 2026-12-11
+
+Encargo local expreso del creador: mejorar la Beretta existente con Blender. Fuentes intactas en `assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/`; autor, URL oficial, versión comercial, licencia exacta, atribución y permisos de distribución/comerciales siguen UNVERIFIED. Se reutilizan únicamente imágenes incluidas en ese mismo paquete para recuperar detalle del atlas existente; no se incorporan referencias externas. Fuente editable en `art_sources/beretta_m9/` (Blender 5.3.1, texturas empaquetadas), derivados en `resources/local_experiments/beretta_m9/`; [hashes y transformaciones](../resources/local_experiments/beretta_m9/texture_revision.json). Atlas 422×148 → 2110×740 mediante registro de las tres vistas originales, inversión horizontal y margen de color de 12 píxeles. Material mate oscuro propio (sin fuente externa) en silenciador/gatillo; geometría, UV y clips intactos. Importación del atlas sin pérdidas con mipmaps. Acabado sujeto a aprobación del creador; sin publicación.
+
 ## D-053 · PSX - Godot Shader · 2026-12-09
 
 - **A-025 PSX - Godot Shader** (`assets/SHADER/`): Francisco Cidade, **CC0 1.0** según su LICENSE (incluido, con el nombre de archivo cambiado, en `ember.png`); modelos de ejemplo Kenney Graveyard Kit CC0. En el repositorio faltan los archivos de shader: los nombres no corresponden a su contenido. `resources/shaders/psx/` es implementación propia a partir del README (mismos parámetros). Pendiente: volver a descargar el pack desde itch.io y sustituir esos cinco archivos. El ejemplo del cementerio no se usa.

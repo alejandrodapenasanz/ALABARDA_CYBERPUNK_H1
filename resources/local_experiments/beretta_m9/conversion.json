@@ -171,7 +171,8 @@
   "view_scale": 1.5,
   "material": "matte (metallic 0, roughness 0.9), as Godot imports the FBX",
   "output_sha256": {
-    "beretta_m9.glb": "ce3090c049c59ae657fd535839c67639453738846360f8ba4142690140b8f241",
-    "beretta_m9_world.glb": "931d94c13dda78b2136e4ee84b554ce8790bcd280a4c963e78683a36ef3bf778"
-  }
+    "beretta_m9.glb": "30d373af91c6d53b6327fb01ec89a2a9a1a9960aedc9b926c36ff88237b24e68",
+    "beretta_m9_world.glb": "23babfaf75aae0198c4a9217889d6163df683b3efae9a45a44e5af3ed7e744e3"
+  },
+  "texture_revision": "D-056: Blender reconstruction from supplied higher-resolution sources; texture_revision.json"
 }
