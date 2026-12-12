@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**D-060 · 2026-12-12**. Dos variantes animadas de la pistola en `B6-B7`, C `c7d20ab`. CODE_READY. Se conservan el catálogo y el estado de los lotes.
+
 **D-059 · 2026-12-12**. Tres variantes visuales del fusil existente en `B6-B7`. CODE_READY, sin nuevos artículos del catálogo ni cambios de lote.
 
 **D-058 · 2026-12-12**. Revisión artística de la Beretta en `B6-B7`, C `e1e46ff`. CODE_READY pendiente del creador. Sin cambios de lote.

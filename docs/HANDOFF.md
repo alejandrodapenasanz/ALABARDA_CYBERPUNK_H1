@@ -1,5 +1,7 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+**D-060 · 2026-12-12**. [Heavy Pistol y Hudson H9](../art_sources/pistols/README.md), C `c7d20ab` en `B6-B7`. Selección mediante **Pistol Model** en [pistol_suppressed.tres](../resources/weapons/pistol_suppressed.tres). La Beretta sigue como opción inicial. [Comparativa en Blender](../validation/B05/pistols_20261212/comparativa.png). CODE_READY, pruebas y revisión pendientes del creador.
+
 **D-059 · 2026-12-12**. [Fusiles en Blender](../art_sources/rifles/README.md) con cinco clips y manos propias para AS_VAL, VIHR_SR3 y VS_VIN. Cambiar **Rifle Model** en [rifle_suppressed.tres](../resources/weapons/rifle_suppressed.tres) y guardar antes de F5. [Entrega](../validation/B05/TEST_HANDOFF.md) sobre C `8297e44`. CODE_READY pendiente de las pruebas del creador.
 
 **D-058 · 2026-12-12**. [Revisión del silenciador y agarre](../validation/B05/TEST_HANDOFF.md), C `e1e46ff`. El creador se encarga de probar el acabado y la pose en Godot. Las capturas, el vídeo y las pruebas D-057 corresponden a la versión anterior.

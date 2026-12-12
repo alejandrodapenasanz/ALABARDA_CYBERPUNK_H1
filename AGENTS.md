@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-12 · D-060**. Heavy Pistol y Hudson como variantes de `pistol_suppressed`. [Pistol Model](resources/weapons/pistol_suppressed.tres) conserva la Beretta inicial. C `c7d20ab` en `B6-B7`, CODE_READY. [Renders y fuentes](art_sources/pistols/README.md). [Entrega](validation/B05/TEST_HANDOFF.md). Pruebas y revisión visual reservadas al creador, NOT_RUN. Sin merge, push ni inicio de B8.
+
 **2026-12-12 · D-059**. AS_VAL, VIHR_SR3 y VS_VIN como variantes de `rifle_suppressed`. Selección en [Rifle Model](resources/weapons/rifle_suppressed.tres), AS_VAL inicial. C `8297e44` en `B6-B7`, CODE_READY. Pruebas y revisión visual a cargo del creador, NOT_RUN. [Entrega](validation/B05/TEST_HANDOFF.md). Sin merge, push ni inicio de B8.
 
 **2026-12-12 · D-058**. Beretta con silenciador cilíndrico negro metálico y pose propia de la mano derecha. C `e1e46ff` en `B6-B7`, CODE_READY. El creador se encarga de las pruebas y la revisión visual. NOT_RUN, sin merge ni push. [Entrega](validation/B05/TEST_HANDOFF.md).

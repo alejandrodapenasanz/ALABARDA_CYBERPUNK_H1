@@ -1,5 +1,11 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## D-060 · Heavy Pistol y Hudson H9 · 2026-12-12 · CODE_READY
+
+Codex en `B6-B7`, C `c7d20ab6f8cd2fed5e97c9e5b141f8c9b56f76ea`. [Fuentes, clips y renders](../../art_sources/pistols/README.md). [Comparativa de escala y corredera con A-008](pistols_20261212/comparativa.png). La iluminación es de estudio. Las escenas FPS reciben la mano desde Godot y los modelos del mundo se importan sin ella.
+
+El creador se reserva las comprobaciones. En [pistol_suppressed.tres](../../resources/weapons/pistol_suppressed.tres), elegir **Pistol Model** y guardar antes de F5. Opciones nuevas `HEAVY_PISTOL` y `HUDSON`. Revisar con el filtro pixelado el apoyo de la mano y el recorrido durante el disparo, el bloqueo en vacío y la vuelta al recargar. Quedan pendientes también las proporciones en vitrina y suelo. La Beretta continúa seleccionada por defecto. Sin cambios de inventario, balance o guardado.
+
 ## D-059 · Variantes del fusil · 2026-12-12 · CODE_READY
 
 Codex en `B6-B7`, C `8297e440eb65c48f2c2a67515371e5e08112f4bf`. [Selección y fuentes](../../art_sources/rifles/README.md). La elección del modelo es visual y compartida por el inventario existente, el arsenal y los objetos del suelo. Se conservan las estadísticas de `rifle_suppressed`.

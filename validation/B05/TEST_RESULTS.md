@@ -1,5 +1,7 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+**D-060 · 2026-12-12 · C `c7d20ab`**. Blender 5.3.1 ejecutó desde la raíz [ambos comandos de generación](../../art_sources/pistols/README.md) con salida 0. Dos escenas editables, cuatro GLB, dos inventarios, dos imágenes de estudio, dos vídeos de 120 fotogramas y una comparativa con la mano A-008. El creador se reserva las comprobaciones. Godot, estático, suites y valoración visual NOT_RUN. Sin cambio de certificación.
+
 **D-059 · 2026-12-12 · C `8297e44`**. Blender 5.3.1 ejecutó `tools/art/prepare_rifles.py` desde la raíz con salida 0. Se generaron tres fuentes editables, seis GLB y tres inventarios de conversión. Importación en Godot, comprobaciones estáticas, suites y revisión visual NOT_RUN por indicación del creador. Sin nueva certificación.
 
 **D-058 · 2026-12-12 · C `e1e46ff`**. Blender 4.5.3 LTS generó la pose y Blender 5.3.1 guardó el modelo editable. Conversión de ambos GLB completada. Pruebas, Godot, capturas y revisión visual NOT_RUN por petición del creador. Ninguna aprobación nueva.

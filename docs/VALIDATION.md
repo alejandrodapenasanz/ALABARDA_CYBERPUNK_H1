@@ -1,3 +1,5 @@
+> **D-060 · 2026-12-12**. [Heavy Pistol y Hudson](../validation/B05/TEST_HANDOFF.md), C `c7d20ab`. Las imágenes y vídeos proceden de Blender. Importación en Godot, pruebas y valoración artística NOT_RUN por petición del creador.
+
 > **D-059 · 2026-12-12**. [Tres variantes del fusil](../validation/B05/TEST_HANDOFF.md), C `8297e44`. El creador se encarga de las pruebas, NOT_RUN. Sin nueva validación de lote.
 
 > **D-058 · 2026-12-12**. Silenciador y pose de la Beretta, C `e1e46ff`. Pruebas y revisión visual NOT_RUN por petición del creador. Los resultados D-057 son anteriores.
