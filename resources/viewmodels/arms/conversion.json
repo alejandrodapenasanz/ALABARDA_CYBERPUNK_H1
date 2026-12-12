@@ -45,6 +45,42 @@
         ]
       ]
     ],
+    "beretta_m9": [
+      [
+        [
+          0.0182,
+          -0.2071,
+          -0.0557
+        ],
+        [
+          -0.1475,
+          -0.0741,
+          -0.9886
+        ],
+        [
+          -1.0211,
+          0.159,
+          0.1485
+        ]
+      ],
+      [
+        [
+          -0.045,
+          -0.19,
+          0.1
+        ],
+        [
+          0.5,
+          0.22,
+          -0.84
+        ],
+        [
+          -1,
+          0,
+          -0.3
+        ]
+      ]
+    ],
     "pistol_local": [
       [
         [
@@ -262,6 +298,6 @@
       ]
     ]
   },
-  "output_sha256": "1df8356ff6c10a309c0c0e96fd36d8e0fcc42198339f9867d8a49506c115b1eb",
+  "output_sha256": "707a603293d92f45efe3cef333ad66716608268d398635c362b06f16c5efec19",
   "notes": "Original mesh/UV/gloves and 52-bone rig; authored grip poses based on native grab gestures; gameplay moves arms with weapon Model. No Source revolver data included."
 }

@@ -185,7 +185,9 @@ def apply_texture(path, png):
     # Change assignments only: the geometry/UVs and animation accessors remain byte-identical.
     for mesh in document['meshes']:
         for surface in {'BerettaFrame': [1], 'BerettaTrigger': [0], 'BerettaWorld': [1, 4]}.get(mesh['name'], []):
-            mesh['primitives'][surface]['material'] = metal_index
+            primitive = mesh['primitives'][surface]
+            if document['materials'][primitive['material']]['name'] != 'Beretta_BlackMetal':
+                primitive['material'] = metal_index
     packed = bytearray()
     original_views = [blob[v.get('byteOffset', 0):v.get('byteOffset', 0)+v['byteLength']]
                       for v in document['bufferViews']]
@@ -356,6 +358,9 @@ def build_editable(original, enhanced, evidence):
     bsdf.inputs['Metallic'].default_value = 0.
     mechanical_faces = []
     for obj in meshes:
+        # D-058 has its own UVs and finish. Only the original pack used the photo here.
+        if obj.name == 'Frame' and any(m and m.name == 'Beretta_BlackMetal' for m in obj.data.materials):
+            continue
         if obj.name in ['Frame', 'Trigger']:
             photo_slot = next((i for i, m in enumerate(obj.data.materials) if m == photo_material), None)
             if photo_slot is None:
@@ -368,7 +373,7 @@ def build_editable(original, enhanced, evidence):
             faces = list(obj.data.polygons)[185:] if obj.name == 'Frame' else list(obj.data.polygons)
             assert len(faces) == (20 if obj.name == 'Frame' else 16)
             mechanical_faces.append((faces, photo_slot, metal_slot))
-    assert len(mechanical_faces) == 2
+    assert mechanical_faces
     for node in atlas_nodes:
         node.interpolation = 'Linear'
     scene = bpy.context.scene
@@ -460,6 +465,14 @@ def main():
                   texture_sha256=sha(EDITABLE / 'beretta_albedo.png'))
     if args.apply:
         png = (EDITABLE / 'beretta_albedo.png').read_bytes()
+        previous = RUNTIME / 'texture_revision.json'
+        if previous.exists():
+            saved = json.loads(previous.read_text(encoding='utf-8'))
+            if 'black_metal' in saved:
+                report['black_metal'] = saved['black_metal']
+                report['own_material']['surfaces'] = ['trigger']
+            if 'blender_animation_preview' in saved:
+                report['blender_animation_preview'] = saved['blender_animation_preview']
         for name in ['beretta_m9.glb', 'beretta_m9_world.glb']:
             report['preservation'][name] = apply_texture(RUNTIME / name, png)
         conversion = json.loads((RUNTIME / 'conversion.json').read_text(encoding='utf-8'))

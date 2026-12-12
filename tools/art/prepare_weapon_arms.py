@@ -21,6 +21,9 @@ PISTOL_R = ((0.055, -0.18, 0.095), (-0.25, 0.45, -0.86), (-1, 0, 0.3))
 PISTOL_L = ((-0.045, -0.19, 0.10), (0.50, 0.22, -0.84), (-1, 0, -0.3))
 GRIPS = {
     'pistol_suppressed': (PISTOL_R, PISTOL_L),
+    # D-058: fit the right palm directly to the enlarged Beretta viewmodel.
+    'beretta_m9': (((0.0182, -0.2071, -0.0557), (-0.1475, -0.0741, -0.9886),
+                    (-1.0211, 0.1590, 0.1485)), PISTOL_L),
     'pistol_local': (((0.040, -0.10, 0.075), (-0.25, 0.45, -0.86), (-1, 0, 0.3)),
                      ((-0.035, -0.115, 0.08), (0.50, 0.22, -0.84), (-1, 0, -0.3))),
     'revolver': (PISTOL_R, PISTOL_L),  # Procedural fallback only; EoTech keeps its source rig.
@@ -135,6 +138,13 @@ def main():
         desired = {}
         for side, grip in zip(['R', 'L'], grips):
             desired.update(pose_hand(rig, side, captures[side], grip))
+        if name == 'beretta_m9':
+            # Separate the index silhouette from the closed grab gesture.
+            joint = desired['f_index.01.R'].translation
+            turn = Matrix.Translation(joint) @ Matrix.Rotation(math.radians(-68), 4, 'Z') @ Matrix.Translation(-joint)
+            for key in desired:
+                if key.startswith('f_index.') and key.endswith('.R'):
+                    desired[key] = turn @ desired[key]
         for bone in hierarchy:
             if bone.name in desired:
                 bone.matrix = desired[bone.name]

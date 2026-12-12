@@ -47,6 +47,52 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def black_metal():
+    """Paint a soft studio reflection into the UVs, also visible under the matte PSX shader."""
+    angle, u = np.mgrid[0:128, 0:256]
+    angle = (angle + .5) * (2 * np.pi / 128)
+    u = (u + .5) / 256
+    def band(a, sharpness):
+        return np.exp((np.cos(angle - a) - 1) * sharpness)
+    shade = 19 + 26 * band(-.32, 4) + 35 * band(-.52, 48) + 18 * band(1.47, 24) + 12 * band(-1.85, 32)
+    edge = np.minimum(u, 1-u)
+    shade *= np.clip(edge / .09, .54, 1)
+    shade += 29 * np.exp(-((edge - .067) / .012)**2)
+    shade -= 9 * np.exp(-((edge - .106) / .007)**2)
+    shade += np.random.default_rng(58).normal(0, 2.1, u.shape)
+    return np.clip(shade[..., None] * [.93, .97, 1.04], 0, 255).astype(np.uint8)
+
+
+def round_shell(points):
+    """Replace the faceted prop silhouette within its existing source-space bounds."""
+    lo, hi = points.min(0), points.max(0)
+    centre = (hi + lo) / 2
+    radius = min(hi[1:] - lo[1:]) / 2
+    # Axial fraction, relative radius, normal tilt and U. Keep caps flat and bevels smooth.
+    rings = [(0, 0, -90, .004), (0, .90, -90, .052), (.004, .97, -45, .067),
+             (.012, 1, 0, .08), (.988, 1, 0, .92), (.996, .97, 45, .933),
+             (1, .90, 90, .948), (1, 0, 90, .996)]
+    def vertex(i, j):
+        t, r, tilt, u = rings[i]
+        a = j * math.tau / 32
+        axis = np.array([0, math.cos(a), math.sin(a)])
+        p = centre + radius * r * axis
+        p[0] = lo[0] + t * (hi[0] - lo[0])
+        n = axis * math.cos(math.radians(tilt))
+        n[0] = math.sin(math.radians(tilt))
+        return p, n, (u, j/32)
+    corners = []
+    for i in range(len(rings)-1):
+        for j in range(32):
+            a, b = vertex(i, j), vertex(i, j+1)
+            c, d = vertex(i+1, j+1), vertex(i+1, j)
+            if rings[i][1]:
+                corners.extend((a, b, c))
+            if rings[i+1][1]:
+                corners.extend((a, c, d))
+    return (*[np.array(data) for data in zip(*corners)], np.full(len(corners)//3, 'BlackMetal'))
+
+
 def axis_angle(axis, degrees):
     axis = np.asarray(axis, float) / np.linalg.norm(axis)
     h = math.radians(degrees) * 0.5
@@ -218,8 +264,12 @@ def main():
         corner = np.repeat(mask, 3)
         return tuple(a[corner] for a in tris[:3]) + (tris[3][mask],)
 
+    shell = part('Supressor')
+    if enhanced_materials:
+        shell = round_shell(shell[0])
+        textures['BlackMetal'] = black_metal()
     pieces = {  # node -> (pivot in FBX world, [triangle sets])
-        'Frame': (GRIP_SOURCE, [body, part('Supressor')]),
+        'Frame': (GRIP_SOURCE, [body, shell]),
         'Slide': (GRIP_SOURCE, [slide]),
         'Hammer': (HAMMER_PIVOT, [subset(hammer_trigger, is_hammer)]),
         'Trigger': (TRIGGER_PIVOT, [subset(hammer_trigger, ~is_hammer)]),
@@ -235,13 +285,15 @@ def main():
             key = id(rgba)
             if key not in mat_index:
                 tex = writer.texture(rgba, 'Beretta_%s' % name.replace('.', '_'), nearest=False)
-                mat_index[key] = writer.material('Beretta_%s' % name.replace('.', '_'), tex, roughness=0.9, metallic=0.0)
+                mat_index[key] = writer.material('Beretta_%s' % name.replace('.', '_'), tex,
+                                                 roughness=.34 if name == 'BlackMetal' else .9,
+                                                 metallic=.72 if name == 'BlackMetal' else 0.)
         metal_index = writer.material('Beretta_DarkMetal_D056', color=(.035, .04, .045, 1), roughness=.85) if enhanced_materials else None
         prims_by_node = {}
         for node, (pivot, sets) in pieces.items():
             prims = []
             offset = to_kick(pivot)[0]
-            for set_index, (P, N, UV, mats) in enumerate(sets):
+            for P, N, UV, mats in sets:
                 Pk = to_kick(P) - (0 if flat else offset)
                 Nk = (ROT @ N.T).T
                 Nk /= np.maximum(np.linalg.norm(Nk, axis=1, keepdims=True), 1e-9)
@@ -249,7 +301,7 @@ def main():
                     sel = np.repeat(mats == name, 3)
                     prims.append({'positions': Pk[sel], 'normals': Nk[sel], 'uvs': UV[sel],
                                   'indices': np.arange(int(sel.sum())).reshape(-1, 3),
-                                  'material': metal_index if enhanced_materials and (node == 'Trigger' or (node == 'Frame' and set_index == 1))
+                                  'material': metal_index if enhanced_materials and node == 'Trigger'
                                               else mat_index[id(textures[name])]})
             prims_by_node[node] = (offset, prims)
         return prims_by_node
@@ -333,7 +385,7 @@ def main():
         'sounds': SOUNDS + ' (A-019 local WAVs, same UNVERIFIED status)',
         'scale': scale, 'grip_target': GRIP_TARGET.tolist(), 'muzzle': (muzzle + GRIP_TARGET).tolist(),
         'slide_travel_m': max(motion['slide_z']['shoot'].values()) if motion else SLIDE_TRAVEL_M,
-        'arms_pose': 'pistol_suppressed', 'arms_parent': 'Kick', 'one_hand': True,
+        'arms_pose': 'beretta_m9', 'arms_parent': 'Kick', 'one_hand': True,
         'wall_bounds': {'position': low.tolist(), 'size': (high - low).tolist()},
         'wall_bounds_scope': 'local AABB corners of the weapon pieces, Model space before viewmodel_offset; magazine included over its whole reload path; hands are visual',
         'world_model': {'length_m': float((allp.max(0) - allp.min(0))[2]) / VIEW_SCALE},
@@ -348,7 +400,11 @@ def main():
     revision = out / 'texture_revision.json'
     if enhanced_materials and revision.is_file():
         manifest['texture_revision'] = 'D-056: Blender reconstruction from supplied higher-resolution sources; texture_revision.json'
+        manifest['material'] = 'D-058: black metal shell, metallic .72, roughness .34, baked PSX highlights. Matte body and trigger.'
         report = json.loads(revision.read_text(encoding='utf-8'))
+        report['own_material']['surfaces'] = ['trigger']
+        report['black_metal'] = dict(decision='D-058', name='Beretta_BlackMetal', segments=32,
+                                     metallic=.72, roughness=.34, texture='procedural 256x128', external_sources=[])
         report['output_sha256'] = manifest['output_sha256']
         if motion:
             report['editable_sha256'] = sha(enhanced_atlas.with_name('beretta_m9.blend'))

@@ -1,4 +1,13 @@
-# Beretta · fuente Blender · D-056 y D-057
+# Beretta · fuente Blender · D-056 a D-058
+
+En D-058 se redondeó la silueta del silenciador y se creó un acabado negro metálico
+con reflejos en el albedo para el filtro PSX. `convert_beretta.py` genera esa superficie
+en los dos GLB. El archivo Blender de la pistola muestra el nuevo acabado.
+
+La mano se carga por separado en Godot. Usa la pose `beretta_m9` de
+`resources/viewmodels/arms/weapon_grips.glb`, generada por
+`tools/art/prepare_weapon_arms.py` con Blender 4.5.3 LTS. La pose ya incluye la
+posición relativa al modelo. El nodo `Kick` aplica el movimiento de la pistola.
 
 `beretta_m9.blend` contiene el rig del juego y las texturas empaquetadas, con cámara y luces
 de inspección. Blender 5.3.1. Los siete clips proceden de D-052. En D-057 se han animado

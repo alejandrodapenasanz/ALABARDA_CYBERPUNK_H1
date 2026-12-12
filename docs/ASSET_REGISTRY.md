@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-058 · A-024 y A-008 · 2026-12-12
+
+Revisión local de la Beretta. Superficie redondeada y textura procedural propia `Beretta_BlackMetal` incrustada en ambos GLB. Pose `beretta_m9` para el rig de Drillimpact (A-008, CC0). Sin nuevas fuentes externas ni cambios en la licencia de A-024. [Proceso](../art_sources/beretta_m9/README.md).
+
 ## D-057 · A-024 · animación en primera persona · 2026-12-12
 
 Curvas propias sobre las piezas suministradas, editadas en [Blender](../art_sources/beretta_m9/beretta_m9.blend). [Datos de movimiento](../art_sources/beretta_m9/beretta_motion.json) para regenerar el GLB de primera persona. El modelo estático conserva el resultado D-056. Sin fuentes adicionales ni cambios en la licencia UNVERIFIED. [Proceso y límites](../art_sources/beretta_m9/README.md).

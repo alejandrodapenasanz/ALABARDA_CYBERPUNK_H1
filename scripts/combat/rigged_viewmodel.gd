@@ -27,8 +27,8 @@ const SPECS := {
         "idle": &"idle", "shots": [&"shoot"], "last_shot": &"shootlast",
         "reload": &"reload", "draws": [&"draw"],
         "idle_empty": &"idle_empty", "reload_empty": &"reload_empty",
-        "eye_origin": false, "arms_pose": &"pistol_suppressed", "arms_parent": &"Kick",
-        "arms_offset": Vector3(0.0, -0.05, -0.12), "one_hand": true,
+        "eye_origin": false, "arms_pose": &"beretta_m9", "arms_parent": &"Kick",
+        "one_hand": true,
     },
     &"uzi": {
         "scene": "res://resources/local_experiments/uzi/uzi.glb",
@@ -155,8 +155,7 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     var rest := parent.transform
     model.remove_child(arms)
     parent.add_child(arms)
-    # arms_offset (Model space) closes the A-008 pistol fist on this gun's grip.
-    arms.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY, spec.get("arms_offset", Vector3.ZERO))
+    arms.transform = rest.affine_inverse()
     if spec.get("one_hand", false):
         _fold_left_arm(arms)
 

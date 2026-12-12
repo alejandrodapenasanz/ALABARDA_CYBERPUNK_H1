@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-058 · Silueta, acabado y agarre de la Beretta · 2026-12-12 · APROBADA como encargo
+
+El creador pide un silenciador cilíndrico negro metálico y corregir el agarre. Sustituye la conservación de geometría D-056 solo en esa superficie. El modelo de primera persona y el de exposición comparten el nuevo acabado. La mano derecha tiene una pose propia para esta Beretta y sigue el retroceso D-057. El creador se reserva las pruebas y la revisión visual. Estado CODE_READY, pruebas NOT_RUN.
+
 ## D-057 · Retroceso y recorrido de la corredera en primera persona · 2026-12-12 · APROBADA como encargo
 
 El creador pide llevar la corredera hasta el final de su movimiento y dar retroceso a la pistola para que ambos se lean con el filtro pixelado. Sustituye la conservación literal de las curvas de D-056. Se mantienen los siete clips, las mallas, las UV, los tiempos, los sonidos y el aspecto D-054. La amplitud estilizada y el breve reposo en el extremo se ajustan en el modelo de primera persona. El retroceso desplaza la mano y el modelo, con cámara y puntería estables.
