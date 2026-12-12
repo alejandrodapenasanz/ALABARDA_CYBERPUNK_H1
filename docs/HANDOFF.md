@@ -1,5 +1,9 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+## Beretta · D-056 y D-057 · 2026-12-12
+
+En `B6-B7`, C `33d34a9` integra el atlas reconstruido, la corredera con recorrido ampliado y el retroceso visual animado en Blender. Corregido el salto de un fotograma al entrar en recuperación. Godot 4.7.2, 193 + 224 PASS, arranque y captura PSX correctos. [Vídeo](../validation/B05/texture_review_20261211/Beretta_M9.mp4), [comparador](../validation/B05/texture_review_20261211/comparar.html), [fuente y proceso](../art_sources/beretta_m9/README.md) y [entrega](../validation/B05/texture_review_20261211/TEST_HANDOFF.md). Pendiente la valoración visual del creador. Sin inicio de B8, merge ni push.
+
 ## Entrega B7 · D-055 · 2026-12-10
 
 H22: Esc pausa el mundo con MENÚ / OPCIONES / CONTROLES (abandonar contrato sin pago, salir), opciones persistentes en `settings.cfg` junto a la partida, remapeo de teclado, ayuda F1 con bienvenida, rótulo del timbre, matriz E2E en las tres dificultades e informe de rendimiento. C `0824f21`: estático, importación, 193 + 223, arranque y manifest PASS en worktree limpio. [Entrega](../validation/B07/TEST_HANDOFF.md), [pruebas del creador](../validation/B07/CREATOR_CHECKLIST.md). Sin merge ni push.

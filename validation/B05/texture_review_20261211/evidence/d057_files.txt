@@ -1,0 +1,17 @@
+M	AGENTS.md
+M	THIRD_PARTY_NOTICES.md
+M	art_sources/beretta_m9/README.md
+M	art_sources/beretta_m9/beretta_m9.blend
+A	art_sources/beretta_m9/beretta_motion.json
+M	docs/ART_BIBLE.md
+M	docs/ASSET_REGISTRY.md
+M	docs/DECISIONS.md
+M	resources/local_experiments/beretta_m9/beretta_m9.glb
+M	resources/local_experiments/beretta_m9/conversion.json
+M	resources/local_experiments/beretta_m9/texture_revision.json
+M	scripts/combat/attack_state_machine.gd
+M	tests/integration/combat_test.gd
+M	tools/art/beretta_texture_probe.gd
+M	tools/art/convert_beretta.py
+M	tools/art/gltf_writer.py
+M	tools/art/prepare_beretta_textures.py

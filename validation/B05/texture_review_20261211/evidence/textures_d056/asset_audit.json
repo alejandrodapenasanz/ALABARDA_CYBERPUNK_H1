@@ -1,0 +1,24 @@
+{
+  "head_before": "85df8dafc5177b0ec503ee3435cf199bbec40bbb",
+  "checks": {
+    "beretta_m9.glb": {
+      "accessors_identical": 105,
+      "nodes_identical": 8,
+      "clips_identical": 7,
+      "geometry_uv_normals_unchanged": true
+    },
+    "beretta_m9_world.glb": {
+      "accessors_identical": 28,
+      "nodes_identical": 1,
+      "clips_identical": 0,
+      "geometry_uv_normals_unchanged": true
+    }
+  },
+  "wall_bounds_pose_sound_events_unchanged": true,
+  "converter_enhanced_geometry_and_pixels_match": true,
+  "converter_original_reproduces_baseline_glb_byte_for_byte": true,
+  "sources_intact": true,
+  "saves_intact": true,
+  "preexisting_unrelated_imports_preserved": true,
+  "status": "PASS"
+}

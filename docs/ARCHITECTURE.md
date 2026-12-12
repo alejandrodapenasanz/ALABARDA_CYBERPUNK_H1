@@ -1,5 +1,9 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 y B7 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
+## Beretta · Fuente de Blender y continuidad · D-056 y D-057 · 2026-12-12
+
+El [proceso de arte](../art_sources/beretta_m9/README.md) genera un atlas y exporta las claves de posición e inclinación de `Kick` y de desplazamiento de `Slide` a `beretta_motion.json`. El conversor incorpora las curvas al GLB y calcula la envolvente para el movimiento completo. Godot consume el GLB y `conversion.json`. El archivo de Blender se mantiene fuera de la importación. `RiggedViewmodel` divide el disparo en ataque y recuperación. `AttackStateMachine` conserva la última pose al pasar a recuperación para evitar un fotograma de reposo. El probe de [texturas y animación](../tools/art/beretta_texture_probe.gd) mide el desplazamiento en la cámara con PSX activo.
+
 ## Ajuste y prueba gráfica · D-049 · 2026-12-07
 
 `WeaponData.viewmodel_offset` permite ajustar juntos los hijos visuales de Model en primera persona, manteniendo las animaciones de Model y la envolvente del arma coherentes. Pistola: +0,08 m en Y para mostrar el agarre; resto: cero. No afecta pickups/vitrina. `tools/art/weapon_hands_probe.gd` reproduce F sobre las seis armas, recuperación de pose tras mirar al suelo, enfundado/desenfundado y presencia renderizada de manos/arma mediante máscaras diagnósticas, con el guardado aislado y capturas normales independientes. D-049 autoriza ahora ejecutar motor y pruebas.

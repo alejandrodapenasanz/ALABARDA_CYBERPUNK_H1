@@ -1,0 +1,27 @@
+{
+  "code_commit": "33d34a92178e5f783a92c861ddf06abe0c4e2551",
+  "mesh_accessors_unchanged": 28,
+  "nodes_unchanged": 8,
+  "embedded_images_unchanged": 3,
+  "revised_clips": [
+    "idle_empty",
+    "shoot",
+    "shootlast",
+    "reload_empty"
+  ],
+  "intact_clips": [
+    "idle",
+    "reload",
+    "draw"
+  ],
+  "source_files_verified": 50,
+  "unrelated_imports_preserved": 4,
+  "world_unchanged": true,
+  "manifest_hashes_match": true,
+  "clip_durations_and_sounds_preserved": true,
+  "files_changed_since_D056_snapshot": [
+    "settings.cfg"
+  ],
+  "progress_preserved": true,
+  "settings_unchanged_during_D057": true
+}

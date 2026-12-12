@@ -1,0 +1,24 @@
+{
+  "label": "graphics",
+  "date": "2026-12-12T10:46:22.285825+01:00",
+  "cwd": "C:\\dev\\ALABARDA_BERETTA_D057_C_33d34a9",
+  "argv": [
+    "C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "C:\\dev\\ALABARDA_BERETTA_D057_C_33d34a9",
+    "--fixed-fps",
+    "60",
+    "--resolution",
+    "1280x720",
+    "-s",
+    "res://tools/art/beretta_texture_probe.gd",
+    "--",
+    "--capture-motion",
+    "--output=C:\\dev\\ALABARDA_BERETTA_D057_20261212\\candidate_tests\\graphics"
+  ],
+  "powershell": "& 'C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe' '--path' 'C:\\dev\\ALABARDA_BERETTA_D057_C_33d34a9' '--fixed-fps' '60' '--resolution' '1280x720' '-s' 'res://tools/art/beretta_texture_probe.gd' '--' '--capture-motion' '--output=C:\\dev\\ALABARDA_BERETTA_D057_20261212\\candidate_tests\\graphics'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS"
+}

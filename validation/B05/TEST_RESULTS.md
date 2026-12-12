@@ -1,5 +1,7 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+**2026-12-12 · D-056 y D-057**. [Pruebas de textura, corredera y retroceso](texture_review_20261211/TEST_RESULTS.md) sobre C `33d34a9` en `B6-B7`. Se conserva aquí la evidencia histórica de B5.
+
 ## Resultados vigentes D-049 · Codex · 2026-12-07
 
 C `f7202fb15535d14e11e230677af556a5773cdb75`; worktree `C:/dev/ALABARDA_ARMS_C049` limpio antes/después, derivados locales identificados por hash. Godot 4.7.2.stable.official.ed1daf0bf, GL Compatibility / NVIDIA GeForce RTX 4050 Laptop GPU, GdUnit4 6.2.3. Guardado real sin cambios por hash; pruebas con fixtures y slot único de smoke.

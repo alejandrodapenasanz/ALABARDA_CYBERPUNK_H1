@@ -1,5 +1,7 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+**2026-12-12 · D-056 y D-057**. [Revisión local de la Beretta en Blender y Godot](texture_review_20261211/TEST_HANDOFF.md), con paquete independiente en `B6-B7` y valoración visual pendiente.
+
 ## Entrega D-051 · A3000, Uzi, CCTV y escritorio · 2026-12-07 · CODE_READY, Godot NOT_RUN
 
 **Actualización 2026-12-07 (corrección encuadre A3000/Uzi):** Godot 4.7.2 ejecutado en este PC. `python tools/run_tests.py` PASS (versión, importación, unitarias, integración 182/182, smoke 170/170). Capturas con `Godot --path . --resolution 1280x720 -s res://tools/art/rig_weapons_probe.gd -- --output=<dir>` (idle, disparo, recarga, vista lateral/superior y mirar al suelo y volver: el montaje se restaura). Pendiente: valoración visual del creador.

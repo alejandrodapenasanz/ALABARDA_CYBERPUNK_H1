@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**2026-12-12 · D-056 y D-057**. Revisión artística local en `B6-B7` con texturas y animación de la Beretta en Blender. C `33d34a9`, [entrega y revisión visual](../validation/B05/texture_review_20261211/TEST_HANDOFF.md). Se mantienen los estados de lote. B8 sigue NOT_STARTED.
+
 **2026-12-10 · D-055:** el creador encarga B6 y B7 en la nueva rama `B6-B7` y resuelve P-011 (1 arma basta), P-013 (ascensores solo suben), la economía H21 y la pausa con Esc. B6 (H19 contrato de tres plantas, H20 jefe de dos fases, H21 economía) INTEGRATION_READY: [entrega](../validation/B06/TEST_HANDOFF.md). B7 (H22 pausa, opciones, remapeo, ayuda, matriz E2E y rendimiento) INTEGRATION_READY: [entrega](../validation/B07/TEST_HANDOFF.md). Sin merge a `main` ni publicación.
 
 **D-049 · 2026-12-07:** pruebas Godot autorizadas y completadas sobre C `f7202fb`: importación, 170+182, arranque, estático y probes gráficos del revólver/seis armas PASS; guardado real intacto. Pistola/manos elevadas 8 cm para mostrar el agarre. [Entrega/capturas](../validation/B05/TEST_HANDOFF.md). B5 conserva INTEGRATION_READY y aprobación visual/manuales pendientes; sin merge/publicación ni inicio B6.
