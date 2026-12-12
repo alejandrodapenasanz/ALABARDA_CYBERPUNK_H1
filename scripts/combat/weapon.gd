@@ -276,14 +276,14 @@ func _build_model() -> void:
                 if count > 0:
                     model.set_meta("local_asset", RevolverViewmodel.WORLD_SCENE)
                     return
-    # D-051/D-052: Beretta / Uzi rigs in first person, their static world GLB on racks and pickups.
+    # First-person clips and the matching static GLB share a single visual selection.
     if RiggedViewmodel.has_spec(data.id):
         if first_person:
             var adapter := RiggedViewmodel.new()
-            if adapter.attach(self, model, data.id):
+            if adapter.attach(self, model, data):
                 rigged_viewmodel = adapter
                 return
-        elif _add_scene_meshes(RiggedViewmodel.world_scene(data.id)):
+        elif _add_scene_meshes(RiggedViewmodel.world_scene(data)):
             return
     # D-046: optional creator-supplied local visual; existing poses/timings and fallback remain.
     if data.id == &"pistol_suppressed" and ResourceLoader.exists(LOCAL_PISTOL):

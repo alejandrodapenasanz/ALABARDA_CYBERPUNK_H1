@@ -35,6 +35,12 @@ H04 reuses these samples. Source model/texture/font bytes remain unchanged. Runt
 B5 (2026-12-03) adds no third-party files. The safehouse reuses already-listed assets at runtime: the CRT TV, the PSX office desk, the Home Video font, the H04 own kit and one Barrel_1 and one Ventilation_1 instance from the PSX Industrial Environment Asset Pack (CC BY 4.0, credited above). The doorbell tone is generated in code.
 
 CC0 credits are voluntary. The public scene has no dependency on Malorian or PSXAmmoBoxes. The creator's local lab can optionally load their supplied Malorian file (Wildenza, https://wildenza.itch.io/psx-malorian-armscyberpunk, CC0 stated by the author), with instance-only material/transform adjustments for testing. This file and its textures are excluded from public packaging under resources/local_experiments/. Third-party design rights are not certified by this notice. Original user-supplied packs remain unchanged under assets/.gdignore. This notice does not authorize distribution of the complete original asset collection.
+# D-059 · AS_VAL, VIHR_SR-3 y VS_VIN · 2026-12-12
+
+Modelos y atlas suministrados por el creador en `assets/GUNS`. Autor, URL oficial,
+licencia y permisos de distribución sin documentar. Adaptación local en Blender con
+animaciones propias y brazos A-008 de Drillimpact (CC0). Sin publicación.
+
 # A-024 · Beretta M9 / PSX Pistol Pack · revisión local D-056
 
 Fuente suministrada por el creador: `assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/`.

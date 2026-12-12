@@ -26,6 +26,14 @@ func _ready() -> void:
         var box := AABB(part.pos - part.size * 0.5, part.size)
         bounds = box if first else bounds.merge(box)
         first = false
+    # The three D-059 world models have different silhouettes and a centred origin.
+    if weapon_id == &"rifle_suppressed" and preview.model.has_meta("local_asset"):
+        var first_mesh := true
+        for child in preview.model.get_children():
+            if child is MeshInstance3D:
+                var box: AABB = child.transform * child.get_aabb()
+                bounds = box if first_mesh else bounds.merge(box)
+                first_mesh = false
     preview.position = Vector3(-bounds.get_center().x, 0.04 - bounds.position.y, -bounds.get_center().z)
     var shape := BoxShape3D.new()
     shape.size = bounds.size + Vector3(0.12, 0.12, 0.12)

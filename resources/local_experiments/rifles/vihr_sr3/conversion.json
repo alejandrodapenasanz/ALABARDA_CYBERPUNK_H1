@@ -1,0 +1,116 @@
+{
+  "decision": "D-059",
+  "tool": "tools/art/prepare_rifles.py",
+  "blender": "5.3.1",
+  "source_sha256": {
+    "assets/GUNS/VIHR_SR-3/VihrSR-3.blend": "5ae7a5268447cd0cfd736b695297d7fd81a27accfb2b2a326655e8abe40dc491",
+    "assets/GUNS/VIHR_SR-3/SR-3.png": "8fd69713deaaa2e3665b2efb9b419c69fed723b400c289ff8ee57043b7e4bb76",
+    "assets/psx-first-person-arms-free-game-assets/arms_rig.glb": "407d6be3cfee18d8d47318d307a6e759f94ed3a1c27e2ab30dd860862b94172b",
+    "assets/psx-first-person-arms-free-game-assets/arms_gloves_01.png": "ea03152310ea681f4740d955e4ffddd8278c979ef7ec44f1d415255a36861557",
+    "art_sources/rifles/vihr_sr3.blend": "db7570acc34f9236a51a0ce3dc53730e067ad1efcb4befdbe44ad93f878004a5"
+  },
+  "animations": {
+    "draw": {
+      "duration": 0.4,
+      "frames": [
+        1,
+        25
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "idle": {
+      "duration": 2.0,
+      "frames": [
+        26,
+        146
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "shoot": {
+      "duration": 0.9,
+      "frames": [
+        147,
+        201
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "reload": {
+      "duration": 1.8,
+      "frames": [
+        202,
+        310
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "holster": {
+      "duration": 0.35,
+      "frames": [
+        311,
+        332
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    }
+  },
+  "fps": 60,
+  "pieces": [
+    "Butt",
+    "Corps",
+    "Cylinder",
+    "Extractor",
+    "FrontSight",
+    "Fuse",
+    "Magazine",
+    "Trigger"
+  ],
+  "hands": [
+    "GloveR",
+    "GloveL"
+  ],
+  "wall_bounds": {
+    "position": [
+      -0.2759500284345484,
+      -0.3730519380319515,
+      -0.3247548766772955
+    ],
+    "size": [
+      0.25156244848133,
+      0.5567927551620673,
+      0.754150503510512
+    ]
+  },
+  "wall_bounds_scope": "Moving mesh bounds, excluding arms. Model space before viewmodel_offset.",
+  "output_sha256": {
+    "vihr_sr3.glb": "5dd13774ba4e5f4f0feb28c31f32c32d29347902c36030a144eeb5c8f37d7290",
+    "vihr_sr3_world.glb": "9a19b3f89f6493371c1ad3a56755ba77cad769fefd62ea33ab21a234170d67cf"
+  }
+}

@@ -1,5 +1,9 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 y B7 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
+## Fusiles · D-059 · 2026-12-12
+
+`WeaponData.rifle_model` selecciona la apariencia de `rifle_suppressed`. `RiggedViewmodel` obtiene las rutas del GLB de primera persona, el modelo de exposición y el manifiesto desde la misma variante. Se mantiene la representación básica si faltan derivados. Las manos van en el GLB de primera persona y quedan fuera de los límites de colisión. La animación de guardar ya está incluida en esos límites. El adaptador solo suma el desplazamiento de `Model` para los modelos con guardado procedural. [Flujo Blender](../art_sources/rifles/README.md).
+
 ## Beretta · Fuente de Blender y continuidad · D-056 y D-057 · 2026-12-12
 
 El [proceso de arte](../art_sources/beretta_m9/README.md) genera un atlas y exporta las claves de posición e inclinación de `Kick` y de desplazamiento de `Slide` a `beretta_motion.json`. El conversor incorpora las curvas al GLB y calcula la envolvente para el movimiento completo. Godot consume el GLB y `conversion.json`. El archivo de Blender se mantiene fuera de la importación. `RiggedViewmodel` divide el disparo en ataque y recuperación. `AttackStateMachine` conserva la última pose al pasar a recuperación para evitar un fotograma de reposo. El probe de [texturas y animación](../tools/art/beretta_texture_probe.gd) mide el desplazamiento en la cámara con PSX activo.

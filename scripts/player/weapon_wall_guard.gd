@@ -83,13 +83,16 @@ func _folded_for(vertices: PackedVector3Array) -> Transform3D:
 
 func _animation_envelope(source: Weapon) -> PackedVector3Array:
     if source.rigged_viewmodel != null:
-        # Offline envelope samples every skinned clip at 120 Hz, with interpolation padding.
-        # Include the procedural holster translation; Source bone tracks remain unchanged.
+        # Imported holster clips are already part of the offline envelope. Only a
+        # procedural holster adds a separate translation to the entire Model node.
         var vertices := PackedVector3Array()
         var bounds: AABB = source.rigged_viewmodel.bounds
+        var holster := source.animation_player.get_animation(&"holster")
+        var translates_model := holster.find_track(NodePath("Model:position"), Animation.TYPE_VALUE) >= 0
         for corner in range(8):
             vertices.append(bounds.get_endpoint(corner))
-            vertices.append(bounds.get_endpoint(corner) + source.data.draw_pose)
+            if translates_model:
+                vertices.append(bounds.get_endpoint(corner) + source.data.draw_pose)
         return vertices
     # Weapon animations translate Model along linear segments. The convex hull of all mesh
     # corners at their key poses contains every in-between pose too.

@@ -1,0 +1,116 @@
+{
+  "decision": "D-059",
+  "tool": "tools/art/prepare_rifles.py",
+  "blender": "5.3.1",
+  "source_sha256": {
+    "assets/GUNS/VS_VIN/VsVin.blend": "ee56e854580896033dbfc9b7aeda0c4f3efb49e7b2828c017cdb3133f3ddf147",
+    "assets/GUNS/VS_VIN/VS-VIN.png": "f5d45d4322d885f11a9603ebcfa6d45004b91a2b9dd95f025de2d9c8dfe7a992",
+    "assets/psx-first-person-arms-free-game-assets/arms_rig.glb": "407d6be3cfee18d8d47318d307a6e759f94ed3a1c27e2ab30dd860862b94172b",
+    "assets/psx-first-person-arms-free-game-assets/arms_gloves_01.png": "ea03152310ea681f4740d955e4ffddd8278c979ef7ec44f1d415255a36861557",
+    "art_sources/rifles/vs_vin.blend": "abbe1fea4317525eb1b680c67a7562d01b204143c9df6215bb6cf5babb0b99a9"
+  },
+  "animations": {
+    "draw": {
+      "duration": 0.4,
+      "frames": [
+        1,
+        25
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "idle": {
+      "duration": 2.0,
+      "frames": [
+        26,
+        146
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "shoot": {
+      "duration": 0.9,
+      "frames": [
+        147,
+        201
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "reload": {
+      "duration": 1.8,
+      "frames": [
+        202,
+        310
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    },
+    "holster": {
+      "duration": 0.35,
+      "frames": [
+        311,
+        332
+      ],
+      "nodes": [
+        "Kick",
+        "Extractor",
+        "Trigger",
+        "Magazine",
+        "GloveL"
+      ]
+    }
+  },
+  "fps": 60,
+  "pieces": [
+    "Barrel",
+    "Corps",
+    "Extractor",
+    "FrontSight",
+    "Fuse",
+    "Magazine",
+    "Scope",
+    "Trigger"
+  ],
+  "hands": [
+    "GloveR",
+    "GloveL"
+  ],
+  "wall_bounds": {
+    "position": [
+      -0.3176362706164211,
+      -0.39483178576159594,
+      -0.6174481316560092
+    ],
+    "size": [
+      0.29754601127104263,
+      0.641147014941348,
+      1.0724549968778587
+    ]
+  },
+  "wall_bounds_scope": "Moving mesh bounds, excluding arms. Model space before viewmodel_offset.",
+  "output_sha256": {
+    "vs_vin.glb": "f550349cf521af8928abb8a3dd31b1b9a76db8fa0a833568c0d18cdf8cb5092e",
+    "vs_vin_world.glb": "9cd63d8e618aca71f1099b281e3bba5a216598e607e9dc07e550a1a5c83378d2"
+  }
+}

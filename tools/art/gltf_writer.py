@@ -9,7 +9,6 @@ import json
 import struct
 
 import numpy as np
-from PIL import Image
 
 FLOAT, USHORT, UINT, UBYTE = 5126, 5123, 5125, 5121
 
@@ -69,6 +68,7 @@ class GlbWriter:
         if isinstance(rgba, bytes):
             payload = rgba  # Already encoded PNG, e.g. the Blender atlas.
         else:
+            from PIL import Image
             png = io.BytesIO()
             Image.fromarray(rgba, 'RGBA' if rgba.shape[2] == 4 else 'RGB').save(png, 'PNG', optimize=True)
             payload = png.getvalue()

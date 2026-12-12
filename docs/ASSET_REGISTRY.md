@@ -1,5 +1,11 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-059 · AS_VAL, VIHR_SR3 y VS_VIN · 2026-12-12
+
+Modelos y atlas suministrados en `assets/GUNS/{AS_VAL,VIHR_SR-3,VS_VIN}`. Uso local encargado. Autor, versión, URL oficial, licencia, atribución, modificación, distribución y uso comercial UNVERIFIED. Sin publicación. Se respetan las UV y la visibilidad de la escena, incluida la pieza oculta en VIHR_SR-3. Se resuelven las referencias antiguas de imágenes con los PNG suministrados. Se añaden poses propias sobre A-008 de Drillimpact (CC0), cinco clips y modelos estáticos sin manos.
+
+[Fuentes editables y herramienta](../art_sources/rifles/README.md). Inventarios de fuentes y derivados de [AS_VAL](../resources/local_experiments/rifles/as_val/conversion.json), [VIHR_SR3](../resources/local_experiments/rifles/vihr_sr3/conversion.json) y [VS_VIN](../resources/local_experiments/rifles/vs_vin/conversion.json). Sustituye el estado histórico de revisión sin integrar para estos tres modelos.
+
 ## D-058 · A-024 y A-008 · 2026-12-12
 
 Revisión local de la Beretta. Superficie redondeada y textura procedural propia `Beretta_BlackMetal` incrustada en ambos GLB. Pose `beretta_m9` para el rig de Drillimpact (A-008, CC0). Sin nuevas fuentes externas ni cambios en la licencia de A-024. [Proceso](../art_sources/beretta_m9/README.md).

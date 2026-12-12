@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"rifle_suppressed"
+rifle_model = "AS_VAL"
 display_name = "RIFLE SILENCIADO"
 kind = 0
 suppressed = true

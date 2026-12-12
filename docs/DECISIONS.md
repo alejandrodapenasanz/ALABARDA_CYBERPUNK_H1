@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-059 · Tres variantes animadas del fusil · 2026-12-12 · APROBADA como encargo
+
+El creador pide animar AS_VAL, VIHR_SR3 y VS_VIN en Blender y adaptarlos a Godot. Se implementan como tres variantes visuales del único `rifle_suppressed` actual, con AS_VAL inicial por orden del encargo. Elección de implementación revisable. No se crean compras, estadísticas, munición, controles ni identificadores de guardado adicionales. El creador se reserva las pruebas y la aprobación visual. [Fuentes y selección](../art_sources/rifles/README.md).
+
 ## D-058 · Silueta, acabado y agarre de la Beretta · 2026-12-12 · APROBADA como encargo
 
 El creador pide un silenciador cilíndrico negro metálico y corregir el agarre. Sustituye la conservación de geometría D-056 solo en esa superficie. El modelo de primera persona y el de exposición comparten el nuevo acabado. La mano derecha tiene una pose propia para esta Beretta y sigue el retroceso D-057. El creador se reserva las pruebas y la revisión visual. Estado CODE_READY, pruebas NOT_RUN.

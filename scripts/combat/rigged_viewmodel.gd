@@ -1,5 +1,5 @@
 extends RefCounted
-## D-051/D-052 · Imported-rig viewmodel for the suppressed pistol (Beretta M9, D-052) and the Uzi.
+## Imported viewmodels for the Beretta, Uzi and the three D-059 rifle variants.
 ## One AnimationPlayer drives bones/nodes and gameplay events, exactly like the revolver adapter (D-047).
 ## The asset's own clips replace the procedural Model recoil:
 ## - shots play at NATIVE speed: attack + recovery are the first slice of the shoot clip, and the
@@ -59,16 +59,32 @@ var _data: Resource
 
 
 static func has_spec(id: StringName) -> bool:
-    return SPECS.has(id)
+    return id == &"rifle_suppressed" or SPECS.has(id)
 
 
-static func world_scene(id: StringName) -> String:
-    var path: String = SPECS.get(id, {}).get("world", "")
+static func _spec_for(data: WeaponData) -> Dictionary:
+    if data.id != &"rifle_suppressed":
+        return SPECS.get(data.id, {})
+    var variant := data.rifle_model.to_lower()
+    if variant not in ["as_val", "vihr_sr3", "vs_vin"]:
+        variant = "as_val"
+    var folder := "res://resources/local_experiments/rifles/%s/" % variant
+    return {
+        "scene": folder + variant + ".glb", "world": folder + variant + "_world.glb",
+        "manifest": folder + "conversion.json", "eye_origin": false,
+        "idle": &"idle", "shots": [&"shoot"], "last_shot": &"shoot",
+        "reload": &"reload", "draws": [&"draw"], "holster": &"holster",
+        "hands": [&"GloveR", &"GloveL"],
+    }
+
+
+static func world_scene(data: WeaponData) -> String:
+    var path: String = _spec_for(data).get("world", "")
     return path if path != "" and ResourceLoader.exists(path) else ""
 
 
-func attach(weapon: Node3D, model: Node3D, id: StringName) -> bool:
-    spec = SPECS.get(id, {})
+func attach(weapon: Node3D, model: Node3D, data: WeaponData) -> bool:
+    spec = _spec_for(data)
     if spec.is_empty() or not ResourceLoader.exists(spec.scene) or not FileAccess.file_exists(spec.manifest):
         return false
     var parsed = JSON.parse_string(FileAccess.get_file_as_string(spec.manifest))
@@ -81,7 +97,7 @@ func attach(weapon: Node3D, model: Node3D, id: StringName) -> bool:
     var imported := scene.instantiate() as Node3D
     if imported == null:
         return false
-    imported.name = "Local_%s" % id
+    imported.name = "Local_%s" % data.id
     native_framing = spec.eye_origin
     if native_framing:
         imported.position = -MOUNT_ORIGIN
@@ -138,7 +154,7 @@ func _required_clips() -> Array:
     var names: Array = [spec.idle, spec.reload, spec.last_shot]
     names.append_array(spec.shots)
     names.append_array(spec.draws)
-    for key in ["idle_empty", "reload_empty"]:
+    for key in ["idle_empty", "reload_empty", "holster"]:
         if spec.has(key):
             names.append(spec[key])
     return names
@@ -183,12 +199,15 @@ func library(data: Resource) -> AnimationLibrary:
     reload.set_meta("source_clip", spec.reload)
     result.add_animation(&"reload", reload)
     result.add_animation(&"draw", _draw_clip(spec.draws[0], data))
-    var holster := clip(spec.idle, data.holster_anim_s, 0.0, 0.0)
-    var track := holster.add_track(Animation.TYPE_VALUE)
-    holster.track_set_path(track, NodePath("Model:position"))
-    holster.track_insert_key(track, 0.0, Vector3.ZERO)
-    holster.track_insert_key(track, data.holster_anim_s, data.draw_pose)
-    result.add_animation(&"holster", holster)
+    if spec.has("holster"):
+        result.add_animation(&"holster", clip(spec.holster, data.holster_anim_s))
+    else:
+        var holster := clip(spec.idle, data.holster_anim_s, 0.0, 0.0)
+        var track := holster.add_track(Animation.TYPE_VALUE)
+        holster.track_set_path(track, NodePath("Model:position"))
+        holster.track_insert_key(track, 0.0, Vector3.ZERO)
+        holster.track_insert_key(track, data.holster_anim_s, data.draw_pose)
+        result.add_animation(&"holster", holster)
     _attack(result, data, spec.shots[0])
     return result
 
