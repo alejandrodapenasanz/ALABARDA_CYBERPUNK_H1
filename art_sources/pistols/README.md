@@ -1,5 +1,7 @@
 # Heavy Pistol y Hudson H9 · D-060
 
+**D-061 · Prueba directa con F5.** Al aparecer en la arena, mira a la izquierda de la fila de armas. Con el ajuste inicial verás **Heavy Pistol · Beretta M9 · Hudson H9** entre la katana y el fusil. Elige un slot con 1, 2 o 3 y recoge con F. Puedes llevar las tres a la vez. Las dos variantes de prueba son temporales.
+
 En [pistol_suppressed.tres](../../resources/weapons/pistol_suppressed.tres), el campo **Pistol Model** elige la variante de primera persona, suelo y vitrina. Guardar la selección antes de F5. La opción inicial es `BERETTA_M9`. Las tres conservan el inventario, el sonido y los valores de la pistola silenciada.
 
 [Comparar las dos correderas con la mano A-008 a la misma escala](../../validation/B05/pistols_20261212/comparativa.png)

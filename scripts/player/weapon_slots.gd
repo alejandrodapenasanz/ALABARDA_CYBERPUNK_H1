@@ -26,6 +26,13 @@ const CATALOG := {
 }
 const CATALOG_ORDER: Array[StringName] = [&"katana", &"pistol_suppressed", &"rifle_suppressed",
         &"chainsword", &"revolver", &"shotgun_double", &"uzi"]
+## D-061 · Temporary slot keys let the player compare all three models in the range.
+## Only pistol_suppressed belongs to the shop and save. Its selector chooses the middle pickup.
+const RANGE_PISTOLS := {
+    &"heavy_pistol": "HEAVY PISTOL",
+    &"hudson": "HUDSON H9",
+    &"beretta_m9": "BERETTA M9",
+}
 const INITIAL_LOADOUT: Array[StringName] = [&"katana", &"pistol_suppressed", &"shotgun_double"]
 ## Provisional (not a creator decision): spawn with slot 2 (pistol) equipped, as B1 did with its weapon.
 const INITIAL_SLOT := 1
@@ -51,9 +58,25 @@ var _holstered_time: Dictionary = {}
 
 
 static func data_for(id: StringName) -> WeaponData:
+    if RANGE_PISTOLS.has(id):
+        # Keep the base id for the rig, upgrades and shot events. Never edit the cached resource.
+        var base := load(CATALOG[&"pistol_suppressed"]) as WeaponData
+        var pistol := base.duplicate() as WeaponData
+        pistol.pistol_model = String(id).to_upper()
+        pistol.display_name = RANGE_PISTOLS[id]
+        return pistol
     if not CATALOG.has(id):
         return null
     return load(CATALOG[id]) as WeaponData
+
+
+static func extra_range_pistols() -> Array[StringName]:
+    var primary := StringName(data_for(&"pistol_suppressed").pistol_model.to_lower())
+    var extras: Array[StringName] = []
+    for model in RANGE_PISTOLS:
+        if model != primary:
+            extras.append(model)
+    return extras
 
 
 ## Creates the weapons of `initial` under `weapon_mount` and equips `start_slot` instantly (no draw).
@@ -125,7 +148,9 @@ func is_busy() -> bool:
 
 
 func is_valid_assignment(slot: int, id: StringName) -> bool:
-    if slot < 0 or slot >= SLOT_COUNT or not CATALOG.has(id):
+    if slot < 0 or slot >= SLOT_COUNT:
+        return false
+    if not CATALOG.has(id) and not extra_range_pistols().has(id):
         return false
     for index in range(loadout.size()):
         if index != slot and loadout[index] == id:

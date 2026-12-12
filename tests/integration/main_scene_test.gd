@@ -75,9 +75,13 @@ func test_every_ground_weapon_is_reachable_with_f_and_equip_selected_slot() -> v
     for node in game.get_children():
         if node is WeaponPickup:
             pickups.append(node)
-    assert_int(pickups.size()).is_equal(WeaponSlots.CATALOG_ORDER.size())
+    assert_int(pickups.size()).is_equal(WeaponSlots.CATALOG_ORDER.size() + 2)
+    var pending := WeaponSlots.CATALOG_ORDER.duplicate()
+    pending.append_array(WeaponSlots.extra_range_pistols())
     for pickup in pickups:
         var id := pickup.weapon_id
+        assert_bool(pending.has(id)).is_true()
+        pending.erase(id)
         var existing := game.player.weapon_slots.loadout.find(id)
         if existing >= 0 and existing != game.player.weapon_slots.equipped_slot:
             game.player.select_slot(existing)
@@ -94,10 +98,16 @@ func test_every_ground_weapon_is_reachable_with_f_and_equip_selected_slot() -> v
             await get_tree().physics_frame
         assert_bool(game.player.try_interact()).is_true()
         assert_int(game.player.weapon_slots.equipped_slot).is_equal(selected)
-        assert_str(String(game.player.weapon.data.id)).is_equal(String(id))
+        assert_str(String(game.player.weapon_slots.loadout[selected])).is_equal(String(id))
+        if WeaponSlots.RANGE_PISTOLS.has(id):
+            assert_str(String(game.player.weapon.data.id)).is_equal("pistol_suppressed")
+            assert_str(game.player.weapon.data.pistol_model).is_equal(String(id).to_upper())
+        else:
+            assert_str(String(game.player.weapon.data.id)).is_equal(String(id))
         await _settle_weapon()
         await get_tree().process_frame
         assert_bool(is_instance_valid(pickup)).is_false()
+    assert_int(pending.size()).is_equal(0)
 
 
 func test_ultimate_selector_updates_name_and_prompt_for_each_ability() -> void:

@@ -1,6 +1,6 @@
 class_name WeaponPickup
 extends StaticBody3D
-## Training weapons on the ground, reusing the catalog's provisional geometry unchanged.
+## Training weapons on the ground, including the temporary pistol variants.
 
 signal picked_up(weapon_id: StringName, success: bool)
 
@@ -14,7 +14,10 @@ func _ready() -> void:
     collision_layer = PhysicsLayers.PICKUP
     collision_mask = 0
     var data := WeaponSlots.data_for(weapon_id)
-    prompt = "F  ·  RECOGER %s EN EL SLOT SELECCIONADO" % data.display_name
+    var title := data.display_name
+    if data.id == &"pistol_suppressed":
+        title = WeaponSlots.RANGE_PISTOLS.get(StringName(data.pistol_model.to_lower()), title)
+    prompt = "F  ·  RECOGER %s EN EL SLOT SELECCIONADO" % title
     var preview := Weapon.new()
     preview.data = data
     preview.first_person = false
@@ -27,8 +30,8 @@ func _ready() -> void:
         bounds = box if first else bounds.merge(box)
         first = false
     # Use the centred world mesh of the selected D-059/D-060 variant.
-    var variant := weapon_id == &"rifle_suppressed" or (
-        weapon_id == &"pistol_suppressed" and data.pistol_model in ["HEAVY_PISTOL", "HUDSON"])
+    var variant := data.id == &"rifle_suppressed" or (
+        data.id == &"pistol_suppressed" and data.pistol_model in ["HEAVY_PISTOL", "HUDSON"])
     if variant and preview.model.has_meta("local_asset"):
         var first_mesh := true
         for child in preview.model.get_children():
@@ -44,7 +47,7 @@ func _ready() -> void:
     collider.position = bounds.get_center() + preview.position
     add_child(collider)
     var label := Label3D.new()
-    label.text = "%s\nF · recoger" % data.display_name
+    label.text = "%s\nF · recoger" % title
     label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     label.position = Vector3(0, bounds.size.y + 0.45, 0)
     label.font_size = 30

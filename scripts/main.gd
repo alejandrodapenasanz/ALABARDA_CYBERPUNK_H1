@@ -432,11 +432,21 @@ func _add_console(pos: Vector3, prompt: String, action: Callable) -> ActionConso
 
 func _setup_weapon_pickups() -> void:
     for index in range(WeaponSlots.CATALOG_ORDER.size()):
-        var pickup := WeaponPickup.new()
-        pickup.weapon_id = WeaponSlots.CATALOG_ORDER[index]
-        pickup.position = Vector3(-9 + index * 3, 0, 8)
-        pickup.picked_up.connect(_on_pickup)
-        add_child(pickup)
+        var id := WeaponSlots.CATALOG_ORDER[index]
+        var pos := Vector3(-9 + index * 3, 0, 8)
+        _add_weapon_pickup(id, pos)
+        if id == &"pistol_suppressed":
+            var extras := WeaponSlots.extra_range_pistols()
+            _add_weapon_pickup(extras[0], pos + Vector3.LEFT * 1.5)
+            _add_weapon_pickup(extras[1], pos + Vector3.RIGHT * 1.5)
+
+
+func _add_weapon_pickup(id: StringName, pos: Vector3) -> void:
+    var pickup := WeaponPickup.new()
+    pickup.weapon_id = id
+    pickup.position = pos
+    pickup.picked_up.connect(_on_pickup)
+    add_child(pickup)
 
 
 func _on_pickup(id: StringName, success: bool) -> void:

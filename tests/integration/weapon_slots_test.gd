@@ -217,6 +217,25 @@ func test_dead_player_cannot_switch_or_reload() -> void:
     assert_bool(player.cycle_equipped_weapon()).is_false()
 
 
+func test_range_pistols_can_share_a_loadout_without_changing_the_catalog() -> void:
+    var slots := player.weapon_slots
+    var primary := Slots.data_for(&"pistol_suppressed")
+    var original := primary.pistol_model
+    var extras := Slots.extra_range_pistols()
+    assert_int(extras.size()).is_equal(2)
+    assert_bool(slots.assign(0, extras[0])).is_true()
+    assert_bool(slots.assign(2, extras[1])).is_true()
+    var models: Array[String] = []
+    for weapon in slots.weapons:
+        models.append(weapon.data.pistol_model)
+    for model in ["BERETTA_M9", "HEAVY_PISTOL", "HUDSON"]:
+        assert_int(models.count(model)).is_equal(1)
+    assert_bool(slots.is_valid_assignment(2, extras[0])).is_false()
+    assert_bool(slots.is_valid_assignment(0, StringName(original.to_lower()))).is_false()
+    assert_bool(slots.replace_loadout(slots.loadout)).is_false()
+    assert_str(primary.pistol_model).is_equal(original)
+
+
 func test_selected_slot_survives_holster_and_receives_pickup() -> void:
     assert_bool(player.select_slot(0)).is_true()
     await _settle()

@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-061 · Pistolas en la zona de pruebas · 2026-12-12 · APROBADA como encargo
+
+El creador pide poner la Heavy Pistol y la Hudson junto a las otras armas para probarlas. La fila conserva las posiciones originales. A cada lado de la pistola del catálogo aparece uno de los otros dos modelos. Disponen de claves temporales distintas para permitir la comparación en tres slots. Se mantienen los valores y mejoras de `pistol_suppressed`. La tienda, el arsenal persistente y el guardado conservan el catálogo anterior.
+
 ## D-060 · Heavy Pistol y Hudson · 2026-12-12 · APROBADA como encargo
 
 El creador pide animaciones, conversión a Godot y render, dando prioridad al movimiento de la corredera y a las proporciones. Se implementan como variantes visuales de `pistol_suppressed` con el mismo selector de recurso que los fusiles. La Beretta sigue como opción inicial. Se conserva la silueta de cada modelo suministrado y se mantienen las mecánicas actuales. Esta elección es revisable. Pruebas y aprobación artística a cargo del creador.
