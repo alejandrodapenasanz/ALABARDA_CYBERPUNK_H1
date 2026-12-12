@@ -1,5 +1,9 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## D-061 · Tres pistolas en la arena · 2026-12-12 · CODE_READY
+
+Codex en `B6-B7`, C `5f935f973dd4477327eb4d15d7287a4780bf7db3`. En la fila del suelo, entre katana y fusil, el ajuste inicial coloca Heavy Pistol, Beretta M9 y Hudson H9 de izquierda a derecha. Con la Beretta inicial en 2, usar 1 y F para la Heavy, luego 3 y F para la Hudson. Se puede alternar entre las tres. Las variantes adicionales duran la sesión y dejan intacta la selección del inspector. Comprobaciones reservadas al creador.
+
 ## D-060 · Heavy Pistol y Hudson H9 · 2026-12-12 · CODE_READY
 
 Codex en `B6-B7`, C `c7d20ab6f8cd2fed5e97c9e5b141f8c9b56f76ea`. [Fuentes, clips y renders](../../art_sources/pistols/README.md). [Comparativa de escala y corredera con A-008](pistols_20261212/comparativa.png). La iluminación es de estudio. Las escenas FPS reciben la mano desde Godot y los modelos del mundo se importan sin ella.

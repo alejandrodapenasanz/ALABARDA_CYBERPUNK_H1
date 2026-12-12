@@ -1,3 +1,5 @@
+> **D-061 · 2026-12-12**. [Pistolas en la arena](../validation/B05/TEST_HANDOFF.md), C `5f935f9`. Cobertura preparada para la recogida y los tres slots. Pruebas NOT_RUN por indicación del creador.
+
 > **D-060 · 2026-12-12**. [Heavy Pistol y Hudson](../validation/B05/TEST_HANDOFF.md), C `c7d20ab`. Las imágenes y vídeos proceden de Blender. Importación en Godot, pruebas y valoración artística NOT_RUN por petición del creador.
 
 > **D-059 · 2026-12-12**. [Tres variantes del fusil](../validation/B05/TEST_HANDOFF.md), C `8297e44`. El creador se encarga de las pruebas, NOT_RUN. Sin nueva validación de lote.
