@@ -1,5 +1,5 @@
 extends RefCounted
-## Imported viewmodels for the Beretta, Uzi and the three D-059 rifle variants.
+## Imported viewmodels for the pistol variants, Uzi and D-059 rifles.
 ## One AnimationPlayer drives bones/nodes and gameplay events, exactly like the revolver adapter (D-047).
 ## The asset's own clips replace the procedural Model recoil:
 ## - shots play at NATIVE speed: attack + recovery are the first slice of the shoot clip, and the
@@ -63,6 +63,14 @@ static func has_spec(id: StringName) -> bool:
 
 
 static func _spec_for(data: WeaponData) -> Dictionary:
+    if data.id == &"pistol_suppressed" and data.pistol_model in ["HEAVY_PISTOL", "HUDSON"]:
+        var skin := data.pistol_model.to_lower()
+        var directory := "res://resources/local_experiments/pistols/%s/" % skin
+        var pistol: Dictionary = SPECS[data.id].duplicate()
+        pistol.scene = directory + skin + ".glb"
+        pistol.world = directory + skin + "_world.glb"
+        pistol.manifest = directory + "conversion.json"
+        return pistol
     if data.id != &"rifle_suppressed":
         return SPECS.get(data.id, {})
     var variant := data.rifle_model.to_lower()

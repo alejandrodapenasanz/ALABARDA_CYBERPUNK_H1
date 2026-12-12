@@ -1,5 +1,14 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-060 · Dos variantes de pistola · 2026-12-12
+
+Fuentes locales suministradas por el creador. Versión sin numerar, GLB 2.0. Créditos y [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) según `asset.extras` de cada original. Esta revisión local conserva la atribución y registra los cambios. No se han comprobado por separado los derechos sobre diseños de terceros ni se autoriza publicación.
+
+- A-026 · [Chaos JKE-X1 Maelstrom cyberpunk](https://sketchfab.com/3d-models/chaos-jke-x1-maelstrom-cyberpunk-5b466f3f65624565bc6825d5bf8954a8) de [leoxx300](https://sketchfab.com/leoxx300), en `assets/GUNS/HEAVY PISTOL/`. Se agrupan las islas de la malla y se conservan los mapas PBR. [Inventario](../resources/local_experiments/pistols/heavy_pistol/conversion.json).
+- A-027 · [low-poly Hudson H9](https://sketchfab.com/3d-models/low-poly-hudson-h9-43d2f680cdb44222ba7436afcdcc6a59) de [D_U](https://sketchfab.com/DU1701), en `assets/GUNS/hudson/`. Se excluyen los elementos sueltos de presentación. [Inventario](../resources/local_experiments/pistols/hudson/conversion.json).
+
+En ambos casos se adapta la escala al agarre de A-008, se crean grupos móviles para siete clips basados en las curvas propias D-057 y se prepara el modelo estático de exposición. [Blender, Godot y renders](../art_sources/pistols/README.md).
+
 ## D-059 · AS_VAL, VIHR_SR3 y VS_VIN · 2026-12-12
 
 Modelos y atlas suministrados en `assets/GUNS/{AS_VAL,VIHR_SR-3,VS_VIN}`. Uso local encargado. Autor, versión, URL oficial, licencia, atribución, modificación, distribución y uso comercial UNVERIFIED. Sin publicación. Se respetan las UV y la visibilidad de la escena, incluida la pieza oculta en VIHR_SR-3. Se resuelven las referencias antiguas de imágenes con los PNG suministrados. Se añaden poses propias sobre A-008 de Drillimpact (CC0), cinco clips y modelos estáticos sin manos.

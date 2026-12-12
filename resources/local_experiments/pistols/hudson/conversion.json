@@ -1,0 +1,163 @@
+{
+  "decision": "D-060",
+  "tool": "tools/art/prepare_pistols.py",
+  "blender": "5.3.1",
+  "source_sha256": {
+    "assets/GUNS/hudson/low-poly_hudson_h9 (1).glb": "72bf821d978321f98b1544563f163f949d4fa31cbc72f73e74f6fb2cca39e55e",
+    "resources/local_experiments/beretta_m9/beretta_m9.glb": "20414fb9e639dc94b30cf9a2cb163cdebd51b70185a0d6b95c8920ddf8deee87"
+  },
+  "credits": {
+    "author": "D_U (https://sketchfab.com/DU1701)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/low-poly-hudson-h9-43d2f680cdb44222ba7436afcdcc6a59",
+    "title": "low-poly Hudson H9",
+    "changes": "ALABARDA D-060, grouped, scaled and animated"
+  },
+  "nodes": [
+    "Kick",
+    "Frame",
+    "Slide",
+    "Trigger",
+    "Magazine"
+  ],
+  "animations": {
+    "idle": {
+      "duration": 2.0,
+      "keys": 5,
+      "nodes": [
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "idle_empty": {
+      "duration": 2.0,
+      "keys": 5,
+      "nodes": [
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "shoot": {
+      "duration": 0.22,
+      "keys": 22,
+      "nodes": [
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "shootlast": {
+      "duration": 0.22,
+      "keys": 19,
+      "nodes": [
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ]
+    },
+    "reload": {
+      "duration": 1.35,
+      "keys": 11,
+      "nodes": [
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ],
+      "events": [
+        {
+          "time": 0.3,
+          "sound": "usp_magout.wav"
+        },
+        {
+          "time": 0.95,
+          "sound": "usp_magin.wav"
+        }
+      ]
+    },
+    "reload_empty": {
+      "duration": 1.5,
+      "keys": 13,
+      "nodes": [
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ],
+      "events": [
+        {
+          "time": 0.3,
+          "sound": "usp_magout.wav"
+        },
+        {
+          "time": 0.95,
+          "sound": "usp_magin.wav"
+        },
+        {
+          "time": 1.2,
+          "sound": "usp_sliderelease.wav"
+        }
+      ]
+    },
+    "draw": {
+      "duration": 0.5,
+      "keys": 4,
+      "nodes": [
+        "Kick",
+        "Magazine",
+        "Slide",
+        "Trigger"
+      ],
+      "events": [
+        {
+          "time": 0.05,
+          "sound": "usp_draw.wav"
+        }
+      ]
+    }
+  },
+  "arms_pose": "beretta_m9",
+  "one_hand": true,
+  "arms_parent": "Kick",
+  "slide_travel_m": 0.075,
+  "visual_scale": 0.15,
+  "grip_offset": [
+    0.0,
+    0.088,
+    0.017
+  ],
+  "view_scale": 1.5,
+  "fps_dimensions": [
+    0.04728438109159469,
+    0.22248175442218782,
+    0.29099375903606417
+  ],
+  "world_dimensions": [
+    0.031522920727729796,
+    0.1483211696147919,
+    0.1939958393573761
+  ],
+  "wall_bounds": {
+    "position": [
+      -0.0943222207543617,
+      -0.4748227975873478,
+      -0.3012885983028016
+    ],
+    "size": [
+      0.19567659737111903,
+      0.4766505434979641,
+      0.4589365299626357
+    ]
+  },
+  "wall_bounds_scope": "Weapon meshes over all takes, before viewmodel_offset, excluding the glove.",
+  "output_sha256": {
+    "hudson.glb": "d6c582db4ead50dac1ed07f585c61598713e3a9b0716dc897967754f130c1528",
+    "hudson_world.glb": "1a73a988545e7de7b234636c9fc8598b50f0e7fa4363ae23e8f2c9f125c177cd"
+  }
+}

@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-060 · Heavy Pistol y Hudson · 2026-12-12 · APROBADA como encargo
+
+El creador pide animaciones, conversión a Godot y render, dando prioridad al movimiento de la corredera y a las proporciones. Se implementan como variantes visuales de `pistol_suppressed` con el mismo selector de recurso que los fusiles. La Beretta sigue como opción inicial. Se conserva la silueta de cada modelo suministrado y se mantienen las mecánicas actuales. Esta elección es revisable. Pruebas y aprobación artística a cargo del creador.
+
 ## D-059 · Tres variantes animadas del fusil · 2026-12-12 · APROBADA como encargo
 
 El creador pide animar AS_VAL, VIHR_SR3 y VS_VIN en Blender y adaptarlos a Godot. Se implementan como tres variantes visuales del único `rifle_suppressed` actual, con AS_VAL inicial por orden del encargo. Elección de implementación revisable. No se crean compras, estadísticas, munición, controles ni identificadores de guardado adicionales. El creador se reserva las pruebas y la aprobación visual. [Fuentes y selección](../art_sources/rifles/README.md).

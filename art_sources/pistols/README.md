@@ -1,0 +1,29 @@
+# Heavy Pistol y Hudson H9 · D-060
+
+En [pistol_suppressed.tres](../../resources/weapons/pistol_suppressed.tres), el campo **Pistol Model** elige la variante de primera persona, suelo y vitrina. Guardar la selección antes de F5. La opción inicial es `BERETTA_M9`. Las tres conservan el inventario, el sonido y los valores de la pistola silenciada.
+
+[Comparar las dos correderas con la mano A-008 a la misma escala](../../validation/B05/pistols_20261212/comparativa.png)
+
+| Inspector | Blender 5.3.1 | Godot | Render en reposo | Vídeo a media velocidad |
+|---|---|---|---|---|
+| `HEAVY_PISTOL` | [Editable](heavy_pistol.blend) | [FPS](../../resources/local_experiments/pistols/heavy_pistol/heavy_pistol.glb) · [Mundo](../../resources/local_experiments/pistols/heavy_pistol/heavy_pistol_world.glb) | [PNG](../../validation/B05/pistols_20261212/heavy_pistol.png) | [MP4](../../validation/B05/pistols_20261212/heavy_pistol.mp4) |
+| `HUDSON` | [Editable](hudson.blend) | [FPS](../../resources/local_experiments/pistols/hudson/hudson.glb) · [Mundo](../../resources/local_experiments/pistols/hudson/hudson_world.glb) | [PNG](../../validation/B05/pistols_20261212/hudson.png) | [MP4](../../validation/B05/pistols_20261212/hudson.mp4) |
+
+Cada modelo conserva sus proporciones originales. Se aplicó una escala uniforme según la sección de la empuñadura en la palma de A-008. Se conserva el factor de primera persona ×1,5 de la Beretta respecto al modelo de mundo. Las dimensiones de escena y los límites animados figuran en el `conversion.json` de cada modelo.
+
+## Animación
+
+En Blender, Espacio reproduce la pista `D060_PREVIEW` a 24 fps. El fotograma 13 inicia el primer disparo, el 37 el último y el 73 la recarga. La corredera tiene su propia pista `Slide`, separada del retroceso general de `Kick`. La mano se añade en Godot mediante la pose `beretta_m9`. La comparativa usa esa misma pose. Los vídeos muestran las piezas sin mano, con iluminación de estudio.
+
+El GLB de primera persona tiene siete acciones independientes. Las curvas del proyecto D-057 se adaptan al nuevo pivote del gatillo, la distancia visual de la corredera y la amplitud del retroceso. `shootlast` termina con la misma posición abierta que `idle_empty` y el inicio de `reload_empty`. También se incluyen `idle`, `draw`, `shoot` y `reload`.
+
+## Regeneración local
+
+Desde la raíz, con Blender en el PATH, el primer comando genera los GLB desde los originales, crea las escenas editables a partir de esos GLB y renderiza los PNG y MP4. Sobrescribe los derivados, incluidos los archivos de Blender. Para renderizar cambios guardados en Blender sin regenerar las escenas ni los GLB, sustituir `--render` por `--render-only`. El segundo comando genera la comparativa.
+
+```powershell
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/prepare_pistols.py -- --render
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/render_pistol_grips.py
+```
+
+[Modelos y créditos A-026 y A-027](../../docs/ASSET_REGISTRY.md) · [Atribución y modificaciones](../../THIRD_PARTY_NOTICES.md).

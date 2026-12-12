@@ -1,5 +1,12 @@
 # Third-party notices — H03/H04 experimental samples
 
+## D-060 · Local pistol models and Blender renders · 2026-12-12
+
+- [Chaos JKE-X1 Maelstrom cyberpunk](https://sketchfab.com/3d-models/chaos-jke-x1-maelstrom-cyberpunk-5b466f3f65624565bc6825d5bf8954a8) by [leoxx300](https://sketchfab.com/leoxx300), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per embedded credits.
+- [low-poly Hudson H9](https://sketchfab.com/3d-models/low-poly-hudson-h9-43d2f680cdb44222ba7436afcdcc6a59) by [D_U](https://sketchfab.com/DU1701), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per embedded credits.
+
+ALABARDA regrouped and aligned the meshes, omitted loose display objects, animated the models, exported view and world versions for Godot and lit the Blender renders.
+
 D-051 runtime additions (2026-12-07):
 - "Vintage Laptop – PS1 Style" — Claudjr96, https://sketchfab.com/3d-models/vintage-laptop-ps1-style-71f23f1d8b8344b7ba7ce46b9d4e73e0 , [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copied unchanged to resources/art_samples/attrezzo/; scaled, tinted and given a screen overlay at runtime.
 - "PS1 CCTV Camera" — ivanovartem826, https://sketchfab.com/3d-models/ps1-cctv-camera-d70a860c74f84fedb22d0c6e1d7d8574 , [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copied unchanged; scaled/rotated at runtime with a state light.

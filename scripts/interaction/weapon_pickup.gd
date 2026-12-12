@@ -26,8 +26,10 @@ func _ready() -> void:
         var box := AABB(part.pos - part.size * 0.5, part.size)
         bounds = box if first else bounds.merge(box)
         first = false
-    # The three D-059 world models have different silhouettes and a centred origin.
-    if weapon_id == &"rifle_suppressed" and preview.model.has_meta("local_asset"):
+    # Use the centred world mesh of the selected D-059/D-060 variant.
+    var variant := weapon_id == &"rifle_suppressed" or (
+        weapon_id == &"pistol_suppressed" and data.pistol_model in ["HEAVY_PISTOL", "HUDSON"])
+    if variant and preview.model.has_meta("local_asset"):
         var first_mesh := true
         for child in preview.model.get_children():
             if child is MeshInstance3D:

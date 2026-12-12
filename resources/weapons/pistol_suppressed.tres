@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"pistol_suppressed"
+pistol_model = "BERETTA_M9"
 display_name = "PISTOLA SILENCIADA"
 kind = 0
 suppressed = true
