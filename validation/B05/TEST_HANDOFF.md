@@ -1,5 +1,11 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## D-059 · Variantes del fusil · 2026-12-12 · CODE_READY
+
+Codex en `B6-B7`, C `8297e440eb65c48f2c2a67515371e5e08112f4bf`. [Selección y fuentes](../../art_sources/rifles/README.md). La elección del modelo es visual y compartida por el inventario existente, el arsenal y los objetos del suelo. Se conservan las estadísticas de `rifle_suppressed`.
+
+El creador se encarga de la comprobación. En el inspector de [rifle_suppressed.tres](../../resources/weapons/rifle_suppressed.tres) elegir **Rifle Model**, guardar y ejecutar F5. Para cada variante quedan pendientes la importación, el modelo en la pared y al recogerlo, el agarre de ambas manos, el movimiento con PSX activo, la mira, la recarga, guardar/sacar y el paso cerca de paredes. AS_VAL inicial. Aprobación pendiente.
+
 ## D-058 · Silenciador y agarre · 2026-12-12 · CODE_READY
 
 Codex en `B6-B7`, C `e1e46ff88e50ba9f0a33c8055afb69ae884e9c3e`. Ambos GLB incorporan la silueta cilíndrica y el acabado negro metálico. El rig A-008 usa la pose específica de la Beretta sin el desplazamiento de la pose antigua. [Fuente y proceso](../../art_sources/beretta_m9/README.md).

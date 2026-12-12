@@ -1,3 +1,5 @@
+> **D-059 · 2026-12-12**. [Tres variantes del fusil](../validation/B05/TEST_HANDOFF.md), C `8297e44`. El creador se encarga de las pruebas, NOT_RUN. Sin nueva validación de lote.
+
 > **D-058 · 2026-12-12**. Silenciador y pose de la Beretta, C `e1e46ff`. Pruebas y revisión visual NOT_RUN por petición del creador. Los resultados D-057 son anteriores.
 
 > **2026-12-12 · D-056 y D-057**. Beretta en `B6-B7`, C `33d34a92178e5f783a92c861ddf06abe0c4e2551`. Análisis estático, importación, 193 unitarias, 224 de integración, arranque, probe gráfico y manifest PASS. Blender 5.3.1 y Godot 4.7.2. [Mediciones, intentos y límites](../validation/B05/texture_review_20261211/TEST_RESULTS.md). Aprobación visual pendiente.

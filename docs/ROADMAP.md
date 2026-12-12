@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**D-059 · 2026-12-12**. Tres variantes visuales del fusil existente en `B6-B7`. CODE_READY, sin nuevos artículos del catálogo ni cambios de lote.
+
 **D-058 · 2026-12-12**. Revisión artística de la Beretta en `B6-B7`, C `e1e46ff`. CODE_READY pendiente del creador. Sin cambios de lote.
 
 **2026-12-12 · D-056 y D-057**. Revisión artística local en `B6-B7` con texturas y animación de la Beretta en Blender. C `33d34a9`, [entrega y revisión visual](../validation/B05/texture_review_20261211/TEST_HANDOFF.md). Se mantienen los estados de lote. B8 sigue NOT_STARTED.

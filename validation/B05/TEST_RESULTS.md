@@ -1,5 +1,7 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+**D-059 · 2026-12-12 · C `8297e44`**. Blender 5.3.1 ejecutó `tools/art/prepare_rifles.py` desde la raíz con salida 0. Se generaron tres fuentes editables, seis GLB y tres inventarios de conversión. Importación en Godot, comprobaciones estáticas, suites y revisión visual NOT_RUN por indicación del creador. Sin nueva certificación.
+
 **D-058 · 2026-12-12 · C `e1e46ff`**. Blender 4.5.3 LTS generó la pose y Blender 5.3.1 guardó el modelo editable. Conversión de ambos GLB completada. Pruebas, Godot, capturas y revisión visual NOT_RUN por petición del creador. Ninguna aprobación nueva.
 
 **2026-12-12 · D-056 y D-057**. [Pruebas de textura, corredera y retroceso](texture_review_20261211/TEST_RESULTS.md) sobre C `33d34a9` en `B6-B7`. Se conserva aquí la evidencia histórica de B5.
