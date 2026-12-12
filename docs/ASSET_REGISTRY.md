@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-057 · A-024 · animación en primera persona · 2026-12-12
+
+Curvas propias sobre las piezas suministradas, editadas en [Blender](../art_sources/beretta_m9/beretta_m9.blend). [Datos de movimiento](../art_sources/beretta_m9/beretta_motion.json) para regenerar el GLB de primera persona. El modelo estático conserva el resultado D-056. Sin fuentes adicionales ni cambios en la licencia UNVERIFIED. [Proceso y límites](../art_sources/beretta_m9/README.md).
+
 ## D-056 · A-024 · revisión de texturas con Blender · 2026-12-11
 
 Encargo local expreso del creador: mejorar la Beretta existente con Blender. Fuentes intactas en `assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M/`; autor, URL oficial, versión comercial, licencia exacta, atribución y permisos de distribución/comerciales siguen UNVERIFIED. Se reutilizan únicamente imágenes incluidas en ese mismo paquete para recuperar detalle del atlas existente; no se incorporan referencias externas. Fuente editable en `art_sources/beretta_m9/` (Blender 5.3.1, texturas empaquetadas), derivados en `resources/local_experiments/beretta_m9/`; [hashes y transformaciones](../resources/local_experiments/beretta_m9/texture_revision.json). Atlas 422×148 → 2110×740 mediante registro de las tres vistas originales, inversión horizontal y margen de color de 12 píxeles. Material mate oscuro propio (sin fuente externa) en silenciador/gatillo; geometría, UV y clips intactos. Importación del atlas sin pérdidas con mipmaps. Acabado sujeto a aprobación del creador; sin publicación.

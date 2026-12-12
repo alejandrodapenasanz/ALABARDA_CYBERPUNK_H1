@@ -84,7 +84,7 @@ class Track:
         return m0 + (m1 - m0) * f, (axis, d0 + (d1 - d0) * f)
 
 
-def clips(mag_axis):
+def clips(mag_axis, motion=None):
     """Authored motion (own work, D-052). Native seconds; the runtime plays shots at native speed
     and retimes reload/draw to WeaponData, so cadence and balance are unchanged."""
     back = (0, 0, SLIDE_TRAVEL_M)
@@ -135,6 +135,18 @@ def clips(mag_axis):
     # draw: rise from below the screen with a small overshoot (compact for the wall envelope)
     k = Track().key(0, (0.03, -0.12, 0.05), (RIGHT, -18)).key(0.26, (0, 0.01, 0), (RIGHT, 3)).key(0.38).key(0.5)
     c['draw'] = {'Kick': k, 'Slide': Track().key(0).key(0.5)}
+    if motion:
+        # D-057: override just the two visual channels exported from Blender.
+        for name, keys in motion['kick_xyz_pitch'].items():
+            track = Track()
+            for time, (x, y, z, pitch) in keys.items():
+                track.key(float(time), [x, y, z] - GRIP_TARGET, (RIGHT, pitch))
+            c[name]['Kick'] = track
+        for name, keys in motion['slide_z'].items():
+            track = Track()
+            for time, z in keys.items():
+                track.key(float(time), (0, 0, z))
+            c[name]['Slide'] = track
     # Every clip drives every animated node, so no pose leaks from the previous clip.
     for tracks in c.values():
         end = max(t for tr in tracks.values() for t in tr.keys)
@@ -194,7 +206,7 @@ def main():
     enhanced_atlas = root / 'art_sources/beretta_m9/beretta_albedo.png'
     atlas_path = enhanced_atlas if enhanced_atlas.is_file() and not args.original_textures else source / 'Textures/BarettaText.jpg'
     enhanced_materials = atlas_path == enhanced_atlas
-    gun_texture = np.asarray(Image.open(atlas_path).convert('RGB'))
+    gun_texture = atlas_path.read_bytes() if enhanced_materials else np.asarray(Image.open(atlas_path).convert('RGB'))
     for name in ['Material.007', 'Material.008', 'Material.010', 'Material.011']:
         textures[name] = gun_texture
 
@@ -252,7 +264,9 @@ def main():
         rest[node] = offset
     w.node('Muzzle', kick, translation=muzzle)
 
-    authored = clips(mag_axis)
+    motion_path = enhanced_atlas.with_name('beretta_motion.json')
+    motion = json.loads(motion_path.read_text(encoding='utf-8')) if motion_path.is_file() else None
+    authored = clips(mag_axis, motion)
     clip_info = {}
     # Corners of each piece's local AABB (what Godot and the wall tests use), not bare vertices:
     # rotated, the box reaches further than the vertices and the envelope must cover it.
@@ -318,16 +332,31 @@ def main():
         'animation_authorship': 'own work for ALABARDA on the supplied pieces (D-052)',
         'sounds': SOUNDS + ' (A-019 local WAVs, same UNVERIFIED status)',
         'scale': scale, 'grip_target': GRIP_TARGET.tolist(), 'muzzle': (muzzle + GRIP_TARGET).tolist(),
-        'slide_travel_m': SLIDE_TRAVEL_M,
+        'slide_travel_m': max(motion['slide_z']['shoot'].values()) if motion else SLIDE_TRAVEL_M,
         'arms_pose': 'pistol_suppressed', 'arms_parent': 'Kick', 'one_hand': True,
         'wall_bounds': {'position': low.tolist(), 'size': (high - low).tolist()},
         'wall_bounds_scope': 'local AABB corners of the weapon pieces, Model space before viewmodel_offset; magazine included over its whole reload path; hands are visual',
         'world_model': {'length_m': float((allp.max(0) - allp.min(0))[2]) / VIEW_SCALE},
         'view_scale': VIEW_SCALE, 'material': 'matte (metallic 0, roughness 0.9), as Godot imports the FBX',
         'albedo_atlas': {'path': str(atlas_path.relative_to(root)).replace('\\', '/'),
-                         'sha256': sha(atlas_path), 'size': list(gun_texture.shape[1::-1])},
+                         'sha256': sha(atlas_path), 'size': list(Image.open(atlas_path).size)},
         'output_sha256': {p.name: sha(p) for p in [glb, world_glb]},
     }
+    if motion:
+        manifest['animation_authorship'] += ', visual recoil and slide from Blender actions (D-057)'
+        manifest['motion_source'] = {'path': motion_path.relative_to(root).as_posix(), 'sha256': sha(motion_path)}
+    revision = out / 'texture_revision.json'
+    if enhanced_materials and revision.is_file():
+        manifest['texture_revision'] = 'D-056: Blender reconstruction from supplied higher-resolution sources; texture_revision.json'
+        report = json.loads(revision.read_text(encoding='utf-8'))
+        report['output_sha256'] = manifest['output_sha256']
+        if motion:
+            report['editable_sha256'] = sha(enhanced_atlas.with_name('beretta_m9.blend'))
+            report['blender_animation_preview'] = {
+                'decision': 'D-057', 'fps': motion['fps'], 'frame_range': [1, 120],
+                'track': 'D056_PREVIEW', 'source_actions': list(authored),
+                'slide_travel_m': manifest['slide_travel_m'], 'motion_source': manifest['motion_source']}
+        revision.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     (out / 'conversion.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({k: manifest[k] for k in ['scale', 'muzzle', 'wall_bounds', 'world_model', 'output_sha256']}, indent=1))
     print({k: v['duration'] for k, v in clip_info.items()})

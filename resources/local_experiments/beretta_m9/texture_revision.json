@@ -110,13 +110,14 @@
     "external_sources": []
   },
   "license": "A-024 UNVERIFIED, creator-requested local adaptation only",
-  "editable_sha256": "d4fdd477076c16881233693e8a467184dc1ae2801c620b40b0a73419e153d802",
+  "editable_sha256": "18ae654f4e55918907e26ba623830854f2476b606c7aafeccdd78d1088a458c5",
   "texture_sha256": "c32cda5a91219b445f206de63dcdd94a30dd637f3828d6ccbea5c98ced099409",
   "output_sha256": {
-    "beretta_m9.glb": "30d373af91c6d53b6327fb01ec89a2a9a1a9960aedc9b926c36ff88237b24e68",
+    "beretta_m9.glb": "6bd51c16fc9252c7ab85dc4aa445cddbfeea6be413a76577f99eca45d7f95ba1",
     "beretta_m9_world.glb": "23babfaf75aae0198c4a9217889d6163df683b3efae9a45a44e5af3ed7e744e3"
   },
   "blender_animation_preview": {
+    "decision": "D-057",
     "fps": 24,
     "frame_range": [
       1,
@@ -132,9 +133,10 @@
       "reload_empty",
       "draw"
     ],
-    "runtime_clips_changed": false,
-    "slide_travel_m": 0.03200000151991844,
-    "slide_returns_and_locks": true,
-    "editable_sha256": "d4fdd477076c16881233693e8a467184dc1ae2801c620b40b0a73419e153d802"
+    "slide_travel_m": 0.09,
+    "motion_source": {
+      "path": "art_sources/beretta_m9/beretta_motion.json",
+      "sha256": "b59f9644946cd2b235870c86d87b729b040703c7123c431559b9e5a494a99c42"
+    }
   }
 }

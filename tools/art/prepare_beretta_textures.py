@@ -12,6 +12,7 @@ survive unchanged. This avoids resampling mechanical clips through another expor
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import struct
 import sys
@@ -212,6 +213,26 @@ def aim(obj, target):
     obj.rotation_euler = (Vector(target) - obj.location).to_track_quat('-Z', 'Y').to_euler()
 
 
+def frame_preview(scene):
+    """Keep the entire moving silhouette inside one fixed, 4:3 inspection camera."""
+    camera = scene.camera
+    inverse = camera.matrix_world.inverted()
+    meshes = [obj for obj in scene.objects if obj.type == 'MESH']
+    low, high = np.full(2, np.inf), np.full(2, -np.inf)
+    for frame in range(scene.frame_start, scene.frame_end + 1):
+        scene.frame_set(frame)
+        for obj in meshes:
+            matrix = inverse @ obj.matrix_world
+            points = np.array([(matrix @ v.co)[:2] for v in obj.data.vertices])
+            low, high = np.minimum(low, points.min(0)), np.maximum(high, points.max(0))
+    centre = (low + high) / 2
+    camera.location += camera.matrix_world.to_quaternion() @ Vector((*centre, 0))
+    width, height = high - low
+    camera.data.ortho_scale = 1.16 * max(width, height * 4/3)
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 1200
+    scene.frame_set(scene.frame_start)
+
+
 def setup_animation_preview():
     """Editable NLA sequence using the seven imported mechanical actions and their slots.
 
@@ -249,45 +270,69 @@ def setup_animation_preview():
                         ('Corredera bloqueada', 44), ('Recarga en vacio', 73),
                         ('Liberar corredera', 102), ('Lista de nuevo', 110)]:
         scene.timeline_markers.new(name, frame=frame)
-    scene.frame_set(1)
+    frame_preview(scene)
     bpy.ops.object.select_all(action='DESELECT')
     slide = bpy.data.objects['Slide']
     slide.select_set(True)
     bpy.context.view_layer.objects.active = slide
-    return {'fps': 24, 'frame_range': [1, 120], 'track': 'D056_PREVIEW',
-            'source_actions': ['idle', 'idle_empty', 'shoot', 'shootlast', 'reload', 'reload_empty', 'draw'],
-            'runtime_clips_changed': False}
+
+
+def export_motion():
+    """Export linear Blender keys for the viewmodel only. X pitch, Blender -Y = Godot +Z."""
+    from bpy_extras.anim_utils import action_get_channelbag_for_slot
+
+    fps = bpy.context.scene.render.fps
+    result = {'source': 'beretta_m9.blend', 'fps': fps, 'kick_xyz_pitch': {}, 'slide_z': {}}
+    for clip in ('shoot', 'shootlast', 'idle_empty', 'reload_empty'):
+        action = bpy.data.actions[clip]
+        for node in (['Slide', 'Kick'] if clip.startswith('shoot') else ['Slide']):
+            slot = next(s for s in action.slots if s.identifier == 'OB' + node)
+            curves = action_get_channelbag_for_slot(action, slot).fcurves
+            depth = curves.find('location', index=1)
+            if node == 'Slide':
+                result['slide_z'][clip] = {round(p.co.x/fps, 4): round(-p.co.y, 6)
+                                           for p in depth.keyframe_points}
+                continue
+            loc = [curves.find('location', index=i) for i in range(3)]
+            rot = [curves.find('rotation_quaternion', index=i) for i in range(4)]
+            samples = {}
+            for frame in sorted({p.co.x for c in loc + rot for p in c.keyframe_points}):
+                x, y, z = (c.evaluate(frame) for c in loc)
+                w, rx, ry, rz = (c.evaluate(frame) for c in rot)
+                assert abs(ry) + abs(rz) < 1e-5, 'Only pitch is supported'
+                samples[round(frame/fps, 4)] = [round(x, 6), round(z, 6), round(-y, 6),
+                                                round(math.degrees(2*math.atan2(rx, w)), 4)]
+            result['kick_xyz_pitch'][clip] = samples
+    (EDITABLE / 'beretta_motion.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
 
 
 def render_animation_preview(evidence):
-    info = setup_animation_preview()
     scene = bpy.context.scene
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(EDITABLE / 'beretta_m9.blend'))
+    info = dict(fps=scene.render.fps, frame_range=[scene.frame_start, scene.frame_end],
+                source_actions=sorted(a.name for a in bpy.data.actions))
+    expected = json.loads((RUNTIME / 'conversion.json').read_text(encoding='utf-8'))['slide_travel_m']
     scene.cycles.samples = 8
-    scene.render.resolution_x, scene.render.resolution_y = 800, 450
+    scene.render.resolution_percentage = 50
     frames = sorted(set([1, 10, 25, 30, 48, 60, 70, 110, 120]
                         + list(range(12, 21)) + list(range(36, 44)) + list(range(73, 110, 2))))
-    checks = {}
+    checks, pitch = {}, {}
     for frame in frames:
         scene.frame_set(frame)
         scene.render.filepath = str(evidence / ('animation_%03d.png' % frame))
         bpy.ops.render.render(write_still=True)
         checks[str(frame)] = list(bpy.data.objects['Slide'].location)
-    # Local -Y is Godot +Z: the imported 32 mm recoil of the slide.
+        pitch[str(frame)] = math.degrees(bpy.data.objects['Kick'].rotation_quaternion.to_euler().x)
     base = np.array(checks['1'])
     travel = max(float(np.linalg.norm(np.array(p)-base)) for p in checks.values())
-    assert abs(travel - .032) < 1e-5, travel
-    assert np.linalg.norm(np.array(checks['60'])-base) > .031
-    assert np.linalg.norm(np.array(checks['120'])-base) < 1e-5
-    info.update(frames=frames, slide_locations=checks, slide_travel_m=travel,
+    assert abs(travel - expected) < 1e-5, travel
+    for f in ('14', '15', '38', '60', '101'):
+        assert abs(checks[f][1] + expected) < 1e-5, f
+    for f in ('18', '120'):
+        assert np.linalg.norm(np.array(checks[f])-base) < 1e-5 and abs(pitch[f]) < .01, f
+    assert min(pitch['14'], pitch['38']) > 10
+    info.update(frames=frames, slide_locations=checks, pitch_degrees=pitch, slide_travel_m=travel,
                 slide_returns_and_locks=True, editable_sha256=sha(EDITABLE / 'beretta_m9.blend'))
     (evidence / 'animation_report.json').write_text(json.dumps(info, indent=2)+'\n', encoding='utf-8')
-    manifest_path = RUNTIME / 'texture_revision.json'
-    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-    manifest['editable_sha256'] = info['editable_sha256']
-    manifest['blender_animation_preview'] = {k:v for k,v in info.items() if k not in ['frames', 'slide_locations']}
-    manifest_path.write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8')
     print('ANIMATION_PREVIEW_PASS', travel, flush=True)
 
 
@@ -381,11 +426,19 @@ def build_editable(original, enhanced, evidence):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--evidence', required=True)
-    parser.add_argument('--apply', action='store_true')
-    parser.add_argument('--animation-preview', action='store_true',
+    parser.add_argument('--evidence')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--apply', action='store_true')
+    modes.add_argument('--export-motion', action='store_true')
+    modes.add_argument('--animation-preview', action='store_true',
                         help='Open the editable blend and render its shot/last-shot/empty-reload sequence')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
+    if args.export_motion:
+        bpy.ops.wm.open_mainfile(filepath=str(EDITABLE / 'beretta_m9.blend'))
+        export_motion()
+        return
+    if not args.evidence:
+        parser.error('--evidence is required for renders')
     evidence = Path(args.evidence).resolve()
     evidence.mkdir(parents=True, exist_ok=True)
     EDITABLE.mkdir(parents=True, exist_ok=True)

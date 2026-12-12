@@ -1,5 +1,7 @@
 # ART_BIBLE — GoldSrc-to-Early-Source Cyberpunk
 
+**D-057 · 2026-12-12**. En la Beretta, separar visualmente el deslizamiento rápido de la corredera y el arco de recuperación del conjunto mano/pistola. Mantener el extremo visible durante varios fotogramas con D-054. La cámara permanece estable. Ajuste local pendiente de valoración visual.
+
 **D-056 · 2026-12-11:** mejora local de definición de la Beretta con Blender: recuperar las imágenes mayores del propio pack, conservar UV/silueta/animaciones/encuadre, material oscuro propio en silenciador y gatillo. La revisión no altera el aspecto global **D-054** (PS1–PS2, F10), que prevalece sobre las restricciones históricas de posprocesado inferiores. Acabado pendiente del creador; [entrega](../validation/B05/texture_review_20261211/TEST_HANDOFF.md).
 
 **D-049 · 2026-12-07:** el creador autoriza pruebas reales. Codex comprueba manos/arma visibles con las seis armas y ajusta pistola/manos 8 cm arriba para mostrar el agarre. [Capturas reales](../validation/B05/TEST_HANDOFF.md), sin cambios a las fuentes o licencias. PASS técnico de presencia/animaciones no aprueba el acabado, las poses ni su semejanza con las referencias del creador; esa valoración sigue pendiente.

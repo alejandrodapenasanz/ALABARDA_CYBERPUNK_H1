@@ -154,6 +154,17 @@ func test_attack_cycle_is_driven_by_animation() -> void:
     assert_int(machine.ammo).is_equal(11)
 
 
+func test_recovery_keeps_the_last_attack_pose_until_the_next_frame() -> void:
+    var weapon := _weapon_at_origin()
+    assert_bool(weapon.trigger()).is_true()
+    weapon.animation_player.advance(weapon.data.attack_anim_s + 0.001)
+    assert_int(weapon.attack_machine.state).is_equal(AttackStateMachine.State.RECOVERY)
+    # Inspect the transition itself. Advancing another frame would hide a one-frame rewind.
+    assert_bool(weapon.model.position.is_equal_approx(weapon.data.attack_pose)).is_true()
+    weapon.animation_player.advance(weapon.data.recovery_anim_s * 0.5)
+    assert_bool(weapon.model.position.is_equal_approx(weapon.data.attack_pose * 0.5)).is_true()
+
+
 func test_no_cadence_without_animation_progress() -> void:
     var weapon := _weapon_at_origin()
     weapon.trigger()

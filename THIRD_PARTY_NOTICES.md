@@ -41,6 +41,7 @@ Fuente suministrada por el creador: `assets/GUNS/PSX_PISTOL_PACK/Files/Baretta9M
 Autor, URL oficial, versión y licencia exacta no documentados (UNVERIFIED).
 Adaptación local expresamente solicitada el 2026-12-11: reconstrucción del atlas desde las
 imágenes incluidas y materiales propios de silenciador/gatillo. Originales intactos.
+El 2026-12-12 se revisaron las curvas de animación propias en Blender (D-057).
 No se declara permiso comercial o de distribución ni se publica esta revisión.
 Detalle y hashes en `docs/ASSET_REGISTRY.md` y
 `resources/local_experiments/beretta_m9/texture_revision.json`.

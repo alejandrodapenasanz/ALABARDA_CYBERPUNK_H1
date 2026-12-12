@@ -1,34 +1,51 @@
-# Beretta · fuente Blender · D-056
+# Beretta · fuente Blender · D-056 y D-057
 
 `beretta_m9.blend` contiene el rig del juego y las texturas empaquetadas, con cámara y luces
-de inspección. Blender 5.3.1. Los siete clips mecánicos proceden de D-052; no son animaciones
-incluidas en el FBX original. No exportar las luces/cámara de revisión al juego.
+de inspección. Blender 5.3.1. Los siete clips proceden de D-052. En D-057 se han animado
+la corredera y el retroceso en Blender. La cámara y las luces son solo para inspección.
 
-Para ver la corredera en Blender: abrir el archivo y pulsar Espacio sobre el visor. La pista
+Abrir el archivo y pulsar Espacio sobre el visor. La pista
 `D056_PREVIEW` muestra disparo, último cartucho, bloqueo y recarga en vacío en los fotogramas
-1–120 (24 fps), con marcadores. `Slide` queda seleccionada. Los siete clips originales están
-conservados en Actions/NLA con sus fotogramas clave, editables; las pistas individuales están
-silenciadas durante esta secuencia de presentación. La animación jugable conserva sus tiempos.
+1–120 (24 fps), con marcadores. `Slide` queda seleccionada. Las pistas individuales están
+silenciadas durante esta secuencia de presentación. Los fotogramas 14 y 15 muestran el
+retroceso, el 60 muestra la pose bloqueada y el 103 la vuelta de la corredera.
+
+## Pasar las curvas de Blender al juego
+
+Guardar el archivo tras ajustar las acciones. La exportación lee las claves lineales de
+posición y giro X de `Kick` en `shoot` y `shootlast`, y el eje local Y de `Slide` en esos
+dos clips, `idle_empty` y `reload_empty`. Mantener sus duraciones. Ejecutar desde la raíz
+del proyecto con Blender y un Python con numpy y Pillow.
+
+```powershell
+& 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe' --background --factory-startup --python-exit-code 1 --python tools/art/prepare_beretta_textures.py -- --export-motion
+python tools/art/convert_beretta.py
+```
+
+El primer comando escribe `beretta_motion.json`. El segundo incorpora sus curvas al GLB y
+recalcula la envolvente del modelo. Las demás pistas siguen en el conversor. Para comprobar
+el archivo guardado con renders, sustituir `--export-motion` por
+`--animation-preview --evidence C:/dev/BERETTA_PREVIEW_NEW`. La prueba comprueba poses
+y retorno sin modificar el archivo. El juego reproduce los clips a su propia cadencia.
+
+## Reconstrucción del atlas
 
 `beretta_albedo.png` reconstruye el atlas original (422×148) a 2110×740 usando las imágenes
-mayores del mismo paquete. No es un escalado con IA: los detalles vienen de esas fuentes.
+mayores del mismo paquete. Los detalles vienen de esas imágenes.
 El modelo conserva sus limitaciones de geometría y proyección fotográfica originales.
 
-Desde la raíz del proyecto, con un directorio de evidencia nuevo:
+Este comando regenera el archivo de trabajo desde el GLB actual. Exportar antes cualquier
+edición de las curvas que se desee conservar. Usar un directorio de evidencia nuevo.
 
 ```powershell
 & 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe' --background --factory-startup --python-exit-code 1 --python tools/art/prepare_beretta_textures.py -- --evidence C:/dev/BERETTA_REVIEW_NEW --apply
 ```
 
-Para renderizar la secuencia del archivo ya preparado, sustituir `--apply` por
-`--animation-preview`. Se comprueba recorrido de 32 mm, bloqueo y retorno de la corredera.
-
 El script importa la fuente jugable en Blender, reconstruye el atlas, crea materiales y
 renderiza antes/después. Transfiere PNG y asignaciones a los GLB preservando por bytes los
 datos de geometría y animación. El generador base `tools/art/convert_beretta.py` también
-usa este atlas si existe (requiere numpy y Pillow); `--original-textures` reproduce la
-versión previa. Si se regenera la geometría, ejecutar después la revisión Blender para
-actualizar su fuente editable y el manifiesto.
+usa este atlas si existe. Con `--original-textures` utiliza la textura pequeña del pack,
+manteniendo las curvas exportadas si están presentes.
 
 Godot: mantener los dos atlas `*_Material_007.png.import` con `compress/mode=0`,
 `detect_3d/compress_to=0`, mipmaps activados y sin límite de tamaño. El resto de materiales

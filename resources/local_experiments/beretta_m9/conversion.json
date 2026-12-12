@@ -51,7 +51,7 @@
     },
     "shoot": {
       "duration": 0.22,
-      "keys": 11,
+      "keys": 22,
       "nodes": [
         "Hammer",
         "Kick",
@@ -62,7 +62,7 @@
     },
     "shootlast": {
       "duration": 0.22,
-      "keys": 10,
+      "keys": 19,
       "nodes": [
         "Hammer",
         "Kick",
@@ -135,7 +135,7 @@
       ]
     }
   },
-  "animation_authorship": "own work for ALABARDA on the supplied pieces (D-052)",
+  "animation_authorship": "own work for ALABARDA on the supplied pieces (D-052), visual recoil and slide from Blender actions (D-057)",
   "sounds": "res://resources/local_experiments/a3000/sound/ (A-019 local WAVs, same UNVERIFIED status)",
   "scale": 0.0014059406221191132,
   "grip_target": [
@@ -148,7 +148,7 @@
     -0.09652277021203329,
     -0.5598118911633447
   ],
-  "slide_travel_m": 0.032,
+  "slide_travel_m": 0.09,
   "arms_pose": "pistol_suppressed",
   "arms_parent": "Kick",
   "one_hand": true,
@@ -161,7 +161,7 @@
     "size": [
       0.1839815174037089,
       0.6390869045591756,
-      0.6310742429807253
+      0.7270168415656724
     ]
   },
   "wall_bounds_scope": "local AABB corners of the weapon pieces, Model space before viewmodel_offset; magazine included over its whole reload path; hands are visual",
@@ -170,9 +170,21 @@
   },
   "view_scale": 1.5,
   "material": "matte (metallic 0, roughness 0.9), as Godot imports the FBX",
+  "albedo_atlas": {
+    "path": "art_sources/beretta_m9/beretta_albedo.png",
+    "sha256": "c32cda5a91219b445f206de63dcdd94a30dd637f3828d6ccbea5c98ced099409",
+    "size": [
+      2110,
+      740
+    ]
+  },
   "output_sha256": {
-    "beretta_m9.glb": "30d373af91c6d53b6327fb01ec89a2a9a1a9960aedc9b926c36ff88237b24e68",
+    "beretta_m9.glb": "6bd51c16fc9252c7ab85dc4aa445cddbfeea6be413a76577f99eca45d7f95ba1",
     "beretta_m9_world.glb": "23babfaf75aae0198c4a9217889d6163df683b3efae9a45a44e5af3ed7e744e3"
+  },
+  "motion_source": {
+    "path": "art_sources/beretta_m9/beretta_motion.json",
+    "sha256": "b59f9644946cd2b235870c86d87b729b040703c7123c431559b9e5a494a99c42"
   },
   "texture_revision": "D-056: Blender reconstruction from supplied higher-resolution sources; texture_revision.json"
 }

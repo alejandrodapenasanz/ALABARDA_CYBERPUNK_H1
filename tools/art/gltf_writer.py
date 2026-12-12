@@ -65,11 +65,15 @@ class GlbWriter:
             self.gltf['nodes'][parent].setdefault('children', []).append(index)
         return index
 
-    def texture(self, rgba: np.ndarray, name: str, nearest=True):
-        png = io.BytesIO()
-        Image.fromarray(rgba, 'RGBA' if rgba.shape[2] == 4 else 'RGB').save(png, 'PNG', optimize=True)
+    def texture(self, rgba: np.ndarray | bytes, name: str, nearest=True):
+        if isinstance(rgba, bytes):
+            payload = rgba  # Already encoded PNG, e.g. the Blender atlas.
+        else:
+            png = io.BytesIO()
+            Image.fromarray(rgba, 'RGBA' if rgba.shape[2] == 4 else 'RGB').save(png, 'PNG', optimize=True)
+            payload = png.getvalue()
         self.gltf['images'].append({'name': name, 'mimeType': 'image/png',
-                                    'bufferView': self._view(png.getvalue())})
+                                    'bufferView': self._view(payload)})
         filt = 9728 if nearest else 9729
         self.gltf['samplers'].append({'magFilter': filt, 'minFilter': 9987 if not nearest else 9984,
                                       'wrapS': 10497, 'wrapT': 10497})

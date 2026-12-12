@@ -123,7 +123,9 @@ func _on_animation_finished(anim_name: StringName) -> void:
 
 func _enter(new_state: int, anim_name: StringName, speed: float = 1.0) -> void:
     _set_state(new_state)
-    animation_player.stop()
+    # Recovery continues the same motion. Rewinding attack here shows its rest pose
+    # for one rendered frame before AnimationPlayer samples the next clip.
+    animation_player.stop(new_state == State.RECOVERY)
     animation_player.play(anim_name, -1, speed)
 
 

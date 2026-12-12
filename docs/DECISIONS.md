@@ -1,5 +1,11 @@
 # DECISIONS — registro maestro vigente
 
+## D-057 · Retroceso y recorrido de la corredera en primera persona · 2026-12-12 · APROBADA como encargo
+
+El creador pide llevar la corredera hasta el final de su movimiento y dar retroceso a la pistola para que ambos se lean con el filtro pixelado. Sustituye la conservación literal de las curvas de D-056. Se mantienen los siete clips, las mallas, las UV, los tiempos, los sonidos y el aspecto D-054. La amplitud estilizada y el breve reposo en el extremo se ajustan en el modelo de primera persona. El retroceso desplaza la mano y el modelo, con cámara y puntería estables.
+
+Blender 5.3.1 contiene los fotogramas clave de `Kick` y `Slide`. El conversor integra las curvas exportadas y recalcula la envolvente animada. La transición compartida de ataque a recuperación conserva la pose final del ataque para eliminar un fotograma de reposo espurio. Aprobación artística pendiente. [Pruebas](../validation/B05/texture_review_20261211/TEST_RESULTS.md).
+
 ## D-056 · Mejora local de texturas de la Beretta mediante Blender · 2026-12-11 · APROBADA como encargo
 
 El creador pide mejorar las texturas de la Beretta M9 de `assets/GUNS/PSX_PISTOL_PACK` y encarga a Codex controlar Blender y realizar el trabajo completo. Alcance: inspección de la fuente, materiales/texturas, fuente editable Blender, integración y comprobación en Godot. Conservar geometría, encuadre a una mano, animaciones y mecánicas; mantener el aspecto global D-054. Es una revisión local en `B6-B7`, no el inicio de B8 ni aprobación visual. Sin merge ni push.
