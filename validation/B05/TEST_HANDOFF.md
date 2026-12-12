@@ -1,5 +1,11 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+## D-058 · Silenciador y agarre · 2026-12-12 · CODE_READY
+
+Codex en `B6-B7`, C `e1e46ff88e50ba9f0a33c8055afb69ae884e9c3e`. Ambos GLB incorporan la silueta cilíndrica y el acabado negro metálico. El rig A-008 usa la pose específica de la Beretta sin el desplazamiento de la pose antigua. [Fuente y proceso](../../art_sources/beretta_m9/README.md).
+
+Pruebas NOT_RUN por petición del creador. Pendiente revisar en F5 el contacto de la palma y dedos durante el movimiento y el acabado con F10 activado y desactivado. El vídeo y el manifest D-057 conservan su propio SHA.
+
 **2026-12-12 · D-056 y D-057**. [Revisión local de la Beretta en Blender y Godot](texture_review_20261211/TEST_HANDOFF.md), con paquete independiente en `B6-B7` y valoración visual pendiente.
 
 ## Entrega D-051 · A3000, Uzi, CCTV y escritorio · 2026-12-07 · CODE_READY, Godot NOT_RUN

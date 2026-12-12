@@ -1,3 +1,5 @@
+> **D-058 · 2026-12-12**. Silenciador y pose de la Beretta, C `e1e46ff`. Pruebas y revisión visual NOT_RUN por petición del creador. Los resultados D-057 son anteriores.
+
 > **2026-12-12 · D-056 y D-057**. Beretta en `B6-B7`, C `33d34a92178e5f783a92c861ddf06abe0c4e2551`. Análisis estático, importación, 193 unitarias, 224 de integración, arranque, probe gráfico y manifest PASS. Blender 5.3.1 y Godot 4.7.2. [Mediciones, intentos y límites](../validation/B05/texture_review_20261211/TEST_RESULTS.md). Aprobación visual pendiente.
 
 > Estado B7 · 2026-12-10 · D-055: C `0824f2118517f50b522d798d42b674d9d7449d56`, rama `B6-B7`. Pausa con Esc, opciones, remapeo, ayuda F1, matriz E2E en tres dificultades e informe de rendimiento. Worktree limpio: estático, importación, **193 unitarias + 223 integración**, arranque, probe de rendimiento y manifest PASS; SB-01…SB-29 y CT-01…CT-10 trazados. INTEGRATION_READY; M-01…M-07 pendientes. [Resultados](../validation/B07/TEST_RESULTS.md), [entrega](../validation/B07/TEST_HANDOFF.md).

@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-12 · D-058**. Beretta con silenciador cilíndrico negro metálico y pose propia de la mano derecha. C `e1e46ff` en `B6-B7`, CODE_READY. El creador se encarga de las pruebas y la revisión visual. NOT_RUN, sin merge ni push. [Entrega](validation/B05/TEST_HANDOFF.md).
+
 **2026-12-12 · D-057**. El creador pide mayor recorrido de la corredera y retroceso visible con el filtro pixelado. Las curvas de Blender se integran en los siete clips existentes de la Beretta. Se conserva la pose al pasar de ataque a recuperación. Cámara, cadencia y aspecto D-054 intactos. [Entrega conjunta D-056/D-057](validation/B05/texture_review_20261211/TEST_HANDOFF.md). Aprobación visual pendiente en `B6-B7`, sin iniciar B8, fusionar ni publicar.
 
 **2026-12-11 · D-056:** revisión local de texturas de la Beretta por encargo del creador, usando Blender 5.3.1 en `B6-B7`. Atlas reconstruido desde imágenes mayores del mismo pack (422×148 → 2110×740), material propio oscuro para silenciador/gatillo, fuente editable `art_sources/beretta_m9/beretta_m9.blend`. Conservar geometría, UV, siete clips, mecánicas y aspecto global D-054. [Entrega y pruebas](validation/B05/texture_review_20261211/TEST_HANDOFF.md). Aprobación visual pendiente; no inicia B8, sin merge ni push.
