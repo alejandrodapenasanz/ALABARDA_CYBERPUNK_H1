@@ -1,5 +1,7 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+**D-062 · 2026-12-13 · C `cafa4ad`**. [Resultados, fallo previo y corrección](pistols_20261213/TEST_RESULTS.md). Godot 4.7.2, análisis, importación, 193 unitarias, 225 de integración, arranque y dos comprobaciones gráficas PASS. Aprobación visual pendiente.
+
 **D-061 · 2026-12-12 · C `5f935f9`**. Se amplió la prueba de recogida de `main_scene_test.gd` y se añadió cobertura para las tres pistolas en `weapon_slots_test.gd`. Godot, estático, suites y valoración visual NOT_RUN por petición del creador.
 
 **D-060 · 2026-12-12 · C `c7d20ab`**. Blender 5.3.1 ejecutó desde la raíz [ambos comandos de generación](../../art_sources/pistols/README.md) con salida 0. Dos escenas editables, cuatro GLB, dos inventarios, dos imágenes de estudio, dos vídeos de 120 fotogramas y una comparativa con la mano A-008. El creador se reserva las comprobaciones. Godot, estático, suites y valoración visual NOT_RUN. Sin cambio de certificación.

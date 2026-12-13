@@ -1,3 +1,5 @@
+> **D-062 · 2026-12-13**. [Pruebas de las tres pistolas](../validation/B05/pistols_20261213/TEST_RESULTS.md), C `cafa4ad`. Análisis, importación, 193 unitarias, 225 de integración, arranque y dos comprobaciones gráficas PASS. Se conserva el fallo previo en `8285901`. Revisión artística del creador pendiente.
+
 > **D-061 · 2026-12-12**. [Pistolas en la arena](../validation/B05/TEST_HANDOFF.md), C `5f935f9`. Cobertura preparada para la recogida y los tres slots. Pruebas NOT_RUN por indicación del creador.
 
 > **D-060 · 2026-12-12**. [Heavy Pistol y Hudson](../validation/B05/TEST_HANDOFF.md), C `c7d20ab`. Las imágenes y vídeos proceden de Blender. Importación en Godot, pruebas y valoración artística NOT_RUN por petición del creador.

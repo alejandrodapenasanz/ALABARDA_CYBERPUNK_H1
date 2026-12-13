@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**D-062 · 2026-12-13**. Revisión de presentación de pistolas y recogida junto a superficies. [Entrega](../validation/B05/pistols_20261213/TEST_HANDOFF.md) en `B6-B7`. Sin cambio de lote.
+
 **D-061 · 2026-12-12**. Recogida temporal de las tres pistolas en la arena. C `5f935f9`, CODE_READY. Sin cambios de catálogo ni de lote.
 
 **D-060 · 2026-12-12**. Dos variantes animadas de la pistola en `B6-B7`, C `c7d20ab`. CODE_READY. Se conservan el catálogo y el estado de los lotes.

@@ -1,5 +1,7 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+**D-062 · 2026-12-13**. [Comparativa y entrega](../validation/B05/pistols_20261213/TEST_HANDOFF.md) de las tres pistolas en Godot. Heavy ampliada en primera persona, Beretta más cerca y encuadre de Hudson intacto. A-008 con muñeca y dedos ajustados por modelo. C `cafa4ad` en `B6-B7`. Aprobación artística del creador pendiente.
+
 **D-061 · 2026-12-12**. [Prueba directa de las tres pistolas](../art_sources/pistols/README.md) con F en la arena. C `5f935f9` en `B6-B7`. Claves temporales para los dos modelos adicionales. CODE_READY pendiente del creador.
 
 **D-060 · 2026-12-12**. [Heavy Pistol y Hudson H9](../art_sources/pistols/README.md), C `c7d20ab` en `B6-B7`. Selección mediante **Pistol Model** en [pistol_suppressed.tres](../resources/weapons/pistol_suppressed.tres). La Beretta sigue como opción inicial. [Comparativa en Blender](../validation/B05/pistols_20261212/comparativa.png). CODE_READY, pruebas y revisión pendientes del creador.

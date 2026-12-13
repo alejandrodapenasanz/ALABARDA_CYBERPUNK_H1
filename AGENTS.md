@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-13 · D-062**. El creador autoriza Godot y pide mayor volumen en la Heavy conservando la Hudson. Tres poses de mano, Beretta más cerca y distinción entre pared y suelo al cambiar de slot. C `cafa4ad` en `B6-B7`. [Comparativa y entrega](validation/B05/pistols_20261213/TEST_HANDOFF.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-12 · D-061**. Heavy Pistol y Hudson se recogen con F junto a la Beretta en la arena. Se pueden comparar en los tres slots. C `5f935f9` en `B6-B7`, CODE_READY. Pruebas a cargo del creador, NOT_RUN. [Entrega](validation/B05/TEST_HANDOFF.md).
 
 **2026-12-12 · D-060**. Heavy Pistol y Hudson como variantes de `pistol_suppressed`. [Pistol Model](resources/weapons/pistol_suppressed.tres) conserva la Beretta inicial. C `c7d20ab` en `B6-B7`, CODE_READY. [Renders y fuentes](art_sources/pistols/README.md). [Entrega](validation/B05/TEST_HANDOFF.md). Pruebas y revisión visual reservadas al creador, NOT_RUN. Sin merge, push ni inicio de B8.
