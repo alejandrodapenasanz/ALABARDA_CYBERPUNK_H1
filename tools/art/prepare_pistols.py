@@ -213,7 +213,7 @@ def convert(model):
     world.save(world_path, credits)
     record = dict(decision='D-060', tool='tools/art/prepare_pistols.py', blender=bpy.app.version_string,
                   source_sha256={f.relative_to(ROOT).as_posix():sha(f) for f in (path, TEMPLATE)},
-                  credits=credits, nodes=list(nodes), animations=clips, arms_pose='beretta_m9',
+                  credits=credits, nodes=list(nodes), animations=clips, arms_pose=model,
                   one_hand=True, arms_parent='Kick', slide_travel_m=travel,
                   visual_scale=scale, grip_offset=offset, view_scale=1.5,
                   fps_dimensions=(hi-lo).tolist(), world_dimensions=((hi-lo)/1.5).tolist(),

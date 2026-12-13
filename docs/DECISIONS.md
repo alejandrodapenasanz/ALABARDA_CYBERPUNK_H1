@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-062 · Encuadre de pistolas y poses de A-008 · 2026-12-13 · APROBADA como encargo
+
+El creador autoriza abrir Godot para corregir el tamaño y las manos. Precisa que la Hudson ya tiene el tamaño deseado y que la Heavy debe destacar por su volumen. Se conserva el encuadre de la Hudson, se acerca la Beretta y se amplía la Heavy un 10 % adicional en primera persona con un ligero giro. Cada modelo recibe su propia pose. Se conservan las dimensiones del mundo, la cámara, la cadencia y los clips originales. Ajustes de presentación pendientes de valoración del creador.
+
 ## D-061 · Pistolas en la zona de pruebas · 2026-12-12 · APROBADA como encargo
 
 El creador pide poner la Heavy Pistol y la Hudson junto a las otras armas para probarlas. La fila conserva las posiciones originales. A cada lado de la pistola del catálogo aparece uno de los otros dos modelos. Disponen de claves temporales distintas para permitir la comparación en tres slots. Se mantienen los valores y mejoras de `pistol_suppressed`. La tienda, el arsenal persistente y el guardado conservan el catálogo anterior.

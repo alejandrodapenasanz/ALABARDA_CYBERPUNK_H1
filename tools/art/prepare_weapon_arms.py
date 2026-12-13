@@ -21,9 +21,9 @@ PISTOL_R = ((0.055, -0.18, 0.095), (-0.25, 0.45, -0.86), (-1, 0, 0.3))
 PISTOL_L = ((-0.045, -0.19, 0.10), (0.50, 0.22, -0.84), (-1, 0, -0.3))
 GRIPS = {
     'pistol_suppressed': (PISTOL_R, PISTOL_L),
-    # D-058: fit the right palm directly to the enlarged Beretta viewmodel.
-    'beretta_m9': (((0.0182, -0.2071, -0.0557), (-0.1475, -0.0741, -0.9886),
-                    (-1.0211, 0.1590, 0.1485)), PISTOL_L),
+    # D-062: a common wrist with separately posed fingers for each model.
+    **{name: (((.019, -.209, -.047), (.03, .095, -.994), (-.999, .03, -.03)), PISTOL_L)
+       for name in ('beretta_m9', 'heavy_pistol', 'hudson')},
     'pistol_local': (((0.040, -0.10, 0.075), (-0.25, 0.45, -0.86), (-1, 0, 0.3)),
                      ((-0.035, -0.115, 0.08), (0.50, 0.22, -0.84), (-1, 0, -0.3))),
     'revolver': (PISTOL_R, PISTOL_L),  # Procedural fallback only; EoTech keeps its source rig.
@@ -108,6 +108,47 @@ def pose_hand(rig, side, snapshot, grip):
     return matrices
 
 
+def fit_pistol(rig, pose, model):
+    # FPS only. XYZ values below use Blender axes relative to the animated parent.
+    origin = Vector((-.01, .06, -.20))
+    wrist = pose['hand.R'].translation
+    # Keep palm and glove volume at the wrist, without enlarging the forearm.
+    glove = Matrix.Scale(1.09, 4)
+    about_wrist = Matrix.Translation(wrist) @ glove @ Matrix.Translation(-wrist)
+    for name in pose:
+        if name.endswith('.R') and not name.startswith(('shoulder.', 'upper_arm.', 'forearm.')):
+            pose[name] = about_wrist @ pose[name]
+
+    # Take the forearm roll from the wrist bind pose. The generic elbow plane twisted
+    # these vertices in opposite directions and pinched the skin at the seam.
+    forearm = rig.data.bones['forearm.R']
+    hand = rig.data.bones['hand.R']
+    bind = pose['hand.R'].to_quaternion() @ hand.matrix_local.to_quaternion().inverted()
+    current = bind @ forearm.matrix_local.to_quaternion()
+    target = (wrist - pose['forearm.R'].translation).normalized()
+    orient = (current @ Vector((0, 1, 0))).rotation_difference(target) @ current
+    pose['forearm.R'] = Matrix.Translation(pose['forearm.R'].translation) @ orient.to_matrix().to_4x4()
+
+    def chain(prefix, points):
+        for i, (start, end) in enumerate(zip(points, points[1:]), 1):
+            name = f'{prefix}.0{i}.R'
+            m = pose[name]
+            direction = Vector(end) - Vector(start)
+            rotation = m.col[1].xyz.rotation_difference(direction) @ m.to_quaternion()
+            pose[name] = (Matrix.Translation(origin + Vector(start) * .001)
+                          @ rotation.to_matrix().to_4x4() @ glove)
+
+    # Millimetres in the rig's local frame. Keep the knuckles together around the silhouette.
+    # Each thumb clears the side panel, with the three fingers tucked around the front.
+    y, z, width = {'beretta_m9': (88, 40, 0), 'heavy_pistol': (100, 57, 1), 'hudson': (79, 48, 2)}[model]
+    chain('f_index', [(33, 45, 39), (20, y, z), (-3, y + 3, z), (-15, y - 16, z - 4)])
+    reach = 4 if model == 'heavy_pistol' else 0
+    chain('f_middle', [(31, 55 + reach, 9), (-26, 53 + reach, 9), (-31 - width, 22, 10), (-29 - width, -8, 12)])
+    chain('f_ring', [(29, 49 + reach, -13), (-23, 44 + reach, -13), (-31 - width, 12, -12), (-29 - width, -19, -10)])
+    chain('f_pinky', [(23, 41 + reach, -34), (-22, 36 + reach, -34), (-31 - width, 14, -33), (-29 - width, -9, -31)])
+    chain('thumb', [(7, -49 - reach, 21), (-32 - width, -34, 38), (-36 - width, 0, 34), (-31 - width, 34, 27)])
+
+
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(SOURCE / 'arms_rig.glb'), disable_bone_shape=True)
@@ -138,13 +179,8 @@ def main():
         desired = {}
         for side, grip in zip(['R', 'L'], grips):
             desired.update(pose_hand(rig, side, captures[side], grip))
-        if name == 'beretta_m9':
-            # Separate the index silhouette from the closed grab gesture.
-            joint = desired['f_index.01.R'].translation
-            turn = Matrix.Translation(joint) @ Matrix.Rotation(math.radians(-68), 4, 'Z') @ Matrix.Translation(-joint)
-            for key in desired:
-                if key.startswith('f_index.') and key.endswith('.R'):
-                    desired[key] = turn @ desired[key]
+        if name in ('beretta_m9', 'heavy_pistol', 'hudson'):
+            fit_pistol(rig, desired, name)
         for bone in hierarchy:
             if bone.name in desired:
                 bone.matrix = desired[bone.name]

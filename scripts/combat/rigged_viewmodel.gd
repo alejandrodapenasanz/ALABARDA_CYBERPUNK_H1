@@ -70,6 +70,7 @@ static func _spec_for(data: WeaponData) -> Dictionary:
         pistol.scene = directory + skin + ".glb"
         pistol.world = directory + skin + "_world.glb"
         pistol.manifest = directory + "conversion.json"
+        pistol.arms_pose = StringName(skin)
         return pistol
     if data.id != &"rifle_suppressed":
         return SPECS.get(data.id, {})
@@ -175,11 +176,25 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     var parent := imported.find_child(String(spec.arms_parent), true, false) as Node3D
     if arms == null or parent == null:
         return
-    # Hands keep their Model-space rest placement, then follow every Kick motion.
+    # D-062. Frame only the FPS copy, rotating/scaling about the hand instead of the origin.
+    # Apply the same transform to the entire precomputed motion envelope for wall contact.
     var rest := parent.transform
+    var visual_scale := 1.0
+    if spec.arms_pose == &"heavy_pistol":
+        visual_scale = 1.1
+        var basis := Basis(Vector3.UP, 0.07).scaled(Vector3.ONE * visual_scale)
+        var offset := Vector3(-0.05, 0.06, 0.12)
+        var framing := Transform3D(basis, rest.origin + offset - basis * rest.origin)
+        imported.transform = framing * imported.transform
+        bounds = framing * bounds
+    elif spec.arms_pose == &"beretta_m9":
+        var offset := Vector3(-0.05, 0.05, 0.115)
+        imported.position += offset
+        bounds.position += offset
+    # Keep the glove at its authored size while it follows the animated parent.
     model.remove_child(arms)
     parent.add_child(arms)
-    arms.transform = rest.affine_inverse()
+    arms.transform = rest.affine_inverse().scaled(Vector3.ONE / visual_scale)
     if spec.get("one_hand", false):
         _fold_left_arm(arms)
 

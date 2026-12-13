@@ -1,5 +1,7 @@
 # Heavy Pistol y Hudson H9 · D-060
 
+**D-062 · Encuadre y mano.** La Hudson conserva su tamaño. En primera persona Godot acerca la Beretta y la Heavy y aplica a la Heavy un factor adicional ×1,10 alrededor de la empuñadura. El guante mantiene la misma escala entre modelos. El ajuste se aplica también al volumen animado que se usa junto a las paredes. Las copias del suelo y la vitrina mantienen sus dimensiones.
+
 **D-061 · Prueba directa con F5.** Al aparecer en la arena, mira a la izquierda de la fila de armas. Con el ajuste inicial verás **Heavy Pistol · Beretta M9 · Hudson H9** entre la katana y el fusil. Elige un slot con 1, 2 o 3 y recoge con F. Puedes llevar las tres a la vez. Las dos variantes de prueba son temporales.
 
 En [pistol_suppressed.tres](../../resources/weapons/pistol_suppressed.tres), el campo **Pistol Model** elige la variante de primera persona, suelo y vitrina. Guardar la selección antes de F5. La opción inicial es `BERETTA_M9`. Las tres conservan el inventario, el sonido y los valores de la pistola silenciada.
@@ -15,7 +17,7 @@ Cada modelo conserva sus proporciones originales. Se aplicó una escala uniforme
 
 ## Animación
 
-En Blender, Espacio reproduce la pista `D060_PREVIEW` a 24 fps. El fotograma 13 inicia el primer disparo, el 37 el último y el 73 la recarga. La corredera tiene su propia pista `Slide`, separada del retroceso general de `Kick`. La mano se añade en Godot mediante la pose `beretta_m9`. La comparativa usa esa misma pose. Los vídeos muestran las piezas sin mano, con iluminación de estudio.
+En Blender, Espacio reproduce la pista `D060_PREVIEW` a 24 fps. El fotograma 13 inicia el primer disparo, el 37 el último y el 73 la recarga. La corredera tiene su propia pista `Slide`, separada del retroceso general de `Kick`. Godot y la comparativa usan las poses `beretta_m9`, `heavy_pistol` o `hudson` del modelo correspondiente. El generador de A-008 es [prepare_weapon_arms.py](../../tools/art/prepare_weapon_arms.py) para Blender 4.5.3 LTS. Los vídeos D-060 muestran las piezas sin mano, con iluminación de estudio.
 
 El GLB de primera persona tiene siete acciones independientes. Las curvas del proyecto D-057 se adaptan al nuevo pivote del gatillo, la distancia visual de la corredera y la amplitud del retroceso. `shootlast` termina con la misma posición abierta que `idle_empty` y el inicio de `reload_empty`. También se incluyen `idle`, `draw`, `shoot` y `reload`.
 

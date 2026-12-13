@@ -14,7 +14,7 @@ from prepare_pistols import ART, ROOT, RENDERS, aim
 WIDTH, HEIGHT = 1000, 670
 
 
-def add_glove(scene):
+def add_glove(scene, model):
     # Use the exact skinned pose loaded by first_person_arms.gd. Bake only the right arm
     # for the studio render. Godot already attaches both the rig and the glove at runtime.
     original = set(scene.objects)
@@ -27,7 +27,7 @@ def add_glove(scene):
     anim = rig.animation_data
     for track in anim.nla_tracks:
         track.mute = True
-    anim.action = bpy.data.actions['beretta_m9']
+    anim.action = bpy.data.actions[model]
     anim.action_slot = anim.action.slots[0]
     scene.frame_set(1)
     deps = bpy.context.evaluated_depsgraph_get()
@@ -65,7 +65,7 @@ def caption(scene, body, x, align, color):
     obj = bpy.data.objects.new(body, text)
     scene.collection.objects.link(obj)
     obj.parent = scene.camera
-    obj.location = (x, .151, -.12)
+    obj.location = (x, .17, -.12)
     obj.visible_shadow = False
     return text
 
@@ -73,19 +73,23 @@ def caption(scene, body, x, align, color):
 def render_row(model, title, path):
     bpy.ops.wm.open_mainfile(filepath=str(ART / (model + '.blend')), load_ui=False, use_scripts=False)
     scene = bpy.context.scene
-    add_glove(scene)
+    add_glove(scene, model)
+    if model == 'heavy_pistol':
+        # Match the FPS scale relative to the glove, keeping the side-by-side camera fixed.
+        bpy.data.objects['Kick'].scale = (1.1,) * 3
+        bpy.data.objects['A-008'].scale = (1 / 1.1,) * 3
     camera = scene.camera
-    focus = Vector((-.01, .140, -.179))
+    focus = Vector((-.01, .160, -.179))
     camera.location = focus + Vector((1., -.19, .13))
     aim(camera, focus)
-    camera.data.ortho_scale = .525
+    camera.data.ortho_scale = .60
     scene.render.resolution_x, scene.render.resolution_y = WIDTH, HEIGHT
     scene.render.use_persistent_data = True
     scene.cycles.samples = 20
     scene.render.image_settings.file_format = 'PNG'
     scene.render.image_settings.color_depth = '16'
-    caption(scene, title, -.243, 'LEFT', (1.3, 1.6, 2.0))
-    state = caption(scene, 'REPOSO', .243, 'RIGHT', (.28, 1.5, 1.8))
+    caption(scene, title, -.276, 'LEFT', (1.3, 1.6, 2.0))
+    state = caption(scene, 'REPOSO', .276, 'RIGHT', (.28, 1.5, 1.8))
     tiles = []
     for frame, label in [(1, 'EN REPOSO'), (48, 'CORREDERA ATRÁS')]:
         scene.frame_set(frame)

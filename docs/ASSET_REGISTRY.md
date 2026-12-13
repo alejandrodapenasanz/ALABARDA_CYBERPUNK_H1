@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-062 · A-008 con A-024, A-026 y A-027 · 2026-12-13
+
+Se reutilizan los guantes A-008 de Drillimpact (CC0) con tres poses en [weapon_grips.glb](../resources/viewmodels/arms/weapon_grips.glb), generadas por Blender 4.5.3 LTS. Se corrige el giro del antebrazo y se adaptan los dedos al contorno de cada modelo. [Registro y hashes](../resources/viewmodels/arms/conversion.json). Se actualiza la [comparativa](../validation/B05/pistols_20261212/comparativa.png) en Blender 5.3.1. Sin fuentes externas nuevas.
+
 ## D-060 · Dos variantes de pistola · 2026-12-12
 
 Fuentes locales suministradas por el creador. Versión sin numerar, GLB 2.0. Créditos y [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) según `asset.extras` de cada original. Esta revisión local conserva la atribución y registra los cambios. No se han comprobado por separado los derechos sobre diseños de terceros ni se autoriza publicación.
