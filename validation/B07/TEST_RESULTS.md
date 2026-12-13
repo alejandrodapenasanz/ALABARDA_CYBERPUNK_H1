@@ -1,5 +1,7 @@
 # TEST_RESULTS — B7 (H22)
 
+**2026-12-13 · D-066**. Esc → Mira ofrece siete tipos, incluidas Barras XL y Barras. Revólver ampliado un 24,4 % con el agarre original. C `edd3972` en `B6-B7`. Análisis, importación, 194 unitarias, 232 de integración, arranque y tres pruebas gráficas PASS. [Resultados](hud_20261213/TEST_RESULTS.md).
+
 **2026-12-13 ·** D-065. Customizable Crosshair 1.2.1 en F5. Esc → Mira ofrece vista previa y guardado. C `a08fabe` en `B6-B7`, comprobación gráfica `1bda861`. Análisis, importación, 194 unitarias, 230 de integración, arranque y tres resoluciones PASS. [Resultados](crosshair_20261213/TEST_RESULTS.md).
 
 Resultados reales del PC Claude. No equivalen a VALIDATED (Codex) ni a APPROVED (creador).

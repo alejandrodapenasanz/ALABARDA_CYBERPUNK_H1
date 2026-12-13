@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-13 · D-066**. Esc → Mira ofrece siete tipos, incluidas Barras XL y Barras. Revólver ampliado un 24,4 % con el agarre original. C `edd3972` en `B6-B7`. [Entrega](validation/B07/hud_20261213/TEST_HANDOFF.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-13 ·** D-065. Customizable Crosshair 1.2.1 en F5. Esc → Mira ofrece vista previa y guardado. C `a08fabe` en `B6-B7`, comprobación gráfica `1bda861`. [Entrega](validation/B07/crosshair_20261213/TEST_HANDOFF.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-13 ·** D-064. Heavy más alta, con mayor volumen en la corredera. Ajuste de la Heavy y la Beretta con campos de visión estrechos. Hudson intacta. C `fdb763c` en `B6-B7`. [Entrega](validation/B05/heavy_20261213/TEST_HANDOFF.md). Aprobación visual pendiente. Sin merge ni push.

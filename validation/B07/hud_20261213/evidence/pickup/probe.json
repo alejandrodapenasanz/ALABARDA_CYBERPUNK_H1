@@ -1,0 +1,24 @@
+{
+  "display": "Windows",
+  "failures": [],
+  "godot": "4.7.2-stable (official)",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "status": "PASS",
+  "weapons": [
+    {
+      "after_pickup_pose": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.32, -0.28, -0.55)]",
+      "mount_restored": true,
+      "pickup": true,
+      "pickup_visibility": {
+        "arms_pixels": 12714,
+        "weapon_pixels": 21665
+      },
+      "redrawn": true,
+      "rendered": {
+        "arms_pixels": 12611,
+        "weapon_pixels": 21648
+      },
+      "weapon": "revolver"
+    }
+  ]
+}
