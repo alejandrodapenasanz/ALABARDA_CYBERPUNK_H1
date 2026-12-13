@@ -20,8 +20,15 @@ func _initialize() -> void:
 func _capture(name: String, game: Node) -> void:
     for frame in 4:
         await process_frame
-    await RenderingServer.frame_post_draw
-    var image := root.get_texture().get_image()
+    # Windows can deliver a prior resize event several frames after a menu change.
+    var image: Image
+    for frame in 45:
+        await RenderingServer.frame_post_draw
+        image = root.get_texture().get_image()
+        if image.get_size() == game.settings.resolution:
+            break
+    if image.get_size() != game.settings.resolution:
+        failures.append(name + " wrong capture resolution")
     var center := Vector2(image.get_size()) * 0.5
     var reticle: GameCrosshair = game.crosshair
     if not reticle.get_global_transform_with_canvas().origin.is_equal_approx(root.get_visible_rect().get_center()):
@@ -63,7 +70,8 @@ func _run() -> void:
     game.psx_look.set_enabled(false)
     await _capture("custom", game)
     for size in GameSettings.RESOLUTIONS.slice(1):
-        root.size = size
+        game.settings.set_resolution(size)
+        game.settings.apply_window()
         await _capture(str(size.x), game)
     var report := {"engine": Engine.get_version_info().string, "renderer": RenderingServer.get_video_adapter_name(),
             "centers": centers, "failures": failures}
