@@ -1,5 +1,7 @@
 # TEST_RESULTS — B5 (H16, H17, H18)
 
+**2026-12-13 ·** D-064. Heavy más alta, con mayor volumen en la corredera. Ajuste de la Heavy y la Beretta con campos de visión estrechos. Hudson intacta. C `fdb763c` en `B6-B7`. Análisis, importación, 193 unitarias, 228 de integración, arranque y cinco campos de visión en Godot PASS. [Resultados](heavy_20261213/TEST_RESULTS.md).
+
 **2026-12-13 ·** D-063. Manos sin guantes por defecto, opción de guantes y casquillo en las tres pistolas. C `fe0fd88` en `B6-B7`. Análisis, importación, 193 unitarias, 227 de integración, arranque y revisión técnica en Godot PASS. [Resultados](hands_20261213/TEST_RESULTS.md).
 
 **D-062 · 2026-12-13 · C `cafa4ad`**. [Resultados, fallo previo y corrección](pistols_20261213/TEST_RESULTS.md). Godot 4.7.2, análisis, importación, 193 unitarias, 225 de integración, arranque y dos comprobaciones gráficas PASS. Aprobación visual pendiente.

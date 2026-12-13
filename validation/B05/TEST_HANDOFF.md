@@ -1,5 +1,7 @@
 # TEST_HANDOFF — B5 (H16, H17, H18)
 
+**2026-12-13 ·** D-064. Heavy más alta, con mayor volumen en la corredera. Ajuste de la Heavy y la Beretta con campos de visión estrechos. Hudson intacta. C `fdb763c` en `B6-B7`. [Entrega](heavy_20261213/TEST_HANDOFF.md). Aprobación visual pendiente.
+
 **2026-12-13 ·** D-063. Manos sin guantes por defecto, opción de guantes y casquillo en las tres pistolas. C `fe0fd88` en `B6-B7`. [Entrega](hands_20261213/TEST_HANDOFF.md). Aprobación visual pendiente.
 
 ## D-062 · Proporciones y manos · 2026-12-13

@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**2026-12-13 ·** D-064. Heavy más alta, con mayor volumen en la corredera. Ajuste de la Heavy y la Beretta con campos de visión estrechos. Hudson intacta. C `fdb763c` en `B6-B7`. [Revisión visual local](../validation/B05/heavy_20261213/TEST_HANDOFF.md). Se mantienen los estados de B5, B6 y B7. B8 no iniciado.
+
 **2026-12-13 ·** D-063. Manos sin guantes por defecto, opción de guantes y casquillo en las tres pistolas. C `fe0fd88` en `B6-B7`. [Revisión visual local](../validation/B05/hands_20261213/TEST_HANDOFF.md). Se mantienen los estados de B5, B6 y B7. B8 no iniciado.
 
 **D-062 · 2026-12-13**. Revisión de presentación de pistolas y recogida junto a superficies. [Entrega](../validation/B05/pistols_20261213/TEST_HANDOFF.md) en `B6-B7`. Sin cambio de lote.

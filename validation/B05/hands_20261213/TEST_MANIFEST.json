@@ -194,10 +194,10 @@
         "Directorio temporal de resultados nuevo"
       ],
       "cwd": ".",
-      "expected": "224 casos, sin fallos, errores ni omisiones",
+      "expected": "227 casos, sin fallos, errores ni omisiones",
       "pass_criteria": [
         "Exit 0",
-        "224 casos, sin fallos, errores ni omisiones"
+        "227 casos, sin fallos, errores ni omisiones"
       ],
       "fail_criteria": [
         "Ejecución incompleta, errores o incumplimiento del resultado esperado"
