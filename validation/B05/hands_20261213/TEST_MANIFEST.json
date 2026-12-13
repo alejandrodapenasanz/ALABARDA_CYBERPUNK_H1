@@ -151,7 +151,7 @@
       "artifacts": [
         "evidence/candidate/unit.json",
         "evidence/candidate/unit.stderr.log",
-        "evidence/candidate/unit_reports/report_1/results.xml"
+        "evidence/candidate/unit.xml"
       ],
       "initial_status": "NOT_RUN",
       "manual": null,
@@ -210,7 +210,7 @@
       "artifacts": [
         "evidence/candidate/integration.json",
         "evidence/candidate/integration.stderr.log",
-        "evidence/candidate/integration_reports/report_1/results.xml"
+        "evidence/candidate/integration.xml"
       ],
       "initial_status": "NOT_RUN",
       "manual": null,
