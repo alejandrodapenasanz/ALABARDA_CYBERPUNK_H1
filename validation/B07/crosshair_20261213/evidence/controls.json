@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "mouse_tab",
+    "mouse_increment",
+    "mouse_decrement",
+    "keyboard_tab",
+    "keyboard_step",
+    "resume"
+  ],
+  "failures": []
+}

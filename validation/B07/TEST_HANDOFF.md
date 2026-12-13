@@ -1,5 +1,7 @@
 # TEST_HANDOFF — B7 (H22)
 
+**2026-12-13 ·** D-065. Customizable Crosshair 1.2.1 en F5. Esc → Mira ofrece vista previa y guardado. C `a08fabe` en `B6-B7`, comprobación gráfica `1bda861`. [Entrega](crosshair_20261213/TEST_HANDOFF.md). Aprobación visual pendiente.
+
 Documento para validar B7 en el PC Codex y para la revisión del creador. Los IDs coinciden con [TEST_MANIFEST.json](TEST_MANIFEST.json), [TEST_RESULTS.md](TEST_RESULTS.md), [TRACEABILITY.md](TRACEABILITY.md) y [CREATOR_CHECKLIST.md](CREATOR_CHECKLIST.md).
 
 ## A. Identificación

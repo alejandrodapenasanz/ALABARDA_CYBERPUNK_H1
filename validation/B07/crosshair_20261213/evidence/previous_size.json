@@ -1,0 +1,27 @@
+{
+  "centers": {
+    "1600": {
+      "center": "(800.0, 450.0)",
+      "pixel": "8aff69",
+      "size": "(1600, 900)"
+    },
+    "1920": {
+      "center": "(640.0, 360.0)",
+      "pixel": "8aff69",
+      "size": "(1280, 720)"
+    },
+    "custom": {
+      "center": "(640.0, 360.0)",
+      "pixel": "8aff69",
+      "size": "(1280, 720)"
+    },
+    "hud": {
+      "center": "(640.0, 360.0)",
+      "pixel": "88f4ff",
+      "size": "(1280, 720)"
+    }
+  },
+  "engine": "4.7.2-stable (official)",
+  "failures": [],
+  "renderer": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

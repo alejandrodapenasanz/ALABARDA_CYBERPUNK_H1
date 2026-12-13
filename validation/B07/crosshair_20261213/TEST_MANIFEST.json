@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0.0",
+  "is_template": false,
+  "batch_id": "B7",
+  "milestones": [
+    "H22"
+  ],
+  "code_commit": "a08fabe65f249c91b4a55c8a2c2d5e52bed69e0d",
+  "previous_approved_commit": "a3407e297c0ea07d2f86cd2fee593689675fcb50",
+  "branch": "B6-B7",
+  "created_at": "2026-12-13T16:37:49+01:00",
+  "state": "CODE_READY",
+  "environment": {
+    "os": "Windows 11",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "python": "3.13.15",
+    "framework": "GdUnit4 6.2.3",
+    "blender": null,
+    "renderer": "GL Compatibility, RTX 4050 Laptop, 1280×720"
+  },
+  "tests": [
+    {
+      "id": "B7-STATIC",
+      "name": "Análisis de scripts y recursos",
+      "purpose": "Análisis de scripts y recursos en la revisión D-065",
+      "milestones": [
+        "H22"
+      ],
+      "type": "static",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "python"
+      ],
+      "preconditions": [
+        "Proyecto en B6-B7, código del SHA indicado y addon incluido",
+        "Directorio temporal de resultados nuevo"
+      ],
+      "cwd": ".",
+      "expected": "PASS sin errores nuevos",
+      "pass_criteria": [
+        "Exit 0",
+        "PASS sin errores nuevos"
+      ],
+      "fail_criteria": [
+        "Ejecución incompleta, errores o incumplimiento del resultado esperado"
+      ],
+      "timeout_seconds": 120,
+      "depends_on": [],
+      "log_path": "evidence/static.json",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${PYTHON_BIN}",
+        "args": [
+          "-X",
+          "utf8",
+          "tools/pipeline/check_godot_static.py",
+          "--json",
+          "${EVIDENCE_DIR}/static.json"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "B7-IMPORT",
+      "name": "Importación",
+      "purpose": "Importación en la revisión D-065",
+      "milestones": [
+        "H22"
+      ],
+      "type": "import",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Proyecto en B6-B7, código del SHA indicado y addon incluido",
+        "Directorio temporal de resultados nuevo"
+      ],
+      "cwd": ".",
+      "expected": "Sin errores de motor",
+      "pass_criteria": [
+        "Exit 0",
+        "Sin errores de motor"
+      ],
+      "fail_criteria": [
+        "Ejecución incompleta, errores o incumplimiento del resultado esperado"
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [],
+      "log_path": "evidence/candidate/import.stdout.log",
+      "artifacts": [
+        "evidence/candidate/import.json",
+        "evidence/candidate/import.stderr.log"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--editor",
+          "--import",
+          "--quit"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "B7-UNIT",
+      "name": "Pruebas unitarias",
+      "purpose": "Pruebas unitarias en la revisión D-065",
+      "milestones": [
+        "H22"
+      ],
+      "type": "unit",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Proyecto en B6-B7, código del SHA indicado y addon incluido",
+        "Directorio temporal de resultados nuevo"
+      ],
+      "cwd": ".",
+      "expected": "194 casos, sin fallos, errores ni omisiones",
+      "pass_criteria": [
+        "Exit 0",
+        "194 casos, sin fallos, errores ni omisiones"
+      ],
+      "fail_criteria": [
+        "Ejecución incompleta, errores o incumplimiento del resultado esperado"
+      ],
+      "timeout_seconds": 600,
+      "depends_on": [
+        "B7-IMPORT"
+      ],
+      "log_path": "evidence/candidate/unit.stdout.log",
+      "artifacts": [
+        "evidence/candidate/unit.json",
+        "evidence/candidate/unit.stderr.log",
+        "evidence/candidate/unit.xml"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/unit",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}/unit_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "B7-INTEGRATION",
+      "name": "Integración del juego y del menú de pausa",
+      "purpose": "Comprobar el HUD, los paneles, las opciones de la mira y las regresiones del juego.",
+      "milestones": [
+        "H22"
+      ],
+      "type": "integration",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Proyecto en B6-B7, código del SHA indicado y addon incluido",
+        "Directorio temporal de resultados nuevo"
+      ],
+      "cwd": ".",
+      "expected": "230 casos, sin fallos, errores ni omisiones",
+      "pass_criteria": [
+        "Exit 0",
+        "230 casos, sin fallos, errores ni omisiones"
+      ],
+      "fail_criteria": [
+        "Ejecución incompleta, errores o incumplimiento del resultado esperado"
+      ],
+      "timeout_seconds": 600,
+      "depends_on": [
+        "B7-IMPORT"
+      ],
+      "log_path": "evidence/candidate/integration.stdout.log",
+      "artifacts": [
+        "evidence/candidate/integration.json",
+        "evidence/candidate/integration.stderr.log",
+        "evidence/candidate/integration.xml"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}/integration_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "B7-SMOKE",
+      "name": "Arranque de la escena principal",
+      "purpose": "Arranque de la escena principal en la revisión D-065",
+      "milestones": [
+        "H22"
+      ],
+      "type": "integration",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Proyecto en B6-B7, código del SHA indicado y addon incluido",
+        "Directorio temporal de resultados nuevo"
+      ],
+      "cwd": ".",
+      "expected": "600 fotogramas sin errores de motor",
+      "pass_criteria": [
+        "Exit 0",
+        "600 fotogramas sin errores de motor"
+      ],
+      "fail_criteria": [
+        "Ejecución incompleta, errores o incumplimiento del resultado esperado"
+      ],
+      "timeout_seconds": 180,
+      "depends_on": [
+        "B7-IMPORT"
+      ],
+      "log_path": "evidence/candidate/game_smoke.stdout.log",
+      "artifacts": [
+        "evidence/candidate/game_smoke.json",
+        "evidence/candidate/game_smoke.stderr.log"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "--quit-after",
+          "600",
+          "--",
+          "--save-slot=d065_smoke_a08fabe"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "B7-CROSSHAIR",
+      "name": "Vista previa y centrado de la mira",
+      "purpose": "Comprobar la mira del HUD en las tres resoluciones con ajustes de prueba.",
+      "milestones": [
+        "H22"
+      ],
+      "type": "graphics",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "Proyecto en B6-B7, código del SHA indicado y addon incluido",
+        "Directorio temporal de resultados nuevo",
+        "Usar la revisión 1bda861 de tools/art/crosshair_probe.gd junto con el código de a08fabe. La única diferencia es esta comprobación gráfica."
+      ],
+      "cwd": ".",
+      "expected": "La mira permanece centrada y se oculta al abrir el menú. El color elegido llega al HUD.",
+      "pass_criteria": [
+        "Exit 0",
+        "Informe sin errores, píxel central del color esperado y capturas disponibles.",
+        "Capturas del juego de 1280 × 720, 1600 × 900 y 1920 × 1080 con dimensiones verificadas."
+      ],
+      "fail_criteria": [
+        "Fallo de centro, color o visibilidad, error de Godot o capturas ausentes."
+      ],
+      "timeout_seconds": 180,
+      "depends_on": [
+        "B7-IMPORT"
+      ],
+      "log_path": "evidence/report.json",
+      "artifacts": [
+        "evidence/hud.png",
+        "evidence/menu.png",
+        "evidence/preview.png",
+        "evidence/custom.png",
+        "evidence/1600.png",
+        "evidence/1920.png"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--path",
+          ".",
+          "--windowed",
+          "--position",
+          "4000,4000",
+          "--fixed-fps",
+          "60",
+          "--resolution",
+          "1280x720",
+          "--audio-driver",
+          "Dummy",
+          "--quit-after",
+          "270",
+          "-s",
+          "res://tools/art/crosshair_probe.gd",
+          "--",
+          "${EVIDENCE_DIR}"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "B7-VISUAL",
+      "name": "Revisión visual del creador",
+      "purpose": "Revisión visual del creador en la revisión D-065",
+      "milestones": [
+        "H22"
+      ],
+      "type": "manual",
+      "critical": true,
+      "owner": "CREATOR",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "Proyecto en B6-B7, código del SHA indicado y addon incluido",
+        "Directorio temporal de resultados nuevo"
+      ],
+      "cwd": ".",
+      "expected": "El creador acepta el estilo y la legibilidad de la mira.",
+      "pass_criteria": [
+        "La mira se ve con los dos fondos y la edición en pausa resulta clara."
+      ],
+      "fail_criteria": [
+        "La mira se pierde en el entorno o la vista previa resulta confusa."
+      ],
+      "timeout_seconds": 900,
+      "depends_on": [
+        "B7-CROSSHAIR"
+      ],
+      "log_path": "evidence/manual/revision.md",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": {
+        "scene": "scenes/main.tscn",
+        "open": "Importar project.godot en Godot 4.7.2",
+        "run": "F5",
+        "controls": [
+          "Esc",
+          "Tab",
+          "Flechas",
+          "Clic izquierdo",
+          "Clic derecho",
+          "F10"
+        ],
+        "initial_state": "Partida de prueba con HUD visible",
+        "steps": [
+          "Abrir la pestaña MIRA desde la pausa.",
+          "Probar el estilo, los colores y la separación.",
+          "Reanudar y comparar los dos estados de F10.",
+          "Volver a abrir el juego con la misma partida y comprobar la selección.",
+          "Probar RESTABLECER MIRA."
+        ],
+        "repeat": "Repetir tras cambios de HUD o del addon."
+      }
+    }
+  ]
+}
