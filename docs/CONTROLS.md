@@ -16,6 +16,7 @@
 | Recargar | R (D-033) + automática al vaciar | En el juego actual R recarga (D-033); el reinicio de blancos con R pertenece solo a la fixture histórica H1 |
 | Ultimate | Q (D-033) | Implementada en B2 (H09); requiere 100 de energía |
 | Menú/pausa/cursor | **Esc = menú de pausa** (D-055) | B7/H22: Esc congela el mundo y abre MENÚ / OPCIONES / CONTROLES; Esc de nuevo reanuda. Ya no hay «Esc libera el ratón»: el menú muestra el cursor |
+| Guantes | Esc → Opciones → Guantes | D-063. Desactivados por defecto. La selección se guarda en las opciones y se conserva al alternar F10. |
 | Extracción | No existe | F mantenida para extraer SUPERSEDED; F pasa a interacción (D-027) |
 
 ## Dash

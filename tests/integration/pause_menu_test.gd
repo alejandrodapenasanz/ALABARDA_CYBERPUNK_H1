@@ -102,6 +102,40 @@ func test_terminal_keeps_its_own_escape() -> void:
     game.terminal.close()
 
 
+func test_gloves_option_preserves_hand_pose_and_works_with_both_render_modes() -> void:
+    var game = await _game()
+    var menu: PauseMenu = game.pause_menu
+    var arms := game.player.weapon.model.find_child("FirstPersonArms", true, false) as Node3D
+    var mesh: MeshInstance3D
+    for child in arms.find_children("*", "MeshInstance3D", true, false):
+        if child.get_meta("viewmodel_arms", false):
+            mesh = child as MeshInstance3D
+            break
+    assert_object(mesh).is_not_null()
+    if mesh == null:
+        return
+    var pose := arms.transform
+    var skin := mesh.get_active_material(0) as ShaderMaterial
+    assert_object(skin.get_shader_parameter("albedo_tex")).is_same(PsxLook.BARE_HANDS)
+    menu.open()
+    menu.select_tab(PauseMenu.TABS.find("OPCIONES"))
+    menu.cursor = PauseMenu.OPTIONS.find("gloves_enabled")
+    menu.confirm()
+    assert_bool(game.settings.gloves_enabled).is_true()
+    var gloves := mesh.get_active_material(0) as ShaderMaterial
+    assert_object(gloves.get_shader_parameter("albedo_tex")).is_not_same(PsxLook.BARE_HANDS)
+    assert_bool(GameSettings.load_from(game.settings.path).gloves_enabled).is_true()
+    menu.cursor = PauseMenu.OPTIONS.find("psx_enabled")
+    menu.confirm()
+    assert_object(mesh.get_active_material(0)).is_same(mesh.mesh.surface_get_material(0))
+    menu.cursor = PauseMenu.OPTIONS.find("gloves_enabled")
+    menu.confirm()
+    var plain := mesh.get_active_material(0) as BaseMaterial3D
+    assert_object(plain.albedo_texture).is_same(PsxLook.BARE_HANDS)
+    assert_bool(arms.transform.is_equal_approx(pose)).is_true()
+    menu.close()
+
+
 func test_options_apply_at_once_and_persist() -> void:
     var game = await _game()
     var menu: PauseMenu = game.pause_menu

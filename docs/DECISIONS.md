@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-063 · Manos sin guantes y casquillo visual · 2026-12-13 · APROBADA como encargo
+
+El creador pregunta por la versión sin guantes y pide un casquillo al disparar la pistola. Se elige mostrar la piel de A-008 por defecto y ofrecer los guantes en Esc → Opciones. La selección visual es común a los brazos de primera persona. La Beretta, la Heavy y la Hudson generan un casquillo por evento de disparo, incluido el último. Es un efecto visual breve, sin colisiones, sonido añadido ni cambios de cadencia. Valoración artística pendiente.
+
 ## D-062 · Encuadre de pistolas y poses de A-008 · 2026-12-13 · APROBADA como encargo
 
 El creador autoriza abrir Godot para corregir el tamaño y las manos. Precisa que la Hudson ya tiene el tamaño deseado y que la Heavy debe destacar por su volumen. Se conserva el encuadre de la Hudson, se acerca la Beretta y se amplía la Heavy un 10 % adicional en primera persona con un ligero giro. Cada modelo recibe su propia pose. Se conservan las dimensiones del mundo, la cámara, la cadencia y los clips originales. Ajustes de presentación pendientes de valoración del creador.

@@ -1,11 +1,12 @@
 extends SceneTree
-## D-062. Godot 4.7.2 at 1280x720, --fixed-fps 60 -s res://tools/art/pistol_view_probe.gd -- <dir>
+## D-062/D-063. At 1280x720, --fixed-fps 60 -s res://tools/art/pistol_view_probe.gd -- <dir> [--motion]
 ## Use the real three slots and isolated save/settings. Inspect the PSX pictures separately.
 
 const Fixture := preload("res://tests/support/save_fixture.gd")
 var output: String
 var failures: Array[String] = []
 var results := {}
+var motion := false
 
 
 func _initialize() -> void:
@@ -13,6 +14,7 @@ func _initialize() -> void:
         quit(2)
         return
     output = OS.get_cmdline_user_args()[0]
+    motion = OS.get_cmdline_user_args().has("--motion")
     DirAccess.make_dir_recursive_absolute(output)
     _run.call_deferred()
 
@@ -67,7 +69,7 @@ func _run() -> void:
     game.queue_free()
     await _frames(4)
     Fixture.cleanup(save_dir)
-    print("D062 ", JSON.stringify(report))
+    print("D063 ", JSON.stringify(report))
     quit(0 if failures.is_empty() else 1)
 
 
@@ -80,6 +82,10 @@ func _measure(player: PlayerController) -> void:
         return
     var arms := kick.get_node("FirstPersonArms") as Node3D
     var animator := arms.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    for hand in arms.find_children("*", "MeshInstance3D", true, false):
+        var skin := hand.get_active_material(0) as ShaderMaterial
+        if skin == null or skin.get_shader_parameter("albedo_tex") != PsxLook.BARE_HANDS:
+            failures.append(model + " missing bare hands on default settings")
     if animator == null or animator.assigned_animation != model.to_lower():
         failures.append(model + " missing grip action")
     if not arms.global_basis.get_scale().is_equal_approx(Vector3.ONE):
@@ -92,6 +98,8 @@ func _measure(player: PlayerController) -> void:
     var idle := _project(slide, camera)
     var sweep := idle
     var peak := 0.0
+    var casing_frames := 0
+    var casing_ids := {}
     if not weapon.trigger():
         failures.append(model + " could not play shoot")
         return
@@ -99,6 +107,14 @@ func _measure(player: PlayerController) -> void:
         await RenderingServer.frame_post_draw
         sweep = sweep.merge(_project(slide, camera))
         peak = maxf(peak, slide.position.z)
+        for node in weapon.get_children():
+            if node is MeshInstance3D and node.get_meta("viewmodel_effect", false):
+                casing_ids[node.get_instance_id()] = true
+                if camera.is_position_in_frustum(node.global_position):
+                    casing_frames += 1
+        if motion:
+            var crop := root.get_texture().get_image().get_region(Rect2i(560, 270, 720, 450))
+            crop.save_png(output.path_join("%s_%02d.png" % [model, i]))
         if i == 5:
             root.get_texture().get_image().save_png(output.path_join(model + "_recoil.png"))
         if not camera.global_transform.is_equal_approx(initial_camera):
@@ -108,7 +124,10 @@ func _measure(player: PlayerController) -> void:
         failures.append(model + " slide outside viewport")
     if peak < .07 or absf(slide.position.z) > .001:
         failures.append(model + " slide did not travel and settle")
+    if casing_ids.size() != 1 or casing_frames < 6:
+        failures.append(model + " expected one visible casing")
     results[model] = {"width_px": idle.size.x, "height_px": idle.size.y,
+            "casings": casing_ids.size(), "casing_frames_in_view": casing_frames,
             "sweep_px": str(sweep), "max_local_z": peak}
 
 

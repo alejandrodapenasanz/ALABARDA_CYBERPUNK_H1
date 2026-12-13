@@ -1,7 +1,7 @@
 class_name GameSettings
 extends RefCounted
 ## B7 · H22 · Player options (D-055 pause menu): mouse sensitivity, volume, FOV, window mode and size,
-## PSX effect, on-screen help, sound captions and keyboard remapping. Stored in a ConfigFile next to the
+## PSX effect, gloves, on-screen help, sound captions and keyboard remapping. Stored in a ConfigFile next to the
 ## save (`<save dir>/settings.cfg`), separate from the progress: options never change the game state,
 ## and tests that use an isolated save never touch the player's real options.
 ##
@@ -44,6 +44,7 @@ var fov := 75.0
 var window_mode := "windowed"
 var resolution := Vector2i(1280, 720)
 var psx_enabled := true
+var gloves_enabled := false
 var help_visible := true
 var captions := true
 ## action → keycode; only actions that differ from InputActions.KEY_BINDINGS are needed, but all are kept.
@@ -85,7 +86,7 @@ static func load_from(file_path: String) -> GameSettings:
     settings.set_fov(config.get_value(SECTION, "fov", settings.fov))
     settings.set_window_mode(config.get_value(SECTION, "window_mode", settings.window_mode))
     settings.set_resolution(config.get_value(SECTION, "resolution", settings.resolution))
-    for key in ["psx_enabled", "help_visible", "captions"]:
+    for key in ["psx_enabled", "help_visible", "captions", "gloves_enabled"]:
         var value: Variant = config.get_value(SECTION, key, settings.get(key))
         if value is bool:
             settings.set(key, value)
@@ -120,6 +121,7 @@ func save() -> bool:
     config.set_value(SECTION, "window_mode", window_mode)
     config.set_value(SECTION, "resolution", resolution)
     config.set_value(SECTION, "psx_enabled", psx_enabled)
+    config.set_value(SECTION, "gloves_enabled", gloves_enabled)
     config.set_value(SECTION, "help_visible", help_visible)
     config.set_value(SECTION, "captions", captions)
     for action in REMAPPABLE:
@@ -173,7 +175,7 @@ func step(option: String, direction: int) -> bool:
             window_mode = WINDOW_MODES[posmod(WINDOW_MODES.find(window_mode) + direction, WINDOW_MODES.size())]
         "resolution":
             resolution = RESOLUTIONS[posmod(RESOLUTIONS.find(resolution) + direction, RESOLUTIONS.size())]
-        "psx_enabled", "help_visible", "captions":
+        "psx_enabled", "help_visible", "captions", "gloves_enabled":
             set(option, not get(option))
         _:
             return false
@@ -196,7 +198,7 @@ func remap(action: StringName, keycode: int) -> String:
 func reset_options() -> void:
     var fresh := GameSettings.defaults()
     for key in ["mouse_sensitivity", "master_volume", "fov", "window_mode", "resolution", "psx_enabled",
-            "help_visible", "captions"]:
+            "help_visible", "captions", "gloves_enabled"]:
         set(key, fresh.get(key))
 
 

@@ -217,6 +217,40 @@ func test_dead_player_cannot_switch_or_reload() -> void:
     assert_bool(player.cycle_equipped_weapon()).is_false()
 
 
+func test_each_pistol_emits_one_temporary_casing_only_on_a_confirmed_shot() -> void:
+    var ids: Array[StringName] = [&"pistol_suppressed"]
+    ids.append_array(Slots.extra_range_pistols())
+    for id in ids:
+        assert_bool(player.pick_up_weapon(id)).is_true()
+        await _settle()
+        var weapon := player.weapon
+        var animator := weapon.animation_player
+        animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+        weapon.attack_machine.ammo = 1
+        assert_bool(weapon.trigger()).is_true()
+        assert_object(weapon.get_node_or_null("PistolCasing")).is_null()
+        animator.advance(weapon.data.hit_time_s + 0.001)
+        var casing := weapon.get_node_or_null("PistolCasing") as MeshInstance3D
+        assert_object(casing).is_not_null()
+        if casing == null:
+            return
+        assert_bool(casing.top_level).is_true()
+        assert_bool(casing.get_meta("viewmodel_effect", false)).is_true()
+        var start := casing.global_transform
+        weapon.attack_machine.anim_hit_event()
+        assert_bool(weapon.trigger()).is_false()
+        await _frames(4)
+        assert_int(weapon.get_children().filter(func(node): return node.get_meta("viewmodel_effect", false)).size()).is_equal(1)
+        assert_bool(casing.global_position.is_equal_approx(start.origin)).is_false()
+        assert_bool(casing.global_basis.is_equal_approx(start.basis)).is_false()
+        weapon.interrupt()
+        assert_bool(weapon.trigger()).is_false()
+        await _frames(42)
+        assert_bool(is_instance_valid(casing)).is_false()
+        assert_object(weapon.get_node_or_null("PistolCasing")).is_null()
+        weapon.interrupt()
+
+
 func test_range_pistols_can_share_a_loadout_without_changing_the_catalog() -> void:
     var slots := player.weapon_slots
     var primary := Slots.data_for(&"pistol_suppressed")

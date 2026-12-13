@@ -13,6 +13,7 @@ extends Node
 
 const SHADERS := "res://resources/shaders/psx/"
 const TOGGLE_KEY := KEY_F10
+const BARE_HANDS := preload("res://resources/art_samples/arms/arms_rig_arms_01.png")
 
 ## D-054 · psx_shader: the only look, between PS1 and PS2. Gouraud shading (render_mode
 ## vertex_lighting), perspective-correct bilinear textures, slight vertex wobble, 24-bit material
@@ -29,9 +30,11 @@ const SCREEN_PARAMS := {
 static var enabled := true
 
 var screen: ColorRect
+var gloves_enabled := false
 var _layer: CanvasLayer
 var _shaders := {}
 var _converted := {}  # source material -> ShaderMaterial (shared like the source)
+var _bare_materials := {}  # A-008 uses the same UVs for both textures.
 var _touched: Array[MeshInstance3D] = []
 var _pending: Array[Node] = []
 
@@ -72,6 +75,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func set_enabled(value: bool) -> void:
     enabled = value
     _apply_enabled()
+
+
+func set_gloves(value: bool) -> void:
+    if gloves_enabled == value:
+        return
+    gloves_enabled = value
+    for mesh in _touched:
+        if is_instance_valid(mesh) and mesh.get_meta("viewmodel_arms", false):
+            _set_mesh(mesh, enabled)
 
 
 func _apply_enabled() -> void:
@@ -122,15 +134,25 @@ func _convert(mesh: MeshInstance3D) -> void:
         return
     mesh.set_meta("psx_sources", sources)
     _touched.append(mesh)
-    if enabled:
-        _set_mesh(mesh, true)
+    if enabled or mesh.get_meta("viewmodel_arms", false):
+        _set_mesh(mesh, enabled)
 
 
 func _set_mesh(mesh: MeshInstance3D, on: bool) -> void:
     var sources: Array = mesh.get_meta("psx_sources", [])
+    var bare: bool = not gloves_enabled and mesh.get_meta("viewmodel_arms", false)
     for surface in range(mini(sources.size(), mesh.get_surface_override_material_count())):
         if sources[surface] != null:
-            mesh.set_surface_override_material(surface, sources[surface] if on else null)
+            var material: Material = sources[surface] if on else null
+            if bare:
+                # Preserve the imported material for the gloved option, even with F10 off.
+                var original := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+                if not _bare_materials.has(original):
+                    var skin := original.duplicate() as BaseMaterial3D
+                    skin.albedo_texture = BARE_HANDS
+                    _bare_materials[original] = skin
+                material = _psx_material(_bare_materials[original]) if on else _bare_materials[original]
+            mesh.set_surface_override_material(surface, material)
 
 
 func _psx_material(source: Material) -> ShaderMaterial:

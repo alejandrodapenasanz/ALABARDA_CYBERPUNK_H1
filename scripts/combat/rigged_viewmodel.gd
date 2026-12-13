@@ -12,6 +12,13 @@ extends RefCounted
 ## Without the local GLB/manifest attach() returns false and Weapon keeps its previous fallback.
 
 const MuzzleFlash := preload("res://scripts/combat/muzzle_flash.gd")
+const PistolCasing := preload("res://scripts/combat/pistol_casing.gd")
+## Visual anchors in the animated Kick node, before the FPS framing transform.
+const CASING_ORIGINS := {
+    &"beretta_m9": Vector3(0.022, 0.11, -0.105),
+    &"heavy_pistol": Vector3(0.022, 0.128, -0.115),
+    &"hudson": Vector3(0.023, 0.098, -0.09),
+}
 const FirstPersonArms := preload("res://scripts/combat/first_person_arms.gd")
 const MOUNT_ORIGIN := Vector3(0.32, -0.28, -0.55)  # WeaponSlots.MOUNT, kept here to avoid a cycle
 const SETTLE := &"settle"
@@ -54,6 +61,7 @@ var draw_index := 0
 var flash: Node3D
 ## D-052: slide held back after the last round, until a reload or a draw.
 var slide_locked := false
+var _casing_anchor: Node3D
 var _weapon: Node3D
 var _data: Resource
 
@@ -179,6 +187,8 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     # D-062. Frame only the FPS copy, rotating/scaling about the hand instead of the origin.
     # Apply the same transform to the entire precomputed motion envelope for wall contact.
     var rest := parent.transform
+    if CASING_ORIGINS.has(spec.arms_pose):
+        _casing_anchor = parent
     var visual_scale := 1.0
     if spec.arms_pose == &"heavy_pistol":
         visual_scale = 1.1
@@ -310,6 +320,9 @@ func play_ready(animator: AnimationPlayer, after_recovery: bool) -> void:
 func on_fire() -> void:
     if flash != null:
         flash.fire()
+    if _casing_anchor != null:
+        var casing := PistolCasing.new()
+        casing.launch(_weapon, _casing_anchor.to_global(CASING_ORIGINS[spec.arms_pose]), shot_index)
 
 
 func _draw_clip(name: StringName, data: Resource) -> Animation:

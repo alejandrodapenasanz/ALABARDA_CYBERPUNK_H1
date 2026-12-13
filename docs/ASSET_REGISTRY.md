@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-063 · Manos sin guantes y efecto de casquillo · 2026-12-13
+
+Se reutiliza la variante sin guantes de [PSX First Person Arms](https://drillimpact.itch.io/psx-first-person-arms-free), A-008 de Drillimpact, CC0 1.0. El archivo `resources/art_samples/arms/arms_rig_arms_01.png` ya incluido coincide con `arms_01.png` del pack (SHA-256 `997e272eafee2293d1095c321b83237a4556491818d62f49c9341260af0bd490`). La selección de material conserva malla, UV y animaciones. El casquillo es una malla visual propia de ALABARDA generada en Godot. Sin descargas ni licencias nuevas.
+
 ## D-062 · A-008 con A-024, A-026 y A-027 · 2026-12-13
 
 Se reutilizan los guantes A-008 de Drillimpact (CC0) con tres poses en [weapon_grips.glb](../resources/viewmodels/arms/weapon_grips.glb), generadas por Blender 4.5.3 LTS. Se corrige el giro del antebrazo y se adaptan los dedos al contorno de cada modelo. [Registro y hashes](../resources/viewmodels/arms/conversion.json). Se actualiza la [comparativa](../validation/B05/pistols_20261212/comparativa.png) en Blender 5.3.1. Sin fuentes externas nuevas.

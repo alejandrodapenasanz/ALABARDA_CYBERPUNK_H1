@@ -89,6 +89,7 @@ func _ready() -> void:
     settings.apply_bindings()
     # D-053 · PSX look (screen effect + PSX material on imported models); F10 toggles it.
     psx_look = PsxLook.new()
+    psx_look.gloves_enabled = settings.gloves_enabled
     add_child(psx_look)
     run_state = RunState.start(game_state)
     _setup_environment()
@@ -702,8 +703,10 @@ func apply_settings() -> void:
     player.apply_settings(settings)
     settings.apply_audio()
     settings.apply_window()
-    if psx_look != null and PsxLook.enabled != settings.psx_enabled:
-        psx_look.set_enabled(settings.psx_enabled)
+    if psx_look != null:
+        if PsxLook.enabled != settings.psx_enabled:
+            psx_look.set_enabled(settings.psx_enabled)
+        psx_look.set_gloves(settings.gloves_enabled)
     help_label.visible = settings.help_visible
 
 
