@@ -53,6 +53,7 @@ var hud_slots: Label
 var hud_state: Label
 var hud_prompt: Label
 var hud_feedback: Label
+var crosshair: GameCrosshair
 var feedback_left := 0.0
 var health_bar: ProgressBar
 var health_label: Label
@@ -358,6 +359,9 @@ func _process(delta: float) -> void:
     hud_progress.text = progress_text()
     hud_prompt.text = prompt_of(player.focused_interactable)
     _update_head_markers()
+    if crosshair.crosshairDynamic:
+        var velocity := player.velocity
+        crosshair.set_motion(Vector2(velocity.x, velocity.z).length() / player.config.sprint_speed_mps)
     if contract_return_left > 0.0:
         contract_return_left -= delta
         if contract_return_left <= 0.0:
@@ -644,10 +648,16 @@ func _setup_hud() -> void:
         else:
             get_tree().quit())
     layer.add_child(pause_menu)
-    var crosshair := _label(root, Vector2.ZERO, 27, Color("ddfaff"))
-    crosshair.text = "+"
-    crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-    crosshair.position = Vector2(-7, -17)
+    crosshair = preload("res://scenes/ui/crosshair.tscn").instantiate()
+    root.add_child(crosshair)
+    for panel in [pause_menu, terminal, arsenal, result_panel]:
+        panel.visibility_changed.connect(_refresh_crosshair)
+    _refresh_crosshair()
+
+
+func _refresh_crosshair() -> void:
+    crosshair.visible = not (pause_menu.visible or terminal.visible or arsenal.visible
+            or result_panel.visible or player.is_dead())
 
 
 func _label(parent: Control, pos: Vector2, font_size: int, color: Color) -> Label:
@@ -690,6 +700,7 @@ func _on_weapon_fired(result: Dictionary) -> void:
 
 
 func _on_player_died() -> void:
+    crosshair.hide()
     if contract != null and not contract.run.fail():
         return  # the contract was already won (or left): its own flow returns to the safehouse
     var where := "  //  el contrato vuelve a la PLANTA 1" if contract != null else ""
@@ -708,6 +719,7 @@ func apply_settings() -> void:
             psx_look.set_enabled(settings.psx_enabled)
         psx_look.set_gloves(settings.gloves_enabled)
     help_label.visible = settings.help_visible
+    crosshair.apply(settings.crosshair)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

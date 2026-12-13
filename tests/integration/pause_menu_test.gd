@@ -102,6 +102,58 @@ func test_terminal_keeps_its_own_escape() -> void:
     game.terminal.close()
 
 
+func test_crosshair_tab_previews_saves_and_resets_the_hud_style() -> void:
+    var game = await _game()
+    var sight: GameCrosshair = game.crosshair
+    var initial := sight.crosshairConfig.duplicate()
+    var menu: PauseMenu = game.pause_menu
+    assert_bool(sight.is_visible_in_tree()).is_true()
+    assert_int(sight.mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
+    assert_bool(sight.get_global_transform_with_canvas().origin.is_equal_approx(
+            get_viewport().get_visible_rect().get_center())).is_true()
+    menu.open()
+    assert_bool(sight.is_visible_in_tree()).is_false()
+    menu.select_tab(PauseMenu.TABS.find("MIRA"))
+    assert_bool(menu._preview.is_visible_in_tree()).is_true()
+    for key in GameCrosshair.LABELS:
+        menu.cursor = GameCrosshair.LABELS.keys().find(key)
+        menu.adjust(1)
+        if GameCrosshair.LIMITS.has(key) and initial[key] == GameCrosshair.LIMITS[key].y:
+            menu.adjust(-1)
+        assert_bool(sight.crosshairConfig[key] != initial[key]).is_true()
+        assert_that(sight.crosshairConfig).is_equal(menu._preview.crosshairConfig)
+    if not sight.crosshairDynamic:
+        menu.cursor = GameCrosshair.LABELS.keys().find("dynamic")
+        menu.adjust(1)
+    menu.close()
+    assert_bool(sight.is_visible_in_tree()).is_true()
+    assert_bool(sight.get_node("TopLine").visible).is_equal(not sight.crosshairTStyle)
+    assert_bool(sight.get_node("RightLine").width_curve != null).is_equal(sight.crosshairLineStyle != 0)
+    sight.set_motion(1.0)
+    assert_float(sight.get_node("RightLine").position.x).is_greater(0.0)
+    sight.set_motion(0.0)
+    assert_float(sight.get_node("RightLine").position.x).is_equal(0.0)
+    var reopened = await _game()
+    assert_that(reopened.crosshair.crosshairConfig).is_equal(sight.crosshairConfig)
+    menu = reopened.pause_menu
+    menu.open()
+    menu.select_tab(PauseMenu.TABS.find("MIRA"))
+    menu.cursor = menu.rows.size() - 1
+    menu.confirm()
+    assert_that(reopened.crosshair.crosshairConfig).is_equal(initial)
+    assert_bool(GameSettings.load_from(reopened.settings.path).crosshair.is_empty()).is_true()
+    menu.close()
+
+
+func test_crosshair_hides_behind_modal_panels_and_returns_to_gameplay() -> void:
+    var game = await _game()
+    for panel in [game.terminal, game.arsenal, game.result_panel]:
+        panel.show()
+        assert_bool(game.crosshair.visible).is_false()
+        panel.hide()
+        assert_bool(game.crosshair.visible).is_true()
+
+
 func test_gloves_option_preserves_hand_pose_and_works_with_both_render_modes() -> void:
     var game = await _game()
     var menu: PauseMenu = game.pause_menu

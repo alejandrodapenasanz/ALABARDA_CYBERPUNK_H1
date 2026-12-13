@@ -1,7 +1,7 @@
 class_name PauseMenu
 extends Control
 ## B7 · H22 · Pause menu (D-055): Esc freezes the world (SceneTree.paused) and opens MENÚ / OPCIONES /
-## CONTROLES; Esc again resumes. Runs with PROCESS_MODE_ALWAYS so it keeps working while the game is
+## CONTROLES / MIRA. Esc again resumes. Runs with PROCESS_MODE_ALWAYS so it keeps working while the game is
 ## paused. Keyboard (↑/↓ or W/S choose, ←/→ or A/D change a value or the tab, TAB next tab, F/ENTER
 ## accept) and mouse (click a tab; click a row accepts; on a value, left click raises and right click
 ## lowers). Abandoning the contract and quitting ask for a second confirmation.
@@ -14,7 +14,7 @@ signal abandon_requested
 signal quit_requested
 
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
-const TABS: Array[String] = ["MENÚ", "OPCIONES", "CONTROLES"]
+const TABS: Array[String] = ["MENÚ", "OPCIONES", "CONTROLES", "MIRA"]
 const OPTIONS: Array[String] = ["mouse_sensitivity", "master_volume", "fov", "window_mode", "resolution",
         "psx_enabled", "help_visible", "captions", "gloves_enabled"]
 const OPTION_NAMES := {
@@ -43,6 +43,8 @@ var _panel: Panel
 var _tabs_box: HBoxContainer
 var _rows_box: VBoxContainer
 var _footer: Label
+var _preview_panel: ColorRect
+var _preview: GameCrosshair
 
 
 func _ready() -> void:
@@ -84,6 +86,27 @@ func _ready() -> void:
     _footer = _make_label("", 16, Color("b6c4d6"))
     _footer.position = Vector2(24, 486)
     _panel.add_child(_footer)
+    _build_preview()
+
+
+func _build_preview() -> void:
+    _preview_panel = ColorRect.new()
+    _preview_panel.position = Vector2(482, 106)
+    _preview_panel.size = Vector2(288, 246)
+    _preview_panel.color = Color("1b2936")
+    _preview_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _preview_panel.visible = false
+    _panel.add_child(_preview_panel)
+    var light := Polygon2D.new()
+    light.polygon = PackedVector2Array([Vector2(242, 0), Vector2(288, 0), Vector2(288, 246), Vector2(46, 246)])
+    light.color = Color("b7c8ce")
+    _preview_panel.add_child(light)
+    var title := _make_label("VISTA PREVIA", 16, Color("88dfe7"))
+    title.position = Vector2(14, 12)
+    title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _preview_panel.add_child(title)
+    _preview = preload("res://scenes/ui/crosshair.tscn").instantiate()
+    _preview_panel.add_child(_preview)
 
 
 func _make_label(text: String, size: int, color: Color) -> Label:
@@ -161,6 +184,9 @@ func adjust(direction: int) -> void:
     if row.kind == "option":
         settings.step(row.id, direction)
         _changed("")
+    elif row.kind == "crosshair":
+        _preview.adjust(settings.crosshair, row.id, direction)
+        _changed("")
     else:
         select_tab(tab + direction)
 
@@ -187,6 +213,11 @@ func confirm() -> void:
         "option":
             settings.step(row.id, 1)
             _changed("")
+        "crosshair":
+            adjust(1)
+        "reset_crosshair":
+            settings.crosshair.clear()
+            _changed("MIRA RESTABLECIDA")
         "reset_options":
             settings.reset_options()
             _changed("OPCIONES RESTABLECIDAS")
@@ -281,7 +312,7 @@ func _on_row_input(event: InputEvent, index: int) -> void:
     if cursor != index:
         armed = ""
     cursor = index
-    if rows[index].kind == "option" and event.button_index == MOUSE_BUTTON_RIGHT:
+    if rows[index].kind in ["option", "crosshair"] and event.button_index == MOUSE_BUTTON_RIGHT:
         adjust(-1)
     elif event.button_index == MOUSE_BUTTON_LEFT:
         confirm()
@@ -290,6 +321,10 @@ func _on_row_input(event: InputEvent, index: int) -> void:
 # --- content ---------------------------------------------------------------------------------------
 
 func _rebuild() -> void:
+    _preview_panel.visible = TABS[tab] == "MIRA"
+    if _preview_panel.visible:
+        _preview.apply(settings.crosshair)
+        _preview.set_motion(0.5)
     rows = _rows_for(TABS[tab])
     cursor = clampi(cursor, 0, maxi(rows.size() - 1, 0))
     _render()
@@ -319,6 +354,11 @@ func _rows_for(tab_name: String) -> Array:
             result.append({"text": "RESTABLECER CONTROLES", "kind": "reset_bindings", "selectable": true})
             result.append({"text": "Ratón: CLIC atacar · CLIC DCHO secundaria (fijos). Doble toque de una dirección = dash.",
                     "kind": "info", "selectable": false})
+        "MIRA":
+            for key in GameCrosshair.LABELS:
+                result.append({"text": "%-18s ◄ %s ►" % [GameCrosshair.LABELS[key], _preview.value_text(key)],
+                        "kind": "crosshair", "id": key, "selectable": true})
+            result.append({"text": "RESTABLECER MIRA", "kind": "reset_crosshair", "selectable": true})
     return result
 
 
@@ -360,7 +400,7 @@ func _render() -> void:
             shown = "%-20s ..." % GameSettings.ACTION_NAMES[row.id]
         var label := _make_label(prefix + shown, 18,
                 Color("ffe9b0") if selected else (Color("ddfaff") if row.selectable else Color("7f8a99")))
-        label.custom_minimum_size = Vector2(740, ROW_HEIGHT - 2)
+        label.custom_minimum_size = Vector2(440 if _preview_panel.visible else 740, ROW_HEIGHT - 2)
         label.mouse_filter = Control.MOUSE_FILTER_STOP
         label.gui_input.connect(_on_row_input.bind(index))
         _rows_box.add_child(label)

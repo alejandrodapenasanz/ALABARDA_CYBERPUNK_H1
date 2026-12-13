@@ -22,6 +22,26 @@ func _path() -> String:
     return GameSettings.path_for_save(Fixture.path_in(dir))
 
 
+func test_crosshair_overrides_validate_each_key_and_preserve_palette_colors() -> void:
+    var settings := GameSettings.load_from(_path())
+    assert_bool(settings.crosshair.is_empty()).is_true()
+    for color in GameCrosshair.COLORS:
+        settings.crosshair = {"color": color, "thickness": 4.0, "lineStyle": 2, "dot": false}
+        assert_bool(settings.save()).is_true()
+        var saved := GameSettings.load_from(_path())
+        assert_that(saved.crosshair).is_equal(settings.crosshair)
+    var config := ConfigFile.new()
+    config.set_value("crosshair", "size", -5.0)
+    config.set_value("crosshair", "gap", 100.0)
+    config.set_value("crosshair", "lineStyle", 3)
+    config.set_value("crosshair", "color", "blue")
+    config.set_value("crosshair", "outline", "false")
+    config.set_value("crosshair", "unknown", true)
+    config.set_value("crosshair", "tStyle", true)
+    assert_int(config.save(_path())).is_equal(OK)
+    assert_that(GameSettings.load_from(_path()).crosshair).is_equal({"tStyle": true})
+
+
 func test_missing_file_gives_defaults_and_first_launch() -> void:
     var settings := GameSettings.load_from(_path())
     assert_bool(settings.first_launch).is_true()

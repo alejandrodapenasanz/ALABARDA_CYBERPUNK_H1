@@ -11,6 +11,7 @@ extends RefCounted
 const FILE_NAME := "settings.cfg"
 const SECTION := "options"
 const BINDINGS_SECTION := "bindings"
+const CROSSHAIR_SECTION := "crosshair"
 
 const SENSITIVITY_RANGE := Vector2(0.25, 3.0)
 const SENSITIVITY_STEP := 0.25
@@ -45,6 +46,7 @@ var window_mode := "windowed"
 var resolution := Vector2i(1280, 720)
 var psx_enabled := true
 var gloves_enabled := false
+var crosshair := {}
 var help_visible := true
 var captions := true
 ## action → keycode; only actions that differ from InputActions.KEY_BINDINGS are needed, but all are kept.
@@ -90,6 +92,11 @@ static func load_from(file_path: String) -> GameSettings:
         var value: Variant = config.get_value(SECTION, key, settings.get(key))
         if value is bool:
             settings.set(key, value)
+    if config.has_section(CROSSHAIR_SECTION):
+        for key in config.get_section_keys(CROSSHAIR_SECTION):
+            var value: Variant = config.get_value(CROSSHAIR_SECTION, key)
+            if GameCrosshair.accepts(key, value):
+                settings.crosshair[key] = value
     var loaded := {}
     for action in REMAPPABLE:
         var code: Variant = config.get_value(BINDINGS_SECTION, String(action), settings.bindings[action])
@@ -124,6 +131,8 @@ func save() -> bool:
     config.set_value(SECTION, "gloves_enabled", gloves_enabled)
     config.set_value(SECTION, "help_visible", help_visible)
     config.set_value(SECTION, "captions", captions)
+    for key in crosshair:
+        config.set_value(CROSSHAIR_SECTION, key, crosshair[key])
     for action in REMAPPABLE:
         config.set_value(BINDINGS_SECTION, String(action), int(bindings[action]))
     DirAccess.make_dir_recursive_absolute(path.get_base_dir())

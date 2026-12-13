@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-065 · A-028 · Customizable Crosshair 1.2.1 · 2026-12-13
+
+[Mediocracy / Mark Velez](https://github.com/MarkVelez/godot-customizable-crosshair/tree/c2daf22cf1f2f4770eb7f5c82caf47a3c5f8ee3a). ZIP local suministrado por el creador, procedencia del repositorio indicada en la descarga. SHA-256 del ZIP `30b7cd93471232ef5db6b8c13d1c179e3538ecb83f187b33b332ab24007e0ddc`. Los siete archivos de la carpeta coinciden con el ZIP. [MIT](../addons/customizableCrosshair/LICENSE), copyright 2024-present Mark Velez. Permite modificación, distribución y uso comercial conservando el aviso y la licencia en copias o porciones sustanciales. Sin garantía. Se incluye el addon completo en `addons/customizableCrosshair/`. Escena derivada de ALABARDA en [crosshair.tscn](../scenes/ui/crosshair.tscn) con ajustes y vista previa propios.
+
 ## D-064 · Heavy Pistol A-026 · 2026-12-13
 
 Nueva silueta en [Blender](../art_sources/pistols/heavy_pistol.blend) y en los dos GLB de Godot. Aumento local de altura y anchura por encima de la mano. Se conservan fuente, créditos, texturas, UV y clips D-060. [Medidas y hashes](../resources/local_experiments/pistols/heavy_pistol/conversion.json). Se mantienen las condiciones de uso local de A-026. Sin recursos nuevos de terceros.

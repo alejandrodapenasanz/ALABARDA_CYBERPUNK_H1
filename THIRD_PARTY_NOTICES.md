@@ -1,5 +1,9 @@
 # Third-party notices — H03/H04 experimental samples
 
+## D-065 · Customizable Crosshair 1.2.1 · 2026-12-13
+
+[Customizable Crosshair](https://github.com/MarkVelez/godot-customizable-crosshair/tree/c2daf22cf1f2f4770eb7f5c82caf47a3c5f8ee3a) by Mediocracy. Copyright (c) 2024-present Mark Velez. Distributed under the [MIT License](addons/customizableCrosshair/LICENSE). ALABARDA adds an inherited scene, HUD integration and player preferences. Include the copyright and license text with distributions.
+
 ## D-060 · Local pistol models and Blender renders · 2026-12-12
 
 - [Chaos JKE-X1 Maelstrom cyberpunk](https://sketchfab.com/3d-models/chaos-jke-x1-maelstrom-cyberpunk-5b466f3f65624565bc6825d5bf8954a8) by [leoxx300](https://sketchfab.com/leoxx300), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per embedded credits.

@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-065 · Mira configurable · 2026-12-13 · APROBADA como encargo
+
+El creador solicita instalar el addon local Customizable Crosshair y explicar la configuración. Se implementa la mira de D-035 en el HUD de F5. Se propone una cruz cian con centro y contorno, personalizable en la pausa y mediante la escena de Godot. Los ajustes son visuales. Se conserva el comportamiento del juego. El rombo de Aimbot de D-035 sigue pendiente. La aprobación visual corresponde al creador.
+
 ## D-064 · Perfil de la Heavy Pistol · 2026-12-13 · APROBADA como encargo
 
 El creador pide una Heavy algo mayor y más alta, con especial atención a la corredera. Se propone un aumento de altura del 25 % en la corredera y del 6,1 % en la silueta completa. Se eleva el encuadre en primera persona y se conservan el agarre, las animaciones y el tamaño de la Hudson. Con campos de visión estrechos se ajusta la posición de la Heavy y, a 60°, también la de la Beretta para que las correderas permanezcan en pantalla. Acabado pendiente del creador.
