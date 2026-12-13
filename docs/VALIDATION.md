@@ -1,3 +1,5 @@
+> **2026-12-13 ·** D-063. Manos sin guantes por defecto, opción de guantes y casquillo en las tres pistolas. C `fe0fd88` en `B6-B7`. Análisis, importación, 193 unitarias, 227 de integración, arranque y revisión técnica en Godot PASS. [Resultados](../validation/B05/hands_20261213/TEST_RESULTS.md). Aprobación visual pendiente.
+
 > **D-062 · 2026-12-13**. [Pruebas de las tres pistolas](../validation/B05/pistols_20261213/TEST_RESULTS.md), C `cafa4ad`. Análisis, importación, 193 unitarias, 225 de integración, arranque y dos comprobaciones gráficas PASS. Se conserva el fallo previo en `8285901`. Revisión artística del creador pendiente.
 
 > **D-061 · 2026-12-12**. [Pistolas en la arena](../validation/B05/TEST_HANDOFF.md), C `5f935f9`. Cobertura preparada para la recogida y los tres slots. Pruebas NOT_RUN por indicación del creador.

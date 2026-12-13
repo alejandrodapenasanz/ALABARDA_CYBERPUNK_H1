@@ -1,0 +1,12 @@
+{
+  "failures": [],
+  "hands": {
+    "chainsword": 1,
+    "katana": 1,
+    "pistol_suppressed": 1,
+    "revolver": 1,
+    "rifle_suppressed": 2,
+    "shotgun_double": 1,
+    "uzi": 1
+  }
+}

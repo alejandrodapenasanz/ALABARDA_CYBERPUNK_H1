@@ -1,5 +1,7 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
+**2026-12-13 ·** D-063. Manos sin guantes por defecto, opción de guantes y casquillo en las tres pistolas. C `fe0fd88` en `B6-B7`. [Revisión visual local](../validation/B05/hands_20261213/TEST_HANDOFF.md). Se mantienen los estados de B5, B6 y B7. B8 no iniciado.
+
 **D-062 · 2026-12-13**. Revisión de presentación de pistolas y recogida junto a superficies. [Entrega](../validation/B05/pistols_20261213/TEST_HANDOFF.md) en `B6-B7`. Sin cambio de lote.
 
 **D-061 · 2026-12-12**. Recogida temporal de las tres pistolas en la arena. C `5f935f9`, CODE_READY. Sin cambios de catálogo ni de lote.

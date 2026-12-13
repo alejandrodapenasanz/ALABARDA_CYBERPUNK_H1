@@ -1,5 +1,7 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+**2026-12-13 ·** D-063. Manos sin guantes por defecto, opción de guantes y casquillo en las tres pistolas. C `fe0fd88` en `B6-B7`. [Entrega](../validation/B05/hands_20261213/TEST_HANDOFF.md). Análisis, importación, 193 unitarias, 227 de integración, arranque y revisión técnica en Godot PASS. Aprobación visual pendiente.
+
 **D-062 · 2026-12-13**. [Comparativa y entrega](../validation/B05/pistols_20261213/TEST_HANDOFF.md) de las tres pistolas en Godot. Heavy ampliada en primera persona, Beretta más cerca y encuadre de Hudson intacto. A-008 con muñeca y dedos ajustados por modelo. C `cafa4ad` en `B6-B7`. Aprobación artística del creador pendiente.
 
 **D-061 · 2026-12-12**. [Prueba directa de las tres pistolas](../art_sources/pistols/README.md) con F en la arena. C `5f935f9` en `B6-B7`. Claves temporales para los dos modelos adicionales. CODE_READY pendiente del creador.
