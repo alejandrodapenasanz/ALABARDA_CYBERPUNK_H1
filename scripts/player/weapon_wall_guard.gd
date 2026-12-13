@@ -249,8 +249,14 @@ func would_overlap(candidate: Weapon) -> bool:
     probe.transform = candidate.global_transform
     probe.collision_mask = PhysicsLayers.WORLD
     probe.exclude = [body.get_rid()]
-    var blocked := not body.get_world_3d().direct_space_state.intersect_shape(probe, 1).is_empty()
-    if blocked and candidate.rigged_viewmodel != null:
+    var space := body.get_world_3d().direct_space_state
+    var blocked := not space.intersect_shape(probe, 1).is_empty()
+    # D-049 allows drawing a rig tucked in when looking down at a pickup. A wall
+    # still blocks a new assignment (D-034), even if the folded model would fit.
+    if blocked and candidate.rigged_viewmodel != null and camera.global_basis.z.y > 0.0:
+        var contact := space.get_rest_info(probe)
+        if contact.is_empty() or contact.normal.dot(body.up_direction) < cos(body.floor_max_angle):
+            return true
         probe.transform = body.global_transform * _folded_for(shape.points)
-        blocked = not body.get_world_3d().direct_space_state.intersect_shape(probe, 1).is_empty()
+        blocked = not space.intersect_shape(probe, 1).is_empty()
     return blocked
