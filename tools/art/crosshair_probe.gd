@@ -1,5 +1,5 @@
 extends SceneTree
-## D-065. Run at 1280x720 with --fixed-fps 60 -s res://tools/art/crosshair_probe.gd -- <dir>.
+## D-065/D-066. Run at 1280x720 with --fixed-fps 60 -s res://tools/art/crosshair_probe.gd -- <dir>.
 ## Save and settings are temporary. Captures use the real F5 HUD and pause menu.
 
 const Fixture := preload("res://tests/support/save_fixture.gd")
@@ -59,10 +59,21 @@ func _run() -> void:
     menu.open()
     menu.select_tab(PauseMenu.TABS.find("MIRA"))
     await _capture("menu", game)
+    menu.adjust(1)
+    await _capture("barras_xl", game)
+    menu.close()
+    game.help_label.visible = false
+    await _capture("barras_xl_hud", game)
+    menu.open()
+    menu.select_tab(PauseMenu.TABS.find("MIRA"))
+    menu.adjust(1)
+    await _capture("barras", game)
+    menu.adjust(-1)
+    menu.adjust(-1)
     for key in ["color", "lineStyle", "size", "thickness", "gap", "tStyle"]:
-        menu.cursor = GameCrosshair.LABELS.keys().find(key)
+        menu.cursor = menu.rows.find_custom(func(row): return row.get("id") == key)
         menu.adjust(1)
-    menu.cursor = 0
+    menu.cursor = menu.rows.find_custom(func(row): return row.get("id") == "color")
     menu.adjust(1)
     await _capture("preview", game)
     menu.close()
@@ -82,5 +93,5 @@ func _run() -> void:
     for frame in 4:
         await process_frame
     Fixture.cleanup(save_dir)
-    print("D065 ", JSON.stringify(report))
+    print("D066 ", JSON.stringify(report))
     quit(0 if failures.is_empty() else 1)

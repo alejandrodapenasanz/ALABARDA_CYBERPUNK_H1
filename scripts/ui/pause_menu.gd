@@ -45,6 +45,7 @@ var _rows_box: VBoxContainer
 var _footer: Label
 var _preview_panel: ColorRect
 var _preview: GameCrosshair
+var _preset_tiles: Array[ColorRect] = []
 
 
 func _ready() -> void:
@@ -107,6 +108,23 @@ func _build_preview() -> void:
     _preview_panel.add_child(title)
     _preview = preload("res://scenes/ui/crosshair.tscn").instantiate()
     _preview_panel.add_child(_preview)
+    var caption := _make_label("TIPOS DE MIRA", 16, Color("88dfe7"))
+    caption.position = Vector2(0, 266)
+    _preview_panel.add_child(caption)
+    for preset in GameCrosshair.PRESETS:
+        var tile := ColorRect.new()
+        tile.size = Vector2(36, 40)
+        tile.position = Vector2(_preset_tiles.size() * 42, 294)
+        tile.tooltip_text = preset
+        tile.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+        tile.gui_input.connect(_on_preset_input.bind(preset))
+        _preview_panel.add_child(tile)
+        _preset_tiles.append(tile)
+        var sample: GameCrosshair = preload("res://scenes/ui/crosshair.tscn").instantiate()
+        tile.add_child(sample)
+        sample.apply(GameCrosshair.PRESETS[preset])
+        var radius := sample.crosshairGap + sample.crosshairSize + sample.crosshairThickness * 1.5
+        sample.scale = Vector2.ONE * minf(1.0, 15.0 / radius)
 
 
 func _make_label(text: String, size: int, color: Color) -> Label:
@@ -184,6 +202,10 @@ func adjust(direction: int) -> void:
     if row.kind == "option":
         settings.step(row.id, direction)
         _changed("")
+    elif row.kind == "preset":
+        var names := GameCrosshair.PRESETS.keys()
+        var index := names.find(_preview.preset_name())
+        _choose_preset(names[posmod(maxi(0, index) + direction, names.size())])
     elif row.kind == "crosshair":
         _preview.adjust(settings.crosshair, row.id, direction)
         _changed("")
@@ -213,7 +235,7 @@ func confirm() -> void:
         "option":
             settings.step(row.id, 1)
             _changed("")
-        "crosshair":
+        "crosshair", "preset":
             adjust(1)
         "reset_crosshair":
             settings.crosshair.clear()
@@ -304,6 +326,17 @@ func _on_tab_input(event: InputEvent, index: int) -> void:
         select_tab(index)
 
 
+func _on_preset_input(event: InputEvent, preset: String) -> void:
+    if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+        cursor = 0
+        _choose_preset(preset)
+
+
+func _choose_preset(preset: String) -> void:
+    settings.crosshair = GameCrosshair.PRESETS[preset].duplicate()
+    _changed("")
+
+
 func _on_row_input(event: InputEvent, index: int) -> void:
     if not event is InputEventMouseButton or not event.pressed or capturing != &"":
         return
@@ -312,7 +345,7 @@ func _on_row_input(event: InputEvent, index: int) -> void:
     if cursor != index:
         armed = ""
     cursor = index
-    if rows[index].kind in ["option", "crosshair"] and event.button_index == MOUSE_BUTTON_RIGHT:
+    if rows[index].kind in ["option", "crosshair", "preset"] and event.button_index == MOUSE_BUTTON_RIGHT:
         adjust(-1)
     elif event.button_index == MOUSE_BUTTON_LEFT:
         confirm()
@@ -325,6 +358,9 @@ func _rebuild() -> void:
     if _preview_panel.visible:
         _preview.apply(settings.crosshair)
         _preview.set_motion(0.5)
+        var chosen := GameCrosshair.PRESETS.keys().find(_preview.preset_name())
+        for i in _preset_tiles.size():
+            _preset_tiles[i].color = Color("366072") if chosen == i else Color("1b2936")
     rows = _rows_for(TABS[tab])
     cursor = clampi(cursor, 0, maxi(rows.size() - 1, 0))
     _render()
@@ -355,8 +391,10 @@ func _rows_for(tab_name: String) -> Array:
             result.append({"text": "Ratón: CLIC atacar · CLIC DCHO secundaria (fijos). Doble toque de una dirección = dash.",
                     "kind": "info", "selectable": false})
         "MIRA":
+            result.append({"text": "%-22s ◄ %s ►" % ["TIPO DE MIRA", _preview.preset_name()],
+                    "kind": "preset", "selectable": true})
             for key in GameCrosshair.LABELS:
-                result.append({"text": "%-18s ◄ %s ►" % [GameCrosshair.LABELS[key], _preview.value_text(key)],
+                result.append({"text": "%-22s ◄ %s ►" % [GameCrosshair.LABELS[key], _preview.value_text(key)],
                         "kind": "crosshair", "id": key, "selectable": true})
             result.append({"text": "RESTABLECER MIRA", "kind": "reset_crosshair", "selectable": true})
     return result
@@ -398,9 +436,9 @@ func _render() -> void:
         var shown: String = row.text
         if row.kind == "bind" and capturing == row.get("id", &""):
             shown = "%-20s ..." % GameSettings.ACTION_NAMES[row.id]
-        var label := _make_label(prefix + shown, 18,
+        var label := _make_label(prefix + shown, 16 if _preview_panel.visible else 18,
                 Color("ffe9b0") if selected else (Color("ddfaff") if row.selectable else Color("7f8a99")))
-        label.custom_minimum_size = Vector2(440 if _preview_panel.visible else 740, ROW_HEIGHT - 2)
+        label.custom_minimum_size = Vector2(440, 21) if _preview_panel.visible else Vector2(740, ROW_HEIGHT - 2)
         label.mouse_filter = Control.MOUSE_FILTER_STOP
         label.gui_input.connect(_on_row_input.bind(index))
         _rows_box.add_child(label)

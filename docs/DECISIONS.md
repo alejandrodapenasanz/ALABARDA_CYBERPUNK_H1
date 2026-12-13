@@ -1,5 +1,11 @@
 # DECISIONS — registro maestro vigente
 
+## D-066 · Tipos de mira y volumen del revólver · 2026-12-13 · APROBADA como encargo
+
+El creador aporta una captura con barras transversales y pide distintos tipos en el menú, además de un revólver más grande. La pestaña Mira incorpora siete tipos editables. Barras XL reproduce los parámetros de la captura y Barras ofrece la variante compacta. Se mantienen los ajustes existentes hasta que se elija otra mira.
+
+Se amplía el modelo del revólver un 24,4 % respecto a D-047. Se mantiene la escala de los brazos. El ajuste de la vista no altera los tiempos, los valores de juego ni la cámara. El volumen de guardado se calcula con el fotograma que se utiliza en esa animación. Aprobación visual pendiente.
+
 ## D-065 · Mira configurable · 2026-12-13 · APROBADA como encargo
 
 El creador solicita instalar el addon local Customizable Crosshair y explicar la configuración. Se implementa la mira de D-035 en el HUD de F5. Se propone una cruz cian con centro y contorno, personalizable en la pausa y mediante la escena de Godot. Los ajustes son visuales. Se conserva el comportamiento del juego. El rombo de Aimbot de D-035 sigue pendiente. La aprobación visual corresponde al creador.

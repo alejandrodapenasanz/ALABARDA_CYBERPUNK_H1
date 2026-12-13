@@ -10,6 +10,8 @@ const DRAWS := [&"draw1", &"draw2", &"separate_draw1_draw1", &"separate_draw2_dr
 
 var source := AnimationLibrary.new()
 var bounds := AABB()
+## Local to the imported scene, before WeaponData.viewmodel_offset.
+var holster_start_bounds := AABB()
 var shot_index := 0
 var draw_index := 0
 
@@ -50,6 +52,10 @@ func attach(weapon: Node3D, model: Node3D) -> bool:
     var p: Array = record.wall_bounds.position
     var s: Array = record.wall_bounds.size
     bounds = AABB(Vector3(p[0], p[1], p[2]), Vector3(s[0], s[1], s[2]))
+    if record.has("holster_start_bounds"):
+        p = record.holster_start_bounds.position
+        s = record.holster_start_bounds.size
+        holster_start_bounds = AABB(Vector3(p[0], p[1], p[2]), Vector3(s[0], s[1], s[2]))
     model.set_meta("local_asset", SCENE)
     model.set_meta("source_clips", source.get_animation_list())
     for child in imported.find_children("*", "MeshInstance3D", true, false):

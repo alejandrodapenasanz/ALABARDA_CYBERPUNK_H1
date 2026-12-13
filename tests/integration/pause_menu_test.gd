@@ -116,14 +116,14 @@ func test_crosshair_tab_previews_saves_and_resets_the_hud_style() -> void:
     menu.select_tab(PauseMenu.TABS.find("MIRA"))
     assert_bool(menu._preview.is_visible_in_tree()).is_true()
     for key in GameCrosshair.LABELS:
-        menu.cursor = GameCrosshair.LABELS.keys().find(key)
+        menu.cursor = menu.rows.find_custom(func(row): return row.get("id") == key)
         menu.adjust(1)
         if GameCrosshair.LIMITS.has(key) and initial[key] == GameCrosshair.LIMITS[key].y:
             menu.adjust(-1)
         assert_bool(sight.crosshairConfig[key] != initial[key]).is_true()
         assert_that(sight.crosshairConfig).is_equal(menu._preview.crosshairConfig)
     if not sight.crosshairDynamic:
-        menu.cursor = GameCrosshair.LABELS.keys().find("dynamic")
+        menu.cursor = menu.rows.find_custom(func(row): return row.get("id") == "dynamic")
         menu.adjust(1)
     menu.close()
     assert_bool(sight.is_visible_in_tree()).is_true()
@@ -142,6 +142,39 @@ func test_crosshair_tab_previews_saves_and_resets_the_hud_style() -> void:
     menu.confirm()
     assert_that(reopened.crosshair.crosshairConfig).is_equal(initial)
     assert_bool(GameSettings.load_from(reopened.settings.path).crosshair.is_empty()).is_true()
+    menu.close()
+
+
+func test_crosshair_presets_are_editable_and_the_reference_survives_reload() -> void:
+    var game = await _game()
+    var menu: PauseMenu = game.pause_menu
+    var sight: GameCrosshair = game.crosshair
+    menu.open()
+    menu.select_tab(PauseMenu.TABS.find("MIRA"))
+    assert_int(menu._preset_tiles.size()).is_equal(GameCrosshair.PRESETS.size())
+    for preset in GameCrosshair.PRESETS:
+        assert_str(sight.preset_name()).is_equal(preset)
+        if preset == "PUNTO":
+            assert_bool(sight.crosshairDot).is_true()
+            assert_bool(sight.get_node("RightLine").visible).is_false()
+        menu.adjust(1)
+    assert_str(sight.preset_name()).is_equal("CLÁSICA")
+    await _press(KEY_RIGHT)
+    assert_str(sight.preset_name()).is_equal("BARRAS XL")
+    assert_bool(sight.get_node("TopLine/topHorizontalLine").visible).is_true()
+    assert_bool(sight.get_node("TopLine/topHorizontalLine/topHorizontalLineOutline").visible).is_true()
+    assert_float(sight.crosshairSize).is_equal(48.0)
+    assert_float(sight.crosshairThickness).is_equal(11.0)
+    assert_float(sight.crosshairGap).is_equal(34.0)
+    assert_float(sight.crosshairOutlineThickness).is_equal(2.0)
+    assert_bool(sight.crosshairDot).is_false()
+    var saved := GameSettings.load_from(game.settings.path)
+    assert_that(saved.crosshair).is_equal(GameCrosshair.PRESETS["BARRAS XL"])
+    menu.cursor = menu.rows.find_custom(func(row): return row.get("id") == "horizontalLinesThickness")
+    menu.adjust(1)
+    assert_float(sight.get_node("TopLine/topHorizontalLine").width).is_equal(1.0)
+    assert_str(sight.preset_name()).is_equal("PERSONAL")
+    assert_float(GameCrosshair.PRESETS["BARRAS XL"].horizontalLinesThickness).is_equal(0.0)
     menu.close()
 
 

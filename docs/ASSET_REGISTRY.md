@@ -1,5 +1,11 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-066 · A-018, A-008 y A-028 · 2026-12-13
+
+Se reutilizan los recursos locales registrados. La captura del creador sirve de referencia para los parámetros de Barras XL. Las miniaturas usan instancias de la misma escena de la mira. Se conservan sin cambios los archivos originales del addon.
+
+Se regeneran los dos GLB del revólver con Blender 4.5.3 LTS y SourceIO 6.1.0. El factor de escala respecto a las manos pasa de 1,35 a 1,68. Se añade el volumen inicial del guardado al [inventario](../resources/local_experiments/revolver_eotech/conversion.json). Se mantienen las condiciones de uso local de A-018 y la autorización de versionado de D-050. Sin derechos adicionales de distribución.
+
 ## D-065 · A-028 · Customizable Crosshair 1.2.1 · 2026-12-13
 
 [Mediocracy / Mark Velez](https://github.com/MarkVelez/godot-customizable-crosshair/tree/c2daf22cf1f2f4770eb7f5c82caf47a3c5f8ee3a). ZIP local suministrado por el creador, procedencia del repositorio indicada en la descarga. SHA-256 del ZIP `30b7cd93471232ef5db6b8c13d1c179e3538ecb83f187b33b332ab24007e0ddc`. Los siete archivos de la carpeta coinciden con el ZIP. [MIT](../addons/customizableCrosshair/LICENSE), copyright 2024-present Mark Velez. Permite modificación, distribución y uso comercial conservando el aviso y la licencia en copias o porciones sustanciales. Sin garantía. Se incluye el addon completo en `addons/customizableCrosshair/`. Escena derivada de ALABARDA en [crosshair.tscn](../scenes/ui/crosshair.tscn) con ajustes y vista previa propios.

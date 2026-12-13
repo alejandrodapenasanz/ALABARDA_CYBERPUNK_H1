@@ -1,7 +1,7 @@
 """Convert the creator-authorized Source revolver, preserving all 44 bones and 19 clips.
 
 blender --background --factory-startup --python-exit-code 1 --python tools/art/prepare_revolver_eotech.py -- --sourceio=C:/dev/tools/sourceio-6.1.0
-Originals are read-only; outputs stay in ignored resources/local_experiments/revolver_eotech.
+Originals are read-only. D-050 tracks the local derivatives under resources/local_experiments.
 """
 from pathlib import Path
 import hashlib
@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'assets/revolver'
 OUT = ROOT / 'resources/local_experiments/revolver_eotech'
 ARMS = ROOT / 'assets/psx-first-person-arms-free-game-assets'
+WEAPON_SCALE = 1.68  # D-066. Only the body subtree grows. Both hands keep their source scale.
 
 
 def fit_psx_arms(rig, old_hands):
@@ -133,7 +134,7 @@ def fit_psx_arms(rig, old_hands):
     return arms, mapping
 
 
-def enlarge_weapon(rig, actions, factor=1.35):
+def enlarge_weapon(rig, actions, factor=WEAPON_SCALE):
     """Scale the weapon-root subtree around the grip, leaving the arms' size unchanged."""
     grip = (rig.data.bones['Right_Hand'].head_local + rig.data.bones['Right4'].head_local) * 0.5
     pivot = rig.data.bones['body'].matrix_local.inverted() @ grip
@@ -159,6 +160,10 @@ def enlarge_weapon(rig, actions, factor=1.35):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def padded_bounds(low, high):
+    return {'position': list(low - Vector((0.015,) * 3)), 'size': list(high - low + Vector((0.03,) * 3))}
 
 
 def main(sourceio):
@@ -297,6 +302,7 @@ def main(sourceio):
     # reach made the guard tuck/freeze the whole viewmodel out of sight when picking it up.
     # Keep every mechanical pose of the weapon itself in the world collision envelope.
     low, high = Vector((1e9,) * 3), Vector((-1e9,) * 3)
+    idle_low, idle_high = low.copy(), high.copy()
     for name in actions:
         rig.animation_data.action = bpy.data.actions[name]
         rig.animation_data.action_slot = bpy.data.actions[name].slots[0]
@@ -313,6 +319,12 @@ def main(sourceio):
                     for axis in range(3):
                         low[axis] = min(low[axis], p[axis])
                         high[axis] = max(high[axis], p[axis])
+                        # The procedural holster starts and stays at idle1 frame 0.
+                        if name == 'idle1' and frame == 0:
+                            idle_low[axis] = min(idle_low[axis], p[axis])
+                            idle_high[axis] = max(idle_high[axis], p[axis])
+    if any(a >= b for a, b in zip(idle_low, idle_high)):
+        raise RuntimeError('No valid idle1 pose for the holster envelope')
     rig.animation_data.action = bpy.data.actions['idle1']
     rig.animation_data.action_slot = bpy.data.actions['idle1'].slots[0]
     bpy.context.scene.frame_set(0)
@@ -339,19 +351,20 @@ def main(sourceio):
                              export_frame_range=False, export_force_sampling=True, export_bake_animation=True,
                              export_all_influences=True)
     # Positive padding covers interpolation between samples; runtime uses this only for the rig.
-    bounds = {'position': list(low - Vector((0.015,) * 3)), 'size': list(high - low + Vector((0.03,) * 3))}
+    bounds = padded_bounds(low, high)
     record = {'blender': bpy.app.version_string, 'source_files': files, 'source_motion_sha256': reference,
               'separate_draw_packages': draw_comparison, 'bones': len(rig.data.bones), 'animations': actions,
               'hidden_materials': sorted(hidden), 'wall_bounds': bounds,
+              'holster_start_bounds': padded_bounds(idle_low, idle_high),
               'wall_bounds_scope': 'weapon_mesh_only; arms are visual and covered by the player capsule',
               'arms_source': {name: sha(ARMS / name) for name in ['arms_rig.glb', 'arms_gloves_01.png']},
               'arms_mesh': {'name': hands.name, 'vertices': len(hands.data.vertices),
                             'polygons': len(hands.data.polygons), 'binding': 'ARMATURE modifier to RevolverRig'},
-              'arms_binding': arms_mapping, 'weapon_scale_relative_to_hands': 1.35,
+              'arms_binding': arms_mapping, 'weapon_scale_relative_to_hands': WEAPON_SCALE,
               'framing_change_m': [-0.02, 0.03, 0.12],
               'missing_source_material': 'v_hands unused: source hands replaced by creator-selected A-008 arms and gloves',
               'output_sha256': {p.name: sha(p) for p in OUT.glob('*.glb')},
-              'scope': 'Creator-authorized local trial; source and derived binaries excluded from Git'}
+              'scope': 'Creator-authorized local trial. D-050 allows versioning. No new distribution rights.'}
     (OUT / 'conversion.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print('REVOLVER_READY', json.dumps({k:v for k,v in record.items() if k != 'source_files'}))
 

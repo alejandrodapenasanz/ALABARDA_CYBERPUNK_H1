@@ -89,10 +89,18 @@ func _animation_envelope(source: Weapon) -> PackedVector3Array:
         var bounds: AABB = source.rigged_viewmodel.bounds
         var holster := source.animation_player.get_animation(&"holster")
         var translates_model := holster.find_track(NodePath("Model:position"), Animation.TYPE_VALUE) >= 0
+        var holster_start := bounds
+        # D-066. The revolver's holster translates only idle1 frame 0. Translating
+        # the entire reload/draw envelope as well can trap the model against the floor.
+        if source.rigged_viewmodel is Weapon.RevolverViewmodel:
+            var idle: AABB = source.rigged_viewmodel.holster_start_bounds
+            if idle.has_volume():
+                holster_start = idle
+                holster_start.position += source.data.viewmodel_offset
         for corner in range(8):
             vertices.append(bounds.get_endpoint(corner))
             if translates_model:
-                vertices.append(bounds.get_endpoint(corner) + source.data.draw_pose)
+                vertices.append(holster_start.get_endpoint(corner) + source.data.draw_pose)
         return vertices
     # Weapon animations translate Model along linear segments. The convex hull of all mesh
     # corners at their key poses contains every in-between pose too.

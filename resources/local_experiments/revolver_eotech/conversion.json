@@ -271,14 +271,26 @@
   ],
   "wall_bounds": {
     "position": [
-      -0.4751257300376892,
-      -0.6157499551773071,
-      -0.4460747539997101
+      -0.593299925327301,
+      -0.736274778842926,
+      -0.5522803068161011
     ],
     "size": [
-      1.049567699432373,
-      0.9589332342147827,
-      0.8829231262207031
+      1.1802732944488525,
+      1.182060956954956,
+      1.0968157052993774
+    ]
+  },
+  "holster_start_bounds": {
+    "position": [
+      -0.09212779998779297,
+      -0.19762252271175385,
+      -0.5055104494094849
+    ],
+    "size": [
+      0.12699361145496368,
+      0.38791465759277344,
+      0.5985450744628906
     ]
   },
   "wall_bounds_scope": "weapon_mesh_only; arms are visual and covered by the player capsule",
@@ -340,7 +352,7 @@
     "palm.04.L": "Left_Hand",
     "shoulder.L": "Left_U_Arm"
   },
-  "weapon_scale_relative_to_hands": 1.35,
+  "weapon_scale_relative_to_hands": 1.68,
   "framing_change_m": [
     -0.02,
     0.03,
@@ -348,8 +360,8 @@
   ],
   "missing_source_material": "v_hands unused: source hands replaced by creator-selected A-008 arms and gloves",
   "output_sha256": {
-    "revolver_eotech.glb": "7048c3a0c0d10049abe863ec4032e530cffbbf261e99004698e1850509c6f460",
-    "revolver_eotech_world.glb": "e9d5704c785b11e78f77d4f7737dcb7ed2dc19b36290d279c1ed9794b17e62d6"
+    "revolver_eotech.glb": "3dacaf3471d57f2748b0fe87ee984340beec4d51b1e67902d8c6189c190213e9",
+    "revolver_eotech_world.glb": "3717ad41f50c3e748bc1b90c2e4b0b865d63579f41c5a435cff08167cf7c326a"
   },
-  "scope": "Creator-authorized local trial; source and derived binaries excluded from Git"
+  "scope": "Creator-authorized local trial. D-050 allows versioning. No new distribution rights."
 }

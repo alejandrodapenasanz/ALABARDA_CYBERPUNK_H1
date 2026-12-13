@@ -317,6 +317,19 @@ func test_all_weapons_allow_full_turn_with_back_against_wall() -> void:
         assert_vector(player.global_position).is_equal_approx(start_position, Vector3.ONE * 0.002)
 
 
+func test_revolver_pickup_looking_down_restores_the_mount_above_the_floor() -> void:
+    player.look(Vector2(0, deg_to_rad(45) / player.config.mouse_sensitivity))
+    await _frames(4)
+    assert_bool(player.pick_up_weapon(&"revolver")).is_true()
+    await _frames(24)
+    assert_bool(player.weapon.transform.is_equal_approx(WeaponSlots.MOUNT)).is_true()
+    assert_bool(_meshes_clear()).is_true()
+    player.look(Vector2(0, player.pitch / player.config.mouse_sensitivity))
+    await _frames(8)
+    assert_bool(player.weapon.transform.is_equal_approx(WeaponSlots.MOUNT)).is_true()
+    assert_bool(_animation_poses_clear()).is_true()
+
+
 func test_contact_pose_restores_mount_and_keeps_animation_envelope_clear() -> void:
     world.add_block(Vector3(0, 1.5, 0.4), Vector3(12, 3, 0.1))
     await _frames(2)

@@ -32,8 +32,11 @@ func _run() -> void:
     player.set_process_unhandled_input(false)
     player.set_process_input(false)
     var pickups: Array[WeaponPickup] = []
+    var revolver_only := OS.get_cmdline_user_args().has("--revolver-only")
+    if revolver_only:
+        game.help_label.visible = false
     for child in game.get_children():
-        if child is WeaponPickup:
+        if child is WeaponPickup and (not revolver_only or child.weapon_id == &"revolver"):
             pickups.append(child)
     for pickup in pickups:
         var id := pickup.weapon_id
@@ -85,7 +88,8 @@ func _run() -> void:
         if not record.redrawn:
             failures.append("holster/draw failed: " + String(id))
         records.append(record)
-    var result := {"status": "PASS" if failures.is_empty() and records.size() == 6 else "FAIL",
+    var expected := 1 if revolver_only else 6
+    var result := {"status": "PASS" if failures.is_empty() and records.size() == expected else "FAIL",
         "godot": Engine.get_version_info().string, "gpu": RenderingServer.get_video_adapter_name(),
         "display": DisplayServer.get_name(), "weapons": records, "failures": failures}
     FileAccess.open(output.path_join("probe.json"), FileAccess.WRITE).store_string(JSON.stringify(result, "  "))

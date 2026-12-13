@@ -6,14 +6,34 @@ extends "res://addons/customizableCrosshair/crosshair/crosshair.gd"
 const LABELS := {
     "color": "COLOR", "lineStyle": "ESTILO", "size": "LONGITUD", "thickness": "GROSOR",
     "gap": "SEPARACIÓN", "dot": "PUNTO CENTRAL", "outline": "CONTORNO",
-    "outlineThickness": "GROSOR DEL BORDE", "tStyle": "FORMA DE T", "dynamic": "DINÁMICA",
+    "outlineThickness": "GROSOR DEL BORDE", "tStyle": "FORMA DE T",
+    "horizontalLines": "BARRAS TRANSVERSALES", "horizontalLinesPosition": "POSICIÓN BARRAS",
+    "horizontalLinesThickness": "GROSOR BARRAS", "horizontalLinesLength": "LONGITUD BARRAS",
+    "dynamic": "DINÁMICA",
 }
 const COLORS := [Color("88f4ff"), Color.WHITE, Color("8aff69"), Color("ffda55"),
-        Color("ff607a"), Color("ff89eb"), Color("ff994d")]
-const COLOR_NAMES := ["CIAN", "BLANCO", "VERDE", "AMARILLO", "ROJO", "ROSA", "NARANJA"]
+        Color("ff607a"), Color("ff89eb"), Color("ff994d"), Color("59ff00")]
+const COLOR_NAMES := ["CIAN", "BLANCO", "VERDE", "AMARILLO", "ROJO", "ROSA", "NARANJA", "LIMA"]
 const STYLES := ["LÍNEA", "FLECHA", "FLECHA INV."]
-const LIMITS := {"size": Vector2(1, 24), "thickness": Vector2(1, 8),
-        "gap": Vector2(0, 20), "outlineThickness": Vector2(1, 4)}
+const LIMITS := {"size": Vector2(0, 60), "thickness": Vector2(1, 16),
+        "gap": Vector2(0, 48), "outlineThickness": Vector2(1, 4),
+        "horizontalLinesPosition": Vector2(-32, 96), "horizontalLinesThickness": Vector2(0, 16),
+        "horizontalLinesLength": Vector2(0, 96)}
+
+## Presets use the addon's own config keys. Each is a starting point for the same editor.
+const PRESETS := {
+    "CLÁSICA": {},
+    "BARRAS XL": {"color": Color("59ff00"), "thickness": 11.0, "size": 48.0, "gap": 34.0,
+            "dot": false, "outline": true, "outlineThickness": 2.0, "horizontalLines": true,
+            "horizontalLinesPosition": 0.0, "horizontalLinesThickness": 0.0, "horizontalLinesLength": 0.0,
+            "lineStyle": 0, "tStyle": false, "dynamic": false},
+    "BARRAS": {"color": Color("59ff00"), "thickness": 3.0, "size": 10.0, "gap": 7.0,
+            "dot": false, "horizontalLines": true},
+    "PUNTO": {"color": Color.WHITE, "thickness": 4.0, "size": 0.0, "dot": true},
+    "T": {"color": Color("ffda55"), "size": 8.0, "tStyle": true, "dot": false},
+    "FLECHA": {"color": Color("ff607a"), "lineStyle": 1, "thickness": 5.0, "size": 9.0, "dot": false},
+    "INVERSA": {"color": Color("ff89eb"), "lineStyle": 2, "thickness": 5.0, "size": 9.0, "dot": false},
+}
 
 var _defaults: Dictionary
 var _motion := 0.0
@@ -22,6 +42,7 @@ var _motion := 0.0
 func _ready() -> void:
     super._ready()
     _defaults = crosshairConfig.duplicate()
+    _sync_lines()
 
 
 static func accepts(key: String, value: Variant) -> bool:
@@ -39,6 +60,20 @@ func apply(overrides: Dictionary) -> void:
     if config != crosshairConfig:
         set_motion(0.0)
         get_crosshair_settings(config)
+        _sync_lines()
+
+
+func _sync_lines() -> void:
+    # Even a zero-length Line2D can leave its outline visible.
+    for line in get_children():
+        line.visible = crosshairSize > 0.0 and (line != TopLineRef or not crosshairTStyle)
+
+
+func preset_name() -> String:
+    for preset in PRESETS:
+        if crosshairConfig == _defaults.merged(PRESETS[preset], true):
+            return preset
+    return "PERSONAL"
 
 
 func adjust(overrides: Dictionary, key: String, direction: int) -> void:
@@ -65,7 +100,9 @@ func value_text(key: String) -> String:
     if key == "lineStyle":
         return STYLES[value]
     if LIMITS.has(key):
-        return "%s px" % String.num(value, 1)
+        if key.begins_with("horizontalLines") and value == 0.0:
+            return "AUTO"
+        return "%s px" % String.num(value)
     return "SÍ" if value else "NO"
 
 
