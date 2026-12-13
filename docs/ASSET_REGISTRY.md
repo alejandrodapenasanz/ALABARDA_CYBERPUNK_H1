@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-064 · Heavy Pistol A-026 · 2026-12-13
+
+Nueva silueta en [Blender](../art_sources/pistols/heavy_pistol.blend) y en los dos GLB de Godot. Aumento local de altura y anchura por encima de la mano. Se conservan fuente, créditos, texturas, UV y clips D-060. [Medidas y hashes](../resources/local_experiments/pistols/heavy_pistol/conversion.json). Se mantienen las condiciones de uso local de A-026. Sin recursos nuevos de terceros.
+
 ## D-063 · Manos sin guantes y efecto de casquillo · 2026-12-13
 
 Se reutiliza la variante sin guantes de [PSX First Person Arms](https://drillimpact.itch.io/psx-first-person-arms-free), A-008 de Drillimpact, CC0 1.0. El archivo `resources/art_samples/arms/arms_rig_arms_01.png` ya incluido coincide con `arms_01.png` del pack (SHA-256 `997e272eafee2293d1095c321b83237a4556491818d62f49c9341260af0bd490`). La selección de material conserva malla, UV y animaciones. El casquillo es una malla visual propia de ALABARDA generada en Godot. Sin descargas ni licencias nuevas.

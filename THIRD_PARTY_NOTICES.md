@@ -7,6 +7,8 @@
 
 ALABARDA regrouped and aligned the meshes, omitted loose display objects, animated the models, exported view and world versions for Godot and lit the Blender renders.
 
+On 2026-12-13, ALABARDA adjusted the upper silhouette of the supplied Chaos model in Blender for both Godot versions (D-064).
+
 D-051 runtime additions (2026-12-07):
 - "Vintage Laptop – PS1 Style" — Claudjr96, https://sketchfab.com/3d-models/vintage-laptop-ps1-style-71f23f1d8b8344b7ba7ce46b9d4e73e0 , [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copied unchanged to resources/art_samples/attrezzo/; scaled, tinted and given a screen overlay at runtime.
 - "PS1 CCTV Camera" — ivanovartem826, https://sketchfab.com/3d-models/ps1-cctv-camera-d70a860c74f84fedb22d0c6e1d7d8574 , [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copied unchanged; scaled/rotated at runtime with a state light.

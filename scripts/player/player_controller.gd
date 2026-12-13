@@ -130,6 +130,18 @@ func apply_settings(settings: GameSettings) -> void:
     sensitivity_scale = settings.mouse_sensitivity
     if camera != null and not scoped:
         camera.fov = base_fov
+    if weapon_slots != null:
+        for slot_weapon in weapon_slots.weapons:
+            if slot_weapon != null:
+                _frame_weapon_for_fov(slot_weapon)
+
+
+func _frame_weapon_for_fov(slot_weapon: Weapon) -> void:
+    var rig := slot_weapon.rigged_viewmodel as Weapon.RiggedViewmodel
+    if rig == null or not rig.set_view_fov(base_fov):
+        return
+    if weapon == slot_weapon and wall_guard != null:
+        wall_guard.set_weapon(slot_weapon)
 
 
 func apply_config() -> void:
@@ -407,6 +419,7 @@ func pick_up_weapon(id: StringName) -> bool:
     probe.transform = WeaponSlots.MOUNT
     probe.visible = false
     camera.add_child(probe)
+    _frame_weapon_for_fov(probe)
     var blocked := wall_guard.would_overlap(probe)
     probe.free()
     if blocked:
@@ -429,6 +442,7 @@ func _connect_slot_weapons() -> void:
     for slot_weapon in weapon_slots.weapons:
         if slot_weapon == null:
             continue
+        _frame_weapon_for_fov(slot_weapon)
         var callback := _on_attack_state_changed.bind(slot_weapon)
         if not slot_weapon.attack_machine.state_changed.is_connected(callback):
             slot_weapon.attack_machine.state_changed.connect(callback)

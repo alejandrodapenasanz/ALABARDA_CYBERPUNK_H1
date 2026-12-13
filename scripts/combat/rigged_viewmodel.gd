@@ -16,7 +16,7 @@ const PistolCasing := preload("res://scripts/combat/pistol_casing.gd")
 ## Visual anchors in the animated Kick node, before the FPS framing transform.
 const CASING_ORIGINS := {
     &"beretta_m9": Vector3(0.022, 0.11, -0.105),
-    &"heavy_pistol": Vector3(0.022, 0.128, -0.115),
+    &"heavy_pistol": Vector3(0.0242, 0.1385, -0.115),
     &"hudson": Vector3(0.023, 0.098, -0.09),
 }
 const FirstPersonArms := preload("res://scripts/combat/first_person_arms.gd")
@@ -62,6 +62,8 @@ var flash: Node3D
 ## D-052: slide held back after the last round, until a reload or a draw.
 var slide_locked := false
 var _casing_anchor: Node3D
+var _pistol_view: Node3D
+var _framing_shift := Vector3.ZERO
 var _weapon: Node3D
 var _data: Resource
 
@@ -189,11 +191,12 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     var rest := parent.transform
     if CASING_ORIGINS.has(spec.arms_pose):
         _casing_anchor = parent
+        _pistol_view = imported
     var visual_scale := 1.0
     if spec.arms_pose == &"heavy_pistol":
         visual_scale = 1.1
-        var basis := Basis(Vector3.UP, 0.07).scaled(Vector3.ONE * visual_scale)
-        var offset := Vector3(-0.05, 0.06, 0.12)
+        var basis := Basis(Vector3.UP, 0.12).scaled(Vector3.ONE * visual_scale)
+        var offset := Vector3(-0.06, 0.079, 0.134)
         var framing := Transform3D(basis, rest.origin + offset - basis * rest.origin)
         imported.transform = framing * imported.transform
         bounds = framing * bounds
@@ -207,6 +210,24 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     arms.transform = rest.affine_inverse().scaled(Vector3.ONE / visual_scale)
     if spec.get("one_hand", false):
         _fold_left_arm(arms)
+
+
+## D-064. Keep the slide in frame at narrower FOVs. Translate the
+## whole pose and its wall envelope together, including on a live options change.
+func set_view_fov(fov: float) -> bool:
+    if _pistol_view == null:
+        return false
+    var shift := Vector3.ZERO
+    if spec.arms_pose == &"heavy_pistol":
+        shift = Vector3(-0.035, 0.045, -0.045) * (1.0 - smoothstep(GameSettings.FOV_RANGE.x, 75.0, fov))
+    elif spec.arms_pose == &"beretta_m9":
+        shift.y = 0.027 * (1.0 - smoothstep(GameSettings.FOV_RANGE.x, 65.0, fov))
+    if shift.is_equal_approx(_framing_shift):
+        return false
+    _pistol_view.position += shift - _framing_shift
+    bounds.position += shift - _framing_shift
+    _framing_shift = shift
+    return true
 
 
 ## D-052: a pistol is held with one hand. The A-008 grip poses are two-handed (authored in

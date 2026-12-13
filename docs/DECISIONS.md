@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-064 · Perfil de la Heavy Pistol · 2026-12-13 · APROBADA como encargo
+
+El creador pide una Heavy algo mayor y más alta, con especial atención a la corredera. Se propone un aumento de altura del 25 % en la corredera y del 6,1 % en la silueta completa. Se eleva el encuadre en primera persona y se conservan el agarre, las animaciones y el tamaño de la Hudson. Con campos de visión estrechos se ajusta la posición de la Heavy y, a 60°, también la de la Beretta para que las correderas permanezcan en pantalla. Acabado pendiente del creador.
+
 ## D-063 · Manos sin guantes y casquillo visual · 2026-12-13 · APROBADA como encargo
 
 El creador pregunta por la versión sin guantes y pide un casquillo al disparar la pistola. Se elige mostrar la piel de A-008 por defecto y ofrecer los guantes en Esc → Opciones. La selección visual es común a los brazos de primera persona. La Beretta, la Heavy y la Hudson generan un casquillo por evento de disparo, incluido el último. Es un efecto visual breve, sin colisiones, sonido añadido ni cambios de cadencia. Valoración artística pendiente.

@@ -1,5 +1,7 @@
 # Heavy Pistol y Hudson H9 · D-060
 
+**D-064 · Heavy Pistol.** La corredera gana un 25 % de altura y un 10 % de anchura. La altura del modelo completo aumenta un 6,1 %. Se conservan las dimensiones del agarre y la longitud. El ajuste aparece en los dos GLB y en la escena editable. En Godot se eleva ligeramente la pose. [Comparación en Godot y vistas de Blender](../../validation/B05/heavy_20261213/TEST_HANDOFF.md). Para regenerar solo los GLB y la escena de la Heavy se puede sustituir `--render` por `--heavy-only` en la orden de conversión. Los renders D-060 y D-062 muestran las versiones anteriores.
+
 **D-062 · Encuadre y mano.** La Hudson conserva su tamaño. En primera persona Godot acerca la Beretta y la Heavy y aplica a la Heavy un factor adicional ×1,10 alrededor de la empuñadura. El guante mantiene la misma escala entre modelos. El ajuste se aplica también al volumen animado que se usa junto a las paredes. Las copias del suelo y la vitrina mantienen sus dimensiones.
 
 **D-061 · Prueba directa con F5.** Al aparecer en la arena, mira a la izquierda de la fila de armas. Con el ajuste inicial verás **Heavy Pistol · Beretta M9 · Hudson H9** entre la katana y el fusil. Elige un slot con 1, 2 o 3 y recoge con F. Puedes llevar las tres a la vez. Las dos variantes de prueba son temporales.
@@ -13,7 +15,7 @@ En [pistol_suppressed.tres](../../resources/weapons/pistol_suppressed.tres), el 
 | `HEAVY_PISTOL` | [Editable](heavy_pistol.blend) | [FPS](../../resources/local_experiments/pistols/heavy_pistol/heavy_pistol.glb) · [Mundo](../../resources/local_experiments/pistols/heavy_pistol/heavy_pistol_world.glb) | [PNG](../../validation/B05/pistols_20261212/heavy_pistol.png) | [MP4](../../validation/B05/pistols_20261212/heavy_pistol.mp4) |
 | `HUDSON` | [Editable](hudson.blend) | [FPS](../../resources/local_experiments/pistols/hudson/hudson.glb) · [Mundo](../../resources/local_experiments/pistols/hudson/hudson_world.glb) | [PNG](../../validation/B05/pistols_20261212/hudson.png) | [MP4](../../validation/B05/pistols_20261212/hudson.mp4) |
 
-Cada modelo conserva sus proporciones originales. Se aplicó una escala uniforme según la sección de la empuñadura en la palma de A-008. Se conserva el factor de primera persona ×1,5 de la Beretta respecto al modelo de mundo. Las dimensiones de escena y los límites animados figuran en el `conversion.json` de cada modelo.
+En D-060 se aplicó una escala uniforme según la sección de la empuñadura en la palma de A-008. Se conserva el factor de primera persona ×1,5 de la Beretta respecto al modelo de mundo. Las dimensiones de escena y los límites animados figuran en el `conversion.json` de cada modelo.
 
 ## Animación
 

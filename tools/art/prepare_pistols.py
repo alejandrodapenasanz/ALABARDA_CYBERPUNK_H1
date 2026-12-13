@@ -2,6 +2,7 @@
 
 Run with --background --factory-startup --disable-autoexec --python-exit-code 1
 --python tools/art/prepare_pistols.py [-- --render]  (or -- --render-only for saved edits).
+Append --heavy-only after -- to leave the Hudson files intact.
 """
 from collections import defaultdict
 from copy import deepcopy
@@ -33,6 +34,7 @@ AXES = np.array(((1., 0., 0.), (0., 0., 1.), (0., -1., 0.)))
 HUDSON_AXES = np.array(((0., -1., 0.), (0., 0., 1.), (-1., 0., 0.)))
 KICK = np.array((-.01, -.20, -.06))
 PARTS = ('Frame', 'Slide', 'Trigger', 'Magazine')
+HEAVY_UPPER = dict(base_y=.086, height=1.25, width=1.10)
 HUDSON_GROUPS = {
     'h9 slide_0': 'Slide', 'h9 frame_4': 'Frame', 'h9 slide catch_5': 'Frame',
     'h9 barrel_1': 'Frame', 'h9 trigga_6': 'Trigger', 'h9 17rnd mag empty_7': 'Magazine',
@@ -62,6 +64,24 @@ def heavy_groups(points, mesh):
     parts = {i: 'Slide' for i in (0, 76, 274, 810, 3923)}
     parts.update({42: 'Magazine', 3879: 'Trigger'})
     return [parts.get(root(i), 'Frame') for i in range(len(points))]
+
+
+def shape_heavy_upper(positions, normals):
+    """D-064. Keep the grip fixed and give the upper silhouette more weight in both exports."""
+    base = HEAVY_UPPER['base_y']
+    height, width = HEAVY_UPPER['height'], HEAVY_UPPER['width']
+    x, y = positions[:, 0], positions[:, 1]
+    # Blend the extra width into the frame above the hand. All Slide vertices
+    # are above the blend, so the part stays rigid through the original clips.
+    blend = (y - .077) / (base - .077)
+    sx = 1. + (width - 1.) * np.clip(blend, 0., 1.)
+    sy = np.where(y > base, height, 1.)
+    slope = np.where((blend > 0) & (blend < 1), (width - 1.) / (base - .077), 0.)
+    # Apply the inverse transpose of the local deformation to the split normals.
+    normals[:, 0] /= sx
+    normals[:, 1] = (normals[:, 1] - normals[:, 0] * x * slope) / sy
+    x *= sx
+    y[:] = base + (y - base) * sy
 
 
 def split_source(path, model, document):
@@ -97,6 +117,8 @@ def split_source(path, model, document):
             used, indices = np.unique(loops, return_inverse=True)
             positions = points[[mesh.loops[int(i)].vertex_index for i in used]]
             normals = np.array([mesh.corner_normals[int(i)].vector[:] for i in used]) @ normal_matrix.T
+            if model == 'heavy_pistol' and part in ('Frame', 'Slide'):
+                shape_heavy_upper(positions, normals)
             normals /= np.maximum(1e-12, np.linalg.norm(normals, axis=1, keepdims=True))
             coords = np.array([uv[int(i)].uv[:] for i in used])
             coords[:, 1] = 1 - coords[:, 1]
@@ -208,6 +230,8 @@ def convert(model):
         clips[clip] = dict(base['animations'][clip], nodes=sorted({n for n, _ in curves}))
     points = np.concatenate(poses)
     credits = dict(document['asset']['extras'], changes='ALABARDA D-060, grouped, scaled and animated')
+    if model == 'heavy_pistol':
+        credits['changes'] += '. D-064, taller and wider upper silhouette'
     fps_path, world_path = out / (model + '.glb'), out / (model + '_world.glb')
     view.save(fps_path, credits)
     world.save(world_path, credits)
@@ -221,6 +245,8 @@ def convert(model):
                                'size':(np.ptp(points, axis=0)+.008).tolist()},
                   wall_bounds_scope='Weapon meshes over all takes, before viewmodel_offset, excluding the glove.',
                   output_sha256={f.name:sha(f) for f in (fps_path, world_path)})
+    if model == 'heavy_pistol':
+        record.update(decision='D-064', upper_shape=HEAVY_UPPER)
     (out / 'conversion.json').write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
     return fps_path
 
@@ -357,9 +383,10 @@ def render(model):
 
 if __name__ == '__main__':
     ART.mkdir(exist_ok=True, parents=True)
+    models = ('heavy_pistol',) if '--heavy-only' in sys.argv else MODELS
     if '--render-only' not in sys.argv:
-        for key in MODELS:
+        for key in models:
             build(key)
     if '--render' in sys.argv or '--render-only' in sys.argv:
-        for key in MODELS:
+        for key in models:
             render(key)

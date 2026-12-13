@@ -1,5 +1,5 @@
 {
-  "decision": "D-060",
+  "decision": "D-064",
   "tool": "tools/art/prepare_pistols.py",
   "blender": "5.3.1",
   "source_sha256": {
@@ -11,7 +11,7 @@
     "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
     "source": "https://sketchfab.com/3d-models/chaos-jke-x1-maelstrom-cyberpunk-5b466f3f65624565bc6825d5bf8954a8",
     "title": "Chaos JKE-X1 Maelstrom cyberpunk",
-    "changes": "ALABARDA D-060, grouped, scaled and animated"
+    "changes": "ALABARDA D-060, grouped, scaled and animated. D-064, taller and wider upper silhouette"
   },
   "nodes": [
     "Kick",
@@ -135,29 +135,34 @@
   "view_scale": 1.5,
   "fps_dimensions": [
     0.04248931802809238,
-    0.22927295550704002,
+    0.24330822627991439,
     0.39441645950078963
   ],
   "world_dimensions": [
     0.028326212018728255,
-    0.15284863700469334,
+    0.1622054841866096,
     0.26294430633385973
   ],
   "wall_bounds": {
     "position": [
-      -0.1021981088127803,
-      -0.4849904643899012,
-      -0.41050310809768065
+      -0.10944517987781537,
+      -0.4849904643899011,
+      -0.41061832220183
     ],
     "size": [
-      0.19360217120352574,
-      0.5319275961224776,
-      0.5984185039608569
+      0.20084924226856082,
+      0.544314253129318,
+      0.6022844810685055
     ]
   },
   "wall_bounds_scope": "Weapon meshes over all takes, before viewmodel_offset, excluding the glove.",
   "output_sha256": {
-    "heavy_pistol.glb": "5c4b3ae07961de15be5525c3266f9d89990dab9207dcb9874f40fd3523991672",
-    "heavy_pistol_world.glb": "72be6cdc5b5f2b2893a917beec316e41ab22cf93e06f1bcb9a27d2829fdc3574"
+    "heavy_pistol.glb": "a26f18ab6b2367f8e4ab4825dcb23ca06d12b0dcbb51e893e460ecff7ad487d6",
+    "heavy_pistol_world.glb": "609bd361a711a9a8f56c21a34323050c786cdc0d1c036c91da249a55cb086a9b"
+  },
+  "upper_shape": {
+    "base_y": 0.086,
+    "height": 1.25,
+    "width": 1.1
   }
 }

@@ -251,6 +251,36 @@ func test_each_pistol_emits_one_temporary_casing_only_on_a_confirmed_shot() -> v
         weapon.interrupt()
 
 
+func test_heavy_framing_follows_fov_and_restores_the_same_grip_and_wall_bounds() -> void:
+    var settings := GameSettings.defaults()
+    assert_bool(player.pick_up_weapon(&"hudson")).is_true()
+    await _settle()
+    var hudson := player.weapon.rigged_viewmodel.bounds as AABB
+    settings.set_fov(GameSettings.FOV_RANGE.x)
+    player.apply_settings(settings)
+    assert_bool(hudson.is_equal_approx(player.weapon.rigged_viewmodel.bounds)).is_true()
+    assert_bool(player.pick_up_weapon(&"heavy_pistol")).is_true()
+    await _settle()
+    var heavy := player.weapon
+    var rig := heavy.rigged_viewmodel as Weapon.RiggedViewmodel
+    var view := heavy.model.get_node("Local_pistol_suppressed") as Node3D
+    var narrow := view.transform
+    var narrow_bounds := rig.bounds
+    var wall_corner: Vector3 = player.wall_guard.points[0]
+    settings.set_fov(PlayerController.DEFAULT_FOV)
+    player.apply_settings(settings)
+    var shift := view.position - narrow.origin
+    assert_float(shift.x).is_greater(0.0)
+    assert_bool(shift.is_equal_approx(rig.bounds.position - narrow_bounds.position)).is_true()
+    assert_bool(shift.is_equal_approx(player.wall_guard.points[0] - wall_corner)).is_true()
+    settings.set_fov(GameSettings.FOV_RANGE.x)
+    player.apply_settings(settings)
+    player.apply_settings(settings)
+    assert_bool(view.transform.is_equal_approx(narrow)).is_true()
+    assert_bool(rig.bounds.is_equal_approx(narrow_bounds)).is_true()
+    assert_bool(wall_corner.is_equal_approx(player.wall_guard.points[0])).is_true()
+
+
 func test_range_pistols_can_share_a_loadout_without_changing_the_catalog() -> void:
     var slots := player.weapon_slots
     var primary := Slots.data_for(&"pistol_suppressed")

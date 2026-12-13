@@ -1,5 +1,5 @@
 extends SceneTree
-## D-062/D-063. At 1280x720, --fixed-fps 60 -s res://tools/art/pistol_view_probe.gd -- <dir> [--motion]
+## D-062 to D-064. At 1280x720, --fixed-fps 60 -s res://tools/art/pistol_view_probe.gd -- <dir> [--motion] [--fov=60]
 ## Use the real three slots and isolated save/settings. Inspect the PSX pictures separately.
 
 const Fixture := preload("res://tests/support/save_fixture.gd")
@@ -32,6 +32,10 @@ func _run() -> void:
     root.add_child(game)
     await _frames(18)
     var player: PlayerController = game.player
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--fov="):
+            game.settings.set_fov(arg.trim_prefix("--fov=").to_float())
+            player.apply_settings(game.settings)
     player.set_process_unhandled_input(false)
     player.set_process_input(false)
     player.global_position = Vector3(0, .91, 0)
@@ -62,14 +66,14 @@ func _run() -> void:
     elif results.HEAVY_PISTOL.width_px <= results.HUDSON.width_px:
         failures.append("Heavy silhouette is too small")
     var report := {"engine": Engine.get_version_info().string, "renderer": RenderingServer.get_video_adapter_name(),
-            "size": str(root.size), "slide": results, "failures": failures}
+            "size": str(root.size), "fov": player.camera.fov, "slide": results, "failures": failures}
     var file := FileAccess.open(output.path_join("report.json"), FileAccess.WRITE)
     file.store_string(JSON.stringify(report, "  ") + "\n")
     file.close()
     game.queue_free()
     await _frames(4)
     Fixture.cleanup(save_dir)
-    print("D063 ", JSON.stringify(report))
+    print("D064 ", JSON.stringify(report))
     quit(0 if failures.is_empty() else 1)
 
 
