@@ -76,6 +76,8 @@ var reload_hook: Callable
 var settings: GameSettings
 var pause_menu: PauseMenu
 var hud_root: Control
+## D-076 · Cyborg ASCII damage feedback on the HUD.
+var damage_fx: CyborgDamageFx
 var _hud_before_pc := {}
 var help_label: Label
 var psx_look: PsxLook
@@ -169,6 +171,8 @@ func _ready() -> void:
             _feedback("UN GUARDIA CORRE A DAR LA ALARMA", 1.5))
     player.health.health_changed.connect(_on_health_changed)
     player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAÑO -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
+    player.health.damaged.connect(func(info: DamageInfo, applied: float):
+        damage_fx.on_damaged(info, applied, player.health.max_health))
     player.weapon_slots.loadout_changed.connect(_connect_weapons)
     _connect_weapons()
     player.weapon_equipped.connect(func(_slot: int, equipped: Weapon):
@@ -571,6 +575,10 @@ func _setup_hud() -> void:
     root.mouse_filter = Control.MOUSE_FILTER_IGNORE
     layer.add_child(root)
     hud_root = root
+    damage_fx = CyborgDamageFx.new()  # D-076: first child, so the HUD text stays on top of it
+    damage_fx.name = "CyborgDamageFx"
+    damage_fx.player = player
+    root.add_child(damage_fx)
     health_bar = ProgressBar.new()
     health_bar.position = Vector2(24, 16)
     health_bar.size = Vector2(320, 26)
@@ -708,6 +716,7 @@ static func prompt_of(target: Variant) -> String:
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
+    damage_fx.set_health(current, maximum)
     health_bar.max_value = maximum
     health_bar.value = current
     health_label.text = "SALUD  %d / %d" % [ceili(current), int(maximum)]

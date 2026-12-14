@@ -1,5 +1,20 @@
 # DECISIONS — registro maestro vigente
 
+## D-076 · Daño de ciborg: errores ASCII y aviso de salud baja en el HUD · 2026-12-14 · APROBADA como encargo
+
+Encargo del creador: efectos visuales al recibir daño, alineados con el tema («soy un ciborg»): señales de error ASCII vintage en el HUD y un aviso tipo «warning, salud baja». La imagen de referencia que aportó (paneles rojos con cabecera, triángulo, rayado y códigos de error) se usa solo como estilo: el panel se dibuja en código, sin copiar nada.
+
+`CyborgDamageFx` (`scripts/ui/cyborg_damage_fx.gd`) solo dibuja: no cambia salud, daño ni controles. Se pausa con el mundo.
+- **Cada impacto** abre una ventana ASCII `+-[ SISTEMA ]--+` que se escribe en 0,25 s, dura 1,6 s y parpadea al cerrarse. Tiene fondo oscuro para leerse sobre el arma, un diagnóstico según el tipo de daño, una barra de integridad con la salud tras el golpe y una línea de acción. Como máximo hay 3 ventanas, en el 66 % inferior de la pantalla.
+- **Interferencia:** una ráfaga breve de bandas de ruido ASCII rojo, más intensa cuanto mayor es el golpe. Evita la mira y el texto superior del HUD.
+- **Dirección:** chevrones `^^^ vvv <<< >>>` en el borde hacia el origen del daño.
+- **Salud ≤ 40 %:** panel fijo WARNING abajo en el centro, con «SALUD BAJA :: INTEGRIDAD N %», barra, código de error y una pista que alterna entre «E :: REPARAR CON ENERGIA» (solo si hay energía) y «BUSCA COBERTURA».
+- **Salud ≤ 20 %:** el panel pasa a DANGER / «INTEGRIDAD CRITICA», parpadea más rápido y aparece estática en los bordes.
+
+Nada cubre la zona de puntería (centro ± 170 × 120 px a 720p), y las ventanas y los chevrones nunca tapan el panel. Los umbrales del 40 % y del 20 % son PROVISIONAL_VALUE.
+
+`tests/unit/cyborg_damage_fx_test.gd` comprueba los límites, la mira, el panel, los umbrales y que no haya efecto sin daño real. Capturas reales con un probe. Importación, 203 unitarias, 234 de integración y arranque F5 PASS. Aprobación visual pendiente. Según ART_BIBLE, los efectos retro deberían poder desactivarse: queda pendiente una opción si el creador la quiere.
+
 ## D-075 · El mundo se congela mientras se usa el PC · 2026-12-14 · APROBADA como encargo
 
 Nota del creador: «mientras estás en el PC, todo se para».

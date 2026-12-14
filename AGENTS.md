@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-14 · D-076**. Daño de ciborg en el HUD: ventanas de error ASCII por impacto, interferencia, chevrón de dirección y panel WARNING (≤40 %) / DANGER (≤20 %). En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-14 · D-075**. Mientras se usa el PC (de F hasta que vuelve la cámara) el mundo se congela como en la pausa; solo siguen la secuencia y el terminal. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-14 · D-074**. Pantalla del portátil medida sobre la malla (1,987 × 1,250): el login, la carga y el menú llenan toda la pantalla sin franjas. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
