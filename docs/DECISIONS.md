@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-069 · Torre de tres terminales junto a la mesa · 2026-12-14 · APROBADA como encargo
+
+El creador pide tres pantallas apiladas junto a la mesa de la guarida: la del suelo y dos encima. Deben estar más separadas de la mesa y algo giradas entre sí. El terminal "brick" del suelo se desplaza de x −1,95 a −2,45 y sostiene dos más del mismo modelo (A-015, escala 0,8). Giros de 0,55, 0,25 y 0,80 rad y pequeños desplazamientos para que la pila no quede perfecta. Colisión invisible de 0,75 × 1,15 × 0,75 m. Imágenes provisionales: `screen_display_2`, `_4` y `_1` (A-023, procedencia UNVERIFIED, solo uso local), pendientes de las fotos que indique el creador. Importación, unitarias, integración y arranque F5 PASS, con captura real. Aprobación visual pendiente.
+
 ## D-068 · Tamaño de píxel según la distancia · 2026-12-14 · APROBADA como encargo
 
 El creador indica que, con D-067, la distancia se pixela demasiado: desde el inicio la entrada de la guarida queda ilegible. Un píxel uniforme hace que lo lejano ocupe muy pocas celdas. El efecto de pantalla pasa a `psx_screen_depth.gdshader`, que lee la profundidad: 3 px hasta 4 m y 1 px a partir de 18 m, a 720 líneas y escalado con la ventana (5 y 2 px a 1080p). Se mantienen los 7 bits, la viñeta 0,2 y la ausencia de grano y de dither. El efecto se dibuja en un quad de pantalla completa al inicio de la pasada transparente. Los textos 3D, fogonazos, partículas y cristales se ven encima sin pixelar, y el HUD no cambia. F10 sigue activándolo. `psx_screen.gdshader` queda sin uso. El test de opciones comprueba la visibilidad del propio efecto. Importación, unitarias, integración y arranque F5 PASS, con capturas reales a 720p y 1080p. Aprobación visual en juego pendiente del creador.

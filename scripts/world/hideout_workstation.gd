@@ -23,6 +23,15 @@ const LAPTOP_SCREEN := {"center": Vector3(0.0015, 1.139, -1.041), "size": Vector
 const MONITOR_SCREEN := {"center": Vector3(0.0, 0.3025, 0.256), "size": Vector2(0.478, 0.379), "tilt_deg": 0.0}
 const TV_SCREEN := {"center": Vector3(0.0435, 0.3545, 0.248), "size": Vector2(0.491, 0.409), "tilt_deg": 0.0}
 const BRICK_SCREEN := {"center": Vector3(-0.137, 0.264, 0.112), "size": Vector2(0.404, 0.296), "tilt_deg": -5.9}
+## D-069 · Stack of three brick terminals left of the desk, set apart from it. Model height 0.478 units.
+const BRICK_HEIGHT := 0.478
+const STACK_SCALE := 0.8
+const STACK_BASE := Vector3(-2.45, 0.0, 0.25)
+const TERMINAL_STACK := [
+    {"offset": Vector3.ZERO, "yaw": 0.55, "sheet": "screen_display_2", "phase": 1.1},
+    {"offset": Vector3(0.03, 0.0, -0.02), "yaw": 0.25, "sheet": "screen_display_4", "phase": 2.3},
+    {"offset": Vector3(-0.02, 0.0, 0.02), "yaw": 0.80, "sheet": "screen_display_1", "phase": 3.7},
+]
 const SCREEN_SIZE := Vector2i(400, 400)
 const LAPTOP_FEED_SIZE := Vector2i(532, 400)
 const UPDATE_INTERVAL := 1.0 / 15.0
@@ -80,8 +89,12 @@ func _ready() -> void:
     _box(Vector3(0, 1.82, -0.66), Vector3(0.12, 0.08, 0.16), metal)
     _overlay_screen("WallMonitor", OFFICE_MONITOR, MONITOR_SCREEN, Vector3(0, 1.56, -0.45), 1.0, 0.0,
             "screen_display_5", Vector3(deg_to_rad(-8.0), 0.0, deg_to_rad(1.5)))
-    _overlay_screen("FloorTerminal", OFFICE_BRICK, BRICK_SCREEN, Vector3(-1.95, 0.0, 0.25), 0.8, 0.55,
-            "screen_display_2", Vector3.ZERO, 1.1)
+    # D-069 · three brick terminals stacked beside the desk, each turned a little differently.
+    for i in TERMINAL_STACK.size():
+        var level: Dictionary = TERMINAL_STACK[i]
+        _overlay_screen("FloorTerminal" if i == 0 else "StackTerminal%d" % i, OFFICE_BRICK, BRICK_SCREEN,
+                STACK_BASE + level.offset + Vector3(0, BRICK_HEIGHT * STACK_SCALE * i, 0), STACK_SCALE, level.yaw,
+                level.sheet, Vector3.ZERO, level.phase)
     _prop(OFFICE_TOWER, Vector3(1.25, 0.0, -0.15), 0.9, -0.1)
     _prop(OFFICE_DESKTOP, Vector3(1.95, 0.0, 0.1), 0.9, -0.4)
     _prop(OFFICE_DESKTOP, Vector3(1.92, 0.205 * 0.9, 0.12), 0.85, -0.25)

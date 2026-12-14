@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-14 · D-069**. Torre de tres terminales "brick" junto a la mesa de la guarida, separada y con giros distintos. Imágenes provisionales A-023 a la espera de las fotos del creador. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-14 · D-068**. Píxel según la distancia: 3 px cerca, 1 px lejos (720p), para que lo lejano no quede ilegible. Textos 3D y transparentes sin pixelar. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-14 · D-067**. Píxel limpio: sin grano ni dither, 7 bits, píxel entero 3 a 720p escalado con la ventana. Pixelado, sombras y viñeta D-054 intactos. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
