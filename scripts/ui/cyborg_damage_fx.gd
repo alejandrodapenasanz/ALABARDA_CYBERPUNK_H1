@@ -39,6 +39,8 @@ const SAFE_MARGIN := 16.0
 const AIM_CLEAR := Vector2(170, 120)
 const POPUP_LIFE := 1.6
 const TYPE_S := 0.25
+## Even margin between the ASCII frame of a hit window and its dark backing.
+const POPUP_PAD := 6.0
 const MAX_POPUPS := 3
 const BANDS_S := 0.28
 const DIRECTION_LIFE := 1.1
@@ -262,7 +264,10 @@ func _add_popup(type: StringName) -> void:
         text = text % _rng.randi_range(30, 95)
     var lines := PackedStringArray(["[!] " + text, "INTEGRITY " + _bar(health_ratio, 10), AFTERS[_rng.randi() % AFTERS.size()]])
     var box := _boxed(lines)
-    var box_size := Vector2(box[0].length() * char_width(SIZE), box.size() * line_step(SIZE))
+    # The backing fits the ASCII frame exactly, with the same margin on every side.
+    var text_size := Vector2(box[0].length() * char_width(SIZE),
+            (box.size() - 1) * line_step(SIZE) + FONT.get_ascent(SIZE) + FONT.get_descent(SIZE))
+    var box_size := text_size + Vector2.ONE * POPUP_PAD * 2.0
     var spot: Variant = _free_spot(box_size)
     if spot == null:
         return  # no room left between the persistent windows: the bands and the chevron still show the hit
@@ -316,7 +321,7 @@ func _free_spot(box_size: Vector2) -> Variant:
                 free = false
                 break
         if free:
-            return rect.position
+            return (rect.position / PIXEL).floor() * PIXEL  # on the HUD pixel grid
     return null
 
 
@@ -337,7 +342,8 @@ func _process(delta: float) -> void:
     popups.assign(popups.filter(func(popup): return popup.age < POPUP_LIFE))
     _bands_left = maxf(_bands_left - delta, 0.0)
     _direction_left = maxf(_direction_left - delta, 0.0)
-    _hit_glitch = maxf(_hit_glitch - delta / HIT_GLITCH_S, 0.0)
+    # At most 1/30 s per frame: a frame hitch never swallows the hit glitch.
+    _hit_glitch = maxf(_hit_glitch - minf(delta, 1.0 / 30.0) / HIT_GLITCH_S, 0.0)
     if _glitch != null:
         var level := glitch_level()
         _glitch.visible = glitch_enabled and (level > 0.0 or _hit_glitch > 0.0)
@@ -370,7 +376,8 @@ func layout() -> Array[Dictionary]:
             var text: String = popup.lines[i].substr(0, shown_chars)
             var color := WHITE if i == popup.lines.size() - 2 else RED
             color.a = alpha
-            lines.append(_line(text, popup.pos + Vector2(0, FONT.get_ascent(SIZE) + i * line_step(SIZE)), SIZE, color))
+            var origin: Vector2 = popup.pos + Vector2(POPUP_PAD, POPUP_PAD + FONT.get_ascent(SIZE) + i * line_step(SIZE))
+            lines.append(_line(text, origin, SIZE, color))
     if _direction_left > 0.0:
         lines.append(_direction_line(screen))
     return lines
@@ -388,7 +395,7 @@ func _panel_title(index: int) -> String:
 
 func _title_rect(index: int) -> Rect2:
     var r := panel_rect(index)
-    var width := FONT.get_string_size(_panel_title(index), HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x + 28.0
+    var width := _panel_title(index).length() * char_width(TITLE_SIZE) + 28.0
     return Rect2(r.position + Vector2(48, 6), Vector2(width, 28))
 
 
@@ -463,7 +470,7 @@ func _direction_line(screen: Vector2) -> Dictionary:
         text = ">>>"
     elif a < -PI * 0.25:
         text = "<<<"
-    var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+    var width := text.length() * char_width(font_size)
     var centre := screen * 0.5
     var at := Vector2(centre.x - width * 0.5, aim.position.y - 12.0 - FONT.get_descent(font_size))
     match text:
@@ -483,7 +490,7 @@ func _line(text: String, pos: Vector2, font_size: int, color: Color) -> Dictiona
 
 
 static func line_rect(line: Dictionary) -> Rect2:
-    var width := FONT.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.size).x
+    var width: float = String(line.text).length() * char_width(line.size)  # drawn on a fixed grid
     return Rect2(line.pos.x, line.pos.y - FONT.get_ascent(line.size), width, FONT.get_height(line.size))
 
 
@@ -500,8 +507,16 @@ func _paint() -> void:
         if line.text == "":
             continue
         var shadow := Color(0, 0, 0, 0.6 * line.color.a)
-        _canvas.draw_string(_font, line.pos + Vector2(2, 2), line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.size, shadow)
-        _canvas.draw_string(_font, line.pos, line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.size, line.color)
+        _draw_text(line.pos + Vector2(2, 2), line.text, line.size, shadow)
+        _draw_text(line.pos, line.text, line.size, line.color)
+
+
+## Draws text on a fixed character grid (like a terminal): no kerning, so ASCII frames line up.
+func _draw_text(pos: Vector2, text: String, font_size: int, color: Color) -> void:
+    var step := char_width(font_size)
+    for i in text.length():
+        if text[i] != " ":
+            _canvas.draw_char(_font, pos + Vector2(i * step, 0), text[i], font_size, color)
 
 
 ## Dark backing behind every hit window so the text reads over the weapon and bright walls.
@@ -511,7 +526,7 @@ func _draw_backings() -> void:
             continue
         var alpha := clampf((POPUP_LIFE - popup.age) / 0.3, 0.0, 1.0)
         var grown := minf(popup.age / TYPE_S, 1.0)
-        var rect := Rect2(popup.pos, Vector2(popup.size.x * grown, popup.size.y)).grow(4.0)
+        var rect := Rect2(popup.pos, Vector2(popup.size.x * grown, popup.size.y))
         _canvas.draw_rect(rect, Color(0.02, 0.0, 0.01, 0.72 * alpha))
 
 

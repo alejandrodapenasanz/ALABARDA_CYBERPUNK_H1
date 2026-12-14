@@ -20,6 +20,53 @@ float hash(vec2 p) {
     return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
+// Colour bars of a tube TV test card (white, yellow, cyan, green, magenta, red, blue).
+vec3 bar_colour(float pick) {
+    int k = int(floor(pick * 7.0));
+    if (k == 0) return vec3(0.9);
+    if (k == 1) return vec3(0.9, 0.9, 0.05);
+    if (k == 2) return vec3(0.05, 0.9, 0.9);
+    if (k == 3) return vec3(0.05, 0.9, 0.05);
+    if (k == 4) return vec3(0.9, 0.05, 0.9);
+    if (k == 5) return vec3(0.9, 0.05, 0.05);
+    return vec3(0.05, 0.05, 0.9);
+}
+
+// One layer of boxes on a grid of `cells` (cells across x/y of the screen); `chance` of a box per cell.
+vec3 block_layer(vec3 col, vec2 uv, vec2 cells, float tick, float salt, float chance) {
+    vec2 cell = floor(uv * cells);
+    float roll = hash(cell + vec2(tick * 0.37 + salt, salt * 3.1));
+    if (roll < 1.0 - chance) {
+        return col;
+    }
+    float kind = hash(cell + vec2(salt, tick));
+    float pick = hash(cell * 1.7 + vec2(tick, salt + 2.0));
+    if (kind < 0.55) {
+        return bar_colour(pick);  // solid colour bar
+    }
+    if (kind < 0.85) {
+        return col * bar_colour(pick) * 1.6;  // one/two RGB channels of the picture only
+    }
+    return vec3(1.0) - col;  // inverted
+}
+
+// HUD text sits on top of this effect: no boxes behind it (top left block and top right lines), so a
+// white or yellow box never swallows a white letter.
+bool hud_text_zone(vec2 uv) {
+    return (uv.y < 0.3 && uv.x < 0.52) || (uv.y < 0.16 && uv.x > 0.68);
+}
+
+vec3 broken_blocks(vec3 col, vec2 uv, float tick, float amount) {
+    if (amount <= 0.0 || hud_text_zone(uv)) {
+        return col;
+    }
+    col = block_layer(col, uv, vec2(40.0, 60.0), tick, 11.0, amount * 0.9);   // thin strips 32x12 px
+    col = block_layer(col, uv, vec2(64.0, 36.0), tick, 23.0, amount * 0.6);   // squares 20 px
+    col = block_layer(col, uv, vec2(128.0, 120.0), tick, 37.0, amount * 0.45); // specks 10x6 px
+    col = block_layer(col, uv, vec2(24.0, 45.0), tick, 51.0, amount * 0.35);  // bars 53x16 px
+    return col;
+}
+
 void fragment() {
     vec2 uv = SCREEN_UV;
     float tick = floor(TIME * TICKS_PER_S);
@@ -55,14 +102,10 @@ void fragment() {
     col.g = texture(screen_tex, uv).g;
     col.b = texture(screen_tex, uv - vec2(split, 0.0)).b;
 
-    // Broken blocks: little rectangles drop to the HUD red or to black.
-    vec2 block = floor(SCREEN_UV * vec2(24.0, 18.0));
-    float b = hash(block + vec2(tick * 0.37, hit_seed));
-    float broken = 0.02 + 0.16 * i * i + 0.08 * burst;
-    if (b > 1.0 - broken * step(0.001, strength)) {
-        float lum = dot(col, vec3(0.3, 0.59, 0.11));
-        col = hash(block + tick) > 0.5 ? vec3(lum * 1.5 + 0.1, lum * 0.2, lum * 0.2) : col * 0.15;
-    }
+    // Broken blocks: small boxes of several sizes (thin strips, medium squares, specks) in the classic
+    // colour-bar colours of a tube TV; some are solid, some keep only one RGB channel of the picture.
+    float broken = (0.012 + 0.08 * i * i + 0.022 * burst) * step(0.001, strength);
+    col = broken_blocks(col, SCREEN_UV, tick, broken);
 
     // Static noise and a washed-out, darker picture: the lower the health, the harder to see.
     float noise = hash(floor(SCREEN_UV * vec2(320.0, 180.0)) + tick);

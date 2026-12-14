@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-14 · D-081**. Cajas del glitch de varios tamaños pequeños con colores de carta de ajuste (fuera del texto del HUD); ventana de error de cada golpe ajustada a su marco ASCII y texto en rejilla fija. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-14 · D-080**. Glitch de pantalla: un único glitch de 0,2 s por golpe con más del 50 % de vida; por debajo, glitch permanente que dificulta la visión cuanto menos vida. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-14 · D-079**. Glitch de pantalla completa sobre la vista 3D desde el 50 % de salud, más fuerte y frecuente cuanto menos vida; pico breve en cada golpe. Desactivable en OPTIONS → SCREEN GLITCH. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.

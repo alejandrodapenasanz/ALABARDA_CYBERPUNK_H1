@@ -1,5 +1,35 @@
 # DECISIONS — registro maestro vigente
 
+## D-081 · Cajas de glitch de colores de tele de tubo y ventana de error ajustada · 2026-12-14 · APROBADA como encargo
+
+Tras D-080 el creador pide dos cambios:
+- las cajas que aparecen al recibir daño eran rectángulos negros y rojos de un solo tamaño; las quiere de tamaños distintos, no muy grandes, y con los colores RGB clásicos de una tele de tubo;
+- la ventana de error de cada golpe no encajaba: el fondo era un rectángulo que no coincidía con el marco ASCII y el texto no quedaba centrado.
+
+**Cajas.** `screen_glitch.gdshader` usa cuatro capas de rejilla con tamaños distintos (a 720p):
+
+| Capa | Tamaño |
+|---|---|
+| Tiras finas | 32 × 12 px |
+| Cuadrados | 20 px |
+| Puntos | 10 × 6 px |
+| Barras | 53 × 16 px |
+
+Los colores son los de las barras de una carta de ajuste: blanco, amarillo, cian, verde, magenta, rojo y azul. Cada caja puede ser:
+- de color sólido (55 %);
+- un solo canal RGB de la imagen (30 %);
+- la imagen invertida (15 %).
+
+Las cajas no caen en la zona del texto del HUD (arriba a la izquierda y arriba a la derecha), para que una caja blanca o amarilla no tape letras blancas. La densidad del golpe se reduce.
+
+**Ventana de error.** La fuente HomeVideo es monoespaciada (10 px por carácter a 16 px), pero el kerning al dibujar cadenas acortaba la fila superior (375 px en vez de 390). Por eso los bordes `|` no cuadraban y el fondo sobresalía por la derecha.
+
+Todo el texto de `CyborgDamageFx` se dibuja ahora carácter a carácter sobre una rejilla fija, como un terminal, y `line_rect` mide igual. El fondo de la ventana se ajusta al marco ASCII con el mismo margen de 6 px por los cuatro lados (`POPUP_PAD`). La posición se alinea a la rejilla de píxel del HUD.
+
+**Robustez.** El glitch del golpe descuenta como máximo 1/30 s por fotograma, así que un tirón de rendimiento no lo hace desaparecer. Hay una prueba unitaria para ello.
+
+Capturas reales: golpe con 90 % de vida, y 25 % y 5 % de vida. Importación, unitarias, integración y arranque F5 PASS. Aprobación visual pendiente.
+
 ## D-080 · Un glitch por golpe y glitch permanente bajo el 50 % · 2026-12-14 · APROBADA como encargo
 
 El creador precisa D-079:

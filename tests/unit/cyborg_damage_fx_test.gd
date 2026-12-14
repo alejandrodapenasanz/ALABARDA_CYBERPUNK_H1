@@ -141,5 +141,8 @@ func test_screen_glitch_grows_as_health_drops_and_spikes_on_hits() -> void:
     assert_float(fx.hit_glitch()).is_equal(0.0)
     fx.on_damaged(_hit(DamageInfo.HITSCAN, 10.0), 10.0, 100.0)  # a hit glitches even at high health
     assert_float(fx.hit_glitch()).is_greater(0.3)
-    fx._process(CyborgDamageFx.HIT_GLITCH_S + 0.01)
+    fx._process(0.5)  # a frame hitch does not swallow the glitch
+    assert_float(fx.hit_glitch()).is_greater(0.0)
+    for frame in int(ceil((CyborgDamageFx.HIT_GLITCH_S + 0.05) * 60.0)):
+        fx._process(1.0 / 60.0)
     assert_float(fx.hit_glitch()).is_equal(0.0)
