@@ -25,7 +25,9 @@ const TV_SCREEN := {"center": Vector3(0.0435, 0.3545, 0.248), "size": Vector2(0.
 const BRICK_SCREEN := {"center": Vector3(-0.137, 0.264, 0.112), "size": Vector2(0.404, 0.296), "tilt_deg": -5.9}
 ## D-069/D-070 · Stack of three different old TVs left of the desk, set apart from it, bottom to top.
 ## Each one is centred on the stack axis by its real bounds and rests on top of the previous one.
-const STACK_BASE := Vector3(-2.45, 0.0, 0.25)
+const STACK_BASE := Vector3(-2.6, 0.0, 0.25)
+## D-071 · the creator asks for bigger TVs.
+const STACK_SCALE := 1.4
 ## The office TV has rabbit-ear antennas, so it goes on top: nothing can rest on them.
 const TV_STACK := [
     {"model": CRT_VHS, "size": Vector3(1.0, 0.95, 0.6), "yaw": 0.50, "offset": Vector2.ZERO, "sheet": "screen_display_2"},
@@ -164,9 +166,9 @@ func _tv_stack() -> void:
         var label := "StackTV%d" % (i + 1)
         var built := false
         if level.model == OFFICE_TV:
-            built = _overlay_screen(label, OFFICE_TV, TV_SCREEN, Vector3.ZERO, level.size.x, level.yaw, level.sheet, Vector3.ZERO, 1.1 * i)
+            built = _overlay_screen(label, OFFICE_TV, TV_SCREEN, Vector3.ZERO, level.size.x * STACK_SCALE, level.yaw, level.sheet, Vector3.ZERO, 1.1 * i)
         else:
-            built = _gltf_screen(label, level.model, "Screen", Vector3.ZERO, level.size, level.yaw, Color("b4b0a2"), level.sheet)
+            built = _gltf_screen(label, level.model, "Screen", Vector3.ZERO, level.size * STACK_SCALE, level.yaw, Color("b4b0a2"), level.sheet)
         if not built:
             continue
         var tv := get_node(label) as Node3D

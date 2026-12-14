@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-071 · Menos pixelado a media distancia y televisores más grandes · 2026-12-14 · APROBADA como encargo
+
+Con una captura, el creador indica que de cerca las pantallas se ven demasiado pixeladas y pide televisores más grandes. Con D-068 todo lo que estaba a menos de 4 m usaba el píxel máximo, así que la mesa y las teles, a unos 2 m, quedaban igual de pixeladas que el arma. Nueva curva: el píxel máximo (3 px a 720p) solo se aplica hasta 0,7 m, es decir, al arma y las manos. A partir de ahí baja gradualmente hasta 1 px a 6 m, de modo que a 2 m queda en unos 2 px. Los GIF no son la causa: tienen fotogramas de 256 px y filtro lineal. La torre D-070 se escala ×1,4, pasa a 2,19 m y su eje se mueve a x −2,6 para mantener la separación con la mesa. Importación, unitarias, integración y arranque F5 PASS, con capturas reales desde la vista del jugador a 2,3 m. Aprobación visual pendiente.
+
 ## D-070 · Torre de tres televisores distintos · 2026-12-14 · APROBADA como encargo
 
 El creador pide que la torre de D-069 use televisores antiguos de tipos diferentes. Se sustituyen los tres terminales "brick" iguales. De abajo arriba: CRT con VHS (A-001, CC0), CRT (A-001, CC0) y televisor de oficina con antenas (A-006), que va arriba para que nada se apoye en las antenas. Giros de 0,50, 0,15 y 0,75 rad. Cada aparato se centra en el eje de la torre según sus límites reales y se apoya sobre el anterior. Altura total 1,56 m. La colisión usa la altura medida. El pack `PS1_RETRO_TV` no se usa: su licencia sigue UNVERIFIED. Imágenes provisionales A-023, a la espera de las fotos del creador. Importación, unitarias, integración y arranque F5 PASS, con captura real. Aprobación visual pendiente.

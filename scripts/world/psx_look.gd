@@ -24,9 +24,10 @@ const MATERIAL_PARAMS := {
 }
 ## D-067 · clean pixels: no grain, no dither, 7-bit color, whole pixels.
 ## D-068 · pixel size by distance: near_pixel up to near_dist metres, far_pixel from far_dist.
+## D-071 · near_pixel only for the weapon and hands (< 0.7 m); a room at 2 m already gets ~2 px.
 ## Pixel sizes are given at 720 lines; _fit_pixel_size scales them with the real window height.
 const SCREEN_PARAMS := {
-    "near_pixel": 3.0, "far_pixel": 1.0, "near_dist": 4.0, "far_dist": 18.0,
+    "near_pixel": 3.0, "far_pixel": 1.0, "near_dist": 0.7, "far_dist": 6.0,
     "color_bits": 7.0, "vignette": 0.2,
 }
 const REFERENCE_HEIGHT := 720.0
