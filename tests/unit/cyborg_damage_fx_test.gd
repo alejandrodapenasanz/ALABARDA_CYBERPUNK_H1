@@ -129,3 +129,17 @@ func test_chevrons_hug_the_aim_area_clear_of_every_window() -> void:
         assert_float(rect.get_center().distance_to(SCREEN * 0.5)).is_less(260.0)
         for panel in fx.visible_panel_rects():
             assert_bool(rect.intersects(panel)).override_failure_message("%s at %.2f" % [rect, angle]).is_false()
+
+
+func test_screen_glitch_grows_as_health_drops_and_spikes_on_hits() -> void:
+    var fx := _fx()
+    var expected := {100: 0.0, 60: 0.0, 50: 0.0, 40: 0.2, 25: 0.5, 10: 0.8, 0: 1.0}
+    for health in expected:
+        fx.set_health(float(health), 100.0)
+        assert_float(fx.glitch_level()).override_failure_message("health %d" % health).is_equal_approx(expected[health], 0.001)
+    fx.set_health(100.0, 100.0)
+    assert_float(fx.hit_glitch()).is_equal(0.0)
+    fx.on_damaged(_hit(DamageInfo.HITSCAN, 10.0), 10.0, 100.0)  # a hit glitches even at high health
+    assert_float(fx.hit_glitch()).is_greater(0.3)
+    fx._process(CyborgDamageFx.HIT_GLITCH_S + 0.01)
+    assert_float(fx.hit_glitch()).is_equal(0.0)

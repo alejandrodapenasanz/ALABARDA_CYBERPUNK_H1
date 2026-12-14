@@ -348,3 +348,24 @@ func test_f1_toggles_help_and_contract_clock_skips_the_pause() -> void:
     game.pause_menu.close()
     var second = await _game()
     assert_str(second.help_label.text).not_contains("WELCOME")  # gone once an option was saved (F1)
+
+
+## D-079 · The low-health screen glitch can be turned off in OPTIONS, at once and persistently.
+func test_screen_glitch_option_turns_the_effect_off() -> void:
+    var game = await _game()
+    var menu: PauseMenu = game.pause_menu
+    var fx: CyborgDamageFx = game.damage_fx
+    var glitch: ColorRect = fx.get_node("ScreenGlitch")
+    fx.set_health(10.0, 100.0)
+    await get_tree().process_frame
+    assert_bool(glitch.visible).is_true()
+    menu.open()
+    menu.select_tab(PauseMenu.TABS.find("OPTIONS"))
+    menu.cursor = PauseMenu.OPTIONS.find("glitch_enabled")
+    menu.confirm()
+    assert_bool(game.settings.glitch_enabled).is_false()
+    assert_bool(GameSettings.load_from(game.settings.path).glitch_enabled).is_false()
+    menu.close()
+    await get_tree().process_frame
+    assert_bool(glitch.visible).is_false()
+    fx.set_health(100.0, 100.0)

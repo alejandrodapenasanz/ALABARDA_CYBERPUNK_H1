@@ -16,12 +16,12 @@ signal quit_requested
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const TABS: Array[String] = ["MENU", "OPTIONS", "CONTROLS", "CROSSHAIR"]
 const OPTIONS: Array[String] = ["mouse_sensitivity", "master_volume", "fov", "window_mode", "resolution",
-        "psx_enabled", "help_visible", "captions", "gloves_enabled"]
+        "psx_enabled", "help_visible", "captions", "gloves_enabled", "glitch_enabled"]
 const OPTION_NAMES := {
     "mouse_sensitivity": "MOUSE SENSITIVITY", "master_volume": "VOLUME", "fov": "FIELD OF VIEW",
     "window_mode": "WINDOW", "resolution": "RESOLUTION", "psx_enabled": "PSX EFFECT (F10)",
     "help_visible": "ON-SCREEN HELP (F1)", "captions": "SOUND CAPTIONS",
-    "gloves_enabled": "GLOVES",
+    "gloves_enabled": "GLOVES", "glitch_enabled": "SCREEN GLITCH",
 }
 const ROW_HEIGHT := 30.0
 

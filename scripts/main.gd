@@ -754,6 +754,8 @@ func apply_settings() -> void:
         psx_look.set_gloves(settings.gloves_enabled)
     help_label.visible = settings.help_visible
     crosshair.apply(settings.crosshair)
+    if damage_fx != null:
+        damage_fx.glitch_enabled = settings.glitch_enabled
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

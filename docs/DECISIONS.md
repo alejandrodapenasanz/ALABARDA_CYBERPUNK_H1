@@ -1,5 +1,29 @@
 # DECISIONS — registro maestro vigente
 
+## D-079 · Glitch de pantalla a medida que baja la vida · 2026-12-14 · APROBADA como encargo
+
+Encargo del creador: «efecto glitchy mientras la vida baja, como un flickering glitch». La visión del ciborg falla como una señal estropeada.
+
+`resources/shaders/psx/screen_glitch.gdshader` es un shader de pantalla completa sobre la vista 3D. Lo controla `CyborgDamageFx` desde un `ColorRect` que va bajo el resto del HUD, así que el texto, las ventanas y la mira se siguen leyendo.
+
+**Intensidad.** Es 0 por encima del 50 % de salud y sube linealmente hasta 1 al 0 % (`glitch_level()`, PROVISIONAL_VALUE). Cada impacto añade además un pico breve (0,3 s) aunque la salud sea alta.
+
+**Eventos.** Se deciden 14 veces por segundo. La probabilidad es del 4 % al empezar y llega a más del 50 % cerca de la muerte; durante un pico de golpe, siempre. En cada evento:
+- franjas horizontales de altura aleatoria saltan de lado;
+- la separación RGB se ensancha;
+- alguna franja cae al rojo del HUD;
+- la imagen se oscurece un poco.
+
+Fuera de los eventos, con salud baja quedan una separación RGB leve y una banda oscura que va bajando.
+
+**Fotosensibilidad.** Los cambios de brillo son contenidos (como mucho −22 %). Además, el efecto se puede desactivar en Esc → OPTIONS → SCREEN GLITCH. Es la opción `glitch_enabled` de `GameSettings`: activada por defecto, se guarda y se aplica al momento. Así se cumple la regla de la ART_BIBLE de que los efectos retro se puedan desactivar.
+
+Pruebas añadidas:
+- unitaria: curva de intensidad según la salud y pico tras un golpe que se apaga;
+- integración: la opción apaga el efecto al momento y se guarda.
+
+Ráfaga de capturas reales a 30 % y 8 % de salud. Importación, unitarias, integración y arranque F5 PASS. Aprobación visual pendiente.
+
 ## D-078 · Juego íntegramente en inglés · 2026-12-14 · APROBADA
 
 Decisión del creador: «Quiero TODO el juego en inglés. Generaré una única versión del juego». No habrá localización ni versión en español. Todo texto visible para el jugador pasa a inglés, y todo texto nuevo del juego se escribe en inglés. La documentación del proyecto (DECISIONS, AGENTS, entregas) sigue en español.

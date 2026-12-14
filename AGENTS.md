@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-14 · D-079**. Glitch de pantalla completa sobre la vista 3D desde el 50 % de salud, más fuerte y frecuente cuanto menos vida; pico breve en cada golpe. Desactivable en OPTIONS → SCREEN GLITCH. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-14 · D-078**. El juego es íntegramente en inglés (una sola versión): todo texto visible y todo texto nuevo, en inglés. Ids y claves de guardado intactos. Documentación del proyecto en español. En `B6-B7`. [Decisión](docs/DECISIONS.md). Sin merge ni push.
 
 **2026-12-14 · D-077**. Ventanas de aviso por tramos de salud (1 al 50 % … 5 al 10 %) y efecto de daño dibujado pixelado con shader CRT. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.

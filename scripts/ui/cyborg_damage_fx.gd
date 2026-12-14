@@ -13,9 +13,16 @@ extends Control
 ## Red is the approved health colour. Nothing is ever drawn over the aiming area (AIM_CLEAR around the
 ## centre), the hit windows never cover the persistent ones and everything stays inside SAFE_MARGIN:
 ## layout() is checked by tests. Draws only; it never changes health, damage or controls. Pausable (D-075).
+## D-079 · Below 50 % health the cyborg's vision glitches: a full-screen shader (screen_glitch.gdshader)
+## over the 3D view, under the HUD, with flickering glitch events that get more frequent and stronger as
+## health drops (glitch_level()), plus a short spike on every hit. Can be turned off (glitch_enabled).
 
 const FONT := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const CRT_SHADER := preload("res://resources/shaders/psx/hud_crt.gdshader")
+const GLITCH_SHADER := preload("res://resources/shaders/psx/screen_glitch.gdshader")
+## Health at which the screen glitch starts (0 above it, 1 at 0 %). PROVISIONAL_VALUE.
+const GLITCH_FROM := 0.5
+const HIT_GLITCH_S := 0.3
 const RED := Color(1.0, 0.24, 0.22)
 const WHITE := Color(0.95, 0.93, 0.9)
 const DARK := Color(0.06, 0.0, 0.02)
@@ -75,6 +82,10 @@ var _viewport: SubViewport
 var _canvas: Control
 var _screen: TextureRect
 var _font: FontFile
+var _glitch: ColorRect
+var _hit_glitch := 0.0
+## Esc -> OPTIONS -> SCREEN GLITCH (photosensitivity / taste).
+var glitch_enabled := true
 
 
 func _ready() -> void:
@@ -84,6 +95,16 @@ func _ready() -> void:
     _font = FONT.duplicate()
     _font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
     _font.hinting = TextServer.HINTING_NORMAL
+    # Screen glitch first: it distorts the 3D view only; the windows and the rest of the HUD stay on top.
+    _glitch = ColorRect.new()
+    _glitch.name = "ScreenGlitch"
+    _glitch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _glitch.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    var glitch_material := ShaderMaterial.new()
+    glitch_material.shader = GLITCH_SHADER
+    _glitch.material = glitch_material
+    _glitch.visible = false
+    add_child(_glitch)
     _viewport = SubViewport.new()
     _viewport.name = "LowRes"
     _viewport.transparent_bg = true
@@ -138,6 +159,7 @@ func on_damaged(info: DamageInfo, applied: float, maximum: float) -> void:
     _bands_left = BANDS_S * (0.6 + strength * 0.6)
     _band_strength = strength
     _bands_seed = _rng.randi()
+    _hit_glitch = maxf(_hit_glitch, strength)
     _add_popup(info.damage_type if MESSAGES.has(info.damage_type) else DamageInfo.ENVIRONMENT)
     var origin: Variant = _origin_of(info)
     if origin != null and player != null:
@@ -154,7 +176,18 @@ func set_health(current: float, maximum: float) -> void:
     _redraw()
 
 
+## Screen glitch strength from health: 0 above GLITCH_FROM, rising to 1 at 0 %.
+func glitch_level() -> float:
+    return clampf((GLITCH_FROM - health_ratio) / GLITCH_FROM, 0.0, 1.0)
+
+
+## Short spike after a hit (0..1), fading over HIT_GLITCH_S.
+func hit_glitch() -> float:
+    return _hit_glitch
+
+
 func clear() -> void:
+    _hit_glitch = 0.0
     popups.clear()
     _bands_left = 0.0
     _direction_left = 0.0
@@ -298,6 +331,14 @@ func _process(delta: float) -> void:
     popups.assign(popups.filter(func(popup): return popup.age < POPUP_LIFE))
     _bands_left = maxf(_bands_left - delta, 0.0)
     _direction_left = maxf(_direction_left - delta, 0.0)
+    _hit_glitch = maxf(_hit_glitch - delta / HIT_GLITCH_S, 0.0)
+    if _glitch != null:
+        var level := glitch_level()
+        _glitch.visible = glitch_enabled and (level > 0.0 or _hit_glitch > 0.0)
+        if _glitch.visible:
+            var glitch_material := _glitch.material as ShaderMaterial
+            glitch_material.set_shader_parameter("intensity", level)
+            glitch_material.set_shader_parameter("burst", _hit_glitch)
     if _screen != null:
         var material := _screen.material as ShaderMaterial
         material.set_shader_parameter("glitch", clampf(_bands_left / BANDS_S, 0.0, 1.0) * _band_strength)
