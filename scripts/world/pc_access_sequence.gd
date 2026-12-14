@@ -8,6 +8,8 @@ extends Node
 ## The animation always plays and cannot be skipped (creator's choice); while it runs every input is
 ## swallowed, so neither the pause menu nor the world reacts. Uses its own Camera3D: the player's camera,
 ## weapon and hands are hidden meanwhile and restored afterwards.
+## D-075 · While the player is at the PC (from F until the camera is back) the whole world is frozen,
+## like the pause menu (SceneTree.paused): only this sequence and the shop terminal keep running.
 
 enum State { IDLE, APPROACH, LOGIN, PANEL, RETURN }
 
@@ -30,6 +32,7 @@ var _target: Transform3D
 
 func setup(owner: Hideout) -> void:
     hideout = owner
+    process_mode = Node.PROCESS_MODE_ALWAYS
     camera = Camera3D.new()
     camera.name = "PcCamera"
     camera.near = 0.02
@@ -39,6 +42,8 @@ func setup(owner: Hideout) -> void:
 
 
 func _exit_tree() -> void:
+    if busy() and is_inside_tree():
+        get_tree().paused = false
     # The login screen lives in the laptop's viewport only once used; free it if it never was.
     if is_instance_valid(screen) and screen.get_parent() == null:
         screen.free()
@@ -61,6 +66,7 @@ func start(actor: Node) -> bool:
     _target = close_up_transform(camera.fov)
     camera.global_transform = _from
     camera.make_current()
+    get_tree().paused = true
     player.camera.visible = false  # weapon and hands hang from it
     if PsxLook.current != null:
         PsxLook.current.set_close_up(true)  # the pixel effect must not eat the ASCII text
@@ -146,6 +152,7 @@ func _begin_return() -> void:
 
 
 func _finish() -> void:
+    get_tree().paused = false
     player.camera.visible = true
     player.camera.make_current()
     player.input_enabled = true

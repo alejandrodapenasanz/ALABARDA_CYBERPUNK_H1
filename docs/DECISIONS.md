@@ -1,5 +1,17 @@
 # DECISIONS — registro maestro vigente
 
+## D-075 · El mundo se congela mientras se usa el PC · 2026-12-14 · APROBADA como encargo
+
+Nota del creador: «mientras estás en el PC, todo se para».
+
+Desde que se pulsa F en el portátil hasta que la cámara vuelve a la vista del jugador, el juego queda congelado con el mismo mecanismo que el menú de pausa (`SceneTree.paused`). Se detienen el jugador, la física, las entregas, las pantallas animadas y el resto del mundo. También se pausa el reloj del contrato si hay uno activo. Solo siguen activos la secuencia de acceso (cámara y login) y el terminal de compras.
+
+El reinicio del intento tras actualizar firmware usa una cuenta atrás que también se congela, así que ocurre después de recuperar el control.
+
+El modo directo, que solo usan los tests de tienda, no cambia. El test de acceso comprueba la pausa y qué nodos siguen procesando.
+
+Importación, unitarias, integración y arranque F5 PASS. Una ejecución intermedia falló una vez en `enemy_test` (navegación, ajeno a este cambio) y la siguiente pasó completa. Aprobación visual pendiente.
+
 ## D-074 · Pantalla del portátil medida sobre la malla · 2026-12-14 · APROBADA como encargo
 
 Con una captura, el creador indica que el negro del login no llena toda la pantalla del portátil: quedan franjas azul oscuro a los lados.

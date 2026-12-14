@@ -672,6 +672,11 @@ func _on_pc_view_changed(active: bool) -> void:
             if is_instance_valid(child):
                 child.visible = _hud_before_pc[child]
         _hud_before_pc.clear()
+    if contract != null:  # D-075: the world is frozen at the PC, like the pause menu
+        if active:
+            contract.run.pause_clock()
+        else:
+            contract.run.resume_clock()
     _refresh_crosshair()
 
 

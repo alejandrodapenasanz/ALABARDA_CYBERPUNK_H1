@@ -69,6 +69,7 @@ var _fit_rect := Rect2()
 
 func _ready() -> void:
     visible = false
+    process_mode = Node.PROCESS_MODE_ALWAYS  # D-075: usable while the world is frozen at the PC
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     _panel = Panel.new()

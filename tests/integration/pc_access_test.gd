@@ -87,6 +87,11 @@ func test_close_up_login_panel_and_back() -> void:
     assert_bool(hideout.pc.action.call(player)).is_true()
     # Cinematic camera, nothing of the FPS or HUD on screen, no control.
     assert_bool(access.busy()).is_true()
+    assert_bool(get_tree().paused).is_true()  # D-075: the world is frozen at the PC
+    assert_bool(game.player.can_process()).is_false()
+    assert_bool(hideout.bay.can_process()).is_false()  # deliveries wait too
+    assert_bool(game.terminal.can_process()).is_true()
+    assert_bool(access.can_process()).is_true()
     assert_object(get_viewport().get_camera_3d()).is_same(access.camera)
     assert_bool(player.camera.visible).is_false()
     assert_bool(player.input_enabled).is_false()
@@ -114,6 +119,7 @@ func test_close_up_login_panel_and_back() -> void:
     _advance(access, 0.3)
     assert_bool(game.terminal.is_open()).is_true()
     assert_int(access.state).is_equal(PcAccessSequence.State.PANEL)
+    assert_bool(get_tree().paused).is_true()
     # The menu sits inside the laptop screen and the close-up holds still (no sway).
     var screen_rect := access.laptop_screen_rect().grow(1.0)
     assert_bool(screen_rect.encloses(game.terminal.panel_rect())).override_failure_message(
@@ -127,6 +133,7 @@ func test_close_up_login_panel_and_back() -> void:
     assert_bool(player.input_enabled).is_false()
     _advance(access, PcAccessSequence.RETURN_S + 0.1)
     assert_bool(access.busy()).is_false()
+    assert_bool(get_tree().paused).is_false()
     assert_object(get_viewport().get_camera_3d()).is_same(player.camera)
     assert_bool(player.camera.visible).is_true()
     assert_bool(player.input_enabled).is_true()
