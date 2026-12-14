@@ -17,15 +17,19 @@ const BARE_HANDS := preload("res://resources/art_samples/arms/arms_rig_arms_01.p
 
 ## D-054 · psx_shader: the only look, between PS1 and PS2. Gouraud shading (render_mode
 ## vertex_lighting), perspective-correct bilinear textures, slight vertex wobble, 24-bit material
-## color; screen at pixel x2.5 with light 6-bit banding, grain and vignette.
+## color. D-067 replaces the screen part: clean whole pixels, 7-bit color, vignette, no grain/dither.
 const MATERIAL_PARAMS := {
     "pixel_size": 2.0, "snap_strength": 0.25, "affine": 0.0, "affine_limit": 2.0,
     "texture_filter": 2, "color_bits": 8.0, "dither_amount": 0.0, "lit": 1.0,
 }
+## D-067 · clean pixels: no animated grain, no Bayer dither, 7-bit color, integer pixel size.
+## screen_pixel_size is the size at 720 lines; _fit_pixel_size scales it with the real window height
+## so the look is the same at every resolution.
 const SCREEN_PARAMS := {
-    "screen_amount": 1.0, "screen_pixel_size": 2.5, "screen_color_bits": 6.0,
-    "screen_dither": 0.3, "grain": 0.07, "vignette": 0.2,
+    "screen_amount": 1.0, "screen_pixel_size": 3.0, "screen_color_bits": 7.0,
+    "screen_dither": 0.0, "grain": 0.0, "vignette": 0.2,
 }
+const REFERENCE_HEIGHT := 720.0
 
 static var enabled := true
 
@@ -57,6 +61,8 @@ func _ready() -> void:
         material.set_shader_parameter(key, SCREEN_PARAMS[key])
     screen.material = material
     _layer.add_child(screen)
+    get_window().size_changed.connect(_fit_pixel_size)
+    _fit_pixel_size()
     get_tree().node_added.connect(_on_node_added)
     _queue(get_tree().current_scene if get_tree().current_scene != null else get_parent())
     _apply_enabled()
@@ -75,6 +81,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func set_enabled(value: bool) -> void:
     enabled = value
     _apply_enabled()
+
+
+## Whole pixels only: a fractional size makes cells alternate widths and shimmer.
+func _fit_pixel_size() -> void:
+    var height := float(get_window().size.y)
+    var size := maxf(1.0, roundf(SCREEN_PARAMS["screen_pixel_size"] * height / REFERENCE_HEIGHT))
+    (screen.material as ShaderMaterial).set_shader_parameter("screen_pixel_size", size)
 
 
 func set_gloves(value: bool) -> void:

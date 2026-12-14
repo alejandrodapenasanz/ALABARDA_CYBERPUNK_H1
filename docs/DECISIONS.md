@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-067 · Píxel limpio sin grano · 2026-12-14 · APROBADA como encargo
+
+El creador mantiene el pixelado y las sombras de D-054, pero rechaza el aspecto granulado. Comparó capturas reales de Godot y eligió el ajuste limpio. El efecto de pantalla queda sin grano animado (`grain` 0) y sin dither Bayer (`screen_dither` 0), con color de 7 bits y la viñeta 0,2 sin cambios. El tamaño de píxel pasa de 2,5 a un valor entero: 3 a 720 líneas, escalado con la altura real de la ventana y redondeado (5 a 1080p). Así se evitan las celdas alternas de 2 y 3 px y el aspecto es igual en todas las resoluciones. El material PSX, F10 y el HUD no cambian. Importación, unitarias, integración y arranque F5 PASS. Chequeo estático NOT_RUN (falta gdtoolkit). Aprobación visual en juego pendiente del creador.
+
 ## D-066 · Tipos de mira y volumen del revólver · 2026-12-13 · APROBADA como encargo
 
 El creador aporta una captura con barras transversales y pide distintos tipos en el menú, además de un revólver más grande. La pestaña Mira incorpora siete tipos editables. Barras XL reproduce los parámetros de la captura y Barras ofrece la variante compacta. Se mantienen los ajustes existentes hasta que se elija otra mira.
