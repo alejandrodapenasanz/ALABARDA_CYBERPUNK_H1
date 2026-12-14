@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"hard"
-display_name = "DIFÍCIL"
+display_name = "HARD"
 enemy_health_scale = 1.25
 enemy_damage_scale = 1.4
 enemy_detect_time_scale = 0.75

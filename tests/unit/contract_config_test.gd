@@ -42,7 +42,7 @@ func test_payout_maths_per_difficulty() -> void:
     assert_bool(config.max_payout("normal") < config.max_payout("hard")).is_true()
     var partial := config.payout("normal", ["ghost_floor_1"])
     assert_int(partial.total).is_equal(1600)
-    assert_str(partial.bonuses[0].name).is_equal("FANTASMA EN LA PLANTA 1")
+    assert_str(partial.bonuses[0].name).is_equal("GHOST ON FLOOR 1")
 
 
 func test_unknown_and_repeated_objectives_pay_nothing() -> void:

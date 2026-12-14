@@ -92,14 +92,14 @@ func _desktop() -> void:
     _text(Vector2(24, 76), "MERCENARY", _ink, 40)
     _text(Vector2(24, 113), "WORKSTATION", _ink, 40)
     _text(Vector2(26, 140), "SECURE ACCESS / 01", _secondary)
-    var labels := ["01  FIRMWARE", "02  ARMAS / MEJORAS", "03  ENTREGAS", "04  CONTRATOS"]
+    var labels := ["01  FIRMWARE", "02  WEAPONS / UPGRADES", "03  DELIVERIES", "04  CONTRACTS"]
     for i in range(labels.size()):
         var y := 162 + i * 32
         draw_rect(Rect2(24, y, 352, 28), Color("11152b"))
         draw_rect(Rect2(24, y, 3, 28), _dim)
         _text(Vector2(36, y + 22), labels[i])
     draw_rect(Rect2(24, 306, 352, 40), _dim, false)
-    _text(Vector2(44, 334), "SESION ACTIVA" if session_active else "[ F ]  ACCEDER", _accent)
+    _text(Vector2(44, 334), "SESSION ACTIVE" if session_active else "[ F ]  ACCESS", _accent)
 
 
 ## An original mechanical head, constructed as projected polygon rings with a slow inspection turn.

@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-14 · D-078**. El juego es íntegramente en inglés (una sola versión): todo texto visible y todo texto nuevo, en inglés. Ids y claves de guardado intactos. Documentación del proyecto en español. En `B6-B7`. [Decisión](docs/DECISIONS.md). Sin merge ni push.
+
 **2026-12-14 · D-077**. Ventanas de aviso por tramos de salud (1 al 50 % … 5 al 10 %) y efecto de daño dibujado pixelado con shader CRT. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-14 · D-076**. Daño de ciborg en el HUD: ventanas de error ASCII por impacto, interferencia, chevrón de dirección y panel WARNING (≤40 %) / DANGER (≤20 %). En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.

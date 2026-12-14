@@ -17,7 +17,7 @@ func _ready() -> void:
     var title := data.display_name
     if data.id == &"pistol_suppressed":
         title = WeaponSlots.RANGE_PISTOLS.get(StringName(data.pistol_model.to_lower()), title)
-    prompt = "F  ·  RECOGER %s EN EL SLOT SELECCIONADO" % title
+    prompt = "F  ·  PICK UP %s INTO THE SELECTED SLOT" % title
     var preview := Weapon.new()
     preview.data = data
     preview.first_person = false
@@ -47,7 +47,7 @@ func _ready() -> void:
     collider.position = bounds.get_center() + preview.position
     add_child(collider)
     var label := Label3D.new()
-    label.text = "%s\nF · recoger" % title
+    label.text = "%s\nF · pick up" % title
     label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     label.position = Vector3(0, bounds.size.y + 0.45, 0)
     label.font_size = 30

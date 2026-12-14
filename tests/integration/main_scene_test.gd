@@ -44,11 +44,11 @@ func test_default_scene_health_damage_and_regen_update_hud() -> void:
     game.player.health.auto_process = false
     game.player.take_damage(30)
     assert_float(game.health_bar.value).is_equal(70.0)
-    assert_str(game.health_label.text).is_equal("SALUD  70 / 100")
+    assert_str(game.health_label.text).is_equal("HEALTH  70 / 100")
     game.player.health.advance(5.0)
     game.player.health.advance(6.0)
     assert_float(game.health_bar.value).is_equal(100.0)
-    assert_str(game.health_label.text).is_equal("SALUD  100 / 100")
+    assert_str(game.health_label.text).is_equal("HEALTH  100 / 100")
 
 
 func test_default_scene_shot_reaches_target_and_updates_feedback() -> void:
@@ -66,7 +66,7 @@ func test_default_scene_shot_reaches_target_and_updates_feedback() -> void:
     assert_bool(game.player.fire()).is_true()
     game.player.weapon.animation_player.advance(0.05)
     assert_float(target.health.health).is_equal(target.max_health - game.player.weapon.damage)
-    assert_str(game.hud_feedback.text).contains("IMPACTO CUERPO")
+    assert_str(game.hud_feedback.text).contains("HIT BODY")
     assert_float(game.player.health.health).is_equal(100.0)
 
 
@@ -163,7 +163,7 @@ func test_b3_security_layout_and_alarm_does_not_persist_across_retry() -> void:
     assert_int(network.enemies.size()).is_equal(4)
     for camera in network.cameras:
         assert_object(network.camera_links.get(camera)).is_not_null()
-    assert_str(game.stealth_text()).is_equal("SIGILO · OCULTO")
+    assert_str(game.stealth_text()).is_equal("STEALTH · HIDDEN")
     var panel: AlarmPanel = network.panels[0]
     panel.config = panel.config.duplicate()
     panel.config.alarm_arm_s = 0.05
@@ -171,7 +171,7 @@ func test_b3_security_layout_and_alarm_does_not_persist_across_retry() -> void:
     for frame in range(10):
         await get_tree().physics_frame
     assert_bool(network.general_alarm).is_true()
-    assert_str(game.stealth_text()).contains("PERDIDO")
+    assert_str(game.stealth_text()).contains("LOST")
     for enemy in network.enemies:
         assert_bool(enemy.brain.general_alarm).is_true()
     # retry = a new instance of the level scene (what the death restart reloads): clean security state
@@ -193,7 +193,7 @@ func test_b3_security_layout_and_alarm_does_not_persist_across_retry() -> void:
         assert_int(camera.state).is_not_equal(SecurityCamera.State.DISABLED)
     for enemy in fresh.enemies:
         assert_bool(enemy.brain.general_alarm).is_false()
-    assert_str(game.stealth_text()).is_equal("SIGILO · OCULTO")
+    assert_str(game.stealth_text()).is_equal("STEALTH · HIDDEN")
 
 
 func test_b3_sector_cameras_see_their_area_and_panels_are_reachable() -> void:

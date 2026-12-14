@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"rifle_suppressed"
 rifle_model = "AS_VAL"
-display_name = "RIFLE SILENCIADO"
+display_name = "SUPPRESSED RIFLE"
 kind = 0
 suppressed = true
 damage = 90.0

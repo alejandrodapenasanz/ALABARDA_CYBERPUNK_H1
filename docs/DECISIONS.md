@@ -1,5 +1,30 @@
 # DECISIONS — registro maestro vigente
 
+## D-078 · Juego íntegramente en inglés · 2026-12-14 · APROBADA
+
+Decisión del creador: «Quiero TODO el juego en inglés. Generaré una única versión del juego». No habrá localización ni versión en español. Todo texto visible para el jugador pasa a inglés, y todo texto nuevo del juego se escribe en inglés. La documentación del proyecto (DECISIONS, AGENTS, entregas) sigue en español.
+
+**Alcance.** Se traduce todo el texto visible para el jugador:
+- HUD, avisos y prompts;
+- menú de pausa, opciones, controles y mira;
+- terminal de compra (pestañas WEAPONS/UPGRADES/DELIVERIES/CONTRACTS, FIRMWARE), arsenal y resultado del contrato;
+- login KAGEMORI (USER/PASSWORD, ACCESS GRANTED, LOADING) y efectos de daño D-076/D-077;
+- mesa de montaje, guarida, vitrina, carteles, seguridad y alarma, jefe y contrato;
+- laboratorio de arte;
+- textos de los recursos `.tres`: armas, enemigos, dificultad, firmware, catálogo, contrato y trofeos.
+
+**Glosario.** SAFEHOUSE, CREDITS, HEALTH, ENERGY, INTEGRITY, STEALTH · HIDDEN, F · pick up, WORKBENCH, SUPPRESSED PISTOL, DOUBLE-BARREL SHOTGUN, CHAINSWORD, SUPPRESSED RIFLE, REVOLVER, EASY/NORMAL/HARD, YOU DIED.
+
+**Sin cambios.** No cambian ids, claves, `&"..."`, nombres de nodos, acciones de entrada ni claves de guardado, así que las partidas guardadas siguen cargando. Los presets de mira se guardan como valores, no por nombre. Las pestañas de los menús se renombraron junto con su lógica.
+
+**Ajustes de anchura:**
+- el campo de clave del login se ensancha a 8 caracteres y las filas del recuadro siguen midiendo 42;
+- la columna de nombre de arma en la tienda pasa a 21 caracteres por «DOUBLE-BARREL SHOTGUN».
+
+Se exceptúa la etiqueta de prueba de tipografía «Ñá» del laboratorio de arte, que comprueba la fuente.
+
+Las pruebas que comprobaban textos se actualizan sin debilitarlas. Importación, unitarias, integración y arranque F5 PASS. Una ejecución intermedia falló en `enemy_test`, el fallo intermitente de navegación ya conocido. Capturas reales del HUD, el login y el panel.
+
 ## D-077 · Ventanas de aviso por tramos de salud y aspecto CRT pixelado · 2026-12-14 · APROBADA como encargo
 
 Tras ver D-076, el creador pide dos cambios:

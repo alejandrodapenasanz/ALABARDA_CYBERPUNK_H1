@@ -54,8 +54,8 @@ static func populate(world: Node3D) -> void:
     world.sample_nodes.append(crt)
     world.box(world, Vector3(-3.1, .02, -2.4), Vector3(.045, .04, 1.7), dark)
     world.box(world, Vector3(-3.1, 1.0, -3.2), Vector3(.045, 2, .04), dark)
-    _sign(world, "TerminalSign", "TALLER / 04\nEN LÍNEA", Vector3(-3.3, 2.36, -3.78), Vector2(1.8, .72))
-    _sign(world, "ServiceSign", "SERVICIO\nSECTOR 04", Vector3(3.8, 2.55, -3.78), Vector2(1.6, .64))
+    _sign(world, "TerminalSign", "WORKSHOP 04\nONLINE", Vector3(-3.3, 2.36, -3.78), Vector2(1.8, .72))
+    _sign(world, "ServiceSign", "SERVICE\nSECTOR 04", Vector3(3.8, 2.55, -3.78), Vector2(1.6, .64))
     # Dos muestras del pack industrial, nunca el catálogo completo.
     var industrial: Node = world.INDUSTRIAL.instantiate()
     for spec in [["Barrel_1", Vector3(2.5, .04, -2.8)], ["Ventilation_1", Vector3(5.0, .04, -3.1)]]:

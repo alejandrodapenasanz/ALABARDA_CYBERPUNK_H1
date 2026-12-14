@@ -14,14 +14,14 @@ signal abandon_requested
 signal quit_requested
 
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
-const TABS: Array[String] = ["MENÚ", "OPCIONES", "CONTROLES", "MIRA"]
+const TABS: Array[String] = ["MENU", "OPTIONS", "CONTROLS", "CROSSHAIR"]
 const OPTIONS: Array[String] = ["mouse_sensitivity", "master_volume", "fov", "window_mode", "resolution",
         "psx_enabled", "help_visible", "captions", "gloves_enabled"]
 const OPTION_NAMES := {
-    "mouse_sensitivity": "SENSIBILIDAD DEL RATÓN", "master_volume": "VOLUMEN", "fov": "CAMPO DE VISIÓN",
-    "window_mode": "VENTANA", "resolution": "RESOLUCIÓN", "psx_enabled": "EFECTO PSX (F10)",
-    "help_visible": "AYUDA EN PANTALLA (F1)", "captions": "SUBTÍTULOS DE SONIDO",
-    "gloves_enabled": "GUANTES",
+    "mouse_sensitivity": "MOUSE SENSITIVITY", "master_volume": "VOLUME", "fov": "FIELD OF VIEW",
+    "window_mode": "WINDOW", "resolution": "RESOLUTION", "psx_enabled": "PSX EFFECT (F10)",
+    "help_visible": "ON-SCREEN HELP (F1)", "captions": "SOUND CAPTIONS",
+    "gloves_enabled": "GLOVES",
 }
 const ROW_HEIGHT := 30.0
 
@@ -68,7 +68,7 @@ func _ready() -> void:
     _panel.size = Vector2(800, 540)
     _panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(_panel)
-    var title := _make_label("PAUSA  //  ALABARDA", 26, Color("88dfe7"))
+    var title := _make_label("PAUSED  //  ALABARDA", 26, Color("88dfe7"))
     title.position = Vector2(24, 14)
     _panel.add_child(title)
     _tabs_box = HBoxContainer.new()
@@ -102,13 +102,13 @@ func _build_preview() -> void:
     light.polygon = PackedVector2Array([Vector2(242, 0), Vector2(288, 0), Vector2(288, 246), Vector2(46, 246)])
     light.color = Color("b7c8ce")
     _preview_panel.add_child(light)
-    var title := _make_label("VISTA PREVIA", 16, Color("88dfe7"))
+    var title := _make_label("PREVIEW", 16, Color("88dfe7"))
     title.position = Vector2(14, 12)
     title.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _preview_panel.add_child(title)
     _preview = preload("res://scenes/ui/crosshair.tscn").instantiate()
     _preview_panel.add_child(_preview)
-    var caption := _make_label("TIPOS DE MIRA", 16, Color("88dfe7"))
+    var caption := _make_label("CROSSHAIR TYPES", 16, Color("88dfe7"))
     caption.position = Vector2(0, 266)
     _preview_panel.add_child(caption)
     for preset in GameCrosshair.PRESETS:
@@ -223,7 +223,7 @@ func confirm() -> void:
         "abandon", "quit":
             if armed != row.kind:
                 armed = row.kind
-                message = "Pulsa otra vez para confirmar: %s" % ("se pierde el contrato, sin pago" if row.kind == "abandon" else "el progreso ya está guardado")
+                message = "Press again to confirm: %s" % ("the contract is lost, no pay" if row.kind == "abandon" else "progress is already saved")
                 _render()
                 return
             armed = ""
@@ -239,18 +239,18 @@ func confirm() -> void:
             adjust(1)
         "reset_crosshair":
             settings.crosshair.clear()
-            _changed("MIRA RESTABLECIDA")
+            _changed("CROSSHAIR RESET")
         "reset_options":
             settings.reset_options()
-            _changed("OPCIONES RESTABLECIDAS")
+            _changed("OPTIONS RESET")
         "bind":
             capturing = row.id
-            message = "Pulsa la tecla para %s  (ESC cancela)" % GameSettings.ACTION_NAMES[row.id]
+            message = "Press the key for %s  (ESC cancels)" % GameSettings.ACTION_NAMES[row.id]
             _render()
         "reset_bindings":
             settings.reset_bindings()
             settings.apply_bindings()
-            _changed("CONTROLES RESTABLECIDOS")
+            _changed("CONTROLS RESET")
 
 
 ## Assigns the captured key to the action being remapped. Returns GameSettings.remap's code.
@@ -264,16 +264,16 @@ func capture_key(keycode: int) -> String:
         settings.apply_bindings()
         _changed("%s → %s" % [GameSettings.ACTION_NAMES[action], settings.key_name(action)])
     else:
-        message = "TECLA RECHAZADA: %s" % (
-                "reservada (ESC, F1, F10, INTRO, TAB)" if code == "RESERVED"
-                else "ya usada por %s" % GameSettings.ACTION_NAMES.get(StringName(code.trim_prefix("IN_USE:")), code))
+        message = "KEY REJECTED: %s" % (
+                "reserved (ESC, F1, F10, ENTER, TAB)" if code == "RESERVED"
+                else "already used by %s" % GameSettings.ACTION_NAMES.get(StringName(code.trim_prefix("IN_USE:")), code))
         _render()
     return code
 
 
 func _changed(text: String) -> void:
     if not settings.save():
-        text = "%s  (NO SE PUDO GUARDAR)" % text if text != "" else "NO SE PUDO GUARDAR"
+        text = "%s  (SAVE FAILED)" % text if text != "" else "SAVE FAILED"
     message = text
     settings_changed.emit()
     _rebuild()
@@ -299,7 +299,7 @@ func _input(event: InputEvent) -> void:
     if capturing != &"":
         if event.keycode == KEY_ESCAPE:
             capturing = &""
-            message = "Cambio cancelado"
+            message = "Change cancelled"
             _render()
         else:
             capture_key(event.keycode)
@@ -354,7 +354,7 @@ func _on_row_input(event: InputEvent, index: int) -> void:
 # --- content ---------------------------------------------------------------------------------------
 
 func _rebuild() -> void:
-    _preview_panel.visible = TABS[tab] == "MIRA"
+    _preview_panel.visible = TABS[tab] == "CROSSHAIR"
     if _preview_panel.visible:
         _preview.apply(settings.crosshair)
         _preview.set_motion(0.5)
@@ -369,34 +369,34 @@ func _rebuild() -> void:
 func _rows_for(tab_name: String) -> Array:
     var result: Array = []
     match tab_name:
-        "MENÚ":
-            result.append({"text": "CONTINUAR", "kind": "resume", "selectable": true})
+        "MENU":
+            result.append({"text": "RESUME", "kind": "resume", "selectable": true})
             if in_contract.call():
-                result.append({"text": "ABANDONAR CONTRATO (sin pago, vuelves a la guarida)", "kind": "abandon", "selectable": true})
-            result.append({"text": "SALIR DEL JUEGO", "kind": "quit", "selectable": true})
+                result.append({"text": "ABANDON CONTRACT (no pay, back to the safehouse)", "kind": "abandon", "selectable": true})
+            result.append({"text": "QUIT GAME", "kind": "quit", "selectable": true})
             result.append({"text": "", "kind": "info", "selectable": false})
-            result.append({"text": "El mundo está en pausa. ESC vuelve al juego.", "kind": "info", "selectable": false})
-        "OPCIONES":
+            result.append({"text": "The world is paused. ESC returns to the game.", "kind": "info", "selectable": false})
+        "OPTIONS":
             for option in OPTIONS:
                 result.append({"text": "%-26s ◄ %s ►" % [OPTION_NAMES[option], option_value_text(option)],
                         "kind": "option", "id": option, "selectable": true})
-            result.append({"text": "RESTABLECER OPCIONES", "kind": "reset_options", "selectable": true})
+            result.append({"text": "RESET OPTIONS", "kind": "reset_options", "selectable": true})
             if DisplayServer.get_name() == "headless":
-                result.append({"text": "(sin pantalla: ventana y resolución se guardan pero no se aplican)", "kind": "info", "selectable": false})
-        "CONTROLES":
+                result.append({"text": "(no display: window and resolution are saved but not applied)", "kind": "info", "selectable": false})
+        "CONTROLS":
             for action in GameSettings.REMAPPABLE:
                 result.append({"text": "%-20s %s" % [GameSettings.ACTION_NAMES[action], settings.key_name(action)],
                         "kind": "bind", "id": action, "selectable": true})
-            result.append({"text": "RESTABLECER CONTROLES", "kind": "reset_bindings", "selectable": true})
-            result.append({"text": "Ratón: CLIC atacar · CLIC DCHO secundaria (fijos). Doble toque de una dirección = dash.",
+            result.append({"text": "RESET CONTROLS", "kind": "reset_bindings", "selectable": true})
+            result.append({"text": "Mouse: CLICK attack · RIGHT CLICK secondary (fixed). Double tap a direction = dash.",
                     "kind": "info", "selectable": false})
-        "MIRA":
-            result.append({"text": "%-22s ◄ %s ►" % ["TIPO DE MIRA", _preview.preset_name()],
+        "CROSSHAIR":
+            result.append({"text": "%-22s ◄ %s ►" % ["CROSSHAIR TYPE", _preview.preset_name()],
                     "kind": "preset", "selectable": true})
             for key in GameCrosshair.LABELS:
                 result.append({"text": "%-22s ◄ %s ►" % [GameCrosshair.LABELS[key], _preview.value_text(key)],
                         "kind": "crosshair", "id": key, "selectable": true})
-            result.append({"text": "RESTABLECER MIRA", "kind": "reset_crosshair", "selectable": true})
+            result.append({"text": "RESET CROSSHAIR", "kind": "reset_crosshair", "selectable": true})
     return result
 
 
@@ -409,10 +409,10 @@ func option_value_text(option: String) -> String:
         "fov":
             return "%d°" % roundi(settings.fov)
         "window_mode":
-            return "PANTALLA COMPLETA" if settings.window_mode == "fullscreen" else "VENTANA"
+            return "FULLSCREEN" if settings.window_mode == "fullscreen" else "WINDOWED"
         "resolution":
             return "%d×%d" % [settings.resolution.x, settings.resolution.y]
-    return "SÍ" if settings.get(option) else "NO"
+    return "YES" if settings.get(option) else "NO"
 
 
 func text() -> String:
@@ -443,4 +443,4 @@ func _render() -> void:
         label.gui_input.connect(_on_row_input.bind(index))
         _rows_box.add_child(label)
     _footer.text = (message + "\n" if message != "" else "\n") \
-            + "↑↓ elegir · ←→ cambiar · TAB pestaña · F/INTRO aceptar · ESC continuar"
+            + "↑↓ choose · ←→ change · TAB tab · F/ENTER accept · ESC resume"

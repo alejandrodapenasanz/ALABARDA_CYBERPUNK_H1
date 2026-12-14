@@ -33,11 +33,11 @@ const FIT_SCALE := 0.8
 const FOOTER_HEIGHT := 68.0
 const DETAIL_LINES := 2
 const STATUS_TEXT := {
-    "locked": "BLOQUEADO", "available": "DISPONIBLE", "purchased": "COMPRADO · USB PENDIENTE",
-    "installed": "INSTALADO", "owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE ENTREGA",
+    "locked": "LOCKED", "available": "AVAILABLE", "purchased": "BOUGHT · USB PENDING",
+    "installed": "INSTALLED", "owned": "OWNED", "pending_delivery": "PENDING DELIVERY",
 }
 ## H15 · LOCKED upgrades read differently from locked firmware.
-const UPGRADE_LOCKED_TEXT := "NECESITA EL ARMA"
+const UPGRADE_LOCKED_TEXT := "NEEDS THE WEAPON"
 
 var game_state: GameState
 var player: PlayerController
@@ -191,7 +191,7 @@ func _set_mouse(new_mode: int) -> void:
 
 
 func title_text() -> String:
-    return "ORDENADOR · GUARIDA"
+    return "PC · SAFEHOUSE"
 
 
 func tabs() -> Array[String]:
@@ -199,7 +199,7 @@ func tabs() -> Array[String]:
 
 
 func _shop_tabs() -> Array[String]:
-    return ["FIRMWARE", "ARMAS", "MEJORAS", "ENTREGAS", "CONTRATOS"]
+    return ["FIRMWARE", "WEAPONS", "UPGRADES", "DELIVERIES", "CONTRACTS"]
 
 
 func refresh() -> void:
@@ -214,9 +214,9 @@ func _build_rows(tab_name: String) -> Array:
     match tab_name:
         "FIRMWARE":
             return _firmware_rows()
-        "ENTREGAS":
+        "DELIVERIES":
             return _delivery_rows()
-        "CONTRATOS":
+        "CONTRACTS":
             return _contract_rows()
     return _extra_rows(tab_name)
 
@@ -224,9 +224,9 @@ func _build_rows(tab_name: String) -> Array:
 ## H15 tabs: price, ownership and availability of the catalog (weapons and physical upgrades).
 func _extra_rows(tab_name: String) -> Array:
     match tab_name:
-        "ARMAS":
+        "WEAPONS":
             return _weapon_rows()
-        "MEJORAS":
+        "UPGRADES":
             return _upgrade_rows()
     return []
 
@@ -236,16 +236,16 @@ func _extra_rows(tab_name: String) -> Array:
 ## zero is refused). The contract starts on floor 1 of the next attempt.
 func _contract_rows() -> Array:
     var config: ContractConfig = load(CONTRACT_CONFIG_PATH)
-    var result: Array = [{"text": "── CONTRATO YAKUZA · TORRE DE TRES PLANTAS ──", "selectable": false}]
+    var result: Array = [{"text": "── YAKUZA CONTRACT · THREE-FLOOR TOWER ──", "selectable": false}]
     for difficulty in SaveData.DIFFICULTIES:
         var profile := DifficultyProfile.load_profile(difficulty)
-        var current := "  (dificultad actual)" if difficulty == game_state.data.difficulty else ""
-        result.append({"text": "ACEPTAR CONTRATO · %-8s base %d cr · máx %d cr%s" % [profile.display_name,
+        var current := "  (current difficulty)" if difficulty == game_state.data.difficulty else ""
+        result.append({"text": "ACCEPT CONTRACT · %-8s base %d cr · max %d cr%s" % [profile.display_name,
                 config.base_for(difficulty), config.max_payout(difficulty), current], "selectable": true,
                 "action": _request_contract.bind(difficulty)})
-    result.append({"text": "Planta 1 infiltración · planta 2 combate · planta 3 jefe. Morir reinicia en la planta 1.",
+    result.append({"text": "Floor 1 infiltration · floor 2 combat · floor 3 boss. Dying restarts on floor 1.",
             "selectable": false})
-    result.append({"text": "── PREPARACIÓN ──", "selectable": false})
+    result.append({"text": "── PREPARATION ──", "selectable": false})
     var names := PackedStringArray()
     var filled := 0
     if player != null:
@@ -253,20 +253,20 @@ func _contract_rows() -> Array:
             names.append("%d %s" % [slot + 1, player.weapon_slots.display_name(slot)])
             if player.weapon_slots.loadout[slot] != &"":
                 filled += 1
-    result.append({"text": "ARMAS EN LOS SLOTS (%d/3): %s" % [filled, "  ".join(names)], "selectable": false})
-    result.append({"text": "Basta con 1 arma para salir (P-011, D-055); con 0 el contrato se rechaza", "selectable": false})
-    result.append({"text": "── OBJETIVOS SECUNDARIOS (bonus en Normal; Fácil ×0,75 · Difícil ×1,4) ──", "selectable": false})
+    result.append({"text": "WEAPONS IN SLOTS (%d/3): %s" % [filled, "  ".join(names)], "selectable": false})
+    result.append({"text": "1 weapon is enough to deploy (P-011, D-055); with 0 the contract is refused", "selectable": false})
+    result.append({"text": "── SECONDARY OBJECTIVES (Normal bonus; Easy ×0.75 · Hard ×1.4) ──", "selectable": false})
     for objective in config.objectives:
         result.append({"text": "+%d  %s: %s" % [objective.bonus, objective.display_name, objective.description],
                 "selectable": false})
-    result.append({"text": "Solo cobra la victoria; morir o abandonar paga 0. Cada nueva victoria vuelve a pagar.", "selectable": false})
-    result.append({"text": "── HISTORIAL · %d contratos completados ──" % game_state.contracts_completed(), "selectable": false})
+    result.append({"text": "Only a win pays; dying or abandoning pays 0. Every new win pays again.", "selectable": false})
+    result.append({"text": "── HISTORY · %d contracts completed ──" % game_state.contracts_completed(), "selectable": false})
     var last := game_state.last_contract()
     if last.is_empty():
-        result.append({"text": "Aún no has completado ningún contrato.", "selectable": false})
+        result.append({"text": "No contract completed yet.", "selectable": false})
     else:
         var seconds := int(last.get("seconds", 0))
-        result.append({"text": "ÚLTIMO: %s · base %d + bonus %d = %d cr · %02d:%02d · %d bajas" % [
+        result.append({"text": "LAST: %s · base %d + bonus %d = %d cr · %02d:%02d · %d kills" % [
                 DifficultyProfile.load_profile(last.difficulty).display_name, int(last.base),
                 int(last.total) - int(last.base), int(last.total), seconds / 60, seconds % 60, int(last.get("kills", 0))],
                 "selectable": false})
@@ -275,15 +275,15 @@ func _contract_rows() -> Array:
 
 func _request_contract(difficulty: String) -> void:
     if game_state.contract_start_blocker() != "":
-        _say("CONTRATO RECHAZADO: equipa al menos un arma en el ARSENAL")
+        _say("CONTRACT REJECTED: equip at least one weapon in the ARSENAL")
         return
-    _say("CONTRATO YAKUZA ACEPTADO · %s" % DifficultyProfile.load_profile(difficulty).display_name)
+    _say("YAKUZA CONTRACT ACCEPTED · %s" % DifficultyProfile.load_profile(difficulty).display_name)
     contract_requested.emit(difficulty)
 
 
 ## H17 · The persistent delivery queue in purchase order, with where each package is now.
 func _delivery_rows() -> Array:
-    var result: Array = [{"text": "── ENTREGAS (orden de compra) ──", "selectable": false}]
+    var result: Array = [{"text": "── DELIVERIES (purchase order) ──", "selectable": false}]
     var queue_count := 0
     for entry in game_state.deliveries():
         if entry.stage == SaveData.QUEUED:
@@ -291,20 +291,20 @@ func _delivery_rows() -> Array:
         result.append({"text": "%-30s %s" % [game_state.delivery_name(entry.key), delivery_stage_text(entry, queue_count)],
                 "selectable": false})
     if result.size() == 1:
-        result.append({"text": "No hay entregas pendientes. Lo que compres llegará a la puerta de la guarida.", "selectable": false})
+        result.append({"text": "No pending deliveries. What you buy will arrive at the safehouse door.", "selectable": false})
     return result
 
 
 func delivery_stage_text(entry: Dictionary, queue_position: int = 0) -> String:
     match entry.stage:
         SaveData.QUEUED:
-            return "EN CAMINO%s" % (" (#%d en cola)" % queue_position if queue_position > 0 else "")
+            return "IN TRANSIT%s" % (" (#%d in queue)" % queue_position if queue_position > 0 else "")
         SaveData.DELIVERED:
-            return "EN LA PUERTA · llévalo a la mesa"
+            return "AT THE DOOR · take it to the workbench"
         SaveData.BENCH:
             if entry.kind == SaveData.KIND_FIRMWARE:
-                return "EN LA MESA · USB listo para instalar"
-            return "EN LA MESA · montaje %d/%d" % [int(entry.step), game_state.delivery_steps(entry.key)]
+                return "ON THE WORKBENCH · USB ready to install"
+            return "ON THE WORKBENCH · assembly %d/%d" % [int(entry.step), game_state.delivery_steps(entry.key)]
     return entry.stage
 
 
@@ -315,15 +315,15 @@ func _pending_text(kind: String, id: String, fallback: String) -> String:
 
 
 func _weapon_rows() -> Array:
-    var result: Array = [{"text": "── ARMAS INICIALES (siempre en propiedad) ──", "selectable": false}]
+    var result: Array = [{"text": "── STARTING WEAPONS (always owned) ──", "selectable": false}]
     for id in SaveData.initial_weapon_ids():
-        result.append({"text": "%-20s %8s  %s" % [WeaponSlots.data_for(StringName(id)).display_name, "—",
+        result.append({"text": "%-21s %8s  %s" % [WeaponSlots.data_for(StringName(id)).display_name, "—",
                 STATUS_TEXT.owned], "selectable": false})
-    result.append({"text": "── CATÁLOGO (llega por mensajería a la puerta) ──", "selectable": false})
+    result.append({"text": "── CATALOG (couriered to the door) ──", "selectable": false})
     for item in game_state.catalog.weapons():
         var status := game_state.weapon_shop_status(item.id)
         var status_text: String = _pending_text(SaveData.KIND_WEAPON, item.id, STATUS_TEXT.get(status, status))
-        result.append({"text": "%-20s %5d cr  %-22s %s" % [item.display_name, item.cost,
+        result.append({"text": "%-21s %5d cr  %-22s %s" % [item.display_name, item.cost,
                 status_text, item.description], "selectable": true,
                 "action": _buy_weapon.bind(item.id)})
     return result
@@ -333,14 +333,14 @@ func _upgrade_rows() -> Array:
     var result: Array = []
     for weapon_id in game_state.catalog.upgraded_weapon_ids():
         var weapon_state := game_state.weapon_state(weapon_id)
-        var owner_note := "" if weapon_state != "" else "  (necesitas el arma)"
+        var owner_note := "" if weapon_state != "" else "  (you need the weapon)"
         result.append({"text": "── %s%s ──" % [WeaponSlots.data_for(StringName(weapon_id)).display_name, owner_note],
                 "selectable": false})
         for item in game_state.catalog.upgrades_for(weapon_id):
             var status := game_state.upgrade_status(item.id)
             var status_text: String = UPGRADE_LOCKED_TEXT if status == GameState.LOCKED \
                     else _pending_text(SaveData.KIND_UPGRADE, item.id, STATUS_TEXT.get(status, status))
-            result.append({"text": "%-20s %5d cr  %-22s %s" % [item.display_name, item.cost,
+            result.append({"text": "%-21s %5d cr  %-22s %s" % [item.display_name, item.cost,
                     status_text, item.description], "selectable": true,
                     "action": _buy_upgrade.bind(item.id)})
     return result
@@ -352,10 +352,10 @@ func _firmware_rows() -> Array:
         result.append({"text": "── %s ──" % branch, "selectable": false})
         for item in game_state.firmware_tree.branch_nodes(branch):
             var status := game_state.firmware_status(item.id)
-            var needs := "" if item.requires.is_empty() else "  [requiere %s]" % ", ".join(item.requires)
+            var needs := "" if item.requires.is_empty() else "  [requires %s]" % ", ".join(item.requires)
             var status_text: String = STATUS_TEXT.get(status, status)
             if status == SaveData.PURCHASED:
-                status_text = "USB " + _pending_text(SaveData.KIND_FIRMWARE, item.id, "PENDIENTE")
+                status_text = "USB " + _pending_text(SaveData.KIND_FIRMWARE, item.id, "PENDING")
             result.append({"text": "%-3s %-18s %5d cr  %-24s %s%s" % [item.id, item.display_name, item.cost,
                     status_text, item.description, needs], "selectable": true,
                     "action": _buy_firmware.bind(item.id)})
@@ -398,14 +398,14 @@ func request_respec() -> void:
         return
     if not respec_armed:
         respec_armed = true
-        _say("RESPEC: pulsa R otra vez para reembolsar %d cr y desinstalar todo el firmware" % game_state.firmware_refund_total())
+        _say("RESPEC: press R again to refund %d cr and uninstall all firmware" % game_state.firmware_refund_total())
         _render()
         return
     respec_armed = false
     var result := game_state.respec_firmware(game_state.next_transaction_id("respec"))
     if result.ok and result.delta > 0:
         effects_dirty = true
-        _say("RESPEC COMPLETO · +%d cr · efectos retirados" % result.delta)
+        _say("RESPEC COMPLETE · +%d cr · effects removed" % result.delta)
     else:
         _say("RESPEC: %s" % _code_text(result.code))
     refresh()
@@ -413,21 +413,21 @@ func request_respec() -> void:
 
 func _buy_firmware(id: String) -> void:
     var result := game_state.buy_firmware(id, game_state.next_transaction_id("fw"))
-    _say("%s COMPRADO · el USB llegará a la puerta; instálalo en la MESA" % id if result.ok
+    _say("%s BOUGHT · the USB will arrive at the door; install it on the WORKBENCH" % id if result.ok
             else "%s: %s" % [id, _code_text(result.code)])
 
 
 func _buy_weapon(id: String) -> void:
     var result := game_state.buy_weapon(id, game_state.next_transaction_id("weapon"))
     var label := game_state.catalog.item(id).display_name
-    _say("%s COMPRADO · llegará a la puerta; móntalo en la MESA" % label if result.ok
+    _say("%s BOUGHT · it will arrive at the door; assemble it on the WORKBENCH" % label if result.ok
             else "%s: %s" % [label, _code_text(result.code)])
 
 
 func _buy_upgrade(id: String) -> void:
     var result := game_state.buy_upgrade(id, game_state.next_transaction_id("upgrade"))
     var label := game_state.catalog.item(id).display_name
-    _say("%s COMPRADO · llegará a la puerta; móntala en la MESA" % label if result.ok
+    _say("%s BOUGHT · it will arrive at the door; mount it on the WORKBENCH" % label if result.ok
             else "%s: %s" % [label, _code_text(result.code)])
 
 
@@ -437,28 +437,28 @@ func _say(text: String) -> void:
 
 
 static func _code_text(code: String) -> String:
-    return {"INSUFFICIENT_CREDITS": "CRÉDITOS INSUFICIENTES", "ALREADY_OWNED": "YA COMPRADO",
-            "MISSING_PREREQUISITE": "COMPRA ANTES SUS REQUISITOS", "NOT_PURCHASED": "NO COMPRADO",
-            "ALREADY_INSTALLED": "YA INSTALADO", "PREREQUISITE_NOT_INSTALLED": "INSTALA ANTES SUS REQUISITOS",
-            "NOTHING_TO_REFUND": "NADA QUE REEMBOLSAR", "SAVE_FAILED": "ERROR AL GUARDAR · sin cambios",
-            "SAVE_BLOCKED": "GUARDADO BLOQUEADO · sin cambios", "NOT_OWNED_WEAPON": "NECESITAS EL ARMA",
-            "INITIAL_ITEM": "ARMA INICIAL YA EN PROPIEDAD"}.get(code, code)
+    return {"INSUFFICIENT_CREDITS": "INSUFFICIENT CREDITS", "ALREADY_OWNED": "ALREADY BOUGHT",
+            "MISSING_PREREQUISITE": "BUY ITS PREREQUISITES FIRST", "NOT_PURCHASED": "NOT BOUGHT",
+            "ALREADY_INSTALLED": "ALREADY INSTALLED", "PREREQUISITE_NOT_INSTALLED": "INSTALL ITS PREREQUISITES FIRST",
+            "NOTHING_TO_REFUND": "NOTHING TO REFUND", "SAVE_FAILED": "SAVE ERROR · no changes",
+            "SAVE_BLOCKED": "SAVE BLOCKED · no changes", "NOT_OWNED_WEAPON": "YOU NEED THE WEAPON",
+            "INITIAL_ITEM": "STARTING WEAPON ALREADY OWNED"}.get(code, code)
 
 
 func _keys_text() -> String:
-    var keys := "↑↓ elegir · F confirmar · ESC salir"
+    var keys := "↑↓ choose · F confirm · ESC exit"
     if tabs().size() > 1:
-        keys = "↑↓ elegir · ←→ pestaña · F confirmar · ESC salir"
+        keys = "↑↓ choose · ←→ tab · F confirm · ESC exit"
     if mode == SHOP and tabs()[tab] == "FIRMWARE":
         keys += " · R×2 respec"
-    return keys + " · RATÓN: clic elige, clic otra vez confirma"
+    return keys + " · MOUSE: click selects, click again confirms"
 
 
 func _render() -> void:
     if _title == null:
         return
     var tab_names := tabs()
-    _title.text = "%s   //   CRÉDITOS %d" % [title_text(), game_state.credits()]
+    _title.text = "%s   //   CREDITS %d" % [title_text(), game_state.credits()]
     while _tab_labels.size() < tab_names.size():
         var label := _make_label(_tabs_box, Vector2.ZERO, Color("9fffd8"))
         _tab_labels.append(label)

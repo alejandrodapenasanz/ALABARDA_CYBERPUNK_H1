@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"chainsword"
-display_name = "ESPADA-SIERRA"
+display_name = "CHAINSWORD"
 kind = 1
 suppressed = false
 damage = 60.0

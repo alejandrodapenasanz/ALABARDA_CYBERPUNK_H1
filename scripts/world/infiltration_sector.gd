@@ -96,9 +96,9 @@ func _build_geometry() -> void:
             [Vector3(0, 0.5, -34), Vector3(2, 1, 2)], [Vector3(16, 0.6, -29), Vector3(1.4, 1.2, 1.2)],
             [Vector3(18.2, 0.6, -40), Vector3(1.2, 1.2, 1.4)], [Vector3(-4, 0.5, -46.5), Vector3(1.6, 1, 1)]]:
         add_block(spec[0], spec[1], cover)
-    for text in [["INFILTRACIÓN // BANCO DE PRUEBAS B3", Vector3(8, 3.2, -20.6)],
-            ["RUTA OESTE", Vector3(-17, 2.6, -24.4)], ["HALL", Vector3(0, 2.6, -24.4)],
-            ["RUTA ESTE", Vector3(17, 2.6, -24.4)], ["META DE RUTAS", Vector3(GOAL.x, 2.2, GOAL.z - 2)]]:
+    for text in [["INFILTRATION // TEST BENCH B3", Vector3(8, 3.2, -20.6)],
+            ["WEST ROUTE", Vector3(-17, 2.6, -24.4)], ["HALL", Vector3(0, 2.6, -24.4)],
+            ["EAST ROUTE", Vector3(17, 2.6, -24.4)], ["ROUTE GOAL", Vector3(GOAL.x, 2.2, GOAL.z - 2)]]:
         var label := Label3D.new()
         label.text = text[0]
         label.font_size = 48

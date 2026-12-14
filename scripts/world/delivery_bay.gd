@@ -23,8 +23,8 @@ const DOOR_SPOTS: Array[Vector3] = [Vector3(6.4, 0, -3.3), Vector3(5.4, 0, -3.3)
 const BENCH_SPOT := Vector3(-7.05, 0.95, 0.9)
 const BELL_POS := Vector3(7.3, 2.95, 0)
 const CARRY_OFFSET := Vector3(0.0, -0.5, -0.9)
-const WEAPON_STEPS: Array[String] = ["ABRIR LA CAJA", "ENSAMBLAR EL CUERPO", "MONTAR CAÑÓN / HOJA", "CALIBRAR Y PROBAR"]
-const UPGRADE_STEPS: Array[String] = ["ABRIR LA CAJA", "DESMONTAR LA PIEZA DE SERIE", "MONTAR LA MEJORA"]
+const WEAPON_STEPS: Array[String] = ["OPEN THE CASE", "ASSEMBLE THE FRAME", "MOUNT BARREL / BLADE", "CALIBRATE AND TEST"]
+const UPGRADE_STEPS: Array[String] = ["OPEN THE CASE", "REMOVE THE STOCK PART", "MOUNT THE UPGRADE"]
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 
 @export var delivery_delay_s := 4.0
@@ -152,7 +152,7 @@ func ring_bell(key: String) -> void:
     bell_rang.emit(key)
     # H22 · sound caption (option SUBTÍTULOS DE SONIDO); the arrival notice is always shown
     var caption := "♪ DING-DONG · " if GameSettings.captions_enabled() else ""
-    notice.emit("%sPAQUETE EN LA PUERTA DE LA GUARIDA: %s" % [caption, game_state.delivery_name(key)], 3.0)
+    notice.emit("%sPACKAGE AT THE SAFEHOUSE DOOR: %s" % [caption, game_state.delivery_name(key)], 3.0)
 
 
 func _build_bell() -> void:
@@ -210,11 +210,11 @@ func pick_up(package: DeliveryPackage, actor: Node) -> bool:
         return false
     if entry.stage == SaveData.BENCH:
         if not work.is_empty() or game_state.bench_blocker(package.key) == "":
-            notice.emit("EL PAQUETE ESTÁ EN MONTAJE: termínalo en la mesa", 1.5)
+            notice.emit("PACKAGE IS IN ASSEMBLY: finish it on the workbench", 1.5)
             return false
         var result := game_state.take_from_bench(package.key, game_state.next_transaction_id("bench_take"))
         if not result.ok:
-            notice.emit("NO SE PUDO RETIRAR (%s)" % result.code, 2.0)
+            notice.emit("COULD NOT REMOVE (%s)" % result.code, 2.0)
             return false
     _hold(package, who)
     return true
@@ -264,7 +264,7 @@ func drop(package: DeliveryPackage, actor: Node) -> bool:
     var floor_y: float = ground.position.y if not ground.is_empty() else who.global_position.y - 0.9
     _release(package, who)
     package.global_position = Vector3(target.x, floor_y, target.z)
-    notice.emit("PAQUETE EN EL SUELO · llévalo a la MESA DE MONTAJE", 1.5)
+    notice.emit("PACKAGE ON THE FLOOR · take it to the WORKBENCH", 1.5)
     return true
 
 
@@ -283,7 +283,7 @@ func use_bench(actor: Node) -> bool:
         return _place_on_bench(who.carried, who)
     var entry := game_state.bench_delivery()
     if entry.is_empty():
-        notice.emit("MESA VACÍA · trae un paquete de la puerta (F para recogerlo)", 2.0)
+        notice.emit("WORKBENCH EMPTY · bring a package from the door (F to pick it up)", 2.0)
         return false
     if not work.is_empty():
         return false
@@ -299,14 +299,14 @@ func use_bench(actor: Node) -> bool:
 func _place_on_bench(package: DeliveryPackage, who: PlayerController) -> bool:
     var result := game_state.place_on_bench(package.key, game_state.next_transaction_id("bench_place"))
     if not result.ok:
-        notice.emit("NO CABE EN LA MESA (%s)" % result.code, 1.5)
+        notice.emit("WON'T FIT ON THE WORKBENCH (%s)" % result.code, 1.5)
         return false
     _release(package, who)
     _put_on_bench(package)
     var entry := game_state.delivery(package.key)
     var blocker := game_state.bench_blocker(package.key)
-    notice.emit("%s EN LA MESA · %s" % [package.display_name,
-            _blocker_text(blocker, entry) if blocker != "" else "F para empezar"], 2.0)
+    notice.emit("%s ON THE WORKBENCH · %s" % [package.display_name,
+            _blocker_text(blocker, entry) if blocker != "" else "F to start"], 2.0)
     _refresh_bench_screen()
     return true
 
@@ -354,7 +354,7 @@ func _tick_work(delta: float) -> void:
     var item_id: String = key.split(":", true, 1)[1]
     var label := game_state.delivery_name(key) if not game_state.delivery(key).is_empty() else _item_label(kind, item_id)
     if not result.ok:
-        notice.emit("%s · FALLO: %s · sin cambios" % [label, result.code], 3.0)
+        notice.emit("%s · FAILED: %s · no changes" % [label, result.code], 3.0)
         sync()
         return
     if kind == SaveData.KIND_FIRMWARE or result.code == "COMPLETED":
@@ -362,17 +362,17 @@ func _tick_work(delta: float) -> void:
         item_ready.emit(key, kind, item_id)
         match kind:
             SaveData.KIND_WEAPON:
-                notice.emit("%s MONTADA · disponible en el ARSENAL" % label, 3.0)
+                notice.emit("%s ASSEMBLED · available in the ARSENAL" % label, 3.0)
             SaveData.KIND_UPGRADE:
-                notice.emit("%s INSTALADA · reiniciando intento para aplicarla" % label, 3.0)
+                notice.emit("%s INSTALLED · restarting attempt to apply it" % label, 3.0)
                 effects_changed.emit(key)
             SaveData.KIND_FIRMWARE:
-                notice.emit("FIRMWARE %s INSTALADO · reiniciando intento para activarlo" % item_id, 3.0)
+                notice.emit("FIRMWARE %s INSTALLED · restarting attempt to activate it" % item_id, 3.0)
                 effects_changed.emit(key)
         return
     sync()
     var entry := game_state.delivery(key)
-    notice.emit("%s · PASO %d/%d COMPLETADO · F para el siguiente" % [label, int(entry.step),
+    notice.emit("%s · STEP %d/%d DONE · F for the next one" % [label, int(entry.step),
             game_state.delivery_steps(key)], 2.0)
 
 
@@ -382,7 +382,7 @@ func cancel_work() -> void:
     var key: String = work.key
     work = {}
     var entry := game_state.delivery(key)
-    notice.emit("MONTAJE CANCELADO · pasos completados %d/%d (se conservan)" % [int(entry.get("step", 0)),
+    notice.emit("ASSEMBLY CANCELLED · steps done %d/%d (kept)" % [int(entry.get("step", 0)),
             game_state.delivery_steps(key)], 2.0)
     _refresh_bench_screen()
 
@@ -395,10 +395,10 @@ func step_label(entry: Dictionary) -> String:
     var step := int(entry.step)
     match entry.kind:
         SaveData.KIND_WEAPON:
-            return "PASO %d/%d: %s" % [step + 1, WEAPON_STEPS.size(), WEAPON_STEPS[mini(step, WEAPON_STEPS.size() - 1)]]
+            return "STEP %d/%d: %s" % [step + 1, WEAPON_STEPS.size(), WEAPON_STEPS[mini(step, WEAPON_STEPS.size() - 1)]]
         SaveData.KIND_UPGRADE:
-            return "PASO %d/%d: %s" % [step + 1, UPGRADE_STEPS.size(), UPGRADE_STEPS[mini(step, UPGRADE_STEPS.size() - 1)]]
-    return "INSTALAR USB %s" % entry.item
+            return "STEP %d/%d: %s" % [step + 1, UPGRADE_STEPS.size(), UPGRADE_STEPS[mini(step, UPGRADE_STEPS.size() - 1)]]
+    return "INSTALL USB %s" % entry.item
 
 
 static func usb_progress_text(percent: int) -> String:
@@ -409,16 +409,16 @@ static func usb_progress_text(percent: int) -> String:
 ## Prompt of the workbench for the HUD.
 func bench_prompt() -> String:
     if player != null and player.carried is DeliveryPackage:
-        return "F  ·  DEJAR %s EN LA MESA" % player.carried.display_name if game_state.bench_delivery().is_empty() \
-                else "MESA OCUPADA · F suelta el paquete aquí"
+        return "F  ·  PLACE %s ON THE WORKBENCH" % player.carried.display_name if game_state.bench_delivery().is_empty() \
+                else "WORKBENCH OCCUPIED · F drops the package here"
     var entry := game_state.bench_delivery()
     if entry.is_empty():
-        return "MESA DE MONTAJE · vacía (trae un paquete de la puerta)"
+        return "WORKBENCH · empty (bring a package from the door)"
     if not work.is_empty():
-        return "MONTANDO… no te alejes (cancelar = alejarse)"
+        return "ASSEMBLING… stay close (walking away cancels)"
     var blocker := game_state.bench_blocker(entry.key)
     if blocker != "":
-        return "F  ·  RETIRAR %s (%s)" % [game_state.delivery_name(entry.key), _blocker_text(blocker, entry)]
+        return "F  ·  REMOVE %s (%s)" % [game_state.delivery_name(entry.key), _blocker_text(blocker, entry)]
     return "F  ·  %s · %s" % [game_state.delivery_name(entry.key), step_label(entry)]
 
 
@@ -427,10 +427,10 @@ func _blocker_text(code: String, entry: Dictionary) -> String:
         "WEAPON_NOT_ASSEMBLED":
             var item := game_state.catalog.item(entry.get("item", ""))
             var weapon := WeaponSlots.data_for(StringName(item.weapon_id)) if item != null else null
-            return "monta antes el arma %s" % (weapon.display_name if weapon != null else "")
+            return "assemble the weapon %s first" % (weapon.display_name if weapon != null else "")
         "PREREQUISITE_NOT_INSTALLED":
             var node := game_state.firmware_tree.node(entry.get("item", ""))
-            return "instala antes %s" % (", ".join(node.requires) if node != null else "sus requisitos")
+            return "install %s first" % (", ".join(node.requires) if node != null else "its prerequisites")
     return code
 
 
@@ -446,7 +446,7 @@ func _refresh_bench_screen(percent: int = -1) -> void:
         return
     var entry := game_state.bench_delivery()
     if entry.is_empty():
-        _bench_screen.text = "MESA LISTA"
+        _bench_screen.text = "BENCH READY"
     elif not work.is_empty() and work.kind == SaveData.KIND_FIRMWARE:
         _bench_screen.text = usb_progress_text(maxi(percent, 0))
     elif not work.is_empty():

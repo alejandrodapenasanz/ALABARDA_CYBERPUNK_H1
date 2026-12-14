@@ -58,7 +58,7 @@ func test_window_shows_integrity_after_the_hit_and_then_fades() -> void:
     fx.on_damaged(_hit(DamageInfo.MELEE, 18.0), 18.0, 100.0)
     fx._process(CyborgDamageFx.TYPE_S + 0.05)
     var texts := _all_texts(fx)
-    assert_str(texts).contains("SISTEMA")
+    assert_str(texts).contains("SYSTEMS")
     assert_str(texts).contains(" 82%")
     fx._process(CyborgDamageFx.POPUP_LIFE)
     assert_int(fx.popups.size()).is_equal(0)
@@ -74,11 +74,11 @@ func test_one_more_window_every_10_percent_below_50() -> void:
     fx._time = CyborgDamageFx.PANEL_BOOT_S + 0.1  # booted
     var texts := _all_texts(fx)
     assert_str(texts).contains("WARNING")
-    assert_str(texts).contains("SALUD BAJA :: INTEGRIDAD 50%")
+    assert_str(texts).contains("LOW HEALTH :: INTEGRITY 50%")
     assert_str(texts).not_contains("ATTENTION")
     fx.set_health(20.0, 100.0)
     assert_bool(fx.danger()).is_true()
-    assert_str(_all_texts(fx)).contains("INTEGRIDAD CRITICA :: 20%")
+    assert_str(_all_texts(fx)).contains("CRITICAL INTEGRITY :: 20%")
     fx.set_health(100.0, 100.0)
     assert_int(fx.layout().size()).is_equal(0)
 

@@ -45,8 +45,8 @@ const GLYPHS := {
     "R": [" ___ ", "| _ \\", "|   /", "|_|_\\"],
     "I": [" ___ ", "|_ _|", " | | ", "|___|"],
 }
-const LOADING_STEPS := ["descifrando credenciales", "montando /dev/kgm0", "abriendo tunel 3 saltos",
-    "sincronizando mercado negro", "listo"]
+const LOADING_STEPS := ["decrypting credentials", "mounting /dev/kgm0", "opening 3-hop tunnel",
+    "syncing black market", "ready"]
 
 var time := 0.0
 
@@ -99,7 +99,7 @@ func layout(at: float) -> Array[Dictionary]:
 
 func _login_lines(at: float, lines: Array[Dictionary]) -> void:
     var y := MARGIN + FONT.get_ascent(SMALL_SIZE)
-    var header := "KGM-BIOS 2.04  ::  NODO 7F-A3  ::  ENLACE ESTABLECIDO"
+    var header := "KGM-BIOS 2.04  ::  NODE 7F-A3  ::  LINK ESTABLISHED"
     var typed := clampi(int((at - HEADER_S) / 0.35 * header.length()), 0, header.length())
     lines.append(_line(header.substr(0, typed), Vector2(MARGIN, y), SMALL_SIZE, DIM))
     # Logo, revealed row by row and centred.
@@ -114,7 +114,7 @@ func _login_lines(at: float, lines: Array[Dictionary]) -> void:
     y += 20.0
     if at >= LOGO_S + rows.size() * LOGO_ROW_S:
         lines.append(_centered("C Y B E R N E T I C S", y, BODY_SIZE, WHITE))
-        lines.append(_centered("// red clandestina de acceso restringido //", y + 18.0, SMALL_SIZE, DIM))
+        lines.append(_centered("// restricted-access clandestine network //", y + 18.0, SMALL_SIZE, DIM))
     y += 52.0
     if at >= BOX_S:
         var inner := 40
@@ -129,14 +129,14 @@ func _login_lines(at: float, lines: Array[Dictionary]) -> void:
                 user += "_" if blink else " "
         var box_x := MARGIN + (SAFE_RECT.size.x - (inner + 2) * char_width(BODY_SIZE)) * 0.5
         var step := BODY_SIZE + 9.0
-        for text in ["+" + "-".repeat(inner) + "+", _field("USUARIO", user, inner), _field("CLAVE", password, inner),
+        for text in ["+" + "-".repeat(inner) + "+", _field("USER", user, inner), _field("PASSWORD", password, inner),
                 "+" + "-".repeat(inner) + "+"]:
             lines.append(_line(text, Vector2(box_x, y), BODY_SIZE, WHITE))
             y += step
     if at >= GRANTED_S:
-        lines.append(_centered("> ACCESO CONCEDIDO <" if fmod(at - GRANTED_S, 0.3) < 0.2 else "", y + 10.0, BODY_SIZE, WHITE))
+        lines.append(_centered("> ACCESS GRANTED <" if fmod(at - GRANTED_S, 0.3) < 0.2 else "", y + 10.0, BODY_SIZE, WHITE))
     else:
-        lines.append(_centered("canal cifrado :: traza 0% :: 3 saltos proxy", SAFE_RECT.end.y - 4.0, SMALL_SIZE, DIM))
+        lines.append(_centered("encrypted link :: trace 0% :: 3 proxy hops", SAFE_RECT.end.y - 4.0, SMALL_SIZE, DIM))
 
 
 func _loading_lines(at: float, lines: Array[Dictionary]) -> void:
@@ -146,7 +146,7 @@ func _loading_lines(at: float, lines: Array[Dictionary]) -> void:
     var percent := int(round(shown / BAR_CELLS * 100.0))
     var centre_y := BASE.y * 0.5
     var spinner := "|/-\\"[int(at * 10.0) % 4] if progress < 1.0 else "*"
-    lines.append(_centered("[ %s ] CARGANDO ENTORNO" % spinner, centre_y - 26.0, BODY_SIZE, WHITE))
+    lines.append(_centered("[ %s ] LOADING ENVIRONMENT" % spinner, centre_y - 26.0, BODY_SIZE, WHITE))
     var bar := "[" + "#".repeat(int(shown)) + ".".repeat(BAR_CELLS - int(shown)) + "] %3d%%" % percent
     lines.append(_centered(bar, centre_y + 4.0, BODY_SIZE, WHITE))
     var step: String = LOADING_STEPS[mini(int(progress * (LOADING_STEPS.size() - 1)), LOADING_STEPS.size() - 1)]
@@ -154,7 +154,7 @@ func _loading_lines(at: float, lines: Array[Dictionary]) -> void:
 
 
 func _field(label: String, value: String, inner: int) -> String:
-    var text := "  %-7s : %s" % [label, value]
+    var text := "  %-8s : %s" % [label, value]
     return "|" + text + " ".repeat(maxi(inner - text.length(), 0)) + "|"
 
 

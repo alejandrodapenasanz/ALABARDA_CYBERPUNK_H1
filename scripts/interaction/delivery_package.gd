@@ -18,7 +18,7 @@ var display_name := ""
 var bay: Node
 var prompt: String:
     get:
-        return "F  ·  RECOGER PAQUETE: %s" % display_name
+        return "F  ·  PICK UP PACKAGE: %s" % display_name
 var _lid: Node3D
 var _preview: Node3D
 var _label: Label3D
@@ -105,7 +105,7 @@ func show_progress(step: int, total: int) -> void:
         preview.process_mode = Node.PROCESS_MODE_DISABLED
         _preview = preview
     if _label != null:
-        _label.text = display_name if total <= 1 else "%s\nmontaje %d/%d" % [display_name, step, total]
+        _label.text = display_name if total <= 1 else "%s\nassembly %d/%d" % [display_name, step, total]
 
 
 func set_held(held: bool) -> void:

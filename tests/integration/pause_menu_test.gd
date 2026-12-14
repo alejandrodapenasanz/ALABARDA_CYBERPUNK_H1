@@ -70,8 +70,8 @@ func test_escape_pauses_and_resumes_the_world() -> void:
     await _press(KEY_ESCAPE)
     assert_bool(menu.is_open()).is_true()
     assert_bool(get_tree().paused).is_true()
-    assert_str(menu.text()).contains("CONTINUAR")
-    assert_str(menu.text()).not_contains("ABANDONAR")  # no contract in progress
+    assert_str(menu.text()).contains("RESUME")
+    assert_str(menu.text()).not_contains("ABANDON")  # no contract in progress
     # the world does not move or receive input while paused
     var position: Vector3 = game.player.global_position
     var slot: int = game.player.weapon_slots.selected_slot
@@ -113,7 +113,7 @@ func test_crosshair_tab_previews_saves_and_resets_the_hud_style() -> void:
             get_viewport().get_visible_rect().get_center())).is_true()
     menu.open()
     assert_bool(sight.is_visible_in_tree()).is_false()
-    menu.select_tab(PauseMenu.TABS.find("MIRA"))
+    menu.select_tab(PauseMenu.TABS.find("CROSSHAIR"))
     assert_bool(menu._preview.is_visible_in_tree()).is_true()
     for key in GameCrosshair.LABELS:
         menu.cursor = menu.rows.find_custom(func(row): return row.get("id") == key)
@@ -137,7 +137,7 @@ func test_crosshair_tab_previews_saves_and_resets_the_hud_style() -> void:
     assert_that(reopened.crosshair.crosshairConfig).is_equal(sight.crosshairConfig)
     menu = reopened.pause_menu
     menu.open()
-    menu.select_tab(PauseMenu.TABS.find("MIRA"))
+    menu.select_tab(PauseMenu.TABS.find("CROSSHAIR"))
     menu.cursor = menu.rows.size() - 1
     menu.confirm()
     assert_that(reopened.crosshair.crosshairConfig).is_equal(initial)
@@ -150,17 +150,17 @@ func test_crosshair_presets_are_editable_and_the_reference_survives_reload() -> 
     var menu: PauseMenu = game.pause_menu
     var sight: GameCrosshair = game.crosshair
     menu.open()
-    menu.select_tab(PauseMenu.TABS.find("MIRA"))
+    menu.select_tab(PauseMenu.TABS.find("CROSSHAIR"))
     assert_int(menu._preset_tiles.size()).is_equal(GameCrosshair.PRESETS.size())
     for preset in GameCrosshair.PRESETS:
         assert_str(sight.preset_name()).is_equal(preset)
-        if preset == "PUNTO":
+        if preset == "DOT":
             assert_bool(sight.crosshairDot).is_true()
             assert_bool(sight.get_node("RightLine").visible).is_false()
         menu.adjust(1)
-    assert_str(sight.preset_name()).is_equal("CLÁSICA")
+    assert_str(sight.preset_name()).is_equal("CLASSIC")
     await _press(KEY_RIGHT)
-    assert_str(sight.preset_name()).is_equal("BARRAS XL")
+    assert_str(sight.preset_name()).is_equal("BARS XL")
     assert_bool(sight.get_node("TopLine/topHorizontalLine").visible).is_true()
     assert_bool(sight.get_node("TopLine/topHorizontalLine/topHorizontalLineOutline").visible).is_true()
     assert_float(sight.crosshairSize).is_equal(48.0)
@@ -169,12 +169,12 @@ func test_crosshair_presets_are_editable_and_the_reference_survives_reload() -> 
     assert_float(sight.crosshairOutlineThickness).is_equal(2.0)
     assert_bool(sight.crosshairDot).is_false()
     var saved := GameSettings.load_from(game.settings.path)
-    assert_that(saved.crosshair).is_equal(GameCrosshair.PRESETS["BARRAS XL"])
+    assert_that(saved.crosshair).is_equal(GameCrosshair.PRESETS["BARS XL"])
     menu.cursor = menu.rows.find_custom(func(row): return row.get("id") == "horizontalLinesThickness")
     menu.adjust(1)
     assert_float(sight.get_node("TopLine/topHorizontalLine").width).is_equal(1.0)
-    assert_str(sight.preset_name()).is_equal("PERSONAL")
-    assert_float(GameCrosshair.PRESETS["BARRAS XL"].horizontalLinesThickness).is_equal(0.0)
+    assert_str(sight.preset_name()).is_equal("CUSTOM")
+    assert_float(GameCrosshair.PRESETS["BARS XL"].horizontalLinesThickness).is_equal(0.0)
     menu.close()
 
 
@@ -203,7 +203,7 @@ func test_gloves_option_preserves_hand_pose_and_works_with_both_render_modes() -
     var skin := mesh.get_active_material(0) as ShaderMaterial
     assert_object(skin.get_shader_parameter("albedo_tex")).is_same(PsxLook.BARE_HANDS)
     menu.open()
-    menu.select_tab(PauseMenu.TABS.find("OPCIONES"))
+    menu.select_tab(PauseMenu.TABS.find("OPTIONS"))
     menu.cursor = PauseMenu.OPTIONS.find("gloves_enabled")
     menu.confirm()
     assert_bool(game.settings.gloves_enabled).is_true()
@@ -225,9 +225,9 @@ func test_options_apply_at_once_and_persist() -> void:
     var game = await _game()
     var menu: PauseMenu = game.pause_menu
     menu.open()
-    menu.select_tab(PauseMenu.TABS.find("OPCIONES"))
+    menu.select_tab(PauseMenu.TABS.find("OPTIONS"))
     var listing := menu.text()
-    for text in ["SENSIBILIDAD", "VOLUMEN", "CAMPO DE VISIÓN", "VENTANA", "RESOLUCIÓN", "EFECTO PSX", "AYUDA", "SUBTÍTULOS"]:
+    for text in ["SENSITIVITY", "VOLUME", "FIELD OF VIEW", "WINDOW", "RESOLUTION", "PSX EFFECT", "HELP", "CAPTIONS"]:
         assert_str(listing).contains(text)
     # FOV: two steps up → 85
     menu.cursor = PauseMenu.OPTIONS.find("fov")
@@ -272,22 +272,22 @@ func test_remapping_in_play() -> void:
     var game = await _game()
     var menu: PauseMenu = game.pause_menu
     menu.open()
-    menu.select_tab(PauseMenu.TABS.find("CONTROLES"))
-    assert_str(menu.text()).contains("INTERACTUAR")
+    menu.select_tab(PauseMenu.TABS.find("CONTROLS"))
+    assert_str(menu.text()).contains("INTERACT")
     menu.cursor = GameSettings.REMAPPABLE.find(InputActions.RELOAD)
     await _press(KEY_ENTER)
     assert_str(String(menu.capturing)).is_equal("reload")
-    await _press(KEY_F)  # already INTERACTUAR
-    assert_str(menu.message).contains("ya usada por INTERACTUAR")
+    await _press(KEY_F)  # already INTERACT
+    assert_str(menu.message).contains("already used by %s" % GameSettings.ACTION_NAMES[&"interact"])
     assert_int(game.settings.bindings[InputActions.RELOAD]).is_equal(KEY_R)
     menu.confirm()
     await _press(KEY_ESCAPE)  # cancels the capture, keeps the menu open
     assert_bool(menu.is_open()).is_true()
-    assert_str(menu.message).contains("cancelado")
+    assert_str(menu.message).contains("cancelled")
     menu.confirm()
     await _press(KEY_T)
     assert_int(game.settings.bindings[InputActions.RELOAD]).is_equal(KEY_T)
-    assert_str(menu.text()).contains("RECARGAR")
+    assert_str(menu.text()).contains("RELOAD")
     menu.close()
     var t := InputEventKey.new()
     t.keycode = KEY_T
@@ -300,11 +300,11 @@ func test_abandon_contract_pays_nothing_and_returns_home() -> void:
     var game = await _game(true)
     var menu: PauseMenu = game.pause_menu
     menu.open()
-    assert_str(menu.text()).contains("ABANDONAR CONTRATO")
+    assert_str(menu.text()).contains("ABANDON CONTRACT")
     menu.cursor = 1
     menu.confirm()
     assert_bool(menu.is_open()).is_true()  # first press only arms it
-    assert_str(menu.message).contains("sin pago")
+    assert_str(menu.message).contains("no pay")
     assert_int(reloads).is_equal(0)
     menu.confirm()
     assert_bool(get_tree().paused).is_false()
@@ -334,7 +334,7 @@ func test_quit_asks_for_confirmation() -> void:
 func test_f1_toggles_help_and_contract_clock_skips_the_pause() -> void:
     var game = await _game(true)
     assert_bool(game.help_label.visible).is_true()
-    assert_str(game.help_label.text).contains("BIENVENIDO")  # first launch onboarding
+    assert_str(game.help_label.text).contains("WELCOME")  # first launch onboarding
     await _press(KEY_F1)
     assert_bool(game.help_label.visible).is_false()
     await _press(KEY_F1)
@@ -347,4 +347,4 @@ func test_f1_toggles_help_and_contract_clock_skips_the_pause() -> void:
     assert_float(run.elapsed_s() - before).is_less(0.05)
     game.pause_menu.close()
     var second = await _game()
-    assert_str(second.help_label.text).not_contains("BIENVENIDO")  # gone once an option was saved (F1)
+    assert_str(second.help_label.text).not_contains("WELCOME")  # gone once an option was saved (F1)

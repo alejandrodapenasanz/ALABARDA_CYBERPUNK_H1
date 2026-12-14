@@ -108,8 +108,8 @@ func test_sector_uses_saved_difficulty_and_retry_keeps_progress() -> void:
         var base: EnemyArchetype = load("res://resources/enemies/%s.tres" % String(enemy.archetype.id))
         assert_float(enemy.health.max_health).is_equal_approx(base.max_health * 1.25, 0.001)
     assert_float(game.sector.network.config.camera_detect_time_near_s).is_equal_approx(0.8 * 0.75, 0.0001)
-    assert_str(game.progress_text()).contains("CRÉDITOS 2500")
-    assert_str(game.progress_text()).contains("DIFÍCIL")
+    assert_str(game.progress_text()).contains("CREDITS 2500")
+    assert_str(game.progress_text()).contains("HARD")
     # attempt damage/alarm, then retry (new scene instance, what the death restart reloads)
     game.player.take_damage(40)
     game.sector.network.raise_general_alarm(Vector3.ZERO)
@@ -129,7 +129,7 @@ func test_difficulty_console_saves_setting_without_touching_progress() -> void:
     assert_bool(game._on_difficulty_console(game.player)).is_true()
     assert_str(game.game_state.data.difficulty).is_equal("hard")
     assert_str(game.run_state.difficulty_id).is_equal("normal")  # applies from the next attempt
-    assert_str(game.progress_text()).contains("→ DIFÍCIL")
+    assert_str(game.progress_text()).contains("→ HARD")
     assert_float(game.restart_left).is_greater(0.0)
     var after: Dictionary = GameState.open(Fixture.path_in(save_dir)).data.to_dict()
     for key in ["credits", "weapons", "upgrades", "firmware"]:

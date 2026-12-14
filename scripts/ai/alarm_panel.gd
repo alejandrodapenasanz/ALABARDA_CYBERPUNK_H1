@@ -13,7 +13,7 @@ signal neutralized(panel: AlarmPanel)
 enum State { IDLE, ARMING, TRIGGERED, DISABLED }
 
 const DEFAULT_CONFIG := preload("res://resources/ai/security_default.tres")
-const NAMES := ["EN ESPERA", "ARMÁNDOSE", "DISPARADA", "NEUTRALIZADA"]
+const NAMES := ["IDLE", "ARMING", "TRIGGERED", "NEUTRALIZED"]
 const REACH_M := 1.0
 
 @export var config: SecurityConfig
@@ -83,7 +83,7 @@ func step(delta: float) -> void:
         _refresh_look()
         triggered.emit(self)
     elif _label != null:
-        _label.text = "ALARMA %.1f s\nF · NEUTRALIZAR" % arm_left
+        _label.text = "ALARM %.1f s\nF · NEUTRALIZE" % arm_left
 
 
 ## B4 · Firmware S4 "Fantasma de red": the network cancels a panel that has just triggered. It ends
@@ -119,14 +119,14 @@ func _refresh_look() -> void:
     _mesh.material_override = mat
     match state:
         State.IDLE:
-            prompt = "F  ·  neutralizar panel de alarma"
+            prompt = "F  ·  neutralize alarm panel"
         State.ARMING:
-            prompt = "F  ·  NEUTRALIZAR ALARMA (%.1f s)" % arm_left
+            prompt = "F  ·  NEUTRALIZE ALARM (%.1f s)" % arm_left
         State.TRIGGERED:
-            prompt = "ALARMA DISPARADA"
+            prompt = "ALARM TRIGGERED"
         _:
-            prompt = "PANEL NEUTRALIZADO"
+            prompt = "PANEL NEUTRALIZED"
     if _label != null:
         _label.modulate = color
-        _label.text = {State.IDLE: "ALARMA", State.ARMING: "ALARMA %.1f s\nF · NEUTRALIZAR" % arm_left,
-                State.TRIGGERED: "ALARMA GENERAL", State.DISABLED: "NEUTRALIZADA"}[state]
+        _label.text = {State.IDLE: "ALARM", State.ARMING: "ALARM %.1f s\nF · NEUTRALIZE" % arm_left,
+                State.TRIGGERED: "GENERAL ALARM", State.DISABLED: "NEUTRALIZED"}[state]

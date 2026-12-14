@@ -9,7 +9,7 @@ signal defeated(dummy: TargetDummy)
 @export var armor := 0.0
 @export var vulnerabilities: Dictionary = {}
 @export var respawn_after_s := 0.0  # 0 = stays down (tests); the sandbox uses 3 s
-@export var label := "BLANCO"
+@export var label := "TARGET"
 ## Training motion only, not enemy AI. Dead Eye uses the same world clock as projectiles.
 @export var motion_amplitude_m := 0.0
 @export var motion_period_s := 4.0
@@ -122,7 +122,7 @@ func _refresh() -> void:
     if _info == null:
         return
     var dead := health.is_dead()
-    _info.text = "%s\n%s" % [label, "DERRIBADO" if dead else "HP %d%s" % [ceili(health.health),
+    _info.text = "%s\n%s" % [label, "DOWN" if dead else "HP %d%s" % [ceili(health.health),
             "  ARM %d" % ceili(health.armor) if health.armor > 0.0 else ""]]
     var mat := StandardMaterial3D.new()
     mat.albedo_color = Color("4a4f57") if dead else (Color("c9a34a") if health.armor > 0.0 else Color("d45b79"))

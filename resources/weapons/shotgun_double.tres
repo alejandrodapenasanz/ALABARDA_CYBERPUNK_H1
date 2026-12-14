@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"shotgun_double"
-display_name = "ESCOPETA DOBLE"
+display_name = "DOUBLE-BARREL SHOTGUN"
 kind = 0
 suppressed = false
 damage = 12.0

@@ -31,9 +31,9 @@ const REMAPPABLE: Array[StringName] = [
 const RESERVED_KEYS: Array[Key] = [KEY_ESCAPE, KEY_F1, KEY_F10, KEY_ENTER, KEY_TAB]
 
 const ACTION_NAMES := {
-    &"move_forward": "AVANZAR", &"move_back": "RETROCEDER", &"move_left": "IZQUIERDA", &"move_right": "DERECHA",
-    &"sprint": "CORRER", &"jump": "SALTAR", &"interact": "INTERACTUAR", &"heal": "CURAR (mantener)",
-    &"reload": "RECARGAR", &"ultimate": "ULTIMATE", &"slot_1": "SLOT 1", &"slot_2": "SLOT 2", &"slot_3": "SLOT 3",
+    &"move_forward": "MOVE FORWARD", &"move_back": "MOVE BACK", &"move_left": "STRAFE LEFT", &"move_right": "STRAFE RIGHT",
+    &"sprint": "SPRINT", &"jump": "JUMP", &"interact": "INTERACT", &"heal": "HEAL (hold)",
+    &"reload": "RELOAD", &"ultimate": "ULTIMATE", &"slot_1": "SLOT 1", &"slot_2": "SLOT 2", &"slot_3": "SLOT 3",
 }
 
 static var current: GameSettings

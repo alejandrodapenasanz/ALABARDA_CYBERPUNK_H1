@@ -40,7 +40,7 @@ func test_malformed_contract_record_is_rejected() -> void:
 
 func test_victory_records_everything_once_per_attempt() -> void:
     var state := GameState.open(Fixture.path_in(save_dir))
-    var breakdown := {"base": 1200, "bonuses": [{"id": "no_general_alarm", "name": "SIN ALARMA GENERAL", "amount": 300}],
+    var breakdown := {"base": 1200, "bonuses": [{"id": "no_general_alarm", "name": "NO GENERAL ALARM", "amount": 300}],
             "total": 1500}
     var first := state.complete_contract("attempt-a", "normal", breakdown, {"seconds": 900, "kills": 7})
     assert_bool(first.ok).is_true()

@@ -16,7 +16,7 @@ var key_light: DirectionalLight3D
 var point_lights: Array[OmniLight3D] = []
 var arms_animation: AnimationPlayer
 var sample_nodes: Array[Node3D] = []
-var viewmodel_name := "Arma abstracta / muestra pública"
+var viewmodel_name := "Abstract weapon / public sample"
 var viewmodel: Node3D
 
 func _ready() -> void:
@@ -131,7 +131,7 @@ func _load_local_viewmodel(gun: Node3D) -> bool:
     gun.scale = Vector3.ONE * (0.50 / bounds.size.z)
     gun.rotation_degrees.y = 170.0
     source.free()
-    viewmodel_name = "Malorian / prueba local"
+    viewmodel_name = "Malorian / local test"
     return true
 
 func collect_materials(node: Node) -> void:

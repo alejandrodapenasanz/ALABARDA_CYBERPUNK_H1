@@ -102,7 +102,7 @@ func test_ct09_empty_slot_does_not_block() -> void:
     slots.setup(mount, mount, null, excluded, loadout, 0)
     assert_bool(slots.select(1)).is_false()
     assert_int(slots.equipped_slot).is_equal(0)
-    assert_str(slots.display_name(1)).is_equal("VACÍO")
+    assert_str(slots.display_name(1)).is_equal("EMPTY")
     assert_bool(slots.select(-1)).is_false()
     assert_bool(slots.select(3)).is_false()
 
@@ -118,7 +118,7 @@ func test_duplicates_are_rejected() -> void:
             if other != slot:
                 assert_str(String(candidate)).is_not_equal(String(slots.loadout[other]))
     assert_bool(slots.assign(2, &"chainsword")).is_true()
-    assert_str(slots.display_name(2)).is_equal("ESPADA-SIERRA")
+    assert_str(slots.display_name(2)).is_equal("CHAINSWORD")
 
 
 func test_three_melee_weapons_are_allowed() -> void:

@@ -34,7 +34,7 @@ const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.
 const WALL_SLOTS: Array[Vector3] = [Vector3(-6.0, 1.95, 8.55), Vector3(-4.4, 1.95, 8.55), Vector3(-2.8, 1.95, 8.55),
         Vector3(-1.2, 1.95, 8.55), Vector3(-6.0, 1.1, 8.55), Vector3(-4.4, 1.1, 8.55), Vector3(-2.8, 1.1, 8.55),
         Vector3(-1.2, 1.1, 8.55)]
-const WALL_STATUS := {"owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE MONTAJE", "": "NO COMPRADA"}
+const WALL_STATUS := {"owned": "OWNED", "pending_delivery": "PENDING ASSEMBLY", "": "NOT BOUGHT"}
 ## H18 · Showcase data (read-only: trophies/flags are written by future rewards, never here).
 const TROPHIES_PATH := "res://resources/progress/trophies.tres"
 
@@ -47,7 +47,7 @@ var pc_intro_enabled := true
 var pc_access: PcAccessSequence
 ## D-072 · True while the camera is on the laptop close-up (main hides the HUD except the shop panel).
 signal pc_view_changed(active: bool)
-const PC_PROMPT := "F  ·  ORDENADOR: compras, firmware y contratos"
+const PC_PROMPT := "F  ·  PC: shop, firmware and contracts"
 const PC_FRONT_DEG := 40.0
 ## H18 · Arsenal panel of the HUD (set by main): loadout, ultimate, installed firmware.
 var arsenal: ArsenalPanel
@@ -116,7 +116,7 @@ func _pc_prompt() -> String:
         return PC_PROMPT
     var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
     if camera != null and not pc_from_front(camera.global_position):
-        return "ORDENADOR  ·  ponte delante del portátil para usarlo"
+        return "PC  ·  stand in front of the laptop to use it"
     return PC_PROMPT
 
 
@@ -126,7 +126,7 @@ func _open_pc(actor: Node) -> bool:
     if pc_intro_enabled and workstation.has_laptop_screen():
         var body := actor as Node3D
         if body == null or not pc_from_front(body.global_position):
-            notice.emit("ORDENADOR: ponte delante del portátil", 2.0)
+            notice.emit("PC: stand in front of the laptop", 2.0)
             return false
         return pc_access.start(actor)
     if not terminal.closed.is_connected(_pc_closed):
@@ -149,7 +149,7 @@ func _use_arsenal(_actor: Node) -> bool:
 
 func _use_showcase(_actor: Node) -> bool:
     refresh_showcase()
-    notice.emit("VITRINA · " + " · ".join(showcase_lines()), 4.0)
+    notice.emit("DISPLAY CASE · " + " · ".join(showcase_lines()), 4.0)
     return true
 
 
@@ -160,11 +160,11 @@ func showcase_lines() -> PackedStringArray:
         return lines
     for item in trophy_catalog.trophies:
         var owned := game_state != null and game_state.has_trophy(item.id)
-        lines.append("%s: %s" % [item.display_name, "CONSEGUIDO" if owned else "BLOQUEADO · " + item.locked_hint])
+        lines.append("%s: %s" % [item.display_name, "OBTAINED" if owned else "LOCKED · " + item.locked_hint])
         if item.unlock_flag != "":
             var unlocked := game_state != null and bool(game_state.data.flags.get(item.unlock_flag, false))
-            lines.append("%s: %s" % [item.unlock_name, "DESBLOQUEO REGISTRADO" if unlocked
-                    else "BLOQUEADO (requiere %s)" % item.display_name])
+            lines.append("%s: %s" % [item.unlock_name, "UNLOCK RECORDED" if unlocked
+                    else "LOCKED (requires %s)" % item.display_name])
     return lines
 
 
@@ -175,7 +175,7 @@ func refresh_showcase() -> void:
     for item in trophy_catalog.trophies:
         var owned := game_state != null and game_state.has_trophy(item.id)
         if showcase_labels.has(item.id):
-            showcase_labels[item.id].text = "%s\n%s" % [item.display_name, "CONSEGUIDO" if owned else "BLOQUEADO"]
+            showcase_labels[item.id].text = "%s\n%s" % [item.display_name, "OBTAINED" if owned else "LOCKED"]
             showcase_labels[item.id].modulate = Color("ffc23d") if owned else Color("8a96a3")
         if trophy_lamps.has(item.id):
             trophy_lamps[item.id].visible = owned
@@ -222,8 +222,8 @@ func _build_room() -> void:
     for spec in [[Vector3(-7.95, 0.08, 0), Vector3(0.1, 0.16, 17.6)], [Vector3(-0.25, 0.08, -8.95), Vector3(15.2, 0.16, 0.1)],
             [Vector3(-0.25, 0.08, 8.95), Vector3(15.2, 0.16, 0.1)]]:
         visual(spec[0], spec[1], metal)
-    _sign("ExitSign", "SALIDA →\nENTRENAMIENTO", Vector3(7.45, 2.3, 2.9), Vector2(1.5, 0.6), -PI * 0.5)
-    _sign("DeliverySign", "ENTREGAS\nPUERTA", Vector3(7.45, 2.3, -2.9), Vector2(1.5, 0.6), -PI * 0.5)
+    _sign("ExitSign", "EXIT →\nTRAINING", Vector3(7.45, 2.3, 2.9), Vector2(1.5, 0.6), -PI * 0.5)
+    _sign("DeliverySign", "DELIVERIES\nDOOR", Vector3(7.45, 2.3, -2.9), Vector2(1.5, 0.6), -PI * 0.5)
 
 
 func _build_pc() -> void:
@@ -247,7 +247,7 @@ func _build_pc() -> void:
     pc_access.name = "PcAccess"
     pc_access.setup(self)
     add_child(pc_access)
-    _sign("PcSign", "ORDENADOR\nF · USAR", Vector3(0, 2.62, -8.93), Vector2(0.95, 0.38), 0.0)
+    _sign("PcSign", "PC\nF · USE", Vector3(0, 2.62, -8.93), Vector2(0.95, 0.38), 0.0)
 
 
 func _build_arsenal_wall() -> void:
@@ -280,7 +280,7 @@ func _build_arsenal_wall() -> void:
         label.rotation.y = PI
         add_child(label)
         wall_labels[id] = label
-    arsenal_wall = add_station(Vector3(-3.6, 1.35, 8.35), Vector3(6.4, 2.0, 0.5), "F  ·  ARSENAL: 3 armas, ultimate y firmware instalado")
+    arsenal_wall = add_station(Vector3(-3.6, 1.35, 8.35), Vector3(6.4, 2.0, 0.5), "F  ·  ARSENAL: 3 weapons, ultimate and installed firmware")
     arsenal_wall.name = "ArsenalWall"
     arsenal_wall.action = _use_arsenal
     _sign("ArsenalSign", "ARSENAL", Vector3(-3.6, 2.85, 8.9), Vector2(1.6, 0.5), PI)
@@ -311,10 +311,10 @@ func _build_showcase() -> void:
         label.rotation.y = PI * 0.5
         add_child(label)
         showcase_labels[item.id] = label
-    showcase = add_station(Vector3(-7.0, 1.2, -5.6), Vector3(0.6, 1.6, 2.6), "F  ·  VITRINA DE TROFEOS")
+    showcase = add_station(Vector3(-7.0, 1.2, -5.6), Vector3(0.6, 1.6, 2.6), "F  ·  TROPHY DISPLAY CASE")
     showcase.name = "Showcase"
     showcase.action = _use_showcase
-    _sign("ShowcaseSign", "VITRINA", Vector3(-7.94, 2.55, -5.6), Vector2(1.4, 0.45), PI * 0.5)
+    _sign("ShowcaseSign", "TROPHIES", Vector3(-7.94, 2.55, -5.6), Vector2(1.4, 0.45), PI * 0.5)
 
 
 func _build_bench() -> void:
@@ -330,9 +330,9 @@ func _build_bench() -> void:
     visual(Vector3(-7.9, 1.6, 1.0), Vector3(0.05, 1.2, 2.6), metal)  # pegboard
     for z in [0.2, 0.7, 1.3, 1.8]:
         visual(Vector3(-7.85, 1.7, z), Vector3(0.06, 0.32, 0.06), dark)
-    bench = add_station(Vector3(-7.0, 1.15, 1.0), Vector3(1.0, 0.4, 2.6), "MESA DE MONTAJE")
+    bench = add_station(Vector3(-7.0, 1.15, 1.0), Vector3(1.0, 0.4, 2.6), "WORKBENCH")
     bench.name = "Bench"
-    _sign("BenchSign", "MESA DE\nMONTAJE", Vector3(-7.94, 2.55, 1.0), Vector2(1.4, 0.56), PI * 0.5)
+    _sign("BenchSign", "ASSEMBLY\nBENCH", Vector3(-7.94, 2.55, 1.0), Vector2(1.4, 0.56), PI * 0.5)
 
 
 func _build_decor() -> void:

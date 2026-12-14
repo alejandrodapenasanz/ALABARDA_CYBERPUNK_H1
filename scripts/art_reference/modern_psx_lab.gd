@@ -3,12 +3,12 @@ extends Control
 const World = preload("res://scripts/art_reference/lab_world.gd")
 const HOME_VIDEO = preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const RETRO = preload("res://resources/shaders/subtle_retro.gdshader")
-const CAMERA_NAMES := ["1 · General", "2 · CRT / oficina", "3 · Silueta", "4 · Rig de brazos"]
+const CAMERA_NAMES := ["1 · Overview", "2 · CRT / office", "3 · Silhouette", "4 · Arms rig"]
 const CAMERA_HINTS := [
-    "Taller / sector 04 · CRT y oficina · Silueta · Kit industrial",
-    "CRT y escritorio · Comparar textura, desgaste y lectura en luz neutra/tenue",
-    "Amenaza simulada · Revisar silueta y contraste · Sin IA ni combate",
-    "Rig de referencia · A cambia de animación · No es el brazo cyborg final"
+    "Workshop / sector 04 · CRT and office · Silhouette · Industrial kit",
+    "CRT and desk · Compare texture, wear and readability in neutral/dim light",
+    "Simulated threat · Check silhouette and contrast · No AI, no combat",
+    "Reference rig · A switches animation · Not the final cyborg arm"
 ]
 const DEFAULT_OPTIONS := {"nearest": true, "atmospheric": true, "half_resolution": false, "retro": false, "shadows": true, "fog": false}
 var viewport: SubViewport
@@ -67,7 +67,7 @@ func _build_ui() -> void:
     controls.add_theme_constant_override("separation", 8)
     scroll.add_child(controls)
     controls.add_child(_label("ALABARDA / H04", 23, Color("d9e7dc")))
-    controls.add_child(_label("Taller · Modern PSX", 16))
+    controls.add_child(_label("Workshop · Modern PSX", 16))
     controls.add_child(HSeparator.new())
     var cameras := GridContainer.new()
     cameras.columns = 2
@@ -81,7 +81,7 @@ func _build_ui() -> void:
         var button := _button("", func(): cycle_lighting() if option == "atmospheric" else toggle(option))
         option_buttons[key] = button
         controls.add_child(button)
-    controls.add_child(_button("B · Comparar retro A/B", toggle_split))
+    controls.add_child(_button("B · Compare retro A/B", toggle_split))
     intensity_label = _label("", 16, Color("d7bf88"))
     controls.add_child(intensity_label)
     intensity_slider = HSlider.new()
@@ -92,13 +92,13 @@ func _build_ui() -> void:
     intensity_slider.focus_mode = Control.FOCUS_NONE
     intensity_slider.value_changed.connect(set_retro_intensity)
     controls.add_child(intensity_slider)
-    controls.add_child(_button("F · Comparar fuentes", toggle_fonts))
+    controls.add_child(_button("F · Compare fonts", toggle_fonts))
     var actions := HBoxContainer.new()
-    actions.add_child(_button("M · Mover", toggle_motion))
-    actions.add_child(_button("A · Animar", animate_arms))
+    actions.add_child(_button("M · Move", toggle_motion))
+    actions.add_child(_button("A · Animate", animate_arms))
     controls.add_child(actions)
-    controls.add_child(_button("0 · Restaurar vista", reset_view))
-    controls.add_child(_label("F6 abre este laboratorio.\nF5 abre la greybox H1.\nEsc · Salir", 14, Color("9baeb5")))
+    controls.add_child(_button("0 · Reset view", reset_view))
+    controls.add_child(_label("F6 opens this lab.\nF5 opens the H1 greybox.\nEsc · Quit", 14, Color("9baeb5")))
     var right := VBoxContainer.new()
     right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     right.add_theme_constant_override("separation", 8)
@@ -108,7 +108,7 @@ func _build_ui() -> void:
     view_hint = _label("", 16)
     view_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     right.add_child(view_hint)
-    split_label = _label("A · SIN RETRO                                  B · RETRO", 16, Color("e7c78a"))
+    split_label = _label("A · NO RETRO                                   B · RETRO", 16, Color("e7c78a"))
     split_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     split_label.visible = false
     right.add_child(split_label)
@@ -131,7 +131,7 @@ func _build_ui() -> void:
     status = _label("", 15, Color("d7bf88"))
     status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     right.add_child(status)
-    right.add_child(_label("VIDA 100 / ENERGÍA 150 · Indicadores simulados · Muestras experimentales", 14))
+    right.add_child(_label("HEALTH 100 / ENERGY 150 · Simulated indicators · Experimental samples", 14))
     comparison_panel = PanelContainer.new()
     comparison_panel.visible = false
     comparison_panel.add_theme_stylebox_override("panel", _panel_style())
@@ -145,7 +145,7 @@ func _build_ui() -> void:
         columns.add_child(column)
         column.add_child(_label("HOME VIDEO · 14/20/28 px" if retro_font else "GODOT UI · 14/20/28 px", 14))
         for font_size in [14, 20, 28]:
-            var label := _label("Instalación · Ñá · 150", font_size, Color("c5e2c2"))
+            var label := _label("Installation · Ñá · 150", font_size, Color("c5e2c2"))
             label.clip_text = true
             if retro_font:
                 label.add_theme_font_override("font", HOME_VIDEO)
@@ -211,14 +211,14 @@ func apply_options() -> void:
     effect.set_shader_parameter("split_preview", split_preview)
     viewport.size = Vector2i(640, 360) if options.half_resolution else Vector2i(1280, 720)
     option_buttons.nearest.text = "T · " + ("Nearest + mips" if options.nearest else "Linear + mips")
-    option_buttons.atmospheric.text = "L · Luz " + ("alarma / muestra" if alarm_preview else ("atmosférica" if options.atmospheric else "neutra"))
+    option_buttons.atmospheric.text = "L · Light " + ("alarm / sample" if alarm_preview else ("atmospheric" if options.atmospheric else "neutral"))
     option_buttons.half_resolution.text = "R · 3D " + str(viewport.size)
-    option_buttons.retro.text = "X · Retro " + ("ACTIVADO" if options.retro else "DESACTIVADO")
-    option_buttons.shadows.text = "S · Sombras " + ("sí" if options.shadows else "no")
-    option_buttons.fog.text = "G · Niebla " + ("sí" if options.fog else "no")
+    option_buttons.retro.text = "X · Retro " + ("ON" if options.retro else "OFF")
+    option_buttons.shadows.text = "S · Shadows " + ("yes" if options.shadows else "no")
+    option_buttons.fog.text = "G · Fog " + ("yes" if options.fog else "no")
     split_label.visible = split_preview
-    intensity_label.text = "Intensidad retro · %d%%" % roundi(retro_intensity * 100)
-    status.text = world.viewmodel_name + " · " + ("A/B: izquierda sin efecto / derecha con efecto" if split_preview else "Retro %s · 3D %s" % [str(options.retro), str(viewport.size)])
+    intensity_label.text = "Retro intensity · %d%%" % roundi(retro_intensity * 100)
+    status.text = world.viewmodel_name + " · " + ("A/B: left without effect / right with effect" if split_preview else "Retro %s · 3D %s" % [str(options.retro), str(viewport.size)])
 
 func set_camera(index: int) -> void:
     camera_index = clampi(index, 0, 3)

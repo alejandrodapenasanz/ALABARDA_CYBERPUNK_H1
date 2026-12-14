@@ -6,7 +6,7 @@ extends StaticBody3D
 
 signal toggled(is_on: bool)
 
-@export var prompt := "F  ·  activar consola"
+@export var prompt := "F  ·  activate console"
 @export var size := Vector3(1.0, 1.2, 0.6)
 
 var is_on := false

@@ -6,18 +6,18 @@
 [sub_resource type="Resource" id="yakuza_contract"]
 script = ExtResource("2")
 id = "yakuza_contract"
-display_name = "SELLO DEL CONTRATO YAKUZA"
-locked_hint = "Completa el contrato Yakuza en cualquier dificultad"
+display_name = "YAKUZA CONTRACT SEAL"
+locked_hint = "Complete the Yakuza contract on any difficulty"
 unlock_flag = ""
 unlock_name = ""
 
 [sub_resource type="Resource" id="yakuza_boss"]
 script = ExtResource("2")
 id = "yakuza_boss"
-display_name = "TROFEO DEL JEFE YAKUZA"
-locked_hint = "Derrota al jefe Yakuza en la planta 3 del contrato"
+display_name = "YAKUZA BOSS TROPHY"
+locked_hint = "Defeat the Yakuza boss on floor 3 of the contract"
 unlock_flag = "shuriken_unlocked"
-unlock_name = "SHURIKENS (arma futura, todavía no jugable)"
+unlock_name = "SHURIKENS (future weapon, not playable yet)"
 
 [resource]
 script = ExtResource("1")

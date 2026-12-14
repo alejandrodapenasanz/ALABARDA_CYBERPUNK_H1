@@ -20,7 +20,7 @@ signal state_changed(from: int, to: int)
 enum State { PATROL, SUSPICIOUS, INVESTIGATE, COMBAT, SEARCH, RETURN, DEAD }
 enum Clue { NOISE, ALLY, CORPSE, CAMERA, ALARM }
 
-const NAMES := ["PATRULLA", "SOSPECHA", "INVESTIGA", "COMBATE", "BÚSQUEDA", "RETORNO", "ABATIDO"]
+const NAMES := ["PATROL", "SUSPICIOUS", "INVESTIGATING", "COMBAT", "SEARCHING", "RETURNING", "DOWN"]
 ## Deterministic search pattern around the last known position (unit circle offsets).
 const SEARCH_PATTERN: Array[Vector2] = [Vector2(1, 0), Vector2(0, 1), Vector2(-1, 0), Vector2(0, -1),
         Vector2(0.7, -0.7), Vector2(-0.7, 0.7)]

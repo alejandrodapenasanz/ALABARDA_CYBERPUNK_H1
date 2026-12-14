@@ -115,27 +115,27 @@ func _ready() -> void:
     player.dashed.connect(func(action: StringName): _feedback("DASH  %s" % String(action).trim_prefix("move_").to_upper(), 0.6))
     player.interacted.connect(func(target: Node):
         if not (target is ActionConsole or target is WeaponPickup or target is HideoutStation):
-            _feedback("INTERACCIÓN (F)", 0.8))
+            _feedback("INTERACT (F)", 0.8))
     player.interaction_focus_changed.connect(_on_focus_changed)
     console = SWITCH_SCRIPT.new()
     add_child(console)
     console.global_position = Vector3(-4, 1.4, 4)
     _setup_weapon_pickups()
-    ultimate_console = _add_console(Vector3(-12, 1.4, 4), "F  ·  ULTIMATES: cambiar la ultimate equipada",
+    ultimate_console = _add_console(Vector3(-12, 1.4, 4), "F  ·  ULTIMATES: switch the equipped ultimate",
             func(actor: Node) -> bool: return actor.ultimate.cycle_equipped())
     var selector_label := Label3D.new()
-    selector_label.text = "ULTIMATES\nF · cambiar / Q · activar"
+    selector_label.text = "ULTIMATES\nF · switch / Q · activate"
     selector_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     selector_label.position = Vector3(0, 1.05, 0)
     ultimate_console.add_child(selector_label)
     ultimate_console.used.connect(func(success: bool):
         if not success:
-            _feedback("ESPERA A QUE TERMINE LA ULTIMATE ACTIVA", 1.5))
+            _feedback("WAIT FOR THE ACTIVE ULTIMATE TO END", 1.5))
     _setup_targets_and_hazards()
-    difficulty_console = _add_console(Vector3(-16, 1.4, 4), "F  ·  DIFICULTAD: cambiar (reinicia el intento)",
+    difficulty_console = _add_console(Vector3(-16, 1.4, 4), "F  ·  DIFFICULTY: change (restarts the attempt)",
             _on_difficulty_console)
     var difficulty_label := Label3D.new()
-    difficulty_label.text = "DIFICULTAD\nF · cambiar"
+    difficulty_label.text = "DIFFICULTY\nF · change"
     difficulty_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     difficulty_label.position = Vector3(0, 1.05, 0)
     difficulty_console.add_child(difficulty_label)
@@ -164,37 +164,37 @@ func _ready() -> void:
             networks.append(floor_node.network)
     for network in networks:
         network.general_alarm_raised.connect(func(_origin: Vector3):
-            _feedback("¡ALARMA GENERAL! El sigilo no se recupera en este intento", 3.0))
+            _feedback("GENERAL ALARM! Stealth won't recover this attempt", 3.0))
         network.alarm_ghosted.connect(func(_panel: AlarmPanel):
-            _feedback("FANTASMA DE RED: alarma general anulada (una vez por intento)", 3.0))
+            _feedback("NETWORK GHOST: general alarm cancelled (once per attempt)", 3.0))
         network.runner_assigned.connect(func(_enemy: Enemy, _panel: AlarmPanel):
-            _feedback("UN GUARDIA CORRE A DAR LA ALARMA", 1.5))
+            _feedback("A GUARD IS RUNNING TO RAISE THE ALARM", 1.5))
     player.health.health_changed.connect(_on_health_changed)
-    player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAÑO -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
+    player.health.damaged.connect(func(info: DamageInfo, applied: float): _feedback("DAMAGE -%d (%s)" % [ceili(applied), info.damage_type], 0.6))
     player.health.damaged.connect(func(info: DamageInfo, applied: float):
         damage_fx.on_damaged(info, applied, player.health.max_health))
     player.weapon_slots.loadout_changed.connect(_connect_weapons)
     _connect_weapons()
     player.weapon_equipped.connect(func(_slot: int, equipped: Weapon):
-        _feedback("ARMA: %s" % (equipped.data.display_name if equipped != null else "DESARMADO"), 0.8))
-    player.weapon_switch_blocked.connect(func(_slot: int): _feedback("SIN ESPACIO PARA SACAR EL ARMA", 0.9))
-    player.projectile_deflected.connect(func(_p: DamageProjectile): _feedback("BALA DESVIADA", 0.6))
+        _feedback("WEAPON: %s" % (equipped.data.display_name if equipped != null else "UNARMED"), 0.8))
+    player.weapon_switch_blocked.connect(func(_slot: int): _feedback("NO ROOM TO DRAW THE WEAPON", 0.9))
+    player.projectile_deflected.connect(func(_p: DamageProjectile): _feedback("BULLET DEFLECTED", 0.6))
     player.died.connect(_on_player_died)
     player.ultimate.activated.connect(func(id: StringName, seconds: float, _before: float):
-        _feedback("%s ACTIVADA  %.1f s" % [player.ultimate.display_name(id), seconds], 1.0))
-    player.ultimate.ended.connect(func(id: StringName): _feedback("%s TERMINADA" % player.ultimate.display_name(id), 0.8))
+        _feedback("%s ACTIVATED  %.1f s" % [player.ultimate.display_name(id), seconds], 1.0))
+    player.ultimate.ended.connect(func(id: StringName): _feedback("%s ENDED" % player.ultimate.display_name(id), 0.8))
     player.ultimate.equipped_changed.connect(func(id: StringName): _feedback("ULTIMATE: %s" % player.ultimate.display_name(id), 0.8))
     player.energy.energy_changed.connect(_on_energy_changed)
     player.kill_confirmed.connect(func(_v: HealthComponent, gained: float):
-        _feedback("BAJA CONFIRMADA  +%d ENERGÍA" % roundi(gained), 0.9))
+        _feedback("KILL CONFIRMED  +%d ENERGY" % roundi(gained), 0.9))
     _on_health_changed(player.health.health, player.health.max_health)
     _on_energy_changed(player.energy.energy, player.energy.max_energy)
     if not game_state.notices.is_empty():
-        _feedback("GUARDADO · " + " · ".join(game_state.notices), 8.0)
+        _feedback("SAVE · " + " · ".join(game_state.notices), 8.0)
     elif contract != null:
-        _feedback("CONTRATO YAKUZA · PLANTA 1 · %s" % DifficultyProfile.load_profile(run_state.difficulty_id).display_name, 3.0)
+        _feedback("YAKUZA CONTRACT · FLOOR 1 · %s" % DifficultyProfile.load_profile(run_state.difficulty_id).display_name, 3.0)
     elif resumed_in_hideout:
-        _feedback("INTENTO REINICIADO EN LA GUARIDA · cambios aplicados", 2.5)
+        _feedback("ATTEMPT RESTARTED IN THE SAFEHOUSE · changes applied", 2.5)
 
 
 ## B6 · H19 · Builds the contract tower for this attempt and puts the player on floor 1.
@@ -206,13 +206,13 @@ func _setup_contract() -> void:
     add_child(contract)
     contract.place_player()
     contract.floor_changed.connect(func(floor_index: int, floor_title: String):
-        _feedback("PLANTA %d · %s · ENERGÍA %d (salud sin cambios)" % [floor_index, floor_title,
+        _feedback("FLOOR %d · %s · ENERGY %d (health unchanged)" % [floor_index, floor_title,
                 roundi(player.energy.energy)], 3.0))
-    contract.elevator_refused.connect(func(_floor_index: int): _feedback("EL ASCENSOR NO RESPONDE", 1.5))
+    contract.elevator_refused.connect(func(_floor_index: int): _feedback("THE ELEVATOR IS NOT RESPONDING", 1.5))
     contract.objective_failed.connect(func(id: String):
-        _feedback("OBJETIVO PERDIDO: %s" % contract.objective_name(id), 2.5))
-    contract.boss_fight_started.connect(func(): _feedback("SALA DEL JEFE · %s" % contract.boss.config.display_name, 2.0))
-    contract.boss.phase_changed.connect(func(_phase: int): _feedback("¡EL JEFE CAMBIA DE FASE!", 2.0))
+        _feedback("OBJECTIVE LOST: %s" % contract.objective_name(id), 2.5))
+    contract.boss_fight_started.connect(func(): _feedback("BOSS ROOM · %s" % contract.boss.config.display_name, 2.0))
+    contract.boss.phase_changed.connect(func(_phase: int): _feedback("THE BOSS CHANGES PHASE!", 2.0))
     contract.won.connect(_on_contract_won)
     player.kill_confirmed.connect(func(_victim: HealthComponent, _gained: float): contract.run.add_kill())
 
@@ -234,7 +234,7 @@ func start_contract(difficulty: String = "") -> Dictionary:
             return {"ok": false, "code": changed.code}
     contract_session = {"active": true}
     respawn_in_hideout = false
-    _feedback("CONTRATO YAKUZA ACEPTADO · %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name, 2.0)
+    _feedback("YAKUZA CONTRACT ACCEPTED · %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name, 2.0)
     restart_left = 1.0
     return {"ok": true, "code": "OK"}
 
@@ -247,9 +247,9 @@ func _on_contract_won(run: ContractRun) -> void:
             {"seconds": int(run.elapsed_s()), "kills": run.kills})
     contract_result["breakdown"] = breakdown
     if contract_result.ok:
-        _feedback("CONTRATO COMPLETADO · TROFEO Y SHURIKENS (arma futura) DESBLOQUEADOS · +%d cr" % contract_result.delta, RETURN_AFTER_WIN_S)
+        _feedback("CONTRACT COMPLETE · TROPHY AND SHURIKENS (future weapon) UNLOCKED · +%d cr" % contract_result.delta, RETURN_AFTER_WIN_S)
     else:
-        _feedback("CONTRATO COMPLETADO · NO SE PUDO GUARDAR (%s)" % contract_result.code, RETURN_AFTER_WIN_S)
+        _feedback("CONTRACT COMPLETE · SAVE FAILED (%s)" % contract_result.code, RETURN_AFTER_WIN_S)
     contract_return_left = RETURN_AFTER_WIN_S
     result_panel.show_result(run, contract.config, breakdown, game_state.credits(), contract_result.ok)
 
@@ -282,9 +282,9 @@ func _on_difficulty_console(_actor: Node) -> bool:
     var target := game_state.next_difficulty()
     var result := game_state.set_difficulty(target)
     if not result.ok:
-        _feedback("NO SE PUDO CAMBIAR LA DIFICULTAD (%s)" % result.code, 2.0)
+        _feedback("COULD NOT CHANGE DIFFICULTY (%s)" % result.code, 2.0)
         return false
-    _feedback("DIFICULTAD %s · reiniciando intento" % DifficultyProfile.load_profile(target).display_name, 2.0)
+    _feedback("DIFFICULTY %s · restarting attempt" % DifficultyProfile.load_profile(target).display_name, 2.0)
     restart_left = 1.5
     return true
 
@@ -301,8 +301,8 @@ func _console_label(target: Node3D, text: String) -> void:
 func _on_contract_requested(difficulty: String) -> void:
     var result := start_contract(difficulty)
     if not result.ok:
-        _feedback("CONTRATO RECHAZADO: %s" % {"NO_WEAPONS": "equipa al menos un arma en el ARSENAL",
-                "HANDS_FULL": "suelta el paquete primero"}.get(result.code, result.code), 2.5)
+        _feedback("CONTRACT REJECTED: %s" % {"NO_WEAPONS": "equip at least one weapon in the ARSENAL",
+                "HANDS_FULL": "drop the package first"}.get(result.code, result.code), 2.5)
         return
     terminal.close()
 
@@ -311,7 +311,7 @@ func _on_contract_requested(difficulty: String) -> void:
 func _on_terminal_closed(effects_changed: bool) -> void:
     hideout.refresh_wall()
     if effects_changed:
-        _feedback("FIRMWARE ACTUALIZADO · reiniciando intento para aplicarlo", 2.0)
+        _feedback("FIRMWARE UPDATED · restarting attempt to apply it", 2.0)
         restart_left = 1.0
 
 
@@ -345,7 +345,7 @@ func active_network() -> SecurityNetwork:
 
 func progress_text() -> String:
     var pending := game_state.data.difficulty != run_state.difficulty_id
-    return "CRÉDITOS %d   |   DIFICULTAD %s%s" % [game_state.credits(),
+    return "CREDITS %d   |   DIFFICULTY %s%s" % [game_state.credits(),
             DifficultyProfile.load_profile(run_state.difficulty_id).display_name,
             " → %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name if pending else ""]
 
@@ -355,9 +355,9 @@ func _process(delta: float) -> void:
     if feedback_left <= 0.0:
         hud_feedback.text = ""
     hud_state.text = "DASH %s   |   %s   |   %s" % [
-            "LISTO" if player.dash.cooldown_left <= 0.0 else "%.1f s" % player.dash.cooldown_left,
-            weapon_status(), "CURANDO (E)" if player.is_healing()
-            else "REGENERACIÓN %s" % ("SÍ" if player.health.is_regenerating() else "no")]
+            "READY" if player.dash.cooldown_left <= 0.0 else "%.1f s" % player.dash.cooldown_left,
+            weapon_status(), "HEALING (E)" if player.is_healing()
+            else "REGEN %s" % ("ON" if player.health.is_regenerating() else "off")]
     hud_slots.text = slots_text()
     hud_ultimate.text = ultimate_text()
     hud_stealth.text = stealth_text()
@@ -382,15 +382,15 @@ func _process(delta: float) -> void:
 func weapon_status() -> String:
     var equipped := player.weapon
     if equipped == null:
-        return "DESARMADO"
-    var attack_states := ["LISTA", "ATAQUE", "RECUPERACIÓN", "RECARGA", "SACANDO", "GUARDANDO"]
+        return "UNARMED"
+    var attack_states := ["READY", "ATTACK", "RECOVERY", "RELOAD", "DRAWING", "HOLSTERING"]
     var machine := equipped.attack_machine
-    var ammo := "%d/%d" % [machine.ammo, machine.magazine_size] if equipped.data.uses_ammo() else "CUERPO A CUERPO"
+    var ammo := "%d/%d" % [machine.ammo, machine.magazine_size] if equipped.data.uses_ammo() else "MELEE"
     var extra := ""
     if player.is_scoped():
-        extra = "  MIRA"
+        extra = "  SCOPE"
     elif player.is_deflecting():
-        extra = "  GUARDIA"
+        extra = "  GUARD"
     return "%s %s %s%s" % [equipped.data.display_name, attack_states[machine.state], ammo, extra]
 
 
@@ -403,10 +403,10 @@ func stealth_text() -> String:
 func ultimate_text() -> String:
     var ult := player.ultimate
     if ult.is_active():
-        return "%s ACTIVA  %.1f s" % [ult.display_name(ult.active_id), ult.time_left]
+        return "%s ACTIVE  %.1f s" % [ult.display_name(ult.active_id), ult.time_left]
     if ult.can_activate():
-        return "Q  ·  %s LISTA" % ult.display_name()
-    return "Q  ·  %s  (necesita 100 de energía)" % ult.display_name()
+        return "Q  ·  %s READY" % ult.display_name()
+    return "Q  ·  %s  (needs 100 energy)" % ult.display_name()
 
 
 func _update_head_markers() -> void:
@@ -427,7 +427,7 @@ func slots_text() -> String:
     for slot in range(WeaponSlots.SLOT_COUNT):
         var label := "%d %s" % [slot + 1, player.weapon_slots.display_name(slot)]
         if slot == player.weapon_slots.selected_slot:
-            label = "[%s%s]" % [label, " · GUARDADA" if player.weapon == null else ""]
+            label = "[%s%s]" % [label, " · HOLSTERED" if player.weapon == null else ""]
         parts.append(label)
     return "   ".join(parts)
 
@@ -465,11 +465,11 @@ func _on_pickup(id: StringName, success: bool) -> void:
     if success:
         _feedback("%s · SLOT %d" % [player.weapon.data.display_name, player.weapon_slots.selected_slot + 1], 1.5)
     elif player.weapon_slots.loadout.has(id):
-        _feedback("YA TIENES ESA ARMA EN EL SLOT %d" % (player.weapon_slots.loadout.find(id) + 1), 1.5)
+        _feedback("YOU ALREADY HAVE THAT WEAPON IN SLOT %d" % (player.weapon_slots.loadout.find(id) + 1), 1.5)
     elif player.weapon_slots.is_busy():
-        _feedback("ESPERA A TERMINAR LA ACCIÓN DEL ARMA", 1.5)
+        _feedback("WAIT FOR THE WEAPON ACTION TO FINISH", 1.5)
     else:
-        _feedback("SIN ESPACIO PARA SACAR EL ARMA: APÁRTATE UN POCO", 1.5)
+        _feedback("NO ROOM TO DRAW THE WEAPON: STEP BACK A LITTLE", 1.5)
 
 
 func _connect_weapons() -> void:
@@ -526,7 +526,7 @@ func _setup_range() -> void:
             [Vector3(20, 3, 0), Vector3(1, 6, 40)]]:
         make_block(wall[0], wall[1], Color("1d2530"))
     var door_sign := Label3D.new()
-    door_sign.text = "GUARIDA  ←\nordenador · arsenal · mesa"
+    door_sign.text = "SAFEHOUSE  ←\nPC · arsenal · workbench"
     door_sign.position = Vector3(-19.4, 3.3, -8)
     door_sign.rotation.y = PI * 0.5
     door_sign.font_size = 40
@@ -541,8 +541,8 @@ func _setup_range() -> void:
 
 
 func _setup_targets_and_hazards() -> void:
-    for spec in [[Vector3(-6, 0, -12), 60.0, 0.0, "BLANCO 60"], [Vector3(0, 0, -12), 80.0, 0.0, "BLANCO 80"],
-            [Vector3(6, 0, -12), 150.0, 100.0, "TANQUE 150 + ARM 100"]]:
+    for spec in [[Vector3(-6, 0, -12), 60.0, 0.0, "TARGET 60"], [Vector3(0, 0, -12), 80.0, 0.0, "TARGET 80"],
+            [Vector3(6, 0, -12), 150.0, 100.0, "TANK 150 + ARM 100"]]:
         var dummy := TargetDummy.new()
         dummy.max_health = spec[1]
         dummy.armor = spec[2]
@@ -561,7 +561,7 @@ func _setup_targets_and_hazards() -> void:
     add_child(turret)
     turret.global_position = Vector3(15, 0.6, 15)
     var marker := Label3D.new()
-    marker.text = "ZONA DE DAÑO 10/s"
+    marker.text = "DAMAGE ZONE 10/s"
     marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     marker.position = Vector3(-12, 1.6, 10)
     add_child(marker)
@@ -631,15 +631,15 @@ func _setup_hud() -> void:
     marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(marker_layer)
     help_label = _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
-    help_label.text = "WASD mover  |  doble toque WW/AA/SS/DD dash  |  SHIFT sprint  |  ESPACIO saltar  |  F interactuar  |  E mantener = curar\n" \
-            + "1/2/3 slots (repetir = guardar)  |  CLIC atacar  |  CLIC DCHO mira / 2 cañones / guardia katana  |  R recargar  |  Q ultimate\n" \
-            + "ARMAS EN EL SUELO: F recoger en el slot seleccionado  |  CONSOLA ULTIMATES: F cambiar / Q activar\n" \
-            + "CONSOLA DIFICULTAD: F cambiar (reinicia el intento)  |  GUARIDA (puerta oeste): ORDENADOR / ARSENAL / MESA con F\n" \
-            + "RATÓN mirar  |  ESC pausa y opciones  |  F1 ocultar esta ayuda  |  F10 efecto PSX"
+    help_label.text = "WASD move  |  double tap WW/AA/SS/DD dash  |  SHIFT sprint  |  SPACE jump  |  F interact  |  E hold = heal\n" \
+            + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload  |  Q ultimate\n" \
+            + "WEAPONS ON THE FLOOR: F pick up into the selected slot  |  ULTIMATES CONSOLE: F switch / Q activate\n" \
+            + "DIFFICULTY CONSOLE: F change (restarts the attempt)  |  SAFEHOUSE (west door): PC / ARSENAL / WORKBENCH with F\n" \
+            + "MOUSE look  |  ESC pause and options  |  F1 hide this help  |  F10 PSX effect"
     if settings.first_launch:
         # H22 · onboarding while no options file exists (opening the game writes nothing, B4); it goes away
         # once the player saves any option (F1, F10 or the pause menu)
-        help_label.text = "BIENVENIDO A ALABARDA · entra en la GUARIDA (puerta oeste) y acepta un contrato en el ORDENADOR\n" \
+        help_label.text = "WELCOME TO ALABARDA · enter the SAFEHOUSE (west door) and accept a contract on the PC\n" \
                 + help_label.text
     pause_menu = PauseMenu.new()
     pause_menu.settings = settings
@@ -719,26 +719,26 @@ func _on_health_changed(current: float, maximum: float) -> void:
     damage_fx.set_health(current, maximum)
     health_bar.max_value = maximum
     health_bar.value = current
-    health_label.text = "SALUD  %d / %d" % [ceili(current), int(maximum)]
+    health_label.text = "HEALTH  %d / %d" % [ceili(current), int(maximum)]
 
 
 func _on_energy_changed(current: float, maximum: float) -> void:
     energy_bar.max_value = maximum
     energy_bar.value = current
-    energy_label.text = "ENERGÍA  %d / %d" % [floori(current), int(maximum)]
+    energy_label.text = "ENERGY  %d / %d" % [floori(current), int(maximum)]
 
 
 func _on_weapon_fired(result: Dictionary) -> void:
     if result.applied > 0.0:
-        _feedback("IMPACTO %s  -%d" % ["CABEZA" if result.zone == DamageInfo.ZONE_HEAD else "CUERPO", ceili(result.applied)], 0.5)
+        _feedback("HIT %s  -%d" % ["HEAD" if result.zone == DamageInfo.ZONE_HEAD else "BODY", ceili(result.applied)], 0.5)
 
 
 func _on_player_died() -> void:
     crosshair.hide()
     if contract != null and not contract.run.fail():
         return  # the contract was already won (or left): its own flow returns to the safehouse
-    var where := "  //  el contrato vuelve a la PLANTA 1" if contract != null else ""
-    _feedback("HAS MUERTO%s  //  reinicio en %d s" % [where, int(RESTART_AFTER_DEATH_S)], RESTART_AFTER_DEATH_S + 1.0)
+    var where := "  //  the contract returns to FLOOR 1" if contract != null else ""
+    _feedback("YOU DIED%s  //  restart in %d s" % [where, int(RESTART_AFTER_DEATH_S)], RESTART_AFTER_DEATH_S + 1.0)
     restart_left = RESTART_AFTER_DEATH_S
 
 

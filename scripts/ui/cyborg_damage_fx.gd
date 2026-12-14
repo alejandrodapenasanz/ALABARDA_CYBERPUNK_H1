@@ -45,19 +45,19 @@ const PANEL_BOOT_S := 0.35
 ## filled with live data in _panel_body().
 const PANELS := [
     {"title": "WARNING", "lines": []},
-    {"title": "ATTENTION", "lines": ["SERVOS :: RESPUESTA DEGRADADA", "LATENCIA %s", "> compensando movimiento..."]},
-    {"title": "WARNING", "lines": ["BLINDAJE DERMICO :: 3 BRECHAS", "%s", "> sellado parcial en curso"]},
-    {"title": "DANGER", "lines": ["BUS NEURAL :: PAQUETES PERDIDOS", "ERR 01600-9902  ERR 01050-1014", "> desconexion inminente"]},
-    {"title": "DANGER", "lines": ["NUCLEO :: FALLO EN CASCADA", "!!! APAGADO DE EMERGENCIA !!!", "> desviando energia a soporte"]},
+    {"title": "ATTENTION", "lines": ["SERVOS :: RESPONSE DEGRADED", "LATENCY %s", "> compensating movement..."]},
+    {"title": "WARNING", "lines": ["DERMAL ARMOR :: 3 BREACHES", "%s", "> partial seal in progress"]},
+    {"title": "DANGER", "lines": ["NEURAL BUS :: PACKETS LOST", "ERR 01600-9902  ERR 01050-1014", "> disconnect imminent"]},
+    {"title": "DANGER", "lines": ["CORE :: CASCADE FAILURE", "!!! EMERGENCY SHUTDOWN !!!", "> rerouting power to support"]},
 ]
 
 const MESSAGES := {
-    DamageInfo.HITSCAN: ["ERR 0x%02X :: BRECHA DERMICA", "PLACA PECTORAL :: IMPACTO BALISTICO", "SENSOR OPTICO :: RUIDO %d%%"],
-    DamageInfo.PROJECTILE: ["PROYECTIL :: PLACA PERFORADA", "ERR 0x%02X :: FUGA DE REFRIGERANTE", "CHASIS :: DEFORMACION DETECTADA"],
-    DamageInfo.MELEE: ["IMPACTO CINETICO :: AMORTIGUADORES", "SERVO BRAZO-I :: SOBRECARGA", "ERR 0x%02X :: BUS NEURAL SATURADO"],
-    DamageInfo.ENVIRONMENT: ["TEMP CRITICA :: DISIPADOR", "ERR 0x%02X :: CORTOCIRCUITO", "BUS NEURAL :: PAQUETES PERDIDOS"],
+    DamageInfo.HITSCAN: ["ERR 0x%02X :: DERMAL BREACH", "CHEST PLATE :: BALLISTIC IMPACT", "OPTIC SENSOR :: NOISE %d%%"],
+    DamageInfo.PROJECTILE: ["PROJECTILE :: PLATE PIERCED", "ERR 0x%02X :: COOLANT LEAK", "CHASSIS :: DEFORMATION DETECTED"],
+    DamageInfo.MELEE: ["KINETIC IMPACT :: DAMPERS", "L-ARM SERVO :: OVERLOAD", "ERR 0x%02X :: NEURAL BUS SATURATED"],
+    DamageInfo.ENVIRONMENT: ["CRITICAL TEMP :: HEATSINK", "ERR 0x%02X :: SHORT CIRCUIT", "NEURAL BUS :: PACKETS LOST"],
 }
-const AFTERS := ["> redirigiendo energia...", "> aislando sector dañado", "> recalibrando servos", "> parche temporal aplicado"]
+const AFTERS := ["> rerouting power...", "> isolating damaged sector", "> recalibrating servos", "> temporary patch applied"]
 
 var player: PlayerController
 var health_ratio := 1.0
@@ -221,7 +221,7 @@ func _add_popup(type: StringName) -> void:
         text = text % _rng.randi_range(16, 255)
     elif text.contains("%d"):
         text = text % _rng.randi_range(30, 95)
-    var lines := PackedStringArray(["[!] " + text, "INTEGRIDAD " + _bar(health_ratio, 10), AFTERS[_rng.randi() % AFTERS.size()]])
+    var lines := PackedStringArray(["[!] " + text, "INTEGRITY " + _bar(health_ratio, 10), AFTERS[_rng.randi() % AFTERS.size()]])
     var box := _boxed(lines)
     var box_size := Vector2(box[0].length() * char_width(SIZE), box.size() * line_step(SIZE))
     var spot: Variant = _free_spot(box_size)
@@ -249,7 +249,7 @@ static func _boxed(lines: PackedStringArray) -> PackedStringArray:
     var width := 0
     for line in lines:
         width = maxi(width, line.length())
-    var result := PackedStringArray(["+-[ SISTEMA ]" + "-".repeat(maxi(width - 10, 0)) + "+"])
+    var result := PackedStringArray(["+-[ SYSTEMS ]" + "-".repeat(maxi(width - 10, 0)) + "+"])
     for line in lines:
         result.append("| " + line + " ".repeat(width - line.length()) + " |")
     result.append("+" + "-".repeat(width + 2) + "+")
@@ -360,9 +360,9 @@ func _panel_body(index: int) -> PackedStringArray:
     match index:
         0:
             return PackedStringArray([
-                ("INTEGRIDAD CRITICA :: %d%%" if danger() else "SALUD BAJA :: INTEGRIDAD %d%%") % percent,
+                ("CRITICAL INTEGRITY :: %d%%" if danger() else "LOW HEALTH :: INTEGRITY %d%%") % percent,
                 _bar(health_ratio, 16).split("]")[0] + "]  " + _error_code,
-                "> E :: REPARAR CON ENERGIA" if _can_repair() and fmod(_time, 3.2) < 1.6 else "> BUSCA COBERTURA",
+                "> E :: REPAIR WITH ENERGY" if _can_repair() and fmod(_time, 3.2) < 1.6 else "> TAKE COVER",
             ])
         1:
             var jitter := int(fmod(_time * 7.0, 5.0))

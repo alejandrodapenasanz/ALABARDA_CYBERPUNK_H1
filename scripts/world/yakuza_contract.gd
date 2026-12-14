@@ -22,13 +22,13 @@ signal won(run: ContractRun)
 
 const CONFIG_PATH := "res://resources/progress/contract_yakuza.tres"
 const FLOOR_ORIGINS: Array[Vector3] = [Vector3(140, 0, 0), Vector3(220, 0, 0), Vector3(300, 0, 0)]
-const FLOOR_TITLES: Array[String] = ["OFICINAS · INFILTRACIÓN", "SERVIDORES · COMBATE", "ANTESALA · JEFE YAKUZA"]
+const FLOOR_TITLES: Array[String] = ["OFFICES · INFILTRATION", "SERVERS · COMBAT", "ANTEROOM · YAKUZA BOSS"]
 ## Short names of the secondary objectives (HUD); the economy data (H21) carries the full texts.
 const OBJECTIVE_NAMES := {
-    ContractRun.GHOST_FLOOR_1: "FANTASMA EN LA PLANTA 1",
-    ContractRun.NO_GENERAL_ALARM: "SIN ALARMA GENERAL",
-    ContractRun.FLOOR_2_CLEARED: "PLANTA 2 LIMPIA",
-    ContractRun.BOSS_NO_HEAL: "JEFE SIN CURARTE",
+    ContractRun.GHOST_FLOOR_1: "GHOST ON FLOOR 1",
+    ContractRun.NO_GENERAL_ALARM: "NO GENERAL ALARM",
+    ContractRun.FLOOR_2_CLEARED: "FLOOR 2 CLEARED",
+    ContractRun.BOSS_NO_HEAL: "BOSS WITHOUT HEALING",
 }
 ## Floor 3: the player crossing into the arena (local z below this) starts the boss fight.
 const ARENA_ENTRY_Z := 5.0
@@ -164,7 +164,7 @@ func hud_text() -> String:
     if run == null:
         return ""
     var seconds := int(run.elapsed_s())
-    var lines := PackedStringArray(["CONTRATO YAKUZA · PLANTA %d/3 · %s · %02d:%02d" % [run.floor,
+    var lines := PackedStringArray(["YAKUZA CONTRACT · FLOOR %d/3 · %s · %02d:%02d" % [run.floor,
             FLOOR_TITLES[run.floor - 1], seconds / 60, seconds % 60]])
     for id in ContractRun.OBJECTIVE_IDS:
         var mark: String = {"done": "[OK]", "failed": "[X] ", "pending": "[  ]"}[run.objective_status(id)]
@@ -239,7 +239,7 @@ func _build_floor_1(f: ContractFloor) -> void:
     # reception desk, waiting area, plants (crates as cover)
     f.block(Vector3(0, 0.55, 6.0), Vector3(4.4, 1.1, 1.1), Color("5a4a3a"))
     f.decor(Vector3(0, 1.12, 6.0), Vector3(4.5, 0.04, 1.2), Color("8a7a5a"))
-    f.add_sign("RECEPCIÓN", Vector3(0, 2.6, 0.8), PI, 40, Color("ffcf6a"))
+    f.add_sign("RECEPTION", Vector3(0, 2.6, 0.8), PI, 40, Color("ffcf6a"))
     for x in [-14.0, -12.5]:
         f.block(Vector3(x, 0.25, 11.5), Vector3(1.0, 0.5, 1.0), Color("4b3a3a"))
     f.block(Vector3(14.0, 0.6, 4.5), Vector3(1.2, 1.2, 1.2), Color("4a5a52"))
@@ -258,8 +258,8 @@ func _build_floor_1(f: ContractFloor) -> void:
     f.block(Vector3(-9.0, 0.25, -12.0), Vector3(3.0, 0.5, 0.8), Color("2f3a40"))
     f.block(Vector3(9.0, 1.0, -14.0), Vector3(1.4, 2.0, 0.9), Color("7a2f2f"))
     f.decor(Vector3(9.0, 1.3, -13.53), Vector3(1.0, 1.0, 0.04), Color("ff6a8a"), true)
-    for text in [["PLANTA 1 · OFICINAS", Vector3(0, 3.3, 14.4), PI], ["OFICINA OESTE", Vector3(-14.5, 2.6, 0.8), PI],
-            ["OFICINA ESTE", Vector3(14.5, 2.6, 0.8), PI], ["VESTÍBULO DE ASCENSORES", Vector3(0, 3.3, -6.8), PI]]:
+    for text in [["FLOOR 1 · OFFICES", Vector3(0, 3.3, 14.4), PI], ["WEST OFFICE", Vector3(-14.5, 2.6, 0.8), PI],
+            ["EAST OFFICE", Vector3(14.5, 2.6, 0.8), PI], ["ELEVATOR LOBBY", Vector3(0, 3.3, -6.8), PI]]:
         f.add_sign(text[0], text[1], text[2], 40)
     for spec in [Vector3(0, 0, 9), Vector3(-9, 0, 5), Vector3(9, 0, 5), Vector3(-6, 0, -3.5), Vector3(6, 0, -3.5),
             Vector3(-15, 0, -3.5), Vector3(15, 0, -3.5), Vector3(0, 0, -11)]:
@@ -292,8 +292,8 @@ func _build_floor_2(f: ContractFloor) -> void:
         f.block(Vector3(0, 0.55, z), Vector3(2.2, 1.1, 1.2), Color("46545a"))
     f.block(Vector3(-17.5, 1.1, -12.5), Vector3(2.0, 2.2, 2.0), Color("3a464c"))
     f.block(Vector3(17.5, 1.1, 10.5), Vector3(2.0, 2.2, 2.0), Color("3a464c"))
-    for text in [["PLANTA 2 · SERVIDORES", Vector3(0, 3.3, 15.4), PI], ["SALA FRÍA", Vector3(-11, 3.2, 15.4), PI],
-            ["NÚCLEO DE DATOS", Vector3(11, 3.2, 15.4), PI]]:
+    for text in [["FLOOR 2 · SERVERS", Vector3(0, 3.3, 15.4), PI], ["COLD ROOM", Vector3(-11, 3.2, 15.4), PI],
+            ["DATA CORE", Vector3(11, 3.2, 15.4), PI]]:
         f.add_sign(text[0], text[1], text[2], 40, Color("7fd8ff"))
     for spec in [Vector3(-11, 0, -9), Vector3(11, 0, -9), Vector3(-11, 0, 2), Vector3(11, 0, 2), Vector3(0, 0, -5),
             Vector3(0, 0, 9), Vector3(-17, 0, 0), Vector3(17, 0, 0)]:
@@ -346,8 +346,8 @@ func _build_floor_3(f: ContractFloor) -> void:
             f.block(Vector3(x, ContractFloor.CEILING_Y, z), Vector3(1.6, ContractFloor.CEILING_Y * 2, 1.6), Color("2a1a1a"))
             f.decor(Vector3(x, 2.4, z + 0.81), Vector3(0.9, 1.4, 0.02), lacquer, true)
     f.block(Vector3(0, 0.15, -19.5), Vector3(8.0, 0.3, 4.0), Color("3a2c28"))
-    for text in [["PLANTA 3 · ANTESALA", Vector3(0, 3.3, 17.9), PI], ["SALA DEL JEFE", Vector3(0, 3.0, 6.4), PI],
-            ["SALA DEL JEFE", Vector3(0, 6.4, -23.9), 0.0]]:
+    for text in [["FLOOR 3 · ANTEROOM", Vector3(0, 3.3, 17.9), PI], ["BOSS ROOM", Vector3(0, 3.0, 6.4), PI],
+            ["BOSS ROOM", Vector3(0, 6.4, -23.9), 0.0]]:
         f.add_sign(text[0], text[1], text[2], 44, Color("ff8a6a"))
     for spec in [Vector3(-5, 0, 12), Vector3(5, 0, 12)]:
         f.fluorescent(spec, Color("ffd2a0"), 1.0)

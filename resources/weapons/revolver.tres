@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"revolver"
-display_name = "REVÓLVER"
+display_name = "REVOLVER"
 kind = 0
 suppressed = false
 damage = 75.0

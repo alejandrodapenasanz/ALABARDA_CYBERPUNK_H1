@@ -100,9 +100,9 @@ func test_any_usable_weapon_goes_into_any_slot_at_once_and_persists() -> void:
     var game = await _game()
     var panel: ArsenalPanel = game.arsenal
     panel.open(ArsenalPanel.ARSENAL)
-    _choose(panel, "SLOT 3", "RIFLE SILENCIADO")
+    _choose(panel, "SLOT 3", "SUPPRESSED RIFLE")
     assert_array(game.player.weapon_slots.loadout).is_equal([&"katana", &"pistol_suppressed", &"rifle_suppressed"])
-    _choose(panel, "SLOT 1", "ESPADA")
+    _choose(panel, "SLOT 1", "CHAINSWORD")
     assert_array(game.player.weapon_slots.loadout).is_equal([&"chainsword", &"pistol_suppressed", &"rifle_suppressed"])
     assert_str(String(game.player.weapon.data.id)).is_equal("pistol_suppressed")  # equipped slot untouched
     panel.close()
@@ -120,16 +120,16 @@ func test_duplicates_pending_and_unbought_weapons_are_refused() -> void:
     var panel: ArsenalPanel = game.arsenal
     panel.open(ArsenalPanel.ARSENAL)
     panel.select_tab(2)
-    assert_str(panel.rows[_row(panel, "RIFLE SILENCIADO")].text).contains("PENDIENTE")
-    assert_str(panel.rows[_row(panel, "REVÓLVER")].text).contains("NO COMPRADA")
-    assert_str(panel.rows[_row(panel, "KATANA")].text).contains("EN EL SLOT 1")
+    assert_str(panel.rows[_row(panel, "SUPPRESSED RIFLE")].text).contains("PENDING")
+    assert_str(panel.rows[_row(panel, "REVOLVER")].text).contains("NOT BOUGHT")
+    assert_str(panel.rows[_row(panel, "KATANA")].text).contains("IN SLOT 1")
     var before: Array = game.player.weapon_slots.loadout.duplicate()
-    _choose(panel, "SLOT 3", "RIFLE SILENCIADO")
-    assert_str(panel.last_message).contains("pendiente")
-    _choose(panel, "SLOT 3", "REVÓLVER")
-    assert_str(panel.last_message).contains("no la tienes")
+    _choose(panel, "SLOT 3", "SUPPRESSED RIFLE")
+    assert_str(panel.last_message).contains("pending")
+    _choose(panel, "SLOT 3", "REVOLVER")
+    assert_str(panel.last_message).contains("you don't own it")
     _choose(panel, "SLOT 3", "KATANA")
-    assert_str(panel.last_message).contains("sin duplicados")
+    assert_str(panel.last_message).contains("no duplicates")
     assert_bool(game.player.weapon_slots.loadout == before).is_true()
     assert_array(game.game_state.saved_loadout()).is_equal([&"katana", &"pistol_suppressed", &"shotgun_double"])
     panel.close()
@@ -139,7 +139,7 @@ func test_empty_slots_are_robust_now_and_in_the_next_attempt() -> void:
     var game = await _game()
     var panel: ArsenalPanel = game.arsenal
     panel.open(ArsenalPanel.ARSENAL)
-    _choose(panel, "SLOT 2", "VACÍO")  # the equipped pistol slot
+    _choose(panel, "SLOT 2", "EMPTY")  # the equipped pistol slot
     assert_array(game.player.weapon_slots.loadout).is_equal([&"katana", &"", &"shotgun_double"])
     assert_object(game.player.weapon).is_null()  # unarmed, nothing broken
     assert_str(panel.rows[panel.rows.size() - 1].text).contains("P-011")
@@ -159,7 +159,7 @@ func test_ultimate_choice_applies_now_and_persists() -> void:
     panel.open(ArsenalPanel.ARSENAL)
     _choose(panel, "ULTIMATE", "AIMBOT")
     assert_str(String(game.player.ultimate.equipped)).is_equal("aimbot")
-    assert_str(panel.rows[_row(panel, "AIMBOT")].text).contains("[EQUIPADA]")
+    assert_str(panel.rows[_row(panel, "AIMBOT")].text).contains("[EQUIPPED]")
     panel.close()
     game.free()
     var next = await _game()
@@ -189,11 +189,11 @@ func test_firmware_tab_only_lists_installed_perks_and_activates_nothing() -> voi
 func test_showcase_follows_saved_trophies_and_never_grants_them() -> void:
     var game = await _game()
     var lines := "\n".join(game.hideout.showcase_lines())
-    assert_str(lines).contains("TROFEO DEL JEFE YAKUZA: BLOQUEADO")
-    assert_str(lines).contains("SHURIKENS (arma futura, todavía no jugable): BLOQUEADO")
+    assert_str(lines).contains("YAKUZA BOSS TROPHY: LOCKED")
+    assert_str(lines).contains("SHURIKENS (future weapon, not playable yet): LOCKED")
     assert_bool(game.hideout.trophy_lamps["yakuza_boss"].visible).is_false()
     assert_bool(game.hideout.showcase.action.call(game.player)).is_true()
-    assert_str(game.hud_feedback.text).contains("VITRINA")
+    assert_str(game.hud_feedback.text).contains("DISPLAY CASE")
     assert_array(game.game_state.data.trophies).is_empty()  # looking never awards
     assert_dict(game.game_state.data.flags).is_empty()
     _state().transact("fixture-boss", "fixture", "trophy", func(draft: SaveData) -> Dictionary:
@@ -203,11 +203,11 @@ func test_showcase_follows_saved_trophies_and_never_grants_them() -> void:
     game.free()
     var next = await _game()
     var unlocked := "\n".join(next.hideout.showcase_lines())
-    assert_str(unlocked).contains("TROFEO DEL JEFE YAKUZA: CONSEGUIDO")
-    assert_str(unlocked).contains("DESBLOQUEO REGISTRADO")
-    assert_str(unlocked).contains("SELLO DEL CONTRATO YAKUZA: BLOQUEADO")
+    assert_str(unlocked).contains("YAKUZA BOSS TROPHY: OBTAINED")
+    assert_str(unlocked).contains("UNLOCK RECORDED")
+    assert_str(unlocked).contains("YAKUZA CONTRACT SEAL: LOCKED")
     assert_bool(next.hideout.trophy_lamps["yakuza_boss"].visible).is_true()
-    assert_str(next.hideout.showcase_labels["yakuza_boss"].text).contains("CONSEGUIDO")
+    assert_str(next.hideout.showcase_labels["yakuza_boss"].text).contains("OBTAINED")
     assert_bool(WeaponSlots.CATALOG.has(&"shuriken")).is_false()
 
 
@@ -247,7 +247,7 @@ func test_test_saves_never_touch_the_real_progress_file() -> void:
     _own(["revolver"])
     var game = await _game()
     game.arsenal.open(ArsenalPanel.ARSENAL)
-    _choose(game.arsenal, "SLOT 3", "REVÓLVER")
+    _choose(game.arsenal, "SLOT 3", "REVOLVER")
     game.arsenal.close()
     assert_bool(FileAccess.file_exists(real)).is_equal(existed)
     if existed:

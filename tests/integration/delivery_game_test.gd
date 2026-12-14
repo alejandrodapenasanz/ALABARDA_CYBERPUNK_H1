@@ -162,7 +162,7 @@ func test_f_carries_drops_and_places_on_the_bench_while_e_still_heals() -> void:
     await _at_bench(game)
     assert_object(player.focused_interactable).is_same(game.hideout.bench)
     await get_tree().process_frame
-    assert_str(game.hud_prompt.text).contains("DEJAR")
+    assert_str(game.hud_prompt.text).contains("PLACE")
     await _press(KEY_F)
     assert_object(player.carried).is_null()
     assert_str(game.game_state.delivery("weapon:revolver").stage).is_equal(SaveData.BENCH)
@@ -185,7 +185,7 @@ func test_weapon_assembly_steps_cancel_resume_after_reopen_and_finish() -> void:
     game.player.global_position = game.hideout.to_world(Vector3(3, 1, 0))
     await _frames(3)
     assert_bool(game.hideout.bay.is_working()).is_false()
-    assert_str(game.hud_feedback.text).contains("CANCELADO")
+    assert_str(game.hud_feedback.text).contains("CANCELLED")
     assert_int(game.game_state.delivery("weapon:revolver").step).is_equal(1)
     # close and reopen the game: the package is still on the bench with its progress
     game.free()
@@ -199,7 +199,7 @@ func test_weapon_assembly_steps_cancel_resume_after_reopen_and_finish() -> void:
     assert_bool(reopened.game_state.owns_weapon("revolver")).is_true()
     assert_dict(reopened.game_state.delivery("weapon:revolver")).is_empty()
     assert_bool(is_instance_valid(again) and not again.is_queued_for_deletion()).is_false()
-    assert_str(reopened.hideout.wall_labels[&"revolver"].text).contains("EN PROPIEDAD")
+    assert_str(reopened.hideout.wall_labels[&"revolver"].text).contains("OWNED")
     assert_array(reopened.player.weapon_slots.loadout).not_contains([&"revolver"])  # never auto-equipped
     assert_float(reopened.restart_left).is_less_equal(0.0)  # a weapon needs no restart
 
@@ -231,7 +231,7 @@ func test_upgrade_waits_for_its_weapon_then_applies_from_the_next_attempt() -> v
     await _at_bench(game)
     await _press(KEY_F)  # upgrade on the bench
     await get_tree().process_frame
-    assert_str(game.hud_prompt.text).contains("monta antes el arma")
+    assert_str(game.hud_prompt.text).contains("assemble the weapon")
     await _press(KEY_F)  # blocked: F takes it back to the hands
     assert_object(game.player.carried).is_same(upgrade)
     assert_int(game.game_state.delivery("upgrade:rifle_mag").step).is_equal(0)
@@ -271,11 +271,11 @@ func test_bought_firmware_has_no_effect_until_its_usb_is_installed() -> void:
     assert_str(waiting.game_state.firmware_status("R1")).is_equal(SaveData.PURCHASED)
     await _at_bench(waiting)
     await get_tree().process_frame
-    assert_str(waiting.hud_prompt.text).contains("INSTALAR USB")
+    assert_str(waiting.hud_prompt.text).contains("INSTALL USB")
     await _press(KEY_F)
     await _frames(12)
     assert_str(waiting.game_state.firmware_status("R1")).is_equal(SaveData.INSTALLED)
-    assert_str(waiting.hud_feedback.text).contains("FIRMWARE R1 INSTALADO")
+    assert_str(waiting.hud_feedback.text).contains("FIRMWARE R1 INSTALLED")
     waiting.restart_left = -1.0
     waiting.free()
     var applied = await _game()
@@ -287,20 +287,20 @@ func test_entregas_tab_lists_the_queue_in_order_with_where_each_package_is() -> 
     var game = await _game(false)  # slow arrivals: everything still on its way
     var terminal: ShopTerminal = game.terminal
     terminal.open(ShopTerminal.SHOP)
-    terminal.select_tab(terminal.tabs().find("ENTREGAS"))
+    terminal.select_tab(terminal.tabs().find("DELIVERIES"))
     var texts: Array = terminal.rows.map(func(row): return row.text)
-    assert_str(texts[1]).contains("REVÓLVER")
-    assert_str(texts[1]).contains("#1 en cola")
+    assert_str(texts[1]).contains("REVOLVER")
+    assert_str(texts[1]).contains("#1 in queue")
     assert_str(texts[2]).contains("USB R1")
-    assert_str(texts[3]).contains("#3 en cola")
+    assert_str(texts[3]).contains("#3 in queue")
     terminal.close()
     game.hideout.bay.delivery_delay_s = 0.05
     game.hideout.bay.arrival_left = 0.05
     await _wait_for_package(game, "weapon:revolver")
     terminal.open(ShopTerminal.SHOP)
-    terminal.select_tab(terminal.tabs().find("ENTREGAS"))
-    assert_str(terminal.rows[1].text).contains("EN LA PUERTA")
-    terminal.select_tab(terminal.tabs().find("ARMAS"))
+    terminal.select_tab(terminal.tabs().find("DELIVERIES"))
+    assert_str(terminal.rows[1].text).contains("AT THE DOOR")
+    terminal.select_tab(terminal.tabs().find("WEAPONS"))
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
-    assert_str(listing).contains("EN LA PUERTA")
+    assert_str(listing).contains("AT THE DOOR")
     terminal.close()

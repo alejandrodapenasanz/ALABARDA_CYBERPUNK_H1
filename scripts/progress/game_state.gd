@@ -48,10 +48,10 @@ static func open(save_path: String = "") -> GameState:
     # nothing bought is lost and nothing is duplicated. Repairs are shown, never silent.
     var fixes := state.data.reconcile_deliveries()
     if not fixes.is_empty():
-        state.notices.append("ENTREGAS REPARADAS: %s" % ", ".join(fixes))
+        state.notices.append("DELIVERIES REPAIRED: %s" % ", ".join(fixes))
         needs_write = needs_write or not state.save_blocked
     if needs_write and state.store.save(state.data) != OK:
-        state.notices.append("NO SE PUDO REESCRIBIR EL GUARDADO RECUPERADO: %s" % state.store.last_error)
+        state.notices.append("COULD NOT REWRITE THE RECOVERED SAVE: %s" % state.store.last_error)
     return state
 
 

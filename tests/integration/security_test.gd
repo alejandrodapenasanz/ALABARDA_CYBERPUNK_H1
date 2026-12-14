@@ -116,7 +116,7 @@ func test_alarm_arms_from_camera_and_triggers_exactly_once_globally() -> void:
     assert_int(near.state()).is_equal(S.INVESTIGATE)  # local scope
     assert_int(near.brain.last_clue).is_equal(EnemyBrain.Clue.CAMERA)
     assert_int(far.state()).is_equal(S.PATROL)
-    assert_str(network.alarm_text()).contains("ARMÁNDOSE")
+    assert_str(network.alarm_text()).contains("ARMING")
     _step_all([panel], config.alarm_arm_s - 0.2)
     assert_bool(network.general_alarm).is_false()
     _step_all([panel], 0.3)
@@ -277,7 +277,7 @@ func test_local_alert_is_reversible_but_general_alarm_blocks_stealth_recovery() 
             recovered = true
             break
     assert_bool(recovered).is_true()  # local alert: stealth recovered
-    assert_str(network.stealth_text()).is_equal("SIGILO · OCULTO")
+    assert_str(network.stealth_text()).is_equal("STEALTH · HIDDEN")
     network.raise_general_alarm(Vector3(3, 0, 3))
     assert_int(local_enemy.state()).is_equal(S.SEARCH)
     var history_before := local_enemy.brain.history.size()
@@ -285,7 +285,7 @@ func test_local_alert_is_reversible_but_general_alarm_blocks_stealth_recovery() 
     var after := local_enemy.brain.history.slice(history_before)
     assert_bool(after.any(func(t: Vector2i): return t.y == S.RETURN or t.y == S.PATROL)).is_false()
     assert_int(local_enemy.state()).is_equal(S.SEARCH)
-    assert_str(network.stealth_text()).contains("PERDIDO")
+    assert_str(network.stealth_text()).contains("LOST")
     # immediate detection under general alarm
     player.global_position = local_enemy.global_position + Vector3(0, 1.0, -6)
     await get_tree().process_frame

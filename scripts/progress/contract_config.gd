@@ -9,7 +9,7 @@ extends Resource
 ## of the objectives completed in THAT victory. Unknown or repeated objective ids pay nothing.
 
 @export var id := "yakuza"
-@export var display_name := "CONTRATO YAKUZA"
+@export var display_name := "YAKUZA CONTRACT"
 @export var base_pay := {"easy": 800, "normal": 1200, "hard": 1700}
 @export var bonus_scale := {"easy": 0.75, "normal": 1.0, "hard": 1.4}
 @export var objectives: Array = []

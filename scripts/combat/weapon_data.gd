@@ -9,7 +9,7 @@ enum Kind { FIREARM, MELEE }
 enum Secondary { NONE, SCOPE, DOUBLE_BARREL, DEFLECT }
 
 @export var id: StringName = &"default"
-@export var display_name := "ARMA"
+@export var display_name := "WEAPON"
 @export var kind: Kind = Kind.FIREARM
 @export var suppressed := false
 @export var damage := 35.0

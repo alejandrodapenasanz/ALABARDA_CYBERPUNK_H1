@@ -211,13 +211,13 @@ func elevator_cabin(local: Vector3, facing: Vector3, with_panel: bool, next_floo
     var station := HideoutStation.new()
     station.size = Vector3(0.7, 0.9, 0.7)
     station.position = panel_pos + facing * 0.1
-    station.prompt_text = "F  ·  ASCENSOR → PLANTA %d  (energía a 150, salud sin cambios)" % next_floor
+    station.prompt_text = "F  ·  ELEVATOR → FLOOR %d  (energy to 150, health unchanged)" % next_floor
     station.action = func(_actor: Node) -> bool:
         elevator_requested.emit(index)
         return true
     add_child(station)
     elevator = station
-    add_sign("ASCENSOR\n→ PLANTA %d" % next_floor, back + facing * 0.2 + Vector3(0, 2.45, 0) - side * 0.6,
+    add_sign("ELEVATOR\n→ FLOOR %d" % next_floor, back + facing * 0.2 + Vector3(0, 2.45, 0) - side * 0.6,
             atan2(-facing.x, -facing.z) + PI, 32, Color("ffcf6a"))
     return station
 

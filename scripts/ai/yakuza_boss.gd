@@ -24,7 +24,7 @@ const HEIGHT := 2.1
 const RADIUS := 0.45
 const TELEGRAPH_LENGTH := 12.0
 const DASH_MAX_S := 1.5
-const NAMES := ["INACTIVO", "PRESENTACIÓN", "RECUPERACIÓN", "PREPARA", "LANZA", "SALTO", "CORTE", "CAMBIO DE FASE", "ABATIDO"]
+const NAMES := ["INACTIVE", "INTRO", "RECOVERY", "WINDUP", "THROW", "LEAP", "SLASH", "PHASE CHANGE", "DOWN"]
 
 @export var config: BossConfig
 @export var auto_process := true
@@ -260,7 +260,7 @@ func _start_phase_2() -> void:
     _visor(true)
     health.invulnerable = true
     _body_mat.albedo_color = Color("5a1418")
-    _label.text = "%s · FASE 2" % config.display_name
+    _label.text = "%s · PHASE 2" % config.display_name
     _enter(State.TRANSITION, config.phase_transition_s)
     phase_changed.emit(2)
 
@@ -277,7 +277,7 @@ func _on_died() -> void:
     if _visual_root() != null:
         _visual_root().rotation.x = -PI * 0.5
         _visual_root().position = Vector3(0, RADIUS * 0.6, HEIGHT * 0.45)
-    _label.text = "%s · ABATIDO" % config.display_name
+    _label.text = "%s · DEFEATED" % config.display_name
     if not _defeated_emitted:
         _defeated_emitted = true
         defeated.emit(self)

@@ -87,7 +87,7 @@ func test_contract_attempt_builds_three_closed_floors_and_starts_on_floor_1() ->
     assert_object(contract.floors[2].elevator).is_null()  # top floor: no way up, no way down
     # the HUD follows the contract floor and its network
     await get_tree().process_frame
-    assert_str(game.hud_contract.text).contains("PLANTA 1/3")
+    assert_str(game.hud_contract.text).contains("FLOOR 1/3")
     assert_object(game.active_network()).is_same(contract.floors[0].network)
 
 
@@ -168,7 +168,7 @@ func test_f_on_the_elevator_panel_rides_and_e_never_does() -> void:
     await _stand_facing(game, panel.global_position + Vector3(0, -0.3, 1.6), panel.global_position)
     assert_object(game.player.focused_interactable).is_same(panel)
     await get_tree().process_frame
-    assert_str(game.hud_prompt.text).contains("ASCENSOR")
+    assert_str(game.hud_prompt.text).contains("ELEVATOR")
     Input.parse_input_event(World.key_event(KEY_E, true))
     Input.flush_buffered_events()
     await _frames(5)
@@ -256,7 +256,7 @@ func test_general_alarm_follows_the_player_to_the_next_floors() -> void:
     assert_bool(game.contract.floors[1].network.general_alarm).is_true()
     await get_tree().process_frame
     await get_tree().process_frame
-    assert_str(game.hud_stealth.text).contains("PERDIDO")
+    assert_str(game.hud_stealth.text).contains("LOST")
     var clean = await _game()
     clean.contract.use_elevator(1)
     assert_bool(clean.contract.floors[1].network.general_alarm).is_false()  # retry = clean security

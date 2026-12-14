@@ -17,7 +17,7 @@ signal state_changed(camera: SecurityCamera, state: int)
 enum State { ACTIVE, ALERT, DISABLED, DESTROYED }
 
 const DEFAULT_CONFIG := preload("res://resources/ai/security_default.tres")
-const NAMES := ["ACTIVA", "ALERTA", "DESACTIVADA", "DESTRUIDA"]
+const NAMES := ["ACTIVE", "ALERT", "DISABLED", "DESTROYED"]
 const CCTV_MODEL := "res://resources/art_samples/attrezzo/ps1_cctv_camera.glb"
 ## Model units -> metres; the lens of the source model looks to -X, so it is turned to -Z.
 const CCTV_SCALE := 0.2

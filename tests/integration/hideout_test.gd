@@ -127,7 +127,7 @@ func test_pc_opens_with_f_only_at_close_range_and_shows_its_prompt() -> void:
     await _at_pc(game)
     assert_object(game.player.focused_interactable).is_same(game.hideout.pc)
     await get_tree().process_frame
-    assert_str(game.hud_prompt.text).contains("ORDENADOR")
+    assert_str(game.hud_prompt.text).contains("PC")
     # E heals, never interacts
     game.player.health.auto_process = false
     game.player.take_damage(40)
@@ -142,7 +142,7 @@ func test_pc_opens_with_f_only_at_close_range_and_shows_its_prompt() -> void:
     assert_float(game.player.energy.energy).is_less(50.0)
     await _press(KEY_F)
     assert_bool(game.terminal.is_open()).is_true()
-    assert_str(game.terminal.title_text()).contains("ORDENADOR")
+    assert_str(game.terminal.title_text()).contains("PC")
     await _press(KEY_ESCAPE)
     assert_bool(game.terminal.is_open()).is_false()
     # too far away: nothing opens, nothing can be bought
@@ -218,10 +218,10 @@ func test_mouse_click_selects_then_confirms_a_purchase_through_the_b4_transactio
     assert_bool(game.hideout.pc.action.call(game.player)).is_true()
     await get_tree().process_frame  # containers lay out the tab labels on the next frame
     terminal.handle_click(terminal.tab_center(1))
-    assert_str(terminal.tabs()[terminal.tab]).is_equal("ARMAS")
+    assert_str(terminal.tabs()[terminal.tab]).is_equal("WEAPONS")
     var rifle := -1
     for index in range(terminal.rows.size()):
-        if terminal.rows[index].text.contains("RIFLE SILENCIADO"):
+        if terminal.rows[index].text.contains("SUPPRESSED RIFLE"):
             rifle = index
     assert_int(rifle).is_greater_equal(0)
     terminal.cursor = 0
@@ -234,7 +234,7 @@ func test_mouse_click_selects_then_confirms_a_purchase_through_the_b4_transactio
     terminal.handle_click(terminal.row_center(rifle))  # no double charge
     assert_int(game.game_state.credits()).is_equal(500)
     terminal.close()
-    assert_str(game.hideout.wall_labels[&"rifle_suppressed"].text).contains("PENDIENTE")
+    assert_str(game.hideout.wall_labels[&"rifle_suppressed"].text).contains("PENDING")
     assert_array(game.player.weapon_slots.loadout).not_contains([&"rifle_suppressed"])
 
 
@@ -262,12 +262,12 @@ func test_contract_board_offers_the_yakuza_contract_at_three_difficulties() -> v
     game.reload_hook = func(): pass
     var terminal: ShopTerminal = game.terminal
     terminal.open(ShopTerminal.SHOP)
-    terminal.select_tab(terminal.tabs().find("CONTRATOS"))
+    terminal.select_tab(terminal.tabs().find("CONTRACTS"))
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
-    for text in ["YAKUZA", "FÁCIL", "NORMAL", "DIFÍCIL", "(3/3)", "P-011"]:
+    for text in ["YAKUZA", "EASY", "NORMAL", "HARD", "(3/3)", "P-011"]:
         assert_str(listing).contains(text)
     assert_int(game.game_state.credits()).is_equal(2000)
-    terminal.confirm()  # first selectable row: FÁCIL
+    terminal.confirm()  # first selectable row: EASY
     assert_bool(terminal.is_open()).is_false()
     assert_bool(Main.contract_session.get("active", false)).is_true()
     assert_str(game.game_state.data.difficulty).is_equal("easy")

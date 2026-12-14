@@ -60,21 +60,21 @@ func load_state() -> Dictionary:
             for repair in data.repairs:
                 notices.append("%s (%s)" % [repair, candidate[0]])
             for bad in damaged:
-                notices.append("ARCHIVO DAÑADO CONSERVADO: %s" % _preserve(bad))
+                notices.append("DAMAGED FILE PRESERVED: %s" % _preserve(bad))
             if candidate[0] != "main":
-                notices.append("GUARDADO RECUPERADO DESDE %s" % candidate[0].to_upper())
+                notices.append("SAVE RECOVERED FROM %s" % candidate[0].to_upper())
             return {"data": data, "source": candidate[0], "notices": notices, "blocked": false,
                     "needs_write": candidate[0] != "main" or not data.repairs.is_empty()}
         if parsed.get("future", false):
-            notices.append("GUARDADO DE UNA VERSIÓN FUTURA (%s): no se modifica, partida solo en memoria" % candidate[0])
+            notices.append("SAVE FROM A FUTURE VERSION (%s): left untouched, game kept in memory only" % candidate[0])
             return {"data": SaveData.new_game(), "source": "new", "notices": notices, "blocked": true,
                     "needs_write": false}
         if candidate[0] == "tmp" and FileAccess.file_exists(path):
             continue  # an unfinished tmp next to a damaged main is just a partial write: keep it, try .bak
         damaged.append(file_path)
-        notices.append("%s NO VÁLIDO: %s" % [candidate[0].to_upper(), parsed.error])
+        notices.append("%s INVALID: %s" % [candidate[0].to_upper(), parsed.error])
     for bad in damaged:
-        notices.append("ARCHIVO DAÑADO CONSERVADO: %s" % _preserve(bad))
+        notices.append("DAMAGED FILE PRESERVED: %s" % _preserve(bad))
     return {"data": SaveData.new_game(), "source": "new", "notices": notices, "blocked": false,
             "needs_write": false}
 
@@ -120,7 +120,7 @@ func _preserve(file_path: String) -> String:
         index += 1
     var target := "%s.corrupt-%d" % [file_path, index]
     if DirAccess.rename_absolute(_global(file_path), _global(target)) != OK:
-        return "%s (no se pudo renombrar; sigue en su sitio)" % file_path
+        return "%s (could not rename; left in place)" % file_path
     return target
 
 

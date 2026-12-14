@@ -48,7 +48,7 @@ func test_user_fills_by_itself_then_password_grows_one_character_at_a_time() -> 
         var stars := _texts(screen, PcLoginScreen.PASSWORD_S + i * PcLoginScreen.PASSWORD_CHAR_S + 0.01).count("*")
         assert_int(stars).is_equal(previous + 1)
         previous = stars
-    assert_str(_texts(screen, PcLoginScreen.GRANTED_S + 0.05)).contains("ACCESO CONCEDIDO")
+    assert_str(_texts(screen, PcLoginScreen.GRANTED_S + 0.05)).contains("ACCESS GRANTED")
 
 
 func test_loading_bar_is_centred_and_reaches_100() -> void:

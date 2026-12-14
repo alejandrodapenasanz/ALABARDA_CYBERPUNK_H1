@@ -37,8 +37,8 @@ func _ready() -> void:
 
 ## `breakdown` = ContractConfig.payout(); `config` names the missed objectives too.
 func show_result(run: ContractRun, config: ContractConfig, breakdown: Dictionary, credits_after: int, saved: bool) -> void:
-    var lines := PackedStringArray(["CONTRATO YAKUZA COMPLETADO  //  %s" % DifficultyProfile.load_profile(run.difficulty_id).display_name, ""])
-    lines.append("PAGO BASE ................................ %6d cr" % int(breakdown.get("base", 0)))
+    var lines := PackedStringArray(["YAKUZA CONTRACT COMPLETE  //  %s" % DifficultyProfile.load_profile(run.difficulty_id).display_name, ""])
+    lines.append("BASE PAY ................................. %6d cr" % int(breakdown.get("base", 0)))
     var paid := {}
     for entry in breakdown.get("bonuses", []):
         paid[entry.id] = entry.amount
@@ -49,12 +49,12 @@ func show_result(run: ContractRun, config: ContractConfig, breakdown: Dictionary
             lines.append("[X]  %-34s %6s" % [objective.display_name, "—"])
     lines.append("")
     lines.append("TOTAL .................................... %6d cr" % int(breakdown.get("total", 0)))
-    lines.append("CRÉDITOS: %d%s" % [credits_after, "" if saved else "   (NO SE PUDO GUARDAR)"])
+    lines.append("CREDITS: %d%s" % [credits_after, "" if saved else "   (SAVE FAILED)"])
     var seconds := int(run.elapsed_s())
-    lines.append("TIEMPO %02d:%02d   ·   BAJAS %d" % [seconds / 60, seconds % 60, run.kills])
+    lines.append("TIME %02d:%02d   ·   KILLS %d" % [seconds / 60, seconds % 60, run.kills])
     lines.append("")
-    lines.append("TROFEO DEL JEFE EN LA VITRINA · SHURIKENS: arma futura (no jugable)")
-    lines.append("F / ENTER: volver a la guarida")
+    lines.append("BOSS TROPHY IN DISPLAY CASE · SHURIKENS: future weapon (unplayable)")
+    lines.append("F / ENTER: back to the safehouse")
     text = "\n".join(lines)
     _body.text = text
     visible = true

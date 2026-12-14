@@ -145,7 +145,7 @@ func raise_general_alarm(origin: Vector3) -> void:
 ## HUD: GENERAL alarm overrides everything (stealth lost for the attempt); otherwise the worst state.
 func stealth_text() -> String:
     if general_alarm:
-        return "SIGILO · PERDIDO (ALARMA GENERAL)"
+        return "STEALTH · LOST (GENERAL ALARM)"
     var worst := -1
     for state_value in [EnemyBrain.State.COMBAT, EnemyBrain.State.SEARCH, EnemyBrain.State.INVESTIGATE,
             EnemyBrain.State.SUSPICIOUS]:
@@ -155,19 +155,19 @@ func stealth_text() -> String:
                 break
         if worst >= 0:
             break
-    var names := {EnemyBrain.State.COMBAT: "COMBATE", EnemyBrain.State.SEARCH: "BÚSQUEDA",
-            EnemyBrain.State.INVESTIGATE: "INVESTIGAN", EnemyBrain.State.SUSPICIOUS: "SOSPECHA"}
-    return "SIGILO · %s" % names.get(worst, "OCULTO")
+    var names := {EnemyBrain.State.COMBAT: "COMBAT", EnemyBrain.State.SEARCH: "SEARCHING",
+            EnemyBrain.State.INVESTIGATE: "INVESTIGATING", EnemyBrain.State.SUSPICIOUS: "SUSPICIOUS"}
+    return "STEALTH · %s" % names.get(worst, "HIDDEN")
 
 
 func alarm_text() -> String:
     if general_alarm:
-        return "ALARMA GENERAL · sigilo perdido en este intento"
+        return "GENERAL ALARM · stealth lost for this attempt"
     var arming := arming_panel()
     if arming != null:
-        return "ALARMA ARMÁNDOSE  %.1f s  ·  F en el panel para neutralizar" % arming.arm_left
+        return "ALARM ARMING  %.1f s  ·  F at the panel to neutralize" % arming.arm_left
     if has_runner():
-        return "UN GUARDIA CORRE AL PANEL DE ALARMA"
+        return "A GUARD IS RUNNING TO THE ALARM PANEL"
     return ""
 
 

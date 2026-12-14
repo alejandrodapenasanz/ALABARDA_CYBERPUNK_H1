@@ -90,7 +90,7 @@ func test_full_loop_in_the_three_difficulties() -> void:
         home.game_state.set_equipped_ultimate(ultimates[difficulty])
         var terminal: ShopTerminal = home.terminal
         terminal.open(ShopTerminal.SHOP)
-        terminal.select_tab(terminal.tabs().find("CONTRATOS"))
+        terminal.select_tab(terminal.tabs().find("CONTRACTS"))
         var name := DifficultyProfile.load_profile(difficulty).display_name
         terminal.cursor = terminal.rows.find_custom(func(row): return row.selectable and row.text.contains(name))
         assert_int(terminal.cursor).is_greater_equal(0)

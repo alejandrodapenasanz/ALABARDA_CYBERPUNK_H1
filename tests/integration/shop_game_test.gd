@@ -61,20 +61,20 @@ func test_weapons_tab_shows_initials_and_buys_without_handing_over() -> void:
     var terminal: ShopTerminal = game.terminal
     assert_bool(game.hideout.pc.action.call(game.player)).is_true()
     await _press(KEY_RIGHT)
-    assert_str(terminal.tabs()[terminal.tab]).is_equal("ARMAS")
+    assert_str(terminal.tabs()[terminal.tab]).is_equal("WEAPONS")
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
-    for text in ["KATANA", "PISTOLA SILENCIADA", "ESCOPETA DOBLE", "EN PROPIEDAD", "1500 cr", "1200 cr", "1000 cr"]:
+    for text in ["KATANA", "SUPPRESSED PISTOL", "DOUBLE-BARREL SHOTGUN", "OWNED", "1500 cr", "1200 cr", "1000 cr"]:
         assert_str(listing).contains(text)
     # first selectable row is the first catalog weapon (initial weapons are not selectable)
-    assert_str(terminal.rows[terminal.cursor].text).contains("RIFLE SILENCIADO")
+    assert_str(terminal.rows[terminal.cursor].text).contains("SUPPRESSED RIFLE")
     await _press(KEY_F)
     assert_str(game.game_state.weapon_shop_status("rifle_suppressed")).is_equal(SaveData.PENDING_DELIVERY)
     assert_int(game.game_state.credits()).is_equal(500)
     # B5 · H17: the status shows where the package is (was the generic "PENDIENTE DE ENTREGA")
-    assert_str(terminal.rows[terminal.cursor].text).contains("EN CAMINO")
+    assert_str(terminal.rows[terminal.cursor].text).contains("IN TRANSIT")
     await _press(KEY_F)  # second purchase of the same weapon: refused, no charge
     assert_int(game.game_state.credits()).is_equal(500)
-    assert_str(terminal.last_message).contains("YA COMPRADO")
+    assert_str(terminal.last_message).contains("ALREADY BOUGHT")
     await _press(KEY_ESCAPE)
     assert_float(game.restart_left).is_less_equal(0.0)  # nothing changes in the running attempt
     assert_array(game.player.weapon_slots.loadout).is_equal([&"katana", &"pistol_suppressed", &"shotgun_double"])
@@ -89,10 +89,10 @@ func test_upgrades_tab_buys_once_and_installed_upgrade_applies_next_attempt() ->
     terminal.open(ShopTerminal.SHOP)
     await _press(KEY_RIGHT)
     await _press(KEY_RIGHT)
-    assert_str(terminal.tabs()[terminal.tab]).is_equal("MEJORAS")
+    assert_str(terminal.tabs()[terminal.tab]).is_equal("UPGRADES")
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
-    assert_str(listing).contains("NECESITA EL ARMA")  # upgrades of weapons never bought
-    assert_str(terminal.rows[terminal.cursor].text).contains("FILO DE CARBONO")
+    assert_str(listing).contains("NEEDS THE WEAPON")  # upgrades of weapons never bought
+    assert_str(terminal.rows[terminal.cursor].text).contains("CARBON EDGE")
     await _press(KEY_F)
     assert_str(game.game_state.upgrade_status("katana_carbon")).is_equal(SaveData.PENDING_DELIVERY)
     assert_int(game.game_state.credits()).is_equal(1600)
@@ -119,10 +119,10 @@ func test_locked_upgrade_is_refused_without_charge_from_the_terminal() -> void:
     terminal.open(ShopTerminal.SHOP)
     terminal.change_tab(2)
     for index in range(terminal.rows.size()):
-        if terminal.rows[index].text.contains("CARGADOR RÁPIDO"):
+        if terminal.rows[index].text.contains("SPEEDLOADER"):
             terminal.cursor = index
     terminal.confirm()
-    assert_str(terminal.last_message).contains("NECESITAS EL ARMA")
+    assert_str(terminal.last_message).contains("YOU NEED THE WEAPON")
     assert_int(game.game_state.credits()).is_equal(2000)
     assert_dict(game.game_state.data.upgrades).is_empty()
 

@@ -242,7 +242,7 @@ func set_overdrive(active: bool, rate_scale: float = 1.0, power_scale: float = 1
 
 func display_name(slot: int) -> String:
     var weapon: Weapon = weapons[slot] if slot >= 0 and slot < SLOT_COUNT else null
-    return weapon.data.display_name if weapon != null else "VACÍO"
+    return weapon.data.display_name if weapon != null else "EMPTY"
 
 
 func _spawn(id: StringName) -> Weapon:

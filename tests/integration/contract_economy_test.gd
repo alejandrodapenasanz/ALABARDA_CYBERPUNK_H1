@@ -85,7 +85,7 @@ func test_victory_pays_the_breakdown_once_and_shows_it() -> void:
     assert_int(game.contract_result.delta).is_equal(2200)
     var panel: ContractResultPanel = game.result_panel
     assert_bool(panel.visible).is_true()
-    for text in ["PAGO BASE", "1200", "[X]  PLANTA 2 LIMPIA", "[OK] FANTASMA EN LA PLANTA 1", "2200", "CRÉDITOS: 4200", "F / ENTER"]:
+    for text in ["BASE PAY", "1200", "[X]  FLOOR 2 CLEARED", "[OK] GHOST ON FLOOR 1", "2200", "CREDITS: 4200", "F / ENTER"]:
         assert_str(panel.text).contains(text)
     # the run cannot pay a second time
     game._on_contract_won(game.contract.run)
@@ -151,10 +151,10 @@ func test_each_new_victory_pays_again_and_the_board_shows_it() -> void:
     assert_bool(home.game_state.credits() >= 0).is_true()
     var terminal: ShopTerminal = home.terminal
     terminal.open(ShopTerminal.SHOP)
-    terminal.select_tab(terminal.tabs().find("CONTRATOS"))
+    terminal.select_tab(terminal.tabs().find("CONTRACTS"))
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
-    for text in ["base 800 cr", "máx 1775 cr", "base 1200 cr", "máx 2500 cr", "base 1700 cr", "máx 3520 cr",
-            "FANTASMA EN LA PLANTA 1", "SIN ALARMA GENERAL", "PLANTA 2 LIMPIA", "JEFE SIN CURARTE",
-            "2 contratos completados", "base 1200 + bonus 1000 = 2200 cr", "paga 0"]:
+    for text in ["base 800 cr", "max 1775 cr", "base 1200 cr", "max 2500 cr", "base 1700 cr", "max 3520 cr",
+            "GHOST ON FLOOR 1", "NO GENERAL ALARM", "FLOOR 2 CLEARED", "BOSS WITHOUT HEALING",
+            "2 contracts completed", "base 1200 + bonus 1000 = 2200 cr", "pays 0"]:
         assert_str(listing).contains(text)
     terminal.close()
