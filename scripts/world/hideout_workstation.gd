@@ -47,6 +47,12 @@ var loops: Array[ScreenLoop] = []
 var _elapsed := 0.0
 var _loop_time := 0.0
 var _until_update := 0.0
+## D-072 · Laptop screen, used by PcAccessSequence.
+const LOGIN_FEED_SIZE := Vector2i(1064, 800)
+var laptop_node: Node3D
+var laptop_material: StandardMaterial3D
+var _login_viewport: SubViewport
+var _laptop_feed: Texture2D
 
 
 func _ready() -> void:
@@ -216,8 +222,49 @@ func _laptop() -> bool:
     laptop.scale = Vector3.ONE * LAPTOP_SCALE
     _harmonize(laptop, Color("ece6d4"), BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
     var viewport := _feed_viewport("Central", DiagnosticDisplay.Feed.DESKTOP, LAPTOP_FEED_SIZE)
-    _overlay(laptop, LAPTOP_SCREEN, _screen_material(viewport.get_texture()))
+    laptop_node = laptop
+    _laptop_feed = viewport.get_texture()
+    laptop_material = _screen_material(_laptop_feed)
+    _overlay(laptop, LAPTOP_SCREEN, laptop_material)
     return true
+
+
+## D-072 · Global centre, outward normal and height (m) of the laptop screen, for the access close-up.
+func laptop_screen_frame() -> Dictionary:
+    var tilt := deg_to_rad(float(LAPTOP_SCREEN.tilt_deg))
+    var local_normal := Vector3(0, -sin(tilt), cos(tilt))
+    var basis := laptop_node.global_transform.basis
+    return {
+        "center": laptop_node.global_transform * (LAPTOP_SCREEN.center as Vector3),
+        "normal": (basis * local_normal).normalized(),
+        "height": LAPTOP_SCREEN.size.y * basis.get_scale().y,
+    }
+
+
+func has_laptop_screen() -> bool:
+    return laptop_node != null
+
+
+## D-072 · Shows the login animation on the laptop screen (its own sharper viewport) until end_login().
+func begin_login(screen: Control) -> void:
+    if _login_viewport == null:
+        _login_viewport = SubViewport.new()
+        _login_viewport.name = "LoginFeed"
+        _login_viewport.size = LOGIN_FEED_SIZE
+        _login_viewport.disable_3d = true
+        _login_viewport.gui_disable_input = true
+        add_child(_login_viewport)
+    if screen.get_parent() != _login_viewport:
+        _login_viewport.add_child(screen)
+    screen.size = Vector2(LOGIN_FEED_SIZE)
+    _login_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    laptop_material.albedo_texture = _login_viewport.get_texture()
+
+
+func end_login() -> void:
+    if _login_viewport != null:
+        _login_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+    laptop_material.albedo_texture = _laptop_feed
 
 
 func _retro_pc(at: Vector3, yaw: float, size: float, label: String, sheet: String) -> bool:

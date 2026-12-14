@@ -41,6 +41,14 @@ const TROPHIES_PATH := "res://resources/progress/trophies.tres"
 var game_state: GameState
 ## Shared HUD terminal of the game (set by main after the HUD exists).
 var terminal: ShopTerminal
+## D-072 · F on the laptop, only from the front, plays the camera close-up and login animation before
+## the shop panel. Tests that only exercise the shop turn it off: the panel then opens at once, as before.
+var pc_intro_enabled := true
+var pc_access: PcAccessSequence
+## D-072 · True while the camera is on the laptop close-up (main hides the HUD except the shop panel).
+signal pc_view_changed(active: bool)
+const PC_PROMPT := "F  ·  ORDENADOR: compras, firmware y contratos"
+const PC_FRONT_DEG := 40.0
 ## H18 · Arsenal panel of the HUD (set by main): loadout, ultimate, installed firmware.
 var arsenal: ArsenalPanel
 var trophy_catalog: TrophyCatalog
@@ -97,9 +105,30 @@ func contains(world_pos: Vector3) -> bool:
 
 # --- Interactions ---------------------------------------------------------------------------------
 
-func _open_pc(_actor: Node) -> bool:
+## D-072 · The laptop is used only from the front: within PC_FRONT_DEG of the desk's forward axis.
+func pc_from_front(at: Vector3) -> bool:
+    var local := workstation.to_local(at)
+    return local.z > 0.3 and rad_to_deg(atan2(absf(local.x), local.z)) <= PC_FRONT_DEG
+
+
+func _pc_prompt() -> String:
+    if pc_access != null and pc_access.busy():
+        return PC_PROMPT
+    var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+    if camera != null and not pc_from_front(camera.global_position):
+        return "ORDENADOR  ·  ponte delante del portátil para usarlo"
+    return PC_PROMPT
+
+
+func _open_pc(actor: Node) -> bool:
     if terminal == null:
         return false
+    if pc_intro_enabled and workstation.has_laptop_screen():
+        var body := actor as Node3D
+        if body == null or not pc_from_front(body.global_position):
+            notice.emit("ORDENADOR: ponte delante del portátil", 2.0)
+            return false
+        return pc_access.start(actor)
     if not terminal.closed.is_connected(_pc_closed):
         terminal.closed.connect(_pc_closed)
     var success := terminal.open(ShopTerminal.SHOP)
@@ -210,9 +239,14 @@ func _build_pc() -> void:
     # The central CRT is the only interaction target. Secondary screens are solid decoration.
     for x in [-1.04, 1.04]:
         solid_invisible(Vector3(x, 1.55, -8.28), Vector3(0.82, 1.3, 0.75))
-    pc = add_station(Vector3(0, 1.30, -8.0), Vector3(0.94, 0.72, 0.65), "F  ·  ORDENADOR: compras, firmware y contratos")
+    pc = add_station(Vector3(0, 1.30, -8.0), Vector3(0.94, 0.72, 0.65), PC_PROMPT)
     pc.name = "PC"
     pc.action = _open_pc
+    pc.prompt_provider = _pc_prompt
+    pc_access = PcAccessSequence.new()
+    pc_access.name = "PcAccess"
+    pc_access.setup(self)
+    add_child(pc_access)
     _sign("PcSign", "ORDENADOR\nF · USAR", Vector3(0, 2.62, -8.93), Vector2(0.95, 0.38), 0.0)
 
 

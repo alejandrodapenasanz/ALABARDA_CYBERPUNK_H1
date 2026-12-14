@@ -75,6 +75,8 @@ var reload_hook: Callable
 ## B7 · H22 · Options (GameSettings next to the save), pause menu, on-screen help and PSX look.
 var settings: GameSettings
 var pause_menu: PauseMenu
+var hud_root: Control
+var _hud_before_pc := {}
 var help_label: Label
 var psx_look: PsxLook
 ## Tests replace the real quit (get_tree().quit) to observe it.
@@ -141,6 +143,7 @@ func _ready() -> void:
     hideout.player = player
     add_child(hideout)
     hideout.notice.connect(_feedback)
+    hideout.pc_view_changed.connect(_on_pc_view_changed)
     hideout.bay.effects_changed.connect(_on_delivery_effects_changed)
     sector = InfiltrationSector.new()
     sector.name = "InfiltrationSector"
@@ -567,6 +570,7 @@ func _setup_hud() -> void:
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.mouse_filter = Control.MOUSE_FILTER_IGNORE
     layer.add_child(root)
+    hud_root = root
     health_bar = ProgressBar.new()
     health_bar.position = Vector2(24, 16)
     health_bar.size = Vector2(320, 26)
@@ -655,8 +659,24 @@ func _setup_hud() -> void:
     _refresh_crosshair()
 
 
+## D-072 · During the laptop close-up only the shop panel is shown: the rest of the HUD hides and then
+## gets back exactly the visibility each element had.
+func _on_pc_view_changed(active: bool) -> void:
+    if active:
+        for child in hud_root.get_children():
+            if child is CanvasItem and not child in [terminal, arsenal, result_panel, crosshair]:
+                _hud_before_pc[child] = child.visible
+                child.visible = false
+    else:
+        for child in _hud_before_pc:
+            if is_instance_valid(child):
+                child.visible = _hud_before_pc[child]
+        _hud_before_pc.clear()
+    _refresh_crosshair()
+
+
 func _refresh_crosshair() -> void:
-    crosshair.visible = not (pause_menu.visible or terminal.visible or arsenal.visible
+    crosshair.visible = not (pause_menu.visible or terminal.visible or arsenal.visible or hideout.pc_access.busy()
             or result_panel.visible or player.is_dead())
 
 

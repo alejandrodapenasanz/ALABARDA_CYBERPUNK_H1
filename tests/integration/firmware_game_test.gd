@@ -167,6 +167,7 @@ func _game() -> Node:
     game.save_path = Fixture.path_in(save_dir)
     add_child(game)
     nodes.append(game)
+    game.hideout.pc_intro_enabled = false  # D-072: these tests exercise the shop, not the access animation
     await _frames(5)
     return game
 

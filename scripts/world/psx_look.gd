@@ -33,9 +33,12 @@ const SCREEN_PARAMS := {
 const REFERENCE_HEIGHT := 720.0
 
 static var enabled := true
+## D-072 · The live instance, for systems that need to adjust the look (laptop close-up).
+static var current: PsxLook
 
 var screen: MeshInstance3D
 var gloves_enabled := false
+var _close_up := false
 var _shaders := {}
 var _converted := {}  # source material -> ShaderMaterial (shared like the source)
 var _bare_materials := {}  # A-008 uses the same UVs for both textures.
@@ -45,6 +48,7 @@ var _pending: Array[Node] = []
 
 func _ready() -> void:
     name = "PsxLook"
+    current = self
     for variant in ["psx_shader", "psx_double_sided", "psx_transparent", "psx_additive"]:
         _shaders[variant] = load(SHADERS + variant + ".gdshader")
     # The vertex shader covers the screen from any camera; the cull margin keeps it always drawn.
@@ -65,6 +69,11 @@ func _ready() -> void:
     get_tree().node_added.connect(_on_node_added)
     _queue(get_tree().current_scene if get_tree().current_scene != null else get_parent())
     _apply_enabled()
+
+
+func _exit_tree() -> void:
+    if current == self:
+        current = null
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -88,6 +97,14 @@ func _fit_pixel_size() -> void:
     var material := screen.material_override as ShaderMaterial
     for key in ["near_pixel", "far_pixel"]:
         material.set_shader_parameter(key, maxf(1.0, roundf(SCREEN_PARAMS[key] * scale)))
+    if _close_up:  # D-072: readable text on the laptop close-up, scanlines keep the retro feel
+        material.set_shader_parameter("near_pixel", material.get_shader_parameter("far_pixel"))
+
+
+## D-072 · Laptop close-up: everything uses the fine (far) pixel size until it ends.
+func set_close_up(on: bool) -> void:
+    _close_up = on
+    _fit_pixel_size()
 
 
 func set_gloves(value: bool) -> void:

@@ -1,5 +1,19 @@
 # DECISIONS — registro maestro vigente
 
+## D-072 · Acceso hacker al portátil de la guarida · 2026-12-14 · APROBADA como encargo
+
+El creador pide acceder al portátil como a una terminal de un RPG clásico, y aporta tres capturas de referencia de terminales de ficción. Se usan solo como referencia de estilo: sus marcas y logotipos no se copian.
+
+**Acceso solo de frente.** El portátil solo se usa desde delante, dentro de 40° del eje de la mesa. Desde un lado, el aviso pide colocarse delante. Al pulsar F, una cámara propia se desliza durante 1,4 s desde la vista del jugador hasta un primer plano de la pantalla, que ocupa el 84 % de la altura de la vista con cualquier FOV. Durante el primer plano la cámara flota suavemente. Mientras dura, se ocultan el arma, las manos, el HUD y la mira.
+
+**Animación en la pantalla del portátil.** Fondo negro, texto blanco HomeVideo (CC0, D-020) y scanlines. Muestra el rótulo ASCII original de una corporación inventada, KAGEMORI CYBERNETICS. El usuario se rellena solo y la clave aparece carácter a carácter. Después llega "ACCESO CONCEDIDO" y una barra de carga ASCII en el centro. Todo se coloca con las medidas reales de la fuente dentro de un margen de seguridad. Un test comprueba en cada instante que ningún texto sale de la pantalla.
+
+**Panel y salida.** Al terminar, unos 6,4 s, se abre el panel de compras actual (D-044, sin cambios). Al cerrarlo con Esc o Tab, la cámara vuelve en 0,9 s y se devuelve el control. Por decisión del creador, la animación se reproduce siempre y no se puede saltar: toda la entrada se ignora mientras corre, también la pausa. Durante el primer plano, el efecto de pantalla usa el píxel fino para que el ASCII sea legible.
+
+**Tests.** Los tests que solo prueban la tienda desactivan la animación (`pc_intro_enabled = false`) y abren el panel al instante, como antes. Hay tests nuevos de límites de pantalla, tiempos del login, acceso de frente y ciclo completo. Importación, unitarias, integración y arranque F5 PASS, con capturas reales de cada fase.
+
+**Observación previa, sin cambiar.** El panel D-044 es más ancho que la pantalla del portátil, y a 1280×720 sus descripciones de firmware ya se salían de su propio marco por la derecha. Aprobación visual pendiente.
+
 ## D-071 · Menos pixelado a media distancia y televisores más grandes · 2026-12-14 · APROBADA como encargo
 
 Con una captura, el creador indica que de cerca las pantallas se ven demasiado pixeladas y pide televisores más grandes. Con D-068 todo lo que estaba a menos de 4 m usaba el píxel máximo, así que la mesa y las teles, a unos 2 m, quedaban igual de pixeladas que el arma. Nueva curva: el píxel máximo (3 px a 720p) solo se aplica hasta 0,7 m, es decir, al arma y las manos. A partir de ahí baja gradualmente hasta 1 px a 6 m, de modo que a 2 m queda en unos 2 px. Los GIF no son la causa: tienen fotogramas de 256 px y filtro lineal. La torre D-070 se escala ×1,4, pasa a 2,19 m y su eje se mueve a x −2,6 para mantener la separación con la mesa. Importación, unitarias, integración y arranque F5 PASS, con capturas reales desde la vista del jugador a 2,3 m. Aprobación visual pendiente.
