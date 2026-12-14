@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-068 · Tamaño de píxel según la distancia · 2026-12-14 · APROBADA como encargo
+
+El creador indica que, con D-067, la distancia se pixela demasiado: desde el inicio la entrada de la guarida queda ilegible. Un píxel uniforme hace que lo lejano ocupe muy pocas celdas. El efecto de pantalla pasa a `psx_screen_depth.gdshader`, que lee la profundidad: 3 px hasta 4 m y 1 px a partir de 18 m, a 720 líneas y escalado con la ventana (5 y 2 px a 1080p). Se mantienen los 7 bits, la viñeta 0,2 y la ausencia de grano y de dither. El efecto se dibuja en un quad de pantalla completa al inicio de la pasada transparente. Los textos 3D, fogonazos, partículas y cristales se ven encima sin pixelar, y el HUD no cambia. F10 sigue activándolo. `psx_screen.gdshader` queda sin uso. El test de opciones comprueba la visibilidad del propio efecto. Importación, unitarias, integración y arranque F5 PASS, con capturas reales a 720p y 1080p. Aprobación visual en juego pendiente del creador.
+
 ## D-067 · Píxel limpio sin grano · 2026-12-14 · APROBADA como encargo
 
 El creador mantiene el pixelado y las sombras de D-054, pero rechaza el aspecto granulado. Comparó capturas reales de Godot y eligió el ajuste limpio. El efecto de pantalla queda sin grano animado (`grain` 0) y sin dither Bayer (`screen_dither` 0), con color de 7 bits y la viñeta 0,2 sin cambios. El tamaño de píxel pasa de 2,5 a un valor entero: 3 a 720 líneas, escalado con la altura real de la ventana y redondeado (5 a 1080p). Así se evitan las celdas alternas de 2 y 3 px y el aspecto es igual en todas las resoluciones. El material PSX, F10 y el HUD no cambian. Importación, unitarias, integración y arranque F5 PASS. Chequeo estático NOT_RUN (falta gdtoolkit). Aprobación visual en juego pendiente del creador.

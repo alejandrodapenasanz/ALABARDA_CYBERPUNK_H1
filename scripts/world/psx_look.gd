@@ -1,8 +1,8 @@
 class_name PsxLook
 extends Node
 ## D-053 · PlayStation-style look for the game (creator request), on top of D-045.
-## - Screen effect (psx_screen.gdshader) on everything, in a CanvasLayer drawn below the HUD,
-##   so text and prompts stay crisp.
+## - Screen effect (D-068 psx_screen_depth.gdshader) on the 3D image: pixel size by distance, drawn
+##   on a full-screen quad before transparent objects; the HUD and 3D text stay crisp.
 ## - PSX material (psx_shader: per-vertex light, bilinear textures, light vertex snap) on the
 ##   materials that come INSIDE imported models (weapons, arms, props). Materials created or assigned by
 ##   scripts (greybox level, animated screens, highlights, muzzle flash, material_override) are
@@ -22,20 +22,19 @@ const MATERIAL_PARAMS := {
     "pixel_size": 2.0, "snap_strength": 0.25, "affine": 0.0, "affine_limit": 2.0,
     "texture_filter": 2, "color_bits": 8.0, "dither_amount": 0.0, "lit": 1.0,
 }
-## D-067 · clean pixels: no animated grain, no Bayer dither, 7-bit color, integer pixel size.
-## screen_pixel_size is the size at 720 lines; _fit_pixel_size scales it with the real window height
-## so the look is the same at every resolution.
+## D-067 · clean pixels: no grain, no dither, 7-bit color, whole pixels.
+## D-068 · pixel size by distance: near_pixel up to near_dist metres, far_pixel from far_dist.
+## Pixel sizes are given at 720 lines; _fit_pixel_size scales them with the real window height.
 const SCREEN_PARAMS := {
-    "screen_amount": 1.0, "screen_pixel_size": 3.0, "screen_color_bits": 7.0,
-    "screen_dither": 0.0, "grain": 0.0, "vignette": 0.2,
+    "near_pixel": 3.0, "far_pixel": 1.0, "near_dist": 4.0, "far_dist": 18.0,
+    "color_bits": 7.0, "vignette": 0.2,
 }
 const REFERENCE_HEIGHT := 720.0
 
 static var enabled := true
 
-var screen: ColorRect
+var screen: MeshInstance3D
 var gloves_enabled := false
-var _layer: CanvasLayer
 var _shaders := {}
 var _converted := {}  # source material -> ShaderMaterial (shared like the source)
 var _bare_materials := {}  # A-008 uses the same UVs for both textures.
@@ -47,20 +46,19 @@ func _ready() -> void:
     name = "PsxLook"
     for variant in ["psx_shader", "psx_double_sided", "psx_transparent", "psx_additive"]:
         _shaders[variant] = load(SHADERS + variant + ".gdshader")
-    _layer = CanvasLayer.new()
-    _layer.name = "PsxScreen"
-    _layer.layer = -50
-    add_child(_layer)
-    screen = ColorRect.new()
-    screen.name = "PsxScreenEffect"
-    screen.set_anchors_preset(Control.PRESET_FULL_RECT)
-    screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    # The vertex shader covers the screen from any camera; the cull margin keeps it always drawn.
     var material := ShaderMaterial.new()
-    material.shader = load(SHADERS + "psx_screen.gdshader")
+    material.shader = load(SHADERS + "psx_screen_depth.gdshader")
+    material.render_priority = Material.RENDER_PRIORITY_MIN  # before 3D text, flashes and glass
     for key in SCREEN_PARAMS:
         material.set_shader_parameter(key, SCREEN_PARAMS[key])
-    screen.material = material
-    _layer.add_child(screen)
+    screen = MeshInstance3D.new()
+    screen.name = "PsxScreenEffect"
+    screen.mesh = QuadMesh.new()
+    screen.material_override = material
+    screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    screen.extra_cull_margin = 16384.0
+    add_child(screen)
     get_window().size_changed.connect(_fit_pixel_size)
     _fit_pixel_size()
     get_tree().node_added.connect(_on_node_added)
@@ -85,9 +83,10 @@ func set_enabled(value: bool) -> void:
 
 ## Whole pixels only: a fractional size makes cells alternate widths and shimmer.
 func _fit_pixel_size() -> void:
-    var height := float(get_window().size.y)
-    var size := maxf(1.0, roundf(SCREEN_PARAMS["screen_pixel_size"] * height / REFERENCE_HEIGHT))
-    (screen.material as ShaderMaterial).set_shader_parameter("screen_pixel_size", size)
+    var scale := float(get_window().size.y) / REFERENCE_HEIGHT
+    var material := screen.material_override as ShaderMaterial
+    for key in ["near_pixel", "far_pixel"]:
+        material.set_shader_parameter(key, maxf(1.0, roundf(SCREEN_PARAMS[key] * scale)))
 
 
 func set_gloves(value: bool) -> void:
@@ -100,7 +99,7 @@ func set_gloves(value: bool) -> void:
 
 
 func _apply_enabled() -> void:
-    _layer.visible = enabled
+    screen.visible = enabled
     for mesh in _touched:
         if is_instance_valid(mesh):
             _set_mesh(mesh, enabled)

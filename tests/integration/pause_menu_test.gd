@@ -246,7 +246,7 @@ func test_options_apply_at_once_and_persist() -> void:
     menu.cursor = PauseMenu.OPTIONS.find("psx_enabled")
     menu.confirm()
     assert_bool(PsxLook.enabled).is_false()
-    assert_bool(game.psx_look.screen.get_parent().visible).is_false()
+    assert_bool(game.psx_look.screen.visible).is_false()
     menu.cursor = PauseMenu.OPTIONS.find("help_visible")
     menu.confirm()
     assert_bool(game.help_label.visible).is_false()
