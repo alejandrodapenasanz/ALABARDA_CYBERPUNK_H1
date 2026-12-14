@@ -7,7 +7,7 @@ extends Control
 ## feed size) from the font's real metrics, and layout() keeps every line inside SAFE_RECT: tests check it.
 
 const FONT := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
-const BASE := Vector2(532, 400)
+const BASE := Vector2(636, 400)  # D-074: aspect of the laptop screen (1.59)
 const MARGIN := 22.0
 const SAFE_RECT := Rect2(MARGIN, MARGIN, BASE.x - MARGIN * 2.0, BASE.y - MARGIN * 2.0)
 

@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-14 · D-074**. Pantalla del portátil medida sobre la malla (1,987 × 1,250): el login, la carga y el menú llenan toda la pantalla sin franjas. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-14 · D-073**. Menú del portátil encajado dentro de su pantalla (filas largas recortadas y detalle de la seleccionada) y cámara del primer plano sin oscilación. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-14 · D-072**. Portátil de la guarida: solo de frente; F lleva la cámara a un primer plano flotante con login hacker (KAGEMORI, ASCII, blanco sobre negro), barra de carga y panel D-044. No se salta. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.

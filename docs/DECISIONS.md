@@ -1,5 +1,17 @@
 # DECISIONS — registro maestro vigente
 
+## D-074 · Pantalla del portátil medida sobre la malla · 2026-12-14 · APROBADA como encargo
+
+Con una captura, el creador indica que el negro del login no llena toda la pantalla del portátil: quedan franjas azul oscuro a los lados.
+
+El rectángulo de pantalla de D-051 se había medido a mano y medía 1,62 × 1,23 unidades. Medido ahora sobre las caras oscuras de la malla, mide 1,987 × 1,250, con el centro desplazado −0,008 en x. La inclinación de −18,73° y la profundidad coinciden.
+
+Se corrige `LAPTOP_SCREEN`. Las imágenes que se pintan en esa pantalla pasan a la misma proporción de 1,59 para no deformarse:
+- escritorio en reposo: 636 × 400;
+- login: 1272 × 800, con `PcLoginScreen.BASE` de 636 × 400.
+
+El menú encajado de D-073 se adapta solo y gana ancho (89 columnas en lugar de 73). Capturas reales del login, la carga, el menú y el portátil en reposo. Importación, unitarias, integración y arranque F5 PASS. Aprobación visual pendiente.
+
 ## D-073 · Menú dentro de la pantalla del portátil y cámara quieta · 2026-12-14 · APROBADA como encargo
 
 Tras probar D-072, el creador indica dos problemas: el menú se sale de la pantalla del portátil y la cámara oscila.

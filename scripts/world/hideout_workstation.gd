@@ -18,7 +18,9 @@ const OFFICE_TOWER := "res://resources/art_samples/office/computer_tower_alt.glb
 const OFFICE_DESKTOP := "res://resources/art_samples/office/horizontal_desktop.glb"
 ## Laptop: 2.54 model units wide -> ~0.71 m; screen rectangle measured on the source mesh.
 const LAPTOP_SCALE := 0.28
-const LAPTOP_SCREEN := {"center": Vector3(0.0015, 1.139, -1.041), "size": Vector2(1.62, 1.23), "tilt_deg": -18.73}
+## D-074 · Measured on the mesh: the dark screen faces span x -1.0016..0.9857 and 0.7876..2.0378 along the
+## tilted lid (the hand-measured 1.62 wide rect of D-051 left uncovered strips on both sides).
+const LAPTOP_SCREEN := {"center": Vector3(-0.0079, 1.139, -1.041), "size": Vector2(1.987, 1.250), "tilt_deg": -18.73}
 ## Flat screen rectangles of single-material office models (model units, facing +Z).
 const MONITOR_SCREEN := {"center": Vector3(0.0, 0.3025, 0.256), "size": Vector2(0.478, 0.379), "tilt_deg": 0.0}
 const TV_SCREEN := {"center": Vector3(0.0435, 0.3545, 0.248), "size": Vector2(0.491, 0.409), "tilt_deg": 0.0}
@@ -37,7 +39,7 @@ const TV_STACK := [
 ]
 var stack_height := 0.0
 const SCREEN_SIZE := Vector2i(400, 400)
-const LAPTOP_FEED_SIZE := Vector2i(532, 400)
+const LAPTOP_FEED_SIZE := Vector2i(636, 400)  # D-074: same 1.59 aspect as the screen
 const UPDATE_INTERVAL := 1.0 / 15.0
 
 @export var animations_enabled := true
@@ -48,7 +50,7 @@ var _elapsed := 0.0
 var _loop_time := 0.0
 var _until_update := 0.0
 ## D-072 · Laptop screen, used by PcAccessSequence.
-const LOGIN_FEED_SIZE := Vector2i(1064, 800)
+const LOGIN_FEED_SIZE := Vector2i(1272, 800)  # D-074: 2x LAPTOP_FEED_SIZE
 var laptop_node: Node3D
 var laptop_material: StandardMaterial3D
 var _login_viewport: SubViewport
