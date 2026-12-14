@@ -1,5 +1,19 @@
 # DECISIONS — registro maestro vigente
 
+## D-073 · Menú dentro de la pantalla del portátil y cámara quieta · 2026-12-14 · APROBADA como encargo
+
+Tras probar D-072, el creador indica dos problemas: el menú se sale de la pantalla del portátil y la cámara oscila.
+
+**Cámara quieta.** Se elimina la flotación del primer plano: la cámara queda fija.
+
+**Menú encajado.** Al abrirse desde el portátil, el panel de compras D-044 se coloca sobre el rectángulo de la pantalla del portátil visto desde la cámara: se proyectan sus cuatro esquinas y se deja un margen del 3,5 %. Se escala ×0,8 y usa fondo negro opaco. El mismo panel recorta todo lo que dibuja.
+
+**Filas largas.** Las filas que no caben, sobre todo descripciones de firmware que ya desbordaban antes, se cortan con "...". El texto completo de la fila seleccionada aparece en dos líneas encima de la ayuda, y la ayuda de teclas pasa a ocupar varias líneas.
+
+**Fuera del portátil.** Al cerrar, el panel vuelve a su tamaño y posición clásicos. El arsenal usa el mismo panel y también recorta y muestra el detalle. Los clics del ratón tienen en cuenta la escala.
+
+**Pruebas.** Capturas reales a 720p y 1080p. Los tests comprueban que el panel queda dentro de la pantalla y que la cámara no se mueve. Importación, unitarias, integración y arranque F5 PASS. Aprobación visual pendiente.
+
 ## D-072 · Acceso hacker al portátil de la guarida · 2026-12-14 · APROBADA como encargo
 
 El creador pide acceder al portátil como a una terminal de un RPG clásico, y aporta tres capturas de referencia de terminales de ficción. Se usan solo como referencia de estilo: sus marcas y logotipos no se copian.

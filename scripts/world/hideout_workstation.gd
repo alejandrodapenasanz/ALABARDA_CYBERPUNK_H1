@@ -241,6 +241,19 @@ func laptop_screen_frame() -> Dictionary:
     }
 
 
+## D-072 · Global corners of the laptop screen rectangle.
+func laptop_screen_corners() -> Array[Vector3]:
+    var tilt := deg_to_rad(float(LAPTOP_SCREEN.tilt_deg))
+    var half: Vector2 = LAPTOP_SCREEN.size * 0.5
+    var right := Vector3.RIGHT
+    var up := Vector3(0, cos(tilt), sin(tilt))
+    var corners: Array[Vector3] = []
+    for sign in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+        var local: Vector3 = LAPTOP_SCREEN.center + right * half.x * sign.x + up * half.y * sign.y
+        corners.append(laptop_node.global_transform * local)
+    return corners
+
+
 func has_laptop_screen() -> bool:
     return laptop_node != null
 

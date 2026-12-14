@@ -28,6 +28,10 @@ const ROWS_VISIBLE := 14
 const FONT_SIZE := 20
 const PANEL_POS := Vector2(170, 90)
 const PANEL_SIZE := Vector2(940, 540)
+## D-072 · Fitted panel (laptop screen): text scale and reserved heights.
+const FIT_SCALE := 0.8
+const FOOTER_HEIGHT := 68.0
+const DETAIL_LINES := 2
 const STATUS_TEXT := {
     "locked": "BLOQUEADO", "available": "DISPONIBLE", "purchased": "COMPRADO · USB PENDIENTE",
     "installed": "INSTALADO", "owned": "EN PROPIEDAD", "pending_delivery": "PENDIENTE DE ENTREGA",
@@ -55,6 +59,12 @@ var _tabs_box: HBoxContainer
 var _tab_labels: Array[Label] = []
 var _body: Label
 var _footer: Label
+## D-072 · Full text of the selected row when the list has to cut it.
+var _detail: Label
+var _style: StyleBoxFlat
+## D-072 · Screen rectangle (viewport coords) the panel must fit, e.g. the laptop screen in the access
+## close-up. Empty = the classic centred panel.
+var _fit_rect := Rect2()
 
 
 func _ready() -> void:
@@ -62,13 +72,11 @@ func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     _panel = Panel.new()
-    var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.02, 0.05, 0.04, 0.94)
-    style.border_color = Color("3fd0a0")
-    style.set_border_width_all(2)
-    _panel.add_theme_stylebox_override("panel", style)
-    _panel.position = PANEL_POS
-    _panel.size = PANEL_SIZE
+    _style = StyleBoxFlat.new()
+    _style.border_color = Color("3fd0a0")
+    _style.set_border_width_all(2)
+    _panel.add_theme_stylebox_override("panel", _style)
+    _panel.clip_contents = true  # D-072: nothing is drawn outside the panel
     _panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(_panel)
     _title = _make_label(_panel, Vector2(24, 12), Color("9fffd8"))
@@ -78,7 +86,52 @@ func _ready() -> void:
     _tabs_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _panel.add_child(_tabs_box)
     _body = _make_label(_panel, Vector2(24, 76), Color("d8ffe9"))
-    _footer = _make_label(_panel, Vector2(24, 478), Color("efde99"))
+    _detail = _make_label(_panel, Vector2.ZERO, Color("8fc9b0"))
+    _detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _detail.max_lines_visible = DETAIL_LINES
+    _footer = _make_label(_panel, Vector2.ZERO, Color("efde99"))
+    _footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _apply_frame()
+
+
+## D-072 · Fits the panel into `rect` (viewport coordinates), e.g. the laptop screen seen in the access
+## close-up; Rect2() restores the classic panel. The panel is scaled by FIT_SCALE so the text keeps its
+## proportions, and its logical size fills the rectangle.
+func fit_to(rect: Rect2) -> void:
+    _fit_rect = rect
+    _apply_frame()
+    if visible:
+        _render()
+
+
+func _apply_frame() -> void:
+    if _fit_rect.has_area():
+        _panel.scale = Vector2.ONE * FIT_SCALE
+        _panel.position = _fit_rect.position
+        _panel.size = _fit_rect.size / FIT_SCALE
+        _style.bg_color = Color(0.0, 0.0, 0.0, 1.0)
+    else:
+        _panel.scale = Vector2.ONE
+        _panel.position = PANEL_POS
+        _panel.size = PANEL_SIZE
+        _style.bg_color = Color(0.02, 0.05, 0.04, 0.94)
+    var inner := _panel.size.x - 48.0
+    _body.size.x = inner
+    _detail.size.x = inner
+    _footer.size.x = inner
+    _footer.position = Vector2(24, _panel.size.y - FOOTER_HEIGHT)
+    _detail.position = Vector2(24, _footer.position.y - DETAIL_LINES * FONT_SIZE - 14)
+
+
+## Characters of one body line that fit inside the panel.
+func max_columns() -> int:
+    var glyph := HOME_VIDEO.get_string_size("M", HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
+    return floori((_panel.size.x - 48.0) / glyph)
+
+
+## Viewport rectangle the panel covers (scale included).
+func panel_rect() -> Rect2:
+    return _panel.get_global_rect()
 
 
 func _make_label(parent: Control, pos: Vector2, color: Color) -> Label:
@@ -415,8 +468,15 @@ func _render() -> void:
             _tab_labels[i].add_theme_color_override("font_color", Color("ffffff") if i == tab else Color("6fb79a"))
     _first_visible = clampi(cursor - ROWS_VISIBLE / 2, 0, maxi(rows.size() - ROWS_VISIBLE, 0))
     var lines := PackedStringArray()
+    var columns := max_columns()
+    _detail.text = ""
     for i in range(_first_visible, mini(_first_visible + ROWS_VISIBLE, rows.size())):
-        lines.append(("> " if i == cursor else "  ") + rows[i].text)
+        var line: String = ("> " if i == cursor else "  ") + rows[i].text
+        if line.length() > columns:  # D-072: cut the row, the selected one is shown whole below
+            line = line.substr(0, columns - 3) + "..."
+            if i == cursor:
+                _detail.text = rows[i].text
+        lines.append(line)
     _body.text = "\n".join(lines)
     _footer.text = "%s\n%s" % [last_message, _keys_text()]
 
@@ -425,8 +485,8 @@ func _render() -> void:
 func row_at(viewport_pos: Vector2) -> int:
     if _body == null:
         return -1
-    var local := viewport_pos - _body.get_global_rect().position
-    if local.x < 0 or local.x > PANEL_SIZE.x - 48 or local.y < 0:
+    var local := (viewport_pos - _body.get_global_rect().position) / _panel.scale
+    if local.x < 0 or local.x > _panel.size.x - 48 or local.y < 0:
         return -1
     var line := floori(local.y / row_height())
     var index := _first_visible + line
@@ -440,7 +500,7 @@ func row_height() -> float:
 ## Viewport position of the middle of a row (tests and tooling).
 func row_center(index: int) -> Vector2:
     var origin := _body.get_global_rect().position
-    return origin + Vector2(60, (index - _first_visible + 0.5) * row_height())
+    return origin + Vector2(60, (index - _first_visible + 0.5) * row_height()) * _panel.scale
 
 
 func tab_at(viewport_pos: Vector2) -> int:

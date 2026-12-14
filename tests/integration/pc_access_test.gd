@@ -72,6 +72,7 @@ func test_only_from_the_front() -> void:
     assert_bool(hideout.pc.action.call(game.player)).is_false()
     assert_bool(hideout.pc_access.busy()).is_false()
     assert_bool(game.terminal.is_open()).is_false()
+    assert_object(game.terminal.panel_rect().position).is_equal(ShopTerminal.PANEL_POS)  # classic panel again
 
 
 func test_close_up_login_panel_and_back() -> void:
@@ -106,11 +107,20 @@ func test_close_up_login_panel_and_back() -> void:
     await get_tree().process_frame
     assert_bool(game.pause_menu.visible).is_false()
     assert_bool(game.terminal.is_open()).is_false()
+    assert_object(game.terminal.panel_rect().position).is_equal(ShopTerminal.PANEL_POS)  # classic panel again
     _advance(access, PcLoginScreen.DONE_S - 0.2)
     assert_bool(game.terminal.is_open()).is_false()
+    assert_object(game.terminal.panel_rect().position).is_equal(ShopTerminal.PANEL_POS)  # classic panel again
     _advance(access, 0.3)
     assert_bool(game.terminal.is_open()).is_true()
     assert_int(access.state).is_equal(PcAccessSequence.State.PANEL)
+    # The menu sits inside the laptop screen and the close-up holds still (no sway).
+    var screen_rect := access.laptop_screen_rect().grow(1.0)
+    assert_bool(screen_rect.encloses(game.terminal.panel_rect())).override_failure_message(
+            "%s outside %s" % [game.terminal.panel_rect(), screen_rect]).is_true()
+    var held: Transform3D = access.camera.global_transform
+    _advance(access, 1.0)
+    assert_bool(access.camera.global_transform.is_equal_approx(held)).is_true()
     # Closing the panel glides back and restores the FPS.
     game.terminal.close()
     assert_int(access.state).is_equal(PcAccessSequence.State.RETURN)
@@ -127,3 +137,4 @@ func test_close_up_login_panel_and_back() -> void:
     assert_float(player.camera.global_position.distance_to(view_before.origin)).is_less(0.5)
     assert_object(hideout.workstation.laptop_material.albedo_texture).is_same(feed)
     assert_bool(game.terminal.is_open()).is_false()
+    assert_object(game.terminal.panel_rect().position).is_equal(ShopTerminal.PANEL_POS)  # classic panel again
