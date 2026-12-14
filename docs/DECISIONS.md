@@ -1,5 +1,27 @@
 # DECISIONS — registro maestro vigente
 
+## D-080 · Un glitch por golpe y glitch permanente bajo el 50 % · 2026-12-14 · APROBADA como encargo
+
+El creador precisa D-079:
+- con más del 50 % de vida, cada golpe da **un** glitch;
+- por debajo del 50 %, el glitch es **permanente**, y cuanta menos vida, más difícil es ver.
+
+**Golpe.** Cada impacto da un único glitch de 0,2 s (`HIT_GLITCH_S`) con un patrón fijo por golpe (`hit_seed`): grandes franjas desplazadas, separación RGB ancha, bloques rotos y algo de ruido. Ya no es una ráfaga que cambia cada tick. Por encima del 50 % la imagen vuelve a quedar limpia en cuanto termina.
+
+**Por debajo del 50 %** el glitch está siempre activo y su intensidad sube hasta 1 al 0 %:
+- franjas que tiemblan;
+- separación RGB permanente;
+- bloques rotos rojos o negros;
+- ruido estático (hasta un 36 %);
+- imagen desaturada y más oscura (hasta −25 %);
+- banda oscura que baja.
+
+Además hay eventos más fuertes, más frecuentes cuanto menos vida, y por debajo del 20 % algún salto vertical. Al 45 % es suave, al 25 % ya molesta y al 5 % cuesta ver a los enemigos.
+
+El HUD y la mira siguen sin distorsionar. Se mantienen los límites de brillo y la opción SCREEN GLITCH de D-079. Todos los valores son PROVISIONAL_VALUE / PENDING_PLAYTEST.
+
+Capturas reales de un golpe con la vida alta (durante el glitch y después) y del 45 %, 25 % y 5 %. Importación, unitarias, integración y arranque F5 PASS. Aprobación visual pendiente.
+
 ## D-079 · Glitch de pantalla a medida que baja la vida · 2026-12-14 · APROBADA como encargo
 
 Encargo del creador: «efecto glitchy mientras la vida baja, como un flickering glitch». La visión del ciborg falla como una señal estropeada.
