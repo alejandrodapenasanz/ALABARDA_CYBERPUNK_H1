@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-070 · Torre de tres televisores distintos · 2026-12-14 · APROBADA como encargo
+
+El creador pide que la torre de D-069 use televisores antiguos de tipos diferentes. Se sustituyen los tres terminales "brick" iguales. De abajo arriba: CRT con VHS (A-001, CC0), CRT (A-001, CC0) y televisor de oficina con antenas (A-006), que va arriba para que nada se apoye en las antenas. Giros de 0,50, 0,15 y 0,75 rad. Cada aparato se centra en el eje de la torre según sus límites reales y se apoya sobre el anterior. Altura total 1,56 m. La colisión usa la altura medida. El pack `PS1_RETRO_TV` no se usa: su licencia sigue UNVERIFIED. Imágenes provisionales A-023, a la espera de las fotos del creador. Importación, unitarias, integración y arranque F5 PASS, con captura real. Aprobación visual pendiente.
+
 ## D-069 · Torre de tres terminales junto a la mesa · 2026-12-14 · APROBADA como encargo
 
 El creador pide tres pantallas apiladas junto a la mesa de la guarida: la del suelo y dos encima. Deben estar más separadas de la mesa y algo giradas entre sí. El terminal "brick" del suelo se desplaza de x −1,95 a −2,45 y sostiene dos más del mismo modelo (A-015, escala 0,8). Giros de 0,55, 0,25 y 0,80 rad y pequeños desplazamientos para que la pila no quede perfecta. Colisión invisible de 0,75 × 1,15 × 0,75 m. Imágenes provisionales: `screen_display_2`, `_4` y `_1` (A-023, procedencia UNVERIFIED, solo uso local), pendientes de las fotos que indique el creador. Importación, unitarias, integración y arranque F5 PASS, con captura real. Aprobación visual pendiente.

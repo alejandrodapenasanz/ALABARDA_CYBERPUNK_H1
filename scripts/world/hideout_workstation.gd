@@ -23,15 +23,17 @@ const LAPTOP_SCREEN := {"center": Vector3(0.0015, 1.139, -1.041), "size": Vector
 const MONITOR_SCREEN := {"center": Vector3(0.0, 0.3025, 0.256), "size": Vector2(0.478, 0.379), "tilt_deg": 0.0}
 const TV_SCREEN := {"center": Vector3(0.0435, 0.3545, 0.248), "size": Vector2(0.491, 0.409), "tilt_deg": 0.0}
 const BRICK_SCREEN := {"center": Vector3(-0.137, 0.264, 0.112), "size": Vector2(0.404, 0.296), "tilt_deg": -5.9}
-## D-069 · Stack of three brick terminals left of the desk, set apart from it. Model height 0.478 units.
-const BRICK_HEIGHT := 0.478
-const STACK_SCALE := 0.8
+## D-069/D-070 · Stack of three different old TVs left of the desk, set apart from it, bottom to top.
+## Each one is centred on the stack axis by its real bounds and rests on top of the previous one.
 const STACK_BASE := Vector3(-2.45, 0.0, 0.25)
-const TERMINAL_STACK := [
-    {"offset": Vector3.ZERO, "yaw": 0.55, "sheet": "screen_display_2", "phase": 1.1},
-    {"offset": Vector3(0.03, 0.0, -0.02), "yaw": 0.25, "sheet": "screen_display_4", "phase": 2.3},
-    {"offset": Vector3(-0.02, 0.0, 0.02), "yaw": 0.80, "sheet": "screen_display_1", "phase": 3.7},
+## The office TV has rabbit-ear antennas, so it goes on top: nothing can rest on them.
+const TV_STACK := [
+    {"model": CRT_VHS, "size": Vector3(1.0, 0.95, 0.6), "yaw": 0.50, "offset": Vector2.ZERO, "sheet": "screen_display_2"},
+    {"model": "res://resources/art_samples/crt/CRTTV.gltf", "size": Vector3(0.9, 0.85, 0.55), "yaw": 0.15,
+        "offset": Vector2(0.03, -0.02), "sheet": "screen_display_4"},
+    {"model": OFFICE_TV, "size": Vector3.ONE * 0.6, "yaw": 0.75, "offset": Vector2(-0.03, 0.03), "sheet": "screen_display_1"},
 ]
+var stack_height := 0.0
 const SCREEN_SIZE := Vector2i(400, 400)
 const LAPTOP_FEED_SIZE := Vector2i(532, 400)
 const UPDATE_INTERVAL := 1.0 / 15.0
@@ -89,12 +91,7 @@ func _ready() -> void:
     _box(Vector3(0, 1.82, -0.66), Vector3(0.12, 0.08, 0.16), metal)
     _overlay_screen("WallMonitor", OFFICE_MONITOR, MONITOR_SCREEN, Vector3(0, 1.56, -0.45), 1.0, 0.0,
             "screen_display_5", Vector3(deg_to_rad(-8.0), 0.0, deg_to_rad(1.5)))
-    # D-069 · three brick terminals stacked beside the desk, each turned a little differently.
-    for i in TERMINAL_STACK.size():
-        var level: Dictionary = TERMINAL_STACK[i]
-        _overlay_screen("FloorTerminal" if i == 0 else "StackTerminal%d" % i, OFFICE_BRICK, BRICK_SCREEN,
-                STACK_BASE + level.offset + Vector3(0, BRICK_HEIGHT * STACK_SCALE * i, 0), STACK_SCALE, level.yaw,
-                level.sheet, Vector3.ZERO, level.phase)
+    _tv_stack()
     _prop(OFFICE_TOWER, Vector3(1.25, 0.0, -0.15), 0.9, -0.1)
     _prop(OFFICE_DESKTOP, Vector3(1.95, 0.0, 0.1), 0.9, -0.4)
     _prop(OFFICE_DESKTOP, Vector3(1.92, 0.205 * 0.9, 0.12), 0.85, -0.25)
@@ -157,6 +154,41 @@ func _monitor(label: String, feed: DiagnosticDisplay.Feed, at: Vector3, dimensio
     _harmonize(monitor, tint)
     if not _attach_loop(monitor, sheet, "Screen"):
         _attach_feed(monitor, label, feed, "Screen")
+
+
+## D-070 · Three different TVs (A-006 office TV, A-001 CRT with VHS, A-001 CRT), each turned differently.
+func _tv_stack() -> void:
+    var floor_y := 0.0
+    for i in TV_STACK.size():
+        var level: Dictionary = TV_STACK[i]
+        var label := "StackTV%d" % (i + 1)
+        var built := false
+        if level.model == OFFICE_TV:
+            built = _overlay_screen(label, OFFICE_TV, TV_SCREEN, Vector3.ZERO, level.size.x, level.yaw, level.sheet, Vector3.ZERO, 1.1 * i)
+        else:
+            built = _gltf_screen(label, level.model, "Screen", Vector3.ZERO, level.size, level.yaw, Color("b4b0a2"), level.sheet)
+        if not built:
+            continue
+        var tv := get_node(label) as Node3D
+        var bounds := _local_bounds(tv)
+        var axis := STACK_BASE + Vector3(level.offset.x, 0.0, level.offset.y)
+        tv.position = Vector3(axis.x - bounds.get_center().x, floor_y - bounds.position.y, axis.z - bounds.get_center().z)
+        floor_y += bounds.size.y
+    stack_height = floor_y
+
+
+## Bounds of a freshly placed model in this node's space (screen overlays excluded).
+func _local_bounds(node: Node3D) -> AABB:
+    var box := AABB()
+    var first := true
+    var to_local := global_transform.affine_inverse() if is_inside_tree() else Transform3D.IDENTITY
+    for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+        if mesh.name == "ScreenOverlay" or mesh.mesh == null:
+            continue
+        var part := (to_local * mesh.global_transform) * mesh.get_aabb()
+        box = part if first else box.merge(part)
+        first = false
+    return box
 
 
 func _instance(path: String, label: String) -> Node3D:

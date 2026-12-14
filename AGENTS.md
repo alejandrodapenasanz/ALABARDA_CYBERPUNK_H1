@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-14 · D-070**. La torre junto a la mesa usa tres televisores distintos (CRT con VHS, CRT y TV con antenas arriba). PS1_RETRO_TV sin usar por licencia UNVERIFIED. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
+
 **2026-12-14 · D-069**. Torre de tres terminales "brick" junto a la mesa de la guarida, separada y con giros distintos. Imágenes provisionales A-023 a la espera de las fotos del creador. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-14 · D-068**. Píxel según la distancia: 3 px cerca, 1 px lejos (720p), para que lo lejano no quede ilegible. Textos 3D y transparentes sin pixelar. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.

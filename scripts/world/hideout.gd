@@ -203,10 +203,10 @@ func _build_pc() -> void:
     workstation.position = Vector3(0, 0, -8.15)
     add_child(workstation)
     solid_invisible(Vector3(0, 0.45, -8.15), Vector3(3.26, 0.9, 1.1))
-    # D-069 · stack of three terminals beside the desk.
-    var stack := Vector3(0, 0, -8.15) + HideoutWorkstation.STACK_BASE
-    var stack_height := HideoutWorkstation.BRICK_HEIGHT * HideoutWorkstation.STACK_SCALE * HideoutWorkstation.TERMINAL_STACK.size()
-    solid_invisible(stack + Vector3(0, stack_height * 0.5, 0), Vector3(0.75, stack_height, 0.75))
+    # D-069/D-070 · stack of three TVs beside the desk (height measured when the workstation was built).
+    if workstation.stack_height > 0.0:
+        var stack := Vector3(0, 0, -8.15) + HideoutWorkstation.STACK_BASE
+        solid_invisible(stack + Vector3(0, workstation.stack_height * 0.5, 0), Vector3(0.8, workstation.stack_height, 0.8))
     # The central CRT is the only interaction target. Secondary screens are solid decoration.
     for x in [-1.04, 1.04]:
         solid_invisible(Vector3(x, 1.55, -8.28), Vector3(0.82, 1.3, 0.75))
