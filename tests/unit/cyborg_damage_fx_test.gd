@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## D-076 · Cyborg ASCII damage feedback: every hit opens an ASCII error window that stays inside the safe
-## area, never covers the aiming area nor the low-health panel, shows the integrity after the hit; no
-## effect without real damage; WARNING panel at <= 40 % and DANGER at <= 20 %.
+## area, never covers the aiming area nor the persistent windows, shows the integrity after the hit; no
+## effect without real damage; one persistent window more every 10 % below 50 % (1 at 50 %, 5 at 10 %), DANGER from 20 %.
 
 const SCREEN := Vector2(1280, 720)
 
@@ -42,7 +42,6 @@ func test_windows_stay_inside_and_away_from_aim_and_warning() -> void:
             var rect := Rect2(popup.pos, popup.size)
             assert_bool(fx.safe_rect().encloses(rect)).override_failure_message("%s outside" % rect).is_true()
             assert_bool(rect.intersects(fx.aim_rect())).override_failure_message("%s over aim" % rect).is_false()
-            assert_bool(rect.intersects(fx.warning_rect())).override_failure_message("%s over warning" % rect).is_false()
         for line in fx.layout():
             if line.text == "":
                 continue
@@ -65,36 +64,68 @@ func test_window_shows_integrity_after_the_hit_and_then_fades() -> void:
     assert_int(fx.popups.size()).is_equal(0)
 
 
-func test_low_health_warning_panel() -> void:
+func test_one_more_window_every_10_percent_below_50() -> void:
     var fx := _fx()
-    fx.set_health(41.0, 100.0)
-    assert_str(_all_texts(fx)).not_contains("WARNING")
-    fx.set_health(40.0, 100.0)
+    var expected := {100: 0, 51: 0, 50: 1, 41: 1, 40: 2, 30: 3, 21: 3, 20: 4, 11: 4, 10: 5, 1: 5, 0: 5}
+    for health in expected:
+        fx.set_health(float(health), 100.0)
+        assert_int(fx.panel_count()).override_failure_message("health %d" % health).is_equal(expected[health])
+    fx.set_health(50.0, 100.0)
     fx._time = CyborgDamageFx.PANEL_BOOT_S + 0.1  # booted
     var texts := _all_texts(fx)
     assert_str(texts).contains("WARNING")
-    assert_str(texts).contains("SALUD BAJA :: INTEGRIDAD 40%")
+    assert_str(texts).contains("SALUD BAJA :: INTEGRIDAD 50%")
+    assert_str(texts).not_contains("ATTENTION")
     fx.set_health(20.0, 100.0)
-    texts = _all_texts(fx)
-    assert_str(texts).contains("DANGER")
-    assert_str(texts).contains("INTEGRIDAD CRITICA :: 20%")
-    assert_bool(fx.safe_rect().encloses(fx.warning_rect())).is_true()
-    assert_bool(fx.warning_rect().intersects(fx.aim_rect())).is_false()
-    for line in fx.layout():
-        if line.text != "":
-            assert_bool(fx.warning_rect().encloses(CyborgDamageFx.line_rect(line))).override_failure_message(
-                    "'%s' outside the panel" % line.text).is_true()
+    assert_bool(fx.danger()).is_true()
+    assert_str(_all_texts(fx)).contains("INTEGRIDAD CRITICA :: 20%")
     fx.set_health(100.0, 100.0)
     assert_int(fx.layout().size()).is_equal(0)
 
 
-func test_chevron_from_behind_stays_clear_of_aim_and_panel() -> void:
+func test_windows_stay_in_their_slots_clear_of_aim_and_each_other() -> void:
     var fx := _fx()
-    fx.set_health(10.0, 100.0)
+    fx.set_health(5.0, 100.0)
+    fx._time = CyborgDamageFx.PANEL_BOOT_S + 0.1
+    var rects := fx.visible_panel_rects()
+    assert_int(rects.size()).is_equal(5)
+    for i in rects.size():
+        # The hatched feet hang 6 px under each window.
+        assert_bool(fx.safe_rect().encloses(rects[i].grow_side(SIDE_BOTTOM, 6.0))).override_failure_message("slot %d" % i).is_true()
+        assert_bool(rects[i].intersects(fx.aim_rect())).override_failure_message("slot %d over aim" % i).is_false()
+        assert_float(rects[i].position.y).override_failure_message("slot %d over the HUD text" % i).is_greater(215.0)
+        for j in range(i + 1, rects.size()):
+            assert_bool(rects[i].grow(8.0).intersects(rects[j])).override_failure_message("slots %d %d" % [i, j]).is_false()
+    for line in fx.layout():
+        if line.text == "":
+            continue
+        var rect := CyborgDamageFx.line_rect(line)
+        var inside := false
+        for panel in rects:
+            inside = inside or panel.encloses(rect)
+        assert_bool(inside).override_failure_message("'%s' %s outside its window" % [line.text, rect]).is_true()
+    # Hit windows still fit around the five persistent ones, never on top of them.
+    for round_index in 20:
+        fx.clear()
+        for i in CyborgDamageFx.MAX_POPUPS:
+            fx.on_damaged(_hit(DamageInfo.MELEE, 0.5), 0.5, 100.0)
+        for popup in fx.popups:
+            var popup_rect := Rect2(popup.pos, popup.size)
+            assert_bool(fx.safe_rect().encloses(popup_rect)).is_true()
+            assert_bool(popup_rect.intersects(fx.aim_rect())).is_false()
+            for panel in rects:
+                assert_bool(popup_rect.intersects(panel)).override_failure_message("%s over %s" % [popup_rect, panel]).is_false()
+
+
+func test_chevrons_hug_the_aim_area_clear_of_every_window() -> void:
+    var fx := _fx()
+    fx.set_health(5.0, 100.0)
     fx._direction_left = 1.0
     for angle in [PI, -PI * 0.9, PI * 0.9, 0.0, PI * 0.5, -PI * 0.5]:
         fx._direction_angle = angle
         var rect := CyborgDamageFx.line_rect(fx._direction_line(SCREEN))
         assert_bool(fx.safe_rect().encloses(rect)).is_true()
         assert_bool(rect.intersects(fx.aim_rect())).is_false()
-        assert_bool(rect.intersects(fx.warning_rect())).override_failure_message("%s at %.2f" % [rect, angle]).is_false()
+        assert_float(rect.get_center().distance_to(SCREEN * 0.5)).is_less(260.0)
+        for panel in fx.visible_panel_rects():
+            assert_bool(rect.intersects(panel)).override_failure_message("%s at %.2f" % [rect, angle]).is_false()

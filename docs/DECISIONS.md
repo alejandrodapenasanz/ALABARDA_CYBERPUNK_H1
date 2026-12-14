@@ -1,5 +1,36 @@
 # DECISIONS — registro maestro vigente
 
+## D-077 · Ventanas de aviso por tramos de salud y aspecto CRT pixelado · 2026-12-14 · APROBADA como encargo
+
+Tras ver D-076, el creador pide dos cambios:
+- Una ventana de aviso por cada tramo de salud: 1 al 50 %, 2 al 40 %, 3 al 30 %, 4 al 20 % y 5 al 10 %. El mensaje dice «>= 50 %», pero se interpreta como salud igual o inferior al 50 %, porque los avisos son de salud baja.
+- Que estas ventanas tengan aspecto vintage y pixelado con shader, acorde con la estética del juego.
+
+**Ventanas por tramos.** Sustituyen al panel único de D-076. Cada una ocupa un hueco fijo, fuera de la zona de puntería y del texto superior del HUD. Las cajas de dibujo de cada ventana caben en la zona segura de pantalla.
+
+| Salud | Hueco | Ventana |
+|---|---|---|
+| ≤ 50 % | abajo centro | WARNING, salud con barra, código y pista E/cobertura |
+| ≤ 40 % | medio izquierda | ATTENTION, servos con latencia variable |
+| ≤ 30 % | medio derecha | WARNING, blindaje con volcado hex que cambia |
+| ≤ 20 % | abajo izquierda | DANGER, bus neural |
+| ≤ 10 % | abajo derecha | DANGER, núcleo con «APAGADO DE EMERGENCIA» intermitente |
+
+Desde el 20 % la ventana principal pasa a DANGER, todo parpadea más rápido y aparece estática en los bordes.
+
+Las ventanas de cada golpe ya no tapan ninguna de estas. Si no hay sitio, no se muestran, pero quedan la interferencia y la flecha. Las flechas de dirección pasan a estar junto a la mira, justo fuera de su zona. Los tramos son PROVISIONAL_VALUE.
+
+**Aspecto CRT.** Todo el efecto de daño se dibuja a media resolución (`PIXEL = 2`) en un SubViewport transparente, con la fuente sin suavizado y tamaños múltiplos de 2. Se muestra a pantalla completa con filtro nearest a través de `resources/shaders/psx/hud_crt.gdshader`:
+- líneas de escaneo sobre la rejilla de píxeles;
+- separación RGB;
+- brillo de fósforo;
+- parpadeo;
+- desgarro de filas al recibir un golpe y, de vez en cuando, en DANGER.
+
+El resto del HUD no cambia.
+
+Las pruebas unitarias comprueban los tramos (0–5 ventanas), los huecos, que no se solapen con la mira, entre sí ni con las ventanas de cada golpe, y las flechas. Capturas reales con un probe. Importación, 204 unitarias, 234 de integración y arranque F5 PASS. Aprobación visual pendiente.
+
 ## D-076 · Daño de ciborg: errores ASCII y aviso de salud baja en el HUD · 2026-12-14 · APROBADA como encargo
 
 Encargo del creador: efectos visuales al recibir daño, alineados con el tema («soy un ciborg»): señales de error ASCII vintage en el HUD y un aviso tipo «warning, salud baja». La imagen de referencia que aportó (paneles rojos con cabecera, triángulo, rayado y códigos de error) se usa solo como estilo: el panel se dibuja en código, sin copiar nada.

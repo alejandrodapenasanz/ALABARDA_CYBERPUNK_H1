@@ -2,22 +2,29 @@ class_name CyborgDamageFx
 extends Control
 ## D-076 · Damage feedback of a cyborg: when the player is hurt the HUD behaves like an implant's system
 ## failing, with vintage ASCII error signals instead of a plain red flash:
-## - ASCII error windows near the screen edges (typed in, blinking, then gone) with a diagnostic that
-##   depends on the damage type and an integrity bar;
-## - a short burst of ASCII interference bands;
-## - an ASCII chevron on the edge towards the damage source;
-## - while health is low (<= LOW_RATIO) a fixed WARNING panel at the bottom centre (header tab,
-##   triangle, hatching, error code, integrity bar, hint); at <= CRITICAL_RATIO it turns into DANGER,
-##   blinks faster and faint static appears on the edges.
+## - every hit: an ASCII error window (typed in, blinking, then gone) with a diagnostic that depends on
+##   the damage type and an integrity bar, a short burst of ASCII interference and a chevron next to the
+##   crosshair towards the damage source;
+## - low health: persistent WARNING/ATTENTION/DANGER windows, one more for every 10 % below 50 %
+##   (1 at <= 50 %, 2 at <= 40 % ... 5 at <= 10 %), each in its own fixed slot; from 20 % down the main one
+##   turns into DANGER, blinks faster and static appears on the edges.
+## Everything is drawn at low resolution (PIXEL) in a SubViewport and shown through the CRT shader
+## hud_crt.gdshader (scanlines, RGB split, glow, flicker, tearing on hits), to match the PSX look.
 ## Red is the approved health colour. Nothing is ever drawn over the aiming area (AIM_CLEAR around the
-## centre) and everything stays inside SAFE_MARGIN of the screen: layout() is checked by tests.
-## Draws only; it never changes health, damage or controls. Pausable with the world (D-075).
+## centre), the hit windows never cover the persistent ones and everything stays inside SAFE_MARGIN:
+## layout() is checked by tests. Draws only; it never changes health, damage or controls. Pausable (D-075).
 
 const FONT := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
+const CRT_SHADER := preload("res://resources/shaders/psx/hud_crt.gdshader")
 const RED := Color(1.0, 0.24, 0.22)
 const WHITE := Color(0.95, 0.93, 0.9)
-const SIZE := 15
+const DARK := Color(0.06, 0.0, 0.02)
+## Font sizes are multiples of PIXEL so the glyphs land on whole HUD pixels.
+const SIZE := 16
 const SMALL := 12
+const TITLE_SIZE := 20
+## Size of one HUD pixel in logical pixels (1280x720).
+const PIXEL := 2
 const SAFE_MARGIN := 16.0
 ## Half size of the central area kept clear for aiming.
 const AIM_CLEAR := Vector2(170, 120)
@@ -26,13 +33,23 @@ const TYPE_S := 0.25
 const MAX_POPUPS := 3
 const BANDS_S := 0.28
 const DIRECTION_LIFE := 1.1
-const LOW_RATIO := 0.4
-const CRITICAL_RATIO := 0.2
-const PANEL_SIZE := Vector2(470, 118)
-const PANEL_BOOT_S := 0.35
-const TITLE_SIZE := 20
-const DARK := Color(0.06, 0.0, 0.02)
 const NOISE := "#%&@*+=-:/\\|01"
+
+## Health percentages at which each persistent window appears. PROVISIONAL_VALUE (creator's request).
+const PANEL_THRESHOLDS := [50, 40, 30, 20, 10]
+## From this many windows on (<= 20 %) the HUD is in DANGER.
+const DANGER_PANELS := 4
+const PANEL_SIZE := Vector2(400, 112)
+const PANEL_BOOT_S := 0.35
+## Persistent windows after the first one (which shows health): title and three lines. "%s" lines are
+## filled with live data in _panel_body().
+const PANELS := [
+    {"title": "WARNING", "lines": []},
+    {"title": "ATTENTION", "lines": ["SERVOS :: RESPUESTA DEGRADADA", "LATENCIA %s", "> compensando movimiento..."]},
+    {"title": "WARNING", "lines": ["BLINDAJE DERMICO :: 3 BRECHAS", "%s", "> sellado parcial en curso"]},
+    {"title": "DANGER", "lines": ["BUS NEURAL :: PAQUETES PERDIDOS", "ERR 01600-9902  ERR 01050-1014", "> desconexion inminente"]},
+    {"title": "DANGER", "lines": ["NUCLEO :: FALLO EN CASCADA", "!!! APAGADO DE EMERGENCIA !!!", "> desviando energia a soporte"]},
+]
 
 const MESSAGES := {
     DamageInfo.HITSCAN: ["ERR 0x%02X :: BRECHA DERMICA", "PLACA PECTORAL :: IMPACTO BALISTICO", "SENSOR OPTICO :: RUIDO %d%%"],
@@ -52,26 +69,71 @@ var _direction_left := 0.0
 var _direction_angle := 0.0
 var _time := 0.0
 var _rng := RandomNumberGenerator.new()
-var _low_since := -1.0
-var _error_code := ""
+var _panel_since: Array[float] = [-1.0, -1.0, -1.0, -1.0, -1.0]
+var _error_code := "ERR 10000-0000"
+var _viewport: SubViewport
+var _canvas: Control
+var _screen: TextureRect
+var _font: FontFile
 
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    # Same font without smoothing: crisp fat pixels once drawn at low resolution.
+    _font = FONT.duplicate()
+    _font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+    _font.hinting = TextServer.HINTING_NORMAL
+    _viewport = SubViewport.new()
+    _viewport.name = "LowRes"
+    _viewport.transparent_bg = true
+    _viewport.disable_3d = true
+    _viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+    _viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    add_child(_viewport)
+    _canvas = Control.new()
+    _canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _canvas.draw.connect(_paint)
+    _viewport.add_child(_canvas)
+    _screen = TextureRect.new()
+    _screen.name = "Crt"
+    _screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _screen.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    _screen.stretch_mode = TextureRect.STRETCH_SCALE
+    _screen.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    _screen.texture = _viewport.get_texture()
+    var material := ShaderMaterial.new()
+    material.shader = CRT_SHADER
+    _screen.material = material
+    add_child(_screen)
+    resized.connect(_fit_viewport)
+    _fit_viewport()
+
+
+func _fit_viewport() -> void:
+    var screen := screen_size()
+    _viewport.size = Vector2i(ceili(screen.x / PIXEL), ceili(screen.y / PIXEL))
+    _viewport.canvas_transform = Transform2D.IDENTITY.scaled(Vector2.ONE / PIXEL)
+    _canvas.size = screen
 
 
 func screen_size() -> Vector2:
     return size if size.x > 0.0 else get_viewport_rect().size
 
 
+func _redraw() -> void:
+    if _canvas != null:
+        _canvas.queue_redraw()
+
+
 ## Called for every hit the player takes.
 func on_damaged(info: DamageInfo, applied: float, maximum: float) -> void:
     if applied <= 0.0:
         return
-    # The health signal arrives after this one: the window must already show the new integrity.
+    # The health signal arrives after this one: the windows must already show the new integrity.
     health_ratio = clampf(health_ratio - applied / maxf(maximum, 1.0), 0.0, 1.0)
-    _update_warning()
+    _update_panels()
     var strength := clampf(applied / maxf(maximum, 1.0) * 4.0, 0.35, 1.0)
     _bands_left = BANDS_S * (0.6 + strength * 0.6)
     _band_strength = strength
@@ -83,35 +145,65 @@ func on_damaged(info: DamageInfo, applied: float, maximum: float) -> void:
         if Vector2(local.x, local.z).length() > 0.3:
             _direction_angle = atan2(local.x, -local.z)  # 0 = ahead, +PI/2 = right
             _direction_left = DIRECTION_LIFE
-    queue_redraw()
+    _redraw()
 
 
 func set_health(current: float, maximum: float) -> void:
     health_ratio = clampf(current / maxf(maximum, 1.0), 0.0, 1.0)
-    _update_warning()
-    queue_redraw()
-
-
-## 0 = fine, 1 = low health (WARNING), 2 = critical (DANGER).
-func warning_level() -> int:
-    if health_ratio <= CRITICAL_RATIO:
-        return 2
-    return 1 if health_ratio <= LOW_RATIO else 0
-
-
-func _update_warning() -> void:
-    if warning_level() == 0:
-        _low_since = -1.0
-    elif _low_since < 0.0:
-        _low_since = _time
-        _error_code = "ERR %05d-%04d" % [_rng.randi_range(1000, 1999) * 10, _rng.randi_range(1000, 9999)]
+    _update_panels()
+    _redraw()
 
 
 func clear() -> void:
     popups.clear()
     _bands_left = 0.0
     _direction_left = 0.0
-    queue_redraw()
+    _redraw()
+
+
+## Persistent windows on screen for the current health: one more every 10 % below 50 %.
+func panel_count() -> int:
+    var percent := int(ceil(health_ratio * 100.0 - 0.001))
+    var count := 0
+    for threshold in PANEL_THRESHOLDS:
+        if percent <= threshold:
+            count += 1
+    return count
+
+
+func danger() -> bool:
+    return panel_count() >= DANGER_PANELS
+
+
+func _update_panels() -> void:
+    var count := panel_count()
+    for i in PANEL_THRESHOLDS.size():
+        if i >= count:
+            _panel_since[i] = -1.0
+        elif _panel_since[i] < 0.0:
+            _panel_since[i] = _time
+            if i == 0:
+                _error_code = "ERR %05d-%04d" % [_rng.randi_range(1000, 1999) * 10, _rng.randi_range(1000, 9999)]
+
+
+## Fixed slot of persistent window `index`: bottom centre, middle left, middle right, bottom left,
+## bottom right (all clear of the aim area and of the HUD text at the top).
+func panel_rect(index: int) -> Rect2:
+    var screen := screen_size()
+    var bottom := screen.y - SAFE_MARGIN - 8.0 - PANEL_SIZE.y  # the hatched feet hang 6 px below
+    var middle := roundf(screen.y * 0.317)
+    var left := SAFE_MARGIN + 8.0
+    var right := screen.x - SAFE_MARGIN - 8.0 - PANEL_SIZE.x
+    var slots := [Vector2(roundf((screen.x - PANEL_SIZE.x) * 0.5), bottom), Vector2(left, middle),
+            Vector2(right, middle), Vector2(left, bottom), Vector2(right, bottom)]
+    return Rect2(slots[index], PANEL_SIZE)
+
+
+func visible_panel_rects() -> Array[Rect2]:
+    var rects: Array[Rect2] = []
+    for i in panel_count():
+        rects.append(panel_rect(i))
+    return rects
 
 
 func _origin_of(info: DamageInfo) -> Variant:
@@ -132,9 +224,10 @@ func _add_popup(type: StringName) -> void:
     var lines := PackedStringArray(["[!] " + text, "INTEGRIDAD " + _bar(health_ratio, 10), AFTERS[_rng.randi() % AFTERS.size()]])
     var box := _boxed(lines)
     var box_size := Vector2(box[0].length() * char_width(SIZE), box.size() * line_step(SIZE))
-    var popup := {"lines": box, "size": box_size, "age": 0.0, "pos": Vector2.ZERO}
-    popup.pos = _free_spot(box_size)
-    popups.append(popup)
+    var spot: Variant = _free_spot(box_size)
+    if spot == null:
+        return  # no room left between the persistent windows: the bands and the chevron still show the hit
+    popups.append({"lines": box, "size": box_size, "age": 0.0, "pos": spot})
     while popups.size() > MAX_POPUPS:
         popups.pop_front()
 
@@ -163,87 +256,34 @@ static func _boxed(lines: PackedStringArray) -> PackedStringArray:
     return result
 
 
-## Spot for a new window: random edge area, inside the safe margin, out of the aim area, away from the
-## other windows and from the HUD text block at the top left.
-func _free_spot(box_size: Vector2) -> Vector2:
+## Spot for a new hit window: lower two thirds, inside the safe margin, out of the aim area, away from
+## the persistent windows and the other hit windows. null when there is no room.
+func _free_spot(box_size: Vector2) -> Variant:
     var screen := screen_size()
-    var best := Vector2(SAFE_MARGIN, screen.y - SAFE_MARGIN - box_size.y)
-    for attempt in 24:
-        var candidate := Vector2(
-                _rng.randf_range(SAFE_MARGIN, screen.x - SAFE_MARGIN - box_size.x),
-                _rng.randf_range(screen.y * 0.34, screen.y - SAFE_MARGIN - box_size.y))
-        var rect := Rect2(candidate, box_size)
-        if rect.intersects(aim_rect()) or rect.grow(6.0).intersects(warning_rect()):
-            continue
-        var overlaps := false
-        for other in popups:
-            if rect.grow(8.0).intersects(Rect2(other.pos, other.size)):
-                overlaps = true
-        if not overlaps:
-            return candidate
-        best = candidate
-    return best
+    var blocked: Array[Rect2] = [aim_rect()]
+    blocked.append_array(visible_panel_rects())
+    for other in popups:
+        blocked.append(Rect2(other.pos, other.size))
+    var x_max := screen.x - SAFE_MARGIN - box_size.x
+    var y_min := screen.y * 0.34
+    var y_max := screen.y - SAFE_MARGIN - box_size.y
+    if x_max < SAFE_MARGIN or y_max < y_min:
+        return null
+    for attempt in 48:
+        var rect := Rect2(Vector2(_rng.randf_range(SAFE_MARGIN, x_max), _rng.randf_range(y_min, y_max)), box_size)
+        var free := true
+        for other in blocked:
+            if rect.grow(8.0).intersects(other):
+                free = false
+                break
+        if free:
+            return rect.position
+    return null
 
 
 func aim_rect() -> Rect2:
     var centre := screen_size() * 0.5
     return Rect2(centre - AIM_CLEAR, AIM_CLEAR * 2.0)
-
-
-## Low-health panel at the bottom centre; windows and chevrons never cover it.
-func warning_rect() -> Rect2:
-    var screen := screen_size()
-    return Rect2((screen.x - PANEL_SIZE.x) * 0.5, screen.y - SAFE_MARGIN - 6.0 - PANEL_SIZE.y, PANEL_SIZE.x, PANEL_SIZE.y)
-
-
-## Header tab of the panel (filled red with dark text when lit).
-func _title_rect() -> Rect2:
-    var r := warning_rect()
-    var width := FONT.get_string_size(_title(), HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x + 28.0
-    return Rect2(r.position + Vector2(48, 6), Vector2(width, 28))
-
-
-func _title() -> String:
-    return "DANGER" if warning_level() == 2 else "WARNING"
-
-
-func _title_lit() -> bool:
-    var period := 0.4 if warning_level() == 2 else 0.9
-    return fmod(_time, period) < period * 0.62
-
-
-func _boot() -> float:
-    return clampf((_time - _low_since) / PANEL_BOOT_S, 0.0, 1.0) if _low_since >= 0.0 else 1.0
-
-
-## The E hint is shown only when there is energy to repair with.
-func _can_repair() -> bool:
-    return player != null and is_instance_valid(player) and player.energy != null and player.energy.energy > 0.0
-
-
-func _warning_lines() -> Array[Dictionary]:
-    var lines: Array[Dictionary] = []
-    if warning_level() == 0:
-        return lines
-    var r := warning_rect()
-    var boot := _boot()
-    var tab := _title_rect()
-    var title_color := DARK if _title_lit() else RED
-    lines.append(_line(_title(), Vector2(tab.position.x + 14, tab.position.y + 21), TITLE_SIZE, title_color))
-    var hatch_x := tab.end.x + 10.0
-    var hatch_count := int((r.end.x - 14.0 - hatch_x) / char_width(SMALL))
-    lines.append(_line("/".repeat(hatch_count), Vector2(hatch_x, tab.position.y + 19), SMALL, RED))
-    var percent := int(round(health_ratio * 100.0))
-    var body := PackedStringArray([
-        ("INTEGRIDAD CRITICA :: %d%%" if warning_level() == 2 else "SALUD BAJA :: INTEGRIDAD %d%%") % percent,
-        _bar(health_ratio, 20).split("]")[0] + "]  " + _error_code,
-        "> E :: REPARAR CON ENERGIA" if _can_repair() and fmod(_time, 3.2) < 1.6 else "> BUSCA COBERTURA",
-    ])
-    for i in body.size():
-        var text: String = body[i].substr(0, int(boot * body[i].length()))
-        var color := WHITE if i == 1 else RED
-        lines.append(_line(text, Vector2(r.position.x + 16, r.position.y + 58 + i * line_step(SIZE)), SIZE, color))
-    return lines
 
 
 func safe_rect() -> Rect2:
@@ -252,39 +292,122 @@ func safe_rect() -> Rect2:
 
 func _process(delta: float) -> void:
     _time += delta
-    var active := not popups.is_empty() or _bands_left > 0.0 or _direction_left > 0.0 or warning_level() > 0
+    var active := not popups.is_empty() or _bands_left > 0.0 or _direction_left > 0.0 or panel_count() > 0
     for popup in popups:
         popup.age += delta
     popups.assign(popups.filter(func(popup): return popup.age < POPUP_LIFE))
     _bands_left = maxf(_bands_left - delta, 0.0)
     _direction_left = maxf(_direction_left - delta, 0.0)
+    if _screen != null:
+        var material := _screen.material as ShaderMaterial
+        material.set_shader_parameter("glitch", clampf(_bands_left / BANDS_S, 0.0, 1.0) * _band_strength)
+        material.set_shader_parameter("danger", 1.0 if danger() else 0.0)
+        _screen.visible = active
     if active:
-        queue_redraw()
+        _redraw()
 
 
 ## Everything to draw now: {text, pos (baseline), size, color}. Tests check the bounds of these lines.
 func layout() -> Array[Dictionary]:
     var lines: Array[Dictionary] = []
     var screen := screen_size()
+    for i in panel_count():
+        lines.append_array(_panel_lines(i))
     for popup in popups:
-        var shown_chars := int(popup.age / TYPE_S * popup.lines[0].length())
-        var blink: bool = popup.age > POPUP_LIFE - 0.4 and fmod(popup.age, 0.12) < 0.06
-        if blink:
+        if _popup_blink(popup):
             continue
+        var shown_chars := int(popup.age / TYPE_S * popup.lines[0].length())
         var alpha := clampf((POPUP_LIFE - popup.age) / 0.3, 0.0, 1.0)
         for i in popup.lines.size():
             var text: String = popup.lines[i].substr(0, shown_chars)
-            var color := RED if i == 0 or i == popup.lines.size() - 1 or i == 1 else WHITE
+            var color := WHITE if i == popup.lines.size() - 2 else RED
             color.a = alpha
             lines.append(_line(text, popup.pos + Vector2(0, FONT.get_ascent(SIZE) + i * line_step(SIZE)), SIZE, color))
     if _direction_left > 0.0:
         lines.append(_direction_line(screen))
-    lines.append_array(_warning_lines())
     return lines
 
 
+func _popup_blink(popup: Dictionary) -> bool:
+    return popup.age > POPUP_LIFE - 0.4 and fmod(popup.age, 0.12) < 0.06
+
+
+func _panel_title(index: int) -> String:
+    if index == 0 and danger():
+        return "DANGER"
+    return PANELS[index].title
+
+
+func _title_rect(index: int) -> Rect2:
+    var r := panel_rect(index)
+    var width := FONT.get_string_size(_panel_title(index), HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x + 28.0
+    return Rect2(r.position + Vector2(48, 6), Vector2(width, 28))
+
+
+func _title_lit(index: int) -> bool:
+    var period := 0.4 if danger() else 0.9
+    return fmod(_time + index * 0.23, period) < period * 0.62
+
+
+func _boot(index: int) -> float:
+    var since := _panel_since[index]
+    return clampf((_time - since) / PANEL_BOOT_S, 0.0, 1.0) if since >= 0.0 else 1.0
+
+
+## The three body lines of window `index`, with live data.
+func _panel_body(index: int) -> PackedStringArray:
+    var percent := int(round(health_ratio * 100.0))
+    match index:
+        0:
+            return PackedStringArray([
+                ("INTEGRIDAD CRITICA :: %d%%" if danger() else "SALUD BAJA :: INTEGRIDAD %d%%") % percent,
+                _bar(health_ratio, 16).split("]")[0] + "]  " + _error_code,
+                "> E :: REPARAR CON ENERGIA" if _can_repair() and fmod(_time, 3.2) < 1.6 else "> BUSCA COBERTURA",
+            ])
+        1:
+            var jitter := int(fmod(_time * 7.0, 5.0))
+            var latency := "[" + "|".repeat(5 + jitter) + ".".repeat(5 - jitter) + "] %d ms" % (31 + jitter * 7)
+            return PackedStringArray([PANELS[1].lines[0], PANELS[1].lines[1] % latency, PANELS[1].lines[2]])
+        2:
+            var rng := RandomNumberGenerator.new()
+            rng.seed = int(_time * 6.0)
+            var dump := "0x%04X %04X %04X %04X %04X" % [rng.randi() & 0xFFFF, rng.randi() & 0xFFFF,
+                    rng.randi() & 0xFFFF, rng.randi() & 0xFFFF, rng.randi() & 0xFFFF]
+            return PackedStringArray([PANELS[2].lines[0], PANELS[2].lines[1] % dump, PANELS[2].lines[2]])
+        4:
+            var shout: String = PANELS[4].lines[1] if fmod(_time, 0.6) < 0.4 else ""
+            return PackedStringArray([PANELS[4].lines[0], shout, PANELS[4].lines[2]])
+    return PackedStringArray(PANELS[index].lines)
+
+
+## The repair hint is shown only when there is energy to repair with.
+func _can_repair() -> bool:
+    return player != null and is_instance_valid(player) and player.energy != null and player.energy.energy > 0.0
+
+
+func _panel_lines(index: int) -> Array[Dictionary]:
+    var lines: Array[Dictionary] = []
+    var r := panel_rect(index)
+    var boot := _boot(index)
+    var tab := _title_rect(index)
+    var title_color := DARK if _title_lit(index) else RED
+    lines.append(_line(_panel_title(index), Vector2(tab.position.x + 14, tab.position.y + 21), TITLE_SIZE, title_color))
+    var hatch_x := tab.end.x + 10.0
+    var hatch_count := int((r.end.x - 14.0 - hatch_x) / char_width(SMALL))
+    lines.append(_line("/".repeat(hatch_count), Vector2(hatch_x, tab.position.y + 19), SMALL, RED))
+    var body := _panel_body(index)
+    for i in body.size():
+        var text: String = body[i].substr(0, int(boot * body[i].length()))
+        var color := WHITE if i == 1 else RED
+        lines.append(_line(text, Vector2(r.position.x + 16, r.position.y + 58 + i * line_step(SIZE)), SIZE, color))
+    return lines
+
+
+## Chevron next to the crosshair, just outside the aim area, on the side the damage came from.
 func _direction_line(screen: Vector2) -> Dictionary:
     var a := _direction_angle
+    var aim := aim_rect()
+    var font_size := SIZE + 8
     var text := "^^^"
     if absf(a) > PI * 0.75:
         text = "vvv"
@@ -292,16 +415,19 @@ func _direction_line(screen: Vector2) -> Dictionary:
         text = ">>>"
     elif a < -PI * 0.25:
         text = "<<<"
-    var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, SIZE + 8).x
+    var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
     var centre := screen * 0.5
-    var radius := Vector2(screen.x * 0.5 - SAFE_MARGIN - width, screen.y * 0.5 - SAFE_MARGIN - 30.0)
-    var at := centre + Vector2(sin(a) * radius.x, -cos(a) * radius.y) - Vector2(width * 0.5, -10.0)
-    var panel := warning_rect().grow(8.0)
-    if Rect2(at.x, at.y - FONT.get_ascent(SIZE + 8), width, FONT.get_height(SIZE + 8)).intersects(panel):
-        at.y = panel.position.y - FONT.get_descent(SIZE + 8)  # just above the low-health panel
+    var at := Vector2(centre.x - width * 0.5, aim.position.y - 12.0 - FONT.get_descent(font_size))
+    match text:
+        "vvv":
+            at.y = aim.end.y + 12.0 + FONT.get_ascent(font_size)
+        ">>>":
+            at = Vector2(aim.end.x + 14.0, centre.y + FONT.get_ascent(font_size) * 0.4)
+        "<<<":
+            at = Vector2(aim.position.x - 14.0 - width, centre.y + FONT.get_ascent(font_size) * 0.4)
     var color := RED
     color.a = clampf(_direction_left / 0.4, 0.0, 1.0)
-    return _line(text, at, SIZE + 8, color)
+    return _line(text, at, font_size, color)
 
 
 func _line(text: String, pos: Vector2, font_size: int, color: Color) -> Dictionary:
@@ -313,67 +439,72 @@ static func line_rect(line: Dictionary) -> Rect2:
     return Rect2(line.pos.x, line.pos.y - FONT.get_ascent(line.size), width, FONT.get_height(line.size))
 
 
-func _draw() -> void:
+## Draws into the low-resolution canvas (shown through the CRT shader).
+func _paint() -> void:
     var screen := screen_size()
     _draw_bands(screen)
-    if warning_level() == 2:
+    if danger():
         _draw_static(screen)
+    for i in panel_count():
+        _draw_panel_frame(i)
     _draw_backings()
-    _draw_warning_frame()
     for line in layout():
         if line.text == "":
             continue
         var shadow := Color(0, 0, 0, 0.6 * line.color.a)
-        draw_string(FONT, line.pos + Vector2(1, 1), line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.size, shadow)
-        draw_string(FONT, line.pos, line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.size, line.color)
+        _canvas.draw_string(_font, line.pos + Vector2(2, 2), line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.size, shadow)
+        _canvas.draw_string(_font, line.pos, line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.size, line.color)
 
 
-## Dark CRT backing behind every window so the text reads over the weapon and bright walls.
+## Dark backing behind every hit window so the text reads over the weapon and bright walls.
 func _draw_backings() -> void:
     for popup in popups:
-        if popup.age > POPUP_LIFE - 0.4 and fmod(popup.age, 0.12) < 0.06:
+        if _popup_blink(popup):
             continue
         var alpha := clampf((POPUP_LIFE - popup.age) / 0.3, 0.0, 1.0)
         var grown := minf(popup.age / TYPE_S, 1.0)
         var rect := Rect2(popup.pos, Vector2(popup.size.x * grown, popup.size.y)).grow(4.0)
-        draw_rect(rect, Color(0.02, 0.0, 0.01, 0.72 * alpha))
+        _canvas.draw_rect(rect, Color(0.02, 0.0, 0.01, 0.72 * alpha))
 
 
-## Frame of the low-health panel: dark CRT body, cut corners, lit header tab, warning triangle and
-## hatched feet, in the spirit of the creator's HUD reference (drawn here, nothing copied).
-func _draw_warning_frame() -> void:
-    if warning_level() == 0:
-        return
-    var boot := _boot()
-    var full := warning_rect()
+## Frame of a persistent window: dark body, cut corners, lit header tab, warning triangle and hatched
+## feet, in the spirit of the creator's HUD reference (drawn here, nothing copied).
+func _draw_panel_frame(index: int) -> void:
+    var boot := _boot(index)
+    var full := panel_rect(index)
     var r := Rect2(full.position, Vector2(full.size.x * boot, full.size.y))
     var cut := 12.0
-    draw_rect(r, Color(DARK, 0.78))
     var outline := PackedVector2Array([
         r.position + Vector2(cut, 0), Vector2(r.end.x - cut, r.position.y), Vector2(r.end.x, r.position.y + cut),
         Vector2(r.end.x, r.end.y - cut), Vector2(r.end.x - cut, r.end.y), Vector2(r.position.x + cut, r.end.y),
         Vector2(r.position.x, r.end.y - cut), r.position + Vector2(0, cut), r.position + Vector2(cut, 0)])
-    draw_polyline(outline, RED, 2.0)
-    draw_line(r.position + Vector2(8, 40), Vector2(r.end.x - 8, r.position.y + 40), Color(RED, 0.5), 1.0)
+    if r.size.x > cut * 2.0 + 1.0:
+        var body := outline.duplicate()
+        body.remove_at(body.size() - 1)
+        _canvas.draw_colored_polygon(body, Color(DARK, 0.78))
+    else:
+        _canvas.draw_rect(r, Color(DARK, 0.78))  # still booting: too narrow for the cut corners
+    _canvas.draw_polyline(outline, RED, 2.0)
+    _canvas.draw_line(r.position + Vector2(8, 40), Vector2(r.end.x - 8, r.position.y + 40), Color(RED, 0.5), 2.0)
     if boot < 1.0:
         return
-    var tab := _title_rect()
-    if _title_lit():
-        draw_rect(tab, RED)
+    var tab := _title_rect(index)
+    if _title_lit(index):
+        _canvas.draw_rect(tab, RED)
     else:
-        draw_rect(tab, RED, false, 2.0)
+        _canvas.draw_rect(tab, RED, false, 2.0)
     # Warning triangle with "!".
     var c := Vector2(full.position.x + 26, tab.get_center().y + 1)
     var triangle := PackedVector2Array([c + Vector2(0, -12), c + Vector2(13, 11), c + Vector2(-13, 11), c + Vector2(0, -12)])
-    draw_polyline(triangle, RED, 2.0)
-    draw_rect(Rect2(c + Vector2(-1, -5), Vector2(2.5, 9)), RED)
-    draw_rect(Rect2(c + Vector2(-1, 6), Vector2(2.5, 2.5)), RED)
+    _canvas.draw_polyline(triangle, RED, 2.0)
+    _canvas.draw_rect(Rect2(c + Vector2(-1, -5), Vector2(2.5, 9)), RED)
+    _canvas.draw_rect(Rect2(c + Vector2(-1, 6), Vector2(2.5, 2.5)), RED)
     # Hatched feet under the bottom edge corners.
     for side in [0.0, 1.0]:
         var x0: float = lerpf(full.position.x + 20, full.end.x - 20 - 70, side)
         for k in 7:
             var x := x0 + k * 10.0
-            draw_colored_polygon(PackedVector2Array([Vector2(x, full.end.y + 2), Vector2(x + 5, full.end.y + 2),
+            _canvas.draw_colored_polygon(PackedVector2Array([Vector2(x, full.end.y + 2), Vector2(x + 5, full.end.y + 2),
                     Vector2(x + 1, full.end.y + 6), Vector2(x - 4, full.end.y + 6)]), RED)
 
 
@@ -394,8 +525,8 @@ func _draw_bands(screen: Vector2) -> void:
             row += NOISE[rng.randi() % NOISE.length()] if rng.randf() < 0.55 else " "
         var color := RED
         color.a = 0.18 + 0.3 * _band_strength * (_bands_left / BANDS_S)
-        draw_rect(Rect2(0, y - SMALL, screen.x, SMALL + 3), Color(RED, color.a * 0.25))
-        draw_string(FONT, Vector2(0, y), row, HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, color)
+        _canvas.draw_rect(Rect2(0, y - SMALL, screen.x, SMALL + 3), Color(RED, color.a * 0.25))
+        _canvas.draw_string(_font, Vector2(0, y), row, HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, color)
 
 
 ## Faint static along the edges while health is critical.
@@ -411,5 +542,5 @@ func _draw_static(screen: Vector2) -> void:
             1: at.y = screen.y - rng.randf_range(0, 40)
             2: at.x = rng.randf_range(0, 40)
             3: at.x = screen.x - rng.randf_range(0, 40)
-        draw_string(FONT, at, NOISE[rng.randi() % NOISE.length()].repeat(rng.randi_range(2, 6)),
+        _canvas.draw_string(_font, at, NOISE[rng.randi() % NOISE.length()].repeat(rng.randi_range(2, 6)),
                 HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, color)
