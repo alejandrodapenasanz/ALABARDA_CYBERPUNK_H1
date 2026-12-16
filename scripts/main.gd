@@ -47,8 +47,7 @@ var ultimate_console: ActionConsole
 var hud_ultimate: Label
 var hud_stealth: Label
 var hud_alarm: Label
-var head_markers: Array[Label] = []
-var marker_layer: Control
+var aimbot_hud: AimbotHud
 var hud_slots: Label
 var hud_state: Label
 var hud_prompt: Label
@@ -365,7 +364,7 @@ func _process(delta: float) -> void:
     hud_contract.text = contract.hud_text() if contract != null else ""
     hud_progress.text = progress_text()
     hud_prompt.text = prompt_of(player.focused_interactable)
-    _update_head_markers()
+    aimbot_hud.sync(player.ultimate, player.camera, crosshair.visible)
     if crosshair.crosshairDynamic:
         var velocity := player.velocity
         crosshair.set_motion(Vector2(velocity.x, velocity.z).length() / player.config.sprint_speed_mps)
@@ -407,19 +406,6 @@ func ultimate_text() -> String:
     if ult.can_activate():
         return "Q  ·  %s READY" % ult.display_name()
     return "Q  ·  %s  (needs 100 energy)" % ult.display_name()
-
-
-func _update_head_markers() -> void:
-    var heads: Array = player.ultimate.visible_heads if player.ultimate.active_id == UltimateController.AIMBOT else []
-    while head_markers.size() < heads.size():
-        var marker := _label(marker_layer, Vector2.ZERO, 26, Color("ff4fd8"))
-        marker.text = "◇"
-        head_markers.append(marker)
-    for i in range(head_markers.size()):
-        var show := i < heads.size() and not player.camera.is_position_behind(heads[i].aim_point())
-        head_markers[i].visible = show
-        if show:
-            head_markers[i].position = player.camera.unproject_position(heads[i].aim_point()) - Vector2(9, 16)
 
 
 func slots_text() -> String:
@@ -626,10 +612,8 @@ func _setup_hud() -> void:
         if contract_return_left > 0.0:
             contract_return_left = -1.0
             end_contract_session())
-    marker_layer = Control.new()
-    marker_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    marker_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    root.add_child(marker_layer)
+    aimbot_hud = AimbotHud.new()  # D-083: replaces the plain head diamonds
+    root.add_child(aimbot_hud)
     help_label = _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
     help_label.text = "WASD move  |  double tap WW/AA/SS/DD dash  |  SHIFT sprint  |  SPACE jump  |  F interact  |  E hold = heal\n" \
             + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload  |  Q ultimate\n" \

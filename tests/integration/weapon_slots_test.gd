@@ -281,6 +281,43 @@ func test_heavy_framing_follows_fov_and_restores_the_same_grip_and_wall_bounds()
     assert_bool(wall_corner.is_equal_approx(player.wall_guard.points[0])).is_true()
 
 
+func test_hudson_laser_dot_lands_on_the_camera_ray_and_other_pistols_have_none() -> void:
+    for weapon in player.weapon_slots.weapons:
+        if weapon != null and weapon.rigged_viewmodel != null:
+            assert_object(weapon.rigged_viewmodel.get("laser")).is_null()
+    world.add_block(Vector3(0, 1.5, -6.0), Vector3(12, 6, 0.2))
+    assert_bool(player.pick_up_weapon(&"hudson")).is_true()
+    await _settle()
+    await _frames(2)
+    var laser: Node3D = player.weapon.rigged_viewmodel.laser
+    assert_object(laser).is_not_null()
+    assert_str(laser.get_parent().name).is_equal("Kick")
+    laser.update_aim()
+    var camera := player.weapon.aim_node
+    var ray := -camera.global_basis.z.normalized()
+    var offset: Vector3 = laser.dot.global_position - camera.global_position
+    assert_bool(laser.dot.visible).is_true()
+    assert_bool(laser.beam.visible).is_true()
+    assert_float(offset.cross(ray).length()).is_less(0.03)
+    assert_float(offset.dot(ray)).is_between(4.0, 6.5)
+    # D-082 fix: the beam must point at the dot whatever the player's yaw (it skewed sideways).
+    world.add_block(Vector3(-6.0, 1.5, 0), Vector3(0.2, 6, 12))
+    for yaw in [0.0, PI * 0.5, PI * 0.25]:
+        player.rotation.y = yaw
+        await _frames(2)
+        laser.update_aim()
+        var start: Vector3 = laser.beam.global_position
+        var tip: Vector3 = laser.beam.global_transform * Vector3(0, 0, -1)
+        var toward: Vector3 = (laser.dot.global_position - start).normalized()
+        assert_bool(laser.dot.visible).is_true()
+        assert_float((tip - start).normalized().dot(toward)).is_greater(0.999)
+        assert_float(laser.beam.global_basis.x.length()).is_less(0.01)
+    player.weapon.visible = false
+    laser.dot.visible = false
+    laser.update_aim()
+    assert_bool(laser.dot.visible).is_false()
+
+
 func test_range_pistols_can_share_a_loadout_without_changing_the_catalog() -> void:
     var slots := player.weapon_slots
     var primary := Slots.data_for(&"pistol_suppressed")

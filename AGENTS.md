@@ -1,5 +1,9 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-16 · D-083**. HUD de la Aimbot: anillo con el cono real de asistencia, temporizador segmentado alrededor de la mira y marcas de objetivo con LOCK ámbar, a baja resolución con el CRT del HUD. Esqueleto D-038 pendiente. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin commit, merge ni push.
+
+**2026-12-16 · D-082**. Puntero láser en la Hudson H9 (primera persona): módulo bajo el cañón, haz rojo que se desvanece y punto donde cae el disparo. Solo visual. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin commit, merge ni push.
+
 **2026-12-14 · D-081**. Cajas del glitch de varios tamaños pequeños con colores de carta de ajuste (fuera del texto del HUD); ventana de error de cada golpe ajustada a su marco ASCII y texto en rejilla fija. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.
 
 **2026-12-14 · D-080**. Glitch de pantalla: un único glitch de 0,2 s por golpe con más del 50 % de vida; por debajo, glitch permanente que dificulta la visión cuanto menos vida. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin merge ni push.

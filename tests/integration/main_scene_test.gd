@@ -122,6 +122,49 @@ func test_ultimate_selector_updates_name_and_prompt_for_each_ability() -> void:
     assert_str(game.hud_feedback.text).contains("DEAD EYE")
 
 
+func test_aimbot_hud_shows_cone_timer_and_lock_only_while_active() -> void:
+    var hud: AimbotHud = game.aimbot_hud
+    var player := game.player
+    player.health.invulnerable = true  # the arena turret must not end the ultimate by killing us
+    player.global_position = Vector3(0, 0.91, 0)
+    player.rotation = Vector3(0, deg_to_rad(8), 0)
+    player.camera.rotation = Vector3.ZERO
+    player.pitch = 0
+    await get_tree().process_frame
+    assert_bool(hud.visible).is_false()
+    player.ultimate.set_equipped(UltimateController.AIMBOT)
+    player.energy.set_energy(150.0)
+    assert_bool(player.activate_ultimate()).is_true()
+    for frame in range(20):
+        await get_tree().physics_frame
+    await get_tree().process_frame
+    assert_bool(hud.visible).is_true()
+    # The ring is the real 30° assist cone: tan(15°) / tan(fov / 2) of half the view height.
+    var camera := player.camera
+    var expected := tan(deg_to_rad(15.0)) / tan(deg_to_rad(camera.fov * 0.5)) * hud.get_viewport_rect().size.y * 0.5
+    assert_float(hud.ring_radius).is_equal_approx(expected, 1.0)
+    var locked := hud.markers.filter(func(m: Dictionary) -> bool: return m.locked)
+    assert_int(locked.size()).is_equal(1)
+    assert_bool(locked[0].inside).is_true()
+    assert_int(hud.markers.size()).is_equal(player.ultimate.visible_heads.size())
+    var lit := hud.lit_segments()
+    assert_int(lit).is_between(1, AimbotHud.TIMER_SEGMENTS)
+    player.ultimate.time_left = player.ultimate.duration * 0.5
+    await get_tree().process_frame
+    assert_int(hud.lit_segments()).is_equal(AimbotHud.TIMER_SEGMENTS / 2)
+    game.pause_menu.visible = true
+    await get_tree().process_frame
+    hud.sync(player.ultimate, camera, game.crosshair.visible)
+    assert_bool(hud.visible).is_false()
+    game.pause_menu.visible = false
+    hud.sync(player.ultimate, camera, game.crosshair.visible)
+    assert_bool(hud.visible).is_true()
+    player.ultimate.end()
+    await get_tree().process_frame
+    assert_bool(hud.visible).is_false()
+    assert_int(hud.markers.size()).is_equal(0)
+
+
 func _settle_weapon() -> void:
     for frame in range(120):
         if not game.player.weapon_slots.is_busy():

@@ -68,6 +68,11 @@ func is_active() -> bool:
     return active_id != &""
 
 
+## D-083 · Cone the assist uses right now: narrower after a manual release (reacquisition).
+func assist_cone_deg() -> float:
+    return aimbot_reacquire_cone_deg if _reacquiring else aimbot_cone_deg
+
+
 func display_name(id: StringName = equipped) -> String:
     return NAMES.get(id, String(id).to_upper())
 

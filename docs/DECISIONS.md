@@ -1,5 +1,31 @@
 # DECISIONS — registro maestro vigente
 
+## D-083 · HUD de la Aimbot: anillo del cono, temporizador y fijación · 2026-12-16 · APROBADA como encargo
+
+El creador pide cambiar el aspecto de la ult Aimbot tomando como referencia la ult de un héroe de otro shooter (imagen en el chat): un círculo donde se apunta a los objetivos, una marca sobre el objetivo elegido y el tiempo restante junto a la mira. Se toma solo esa estructura de interfaz. El dibujo es propio y sigue la estética del juego y el lenguaje «hacker» de D-038; no se copia arte, forma ni colores de la referencia.
+
+`AimbotHud` (`scripts/ui/aimbot_hud.gd`) sustituye a los rombos `◇` de texto. Se dibuja a baja resolución con el shader CRT del HUD de daño (D-076), con la fuente HomeVideo en rejilla fija. El desdoblamiento RGB baja a 0,35 en esta capa porque los trazos magenta se deshacían con el valor 1,0.
+
+- **Anillo de asistencia.** Es el cono real de la asistencia (30°) proyectado en pantalla, unos 126 px de radio a 720p con FOV 75. Si la asistencia pasa a 10° tras soltar el objetivo con el ratón (D-034), el anillo se estrecha. Cuatro arcos magenta que giran despacio, marcas fijas en los cardinales y un anillo interior punteado. Al activarse arranca con un barrido y parpadeo de 0,35 s y el texto `> AIMBOT.EXE  ONLINE`; después muestra `ASSIST CONE 30` y `TGT nn` (objetivos dentro).
+- **Temporizador.** 24 segmentos alrededor de la mira (radio 46 px) que se apagan en sentido horario y los segundos debajo. En los 2 últimos segundos el texto pasa a ámbar y los segmentos parpadean.
+- **Objetivos.** Solo las cabezas que la ult ya ve (las paredes ocultan, sin visión a través). Fuera del anillo, rombo tenue; dentro, esquinas magenta; fijada, esquinas ámbar con rombo giratorio, `LOCK` y distancia.
+- Se oculta con los menús, el portátil, la muerte y al terminar. Solo dibuja: no cambia el apuntado, el disparo, la energía ni la duración.
+
+`UltimateController.assist_cone_deg()` expone el cono vigente. El esqueleto de D-038 sigue pendiente. Prueba nueva en `main_scene_test.gd` y sonda `tools/art/aimbot_hud_probe.gd`. Godot 4.7.2: estático, importación, 205 unitarias, 237 de integración, arranque y sonda gráfica PASS. [Resultados y capturas](../validation/B07/aimbot_hud_20261216/TEST_RESULTS.md). Aprobación visual pendiente. Sin commit, merge ni push.
+
+## D-082 · Puntero láser en la Hudson H9 · 2026-12-16 · APROBADA como encargo
+
+El creador pide añadir un puntero láser a la pistola Hudson. Solo afecta a la Hudson en primera persona; Beretta, Heavy, modelos del mundo, cadencia, daño y guardado no cambian.
+
+- **Módulo.** Caja gris oscura (30 × 24 × 75 mm) bajo el guardapolvo, con lente roja delante. Va colgada del nodo `Kick`, así que sigue el retroceso, la recarga y el sacar/guardar. Queda dentro de la envolvente de pared existente.
+- **Haz.** Dos planos cruzados aditivos, rojos y de 4 mm, desde la lente hacia el punto. Se desvanece en 9 m para que se lea como un láser y no como una línea sólida.
+- **Punto.** Brillo rojo de tamaño fijo en pantalla donde caería el disparo. Usa el mismo rayo de cámara y la misma máscara que `Hitscan` (alcance 60 m), por lo que nunca contradice la mira. Sin impacto no hay punto.
+- Solo visual: sin daño, ruido, señales de juego ni tecla nueva. Siempre encendido mientras se empuña. Haz y punto conservan su material sin la conversión PSX; el módulo sí la recibe.
+
+**Corrección del mismo día.** El creador informa de que el haz cruzaba la pantalla de lado. `Basis.scaled()` escalaba los ejes del mundo, no los del haz, así que solo apuntaba bien mirando hacia −Z. Ahora se escalan los ejes propios del haz. La prueba comprueba tres orientaciones del jugador (falla con el código anterior).
+
+Código en `scripts/combat/laser_sight.gd`, enganchado desde `RiggedViewmodel` (`LASER_MODELS`). Prueba nueva en `weapon_slots_test.gd`. Godot 4.7.2: estático, importación, 205 unitarias, 236 de integración, arranque y sonda gráfica de las tres pistolas PASS. [Capturas](../validation/B05/laser_20261216/TEST_RESULTS.md). Aprobación visual pendiente. Sin commit, merge ni push.
+
 ## D-081 · Cajas de glitch de colores de tele de tubo y ventana de error ajustada · 2026-12-14 · APROBADA como encargo
 
 Tras D-080 el creador pide dos cambios:

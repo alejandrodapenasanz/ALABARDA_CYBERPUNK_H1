@@ -194,4 +194,6 @@ Lectura de las referencias, como propuesta de aplicación y no copia literal:
 
 **Pendiente con el creador:** paleta dominante (las referencias no fijan una), densidad y posición de datos, grosor/opacidad de huesos, diferenciación del objetivo fijado, animación/sonido de entrada, fijación y salida. Un barrido breve al activar es una propuesta para revisar, no una animación aprobada. El ruido/glitch decorativo, si se usa, será configurable o desactivable según D-045. Dead Eye y Overdrive conservan sus pendientes propios.
 
+**2026-12-16 · D-083.** El HUD de escaneo ya está implementado (anillo del cono, temporizador y marcas de objetivo en magenta, fijado en ámbar; detalle en [DECISIONS](DECISIONS.md)). Sigue pendiente el esqueleto sobre los enemigos.
+
 Producción futura: vincular trazos a la pose de los enemigos que realmente existan; los blancos de B2 son cajas con hitboxes, no rigs humanoides finales. No dibujar esqueletos estáticos desalineados ni declarar el arte terminado por ponerlos en esos fixtures. Preparar revisión de oclusión total/parcial, movimiento, cambio de objetivo, salida/muerte y lectura con mira/varios enemigos. Aspecto y rendimiento se revisarán en ventana real. Referencias y límites de uso documentados en [ASSET_REGISTRY](ASSET_REGISTRY.md).

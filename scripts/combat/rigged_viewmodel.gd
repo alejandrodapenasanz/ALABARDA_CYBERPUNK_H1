@@ -13,6 +13,9 @@ extends RefCounted
 
 const MuzzleFlash := preload("res://scripts/combat/muzzle_flash.gd")
 const PistolCasing := preload("res://scripts/combat/pistol_casing.gd")
+const LaserSight := preload("res://scripts/combat/laser_sight.gd")
+## D-082 · Pistol models that carry a laser sight in first person.
+const LASER_MODELS := [&"hudson"]
 ## Visual anchors in the animated Kick node, before the FPS framing transform.
 const CASING_ORIGINS := {
     &"beretta_m9": Vector3(0.022, 0.11, -0.105),
@@ -62,6 +65,7 @@ var flash: Node3D
 ## D-052: slide held back after the last round, until a reload or a draw.
 var slide_locked := false
 var _casing_anchor: Node3D
+var laser: Node3D
 var _pistol_view: Node3D
 var _framing_shift := Vector3.ZERO
 var _weapon: Node3D
@@ -210,6 +214,10 @@ func _attach_arms(model: Node3D, imported: Node3D) -> void:
     arms.transform = rest.affine_inverse().scaled(Vector3.ONE / visual_scale)
     if spec.get("one_hand", false):
         _fold_left_arm(arms)
+    if spec.arms_pose in LASER_MODELS:
+        laser = LaserSight.new()
+        laser.weapon = _weapon
+        parent.add_child(laser)
 
 
 ## D-064. Keep the slide in frame at narrower FOVs. Translate the
