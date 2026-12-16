@@ -1,5 +1,9 @@
 # DECISIONS — registro maestro vigente
 
+## D-084 · Revólver a una mano · 2026-12-16 · APROBADA como encargo
+
+El creador precisa que el revólver se sostiene con una mano. Se conserva el agarre derecho, tamaño y encuadre D-066. La malla izquierda se separa en Blender y queda oculta en reposo, disparo, desenfundado y enfundado; interviene únicamente durante las recargas existentes. Cada clip restablece su visibilidad para que interrumpir una recarga no deje un agarre a dos manos. No cambia munición, tiempos, daño, colisión ni modelos del mundo. Se conservan los 44 huesos y 19 clips del pack. Revisión artística del creador pendiente. Sin merge ni push.
+
 ## D-083 · HUD de la Aimbot: anillo del cono, temporizador y fijación · 2026-12-16 · APROBADA como encargo
 
 El creador pide cambiar el aspecto de la ult Aimbot tomando como referencia la ult de un héroe de otro shooter (imagen en el chat): un círculo donde se apunta a los objetivos, una marca sobre el objetivo elegido y el tiempo restante junto a la mira. Se toma solo esa estructura de interfaz. El dibujo es propio y sigue la estética del juego y el lenguaje «hacker» de D-038; no se copia arte, forma ni colores de la referencia.

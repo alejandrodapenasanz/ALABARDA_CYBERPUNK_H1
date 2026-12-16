@@ -43,6 +43,10 @@ func _run() -> void:
     await _capture("idle.png")
     var skeleton := weapon.model.find_child("Skeleton3D", true, false) as Skeleton3D
     var bone_count := skeleton.get_bone_count()
+    var support := weapon.model.find_child("PSXSupportArm", true, false) as MeshInstance3D
+    _check(support != null, "separate support arm exists")
+    if support != null:
+        _check(not support.visible, "idle holds revolver with right hand only")
     _check(bone_count == 44, "44 source bones")
     var clips: PackedStringArray = weapon.rigged_viewmodel.source.get_animation_list()
     _check(clips.size() == 19, "19 source clips including separate packages")
@@ -53,6 +57,8 @@ func _run() -> void:
         var poses := []
         for fraction in [0.0, 0.25, 0.5, 0.75, 1.0]:
             animator.seek(animation.length * fraction, true)
+            if support != null:
+                _check(support.visible == String(name).ends_with("reload"), "support visibility: %s %s" % [name, fraction])
             skeleton.force_update_all_bone_transforms()
             poses.append(str(skeleton.get_bone_global_pose(skeleton.find_bone("body"))))
         sampled[name] = {"length": animation.length, "tracks": animation.get_track_count(), "body_poses": poses}
@@ -64,6 +70,11 @@ func _run() -> void:
     weapon.fired.connect(func(result: Dictionary): hits.append(result))
     for shot in range(6):
         _check(weapon.trigger(), "shot %d accepted" % shot)
+        animator.advance(weapon.data.hit_time_s)
+        if support != null:
+            _check(not support.visible, "one hand during shot %d" % shot)
+        if shot == 0:
+            await _capture("gameplay_shoot.png")
         await _advance(weapon.data.attack_anim_s + weapon.data.recovery_anim_s + 0.03)
         _check(hits.size() == shot + 1, "one hit event per shot")
         _check(weapon.attack_machine.state == (AttackStateMachine.State.RELOAD if shot == 5 else AttackStateMachine.State.READY),
@@ -74,7 +85,12 @@ func _run() -> void:
     await _advance(weapon.data.reload_anim_s * 0.5)
     _check(weapon.attack_machine.ammo == 0, "reload waits for animation completion")
     await _capture("gameplay_reload.png")
+    if support != null:
+        _check(support.visible, "left hand operates reload")
     weapon.interrupt()
+    animator.advance(0.0)
+    if support != null:
+        _check(not support.visible, "interrupted reload returns to one hand")
     _check(weapon.attack_machine.ammo == 0, "interrupted reload adds no ammo")
     weapon.request_reload()
     await _advance(weapon.data.reload_anim_s + 0.03)

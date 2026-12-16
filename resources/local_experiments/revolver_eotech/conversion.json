@@ -300,9 +300,15 @@
   },
   "arms_mesh": {
     "name": "PSXArmsGloves",
-    "vertices": 758,
-    "polygons": 1176,
+    "vertices": 379,
+    "polygons": 588,
     "binding": "ARMATURE modifier to RevolverRig"
+  },
+  "support_arm_mesh": {
+    "name": "PSXSupportArm",
+    "vertices": 379,
+    "polygons": 588,
+    "visibility": "reload clips only"
   },
   "arms_binding": {
     "upper_arm.R": "Right_U_Arm",
@@ -360,7 +366,7 @@
   ],
   "missing_source_material": "v_hands unused: source hands replaced by creator-selected A-008 arms and gloves",
   "output_sha256": {
-    "revolver_eotech.glb": "3dacaf3471d57f2748b0fe87ee984340beec4d51b1e67902d8c6189c190213e9",
+    "revolver_eotech.glb": "cf23facafc812097ae29c44b32ffcaadda0b24153199f208cb822a7e470d2f8b",
     "revolver_eotech_world.glb": "3717ad41f50c3e748bc1b90c2e4b0b865d63579f41c5a435cff08167cf7c326a"
   },
   "scope": "Creator-authorized local trial. D-050 allows versioning. No new distribution rights."

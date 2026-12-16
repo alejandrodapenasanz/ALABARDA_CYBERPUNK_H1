@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-084 · Revólver a una mano · 2026-12-16
+
+Reutilización local de A-018 y A-008 por encargo del creador. El conversor Blender separa la malla de brazos en derecha y apoyo izquierdo conservando UV, pesos, materiales y rig. La izquierda solo se muestra durante la recarga; reposo, disparo y sacar/guardar usan la derecha. Se conservan el tamaño D-066, encuadre, 44 huesos y 19 clips. Originales intactos; mismas licencias y permisos registrados. Inventario y hashes en `resources/local_experiments/revolver_eotech/conversion.json`.
+
 ## D-066 · A-018, A-008 y A-028 · 2026-12-13
 
 Se reutilizan los recursos locales registrados. La captura del creador sirve de referencia para los parámetros de Barras XL. Las miniaturas usan instancias de la misma escena de la mira. Se conservan sin cambios los archivos originales del addon.

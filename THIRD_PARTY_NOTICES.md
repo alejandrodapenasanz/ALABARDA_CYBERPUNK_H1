@@ -1,5 +1,7 @@
 # Third-party notices — H03/H04 experimental samples
 
+D-084 (2026-12-16): the existing A-008 arm mesh bound to A-018 is split into right and left parts in Blender. The revolver uses the right hand to hold/fire and the left only for reloading. Original sources, UVs, weights, credits and license conditions are retained; no additional third-party assets.
+
 ## D-065 · Customizable Crosshair 1.2.1 · 2026-12-13
 
 [Customizable Crosshair](https://github.com/MarkVelez/godot-customizable-crosshair/tree/c2daf22cf1f2f4770eb7f5c82caf47a3c5f8ee3a) by Mediocracy. Copyright (c) 2024-present Mark Velez. Distributed under the [MIT License](addons/customizableCrosshair/LICENSE). ALABARDA adds an inherited scene, HUD integration and player preferences. Include the copyright and license text with distributions.

@@ -14,6 +14,7 @@ var bounds := AABB()
 var holster_start_bounds := AABB()
 var shot_index := 0
 var draw_index := 0
+var support_arm_path := NodePath()
 
 
 func attach(weapon: Node3D, model: Node3D) -> bool:
@@ -33,6 +34,10 @@ func attach(weapon: Node3D, model: Node3D) -> bool:
     if animator == null or skeleton == null or skeleton.get_bone_count() != 44:
         imported.free()
         return false
+    var support := imported.find_child("PSXSupportArm", true, false) as MeshInstance3D
+    if support != null:
+        support.visible = false
+        support_arm_path = NodePath(str(weapon.get_path_to(support)) + ":visible")
     var animation_root := animator.get_node(animator.root_node)
     for animation_name in animator.get_animation_list():
         if animation_name == &"RESET":
@@ -43,6 +48,7 @@ func attach(weapon: Node3D, model: Node3D) -> bool:
             var target := animation_root.get_node(NodePath(path.get_concatenated_names()))
             var suffix := ":" + path.get_concatenated_subnames() if path.get_subname_count() else ""
             animation.track_set_path(track, NodePath(str(weapon.get_path_to(target)) + suffix))
+        _support_visibility(animation, animation_name)
         source.add_animation(animation_name, animation)
     animator.free()
     for required in [&"idle1", &"reload", &"shoot_empty"] + SHOTS + DRAWS:
@@ -62,7 +68,7 @@ func attach(weapon: Node3D, model: Node3D) -> bool:
         var mesh := child as MeshInstance3D
         # Imported rest bounds do not cover the full movement of the skinned viewmodel.
         mesh.extra_cull_margin = 2.0
-        if mesh.name == &"PSXArmsGloves":
+        if mesh.name in [&"PSXArmsGloves", &"PSXSupportArm"]:
             mesh.set_meta("viewmodel_arms", true)
     return true
 
@@ -133,7 +139,19 @@ func clip(name: StringName, duration: float, first: float = 0.0, last: float = 1
                     result.track_insert_key(track, delay + (time - start) / (end - start) * (duration - delay),
                             original.track_get_key_value(index, key))
         result.track_insert_key(track, duration, _sample(original, index, end))
+    _support_visibility(result, name)
     return result
+
+
+## The right hand holds/fires the revolver. The left only operates the reload.
+## Every clip sets visibility so interrupted reloads and slot changes restore one hand.
+func _support_visibility(animation: Animation, name: StringName) -> void:
+    if support_arm_path.is_empty():
+        return
+    var track := animation.add_track(Animation.TYPE_VALUE)
+    animation.track_set_path(track, support_arm_path)
+    animation.value_track_set_update_mode(track, Animation.UPDATE_DISCRETE)
+    animation.track_insert_key(track, 0.0, String(name).ends_with("reload"))
 
 
 func _sample(animation: Animation, track: int, time: float) -> Variant:

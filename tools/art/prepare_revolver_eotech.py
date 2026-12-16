@@ -134,6 +134,33 @@ def fit_psx_arms(rig, old_hands):
     return arms, mapping
 
 
+def split_support_arm(arms):
+    """D-084: keep the animated left arm available only for reloading in Godot."""
+    left = set()
+    for vertex in arms.data.vertices:
+        sides = {arms.vertex_groups[g.group].name.startswith('Left')
+                 for g in vertex.groups if g.weight > 0}
+        if len(sides) != 1:
+            raise RuntimeError('Arms must have separate left/right skin weights')
+        if True in sides:
+            left.add(vertex.index)
+    if not left or len(left) == len(arms.data.vertices):
+        raise RuntimeError('Expected both arms before splitting')
+    support = arms.copy()
+    support.data = arms.data.copy()
+    support.name = 'PSXSupportArm'
+    bpy.context.scene.collection.objects.link(support)
+    for obj, keep_left in [(arms, False), (support, True)]:
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.index in left) != keep_left], context='VERTS')
+        bm.to_mesh(obj.data)
+        bm.free()
+        obj.data.update()
+    return support
+
+
 def enlarge_weapon(rig, actions, factor=WEAPON_SCALE):
     """Scale the weapon-root subtree around the grip, leaving the arms' size unchanged."""
     grip = (rig.data.bones['Right_Hand'].head_local + rig.data.bones['Right4'].head_local) * 0.5
@@ -255,6 +282,7 @@ def main(sourceio):
             gun.data.materials[i] = material('Eotech_' + old.name, texture=texture, normal=normal,
                                              transparent=old.name.lower() in ['sightdot', 'eotech_lense_d'])
     hands, arms_mapping = fit_psx_arms(rig, hands)
+    support = split_support_arm(hands)
 
     # Keep the armature, weights and local bone animations intact; normalize via one parent.
     root = bpy.data.objects.new('ViewmodelOrigin', None)
@@ -342,7 +370,7 @@ def main(sourceio):
                              export_animations=False, export_skins=False)
     bpy.data.objects.remove(world, do_unlink=True)
     bpy.ops.object.select_all(action='DESELECT')
-    for obj in [root, rig, gun, hands]:
+    for obj in [root, rig, gun, hands, support]:
         obj.hide_set(False)
         obj.select_set(True)
     bpy.context.view_layer.objects.active = rig
@@ -360,6 +388,8 @@ def main(sourceio):
               'arms_source': {name: sha(ARMS / name) for name in ['arms_rig.glb', 'arms_gloves_01.png']},
               'arms_mesh': {'name': hands.name, 'vertices': len(hands.data.vertices),
                             'polygons': len(hands.data.polygons), 'binding': 'ARMATURE modifier to RevolverRig'},
+              'support_arm_mesh': {'name': support.name, 'vertices': len(support.data.vertices),
+                                   'polygons': len(support.data.polygons), 'visibility': 'reload clips only'},
               'arms_binding': arms_mapping, 'weapon_scale_relative_to_hands': WEAPON_SCALE,
               'framing_change_m': [-0.02, 0.03, 0.12],
               'missing_source_material': 'v_hands unused: source hands replaced by creator-selected A-008 arms and gloves',
