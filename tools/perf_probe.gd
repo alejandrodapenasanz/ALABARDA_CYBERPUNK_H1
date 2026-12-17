@@ -30,6 +30,7 @@ func _initialize() -> void:
 
 func _game(in_contract: bool) -> Node:
     Main.contract_session = {"active": true} if in_contract else {}
+    Main.briefing_enabled = false  # D-087: measure the contract floors, not the intro
     var game: Node = load("res://scenes/main.tscn").instantiate()
     game.capture_mouse_on_start = false
     game.save_path = Fixture.path_in(save_dir)
@@ -91,12 +92,14 @@ func _run() -> void:
     game.queue_free()
     await process_frame
     game = await _game(true)
-    await _measure("contract floor 1")
-    game.contract.use_elevator(1)
-    await _measure("contract floor 2")
-    game.contract.use_elevator(2)
-    game.player.global_position = game.contract.floors[2].to_world(Vector3(0, 1.0, 3.0))
-    await _measure("contract floor 3 (boss fight)")
+    await _measure("contract floor 1 (bathhouse)")
+    for floor_index in range(1, ContractRun.BOSS_FLOOR):
+        game.contract.use_elevator(floor_index)
+        if floor_index + 1 < ContractRun.BOSS_FLOOR:
+            await _measure("contract floor %d" % (floor_index + 1))
+    var boss_floor: ContractFloor = game.contract.floor_node(ContractRun.BOSS_FLOOR)
+    game.player.global_position = boss_floor.to_world(Vector3(0, 1.0, 3.0))
+    await _measure("contract floor %d (boss fight)" % ContractRun.BOSS_FLOOR)
     game.queue_free()
     await process_frame
     Main.contract_session = {}

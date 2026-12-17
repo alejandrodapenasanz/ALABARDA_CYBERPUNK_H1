@@ -17,6 +17,7 @@ func before_test() -> void:
     World.release_all()
     WorldClock.reset()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = false  # D-087: these suites start on floor 1, without the intro
     Main.contract_session = {}
     reloads = 0
     save_dir = Fixture.new_dir("contract_economy")
@@ -26,6 +27,7 @@ func after_test() -> void:
     World.release_all()
     WorldClock.reset()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = true
     Main.contract_session = {}
     for node in nodes:
         if is_instance_valid(node):
@@ -52,11 +54,11 @@ func _game(in_contract: bool = true) -> Node:
     return game
 
 
-## Floors 1 → 3 (floor-2 guards left alive, so PLANTA 2 LIMPIA is lost), arena, boss down.
+## Every floor up to the boss (combat-floor guards left alive, so FLOOR CLEARED is lost), arena, boss down.
 func _win(game: Node) -> void:
-    game.contract.use_elevator(1)
-    game.contract.use_elevator(2)
-    game.player.global_position = game.contract.floors[2].to_world(Vector3(0, 1.0, 3.0))
+    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+        game.contract.use_elevator(from_floor)
+    game.player.global_position = game.contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
     await _frames(3)
     var boss: YakuzaBoss = game.contract.boss
     boss.health.apply_damage(DamageInfo.create(boss.health.max_health * 0.6, DamageInfo.HITSCAN, game.player))
@@ -85,7 +87,7 @@ func test_victory_pays_the_breakdown_once_and_shows_it() -> void:
     assert_int(game.contract_result.delta).is_equal(2200)
     var panel: ContractResultPanel = game.result_panel
     assert_bool(panel.visible).is_true()
-    for text in ["BASE PAY", "1200", "[X]  FLOOR 2 CLEARED", "[OK] GHOST ON FLOOR 1", "2200", "CREDITS: 4200", "F / ENTER"]:
+    for text in ["BASE PAY", "1200", "[X]  FLOOR CLEARED", "[OK] GHOST IN THE BATHHOUSE", "2200", "CREDITS: 4200", "F / ENTER"]:
         assert_str(panel.text).contains(text)
     # the run cannot pay a second time
     game._on_contract_won(game.contract.run)
@@ -101,11 +103,11 @@ func test_victory_pays_the_breakdown_once_and_shows_it() -> void:
 func test_detection_alarm_and_healing_remove_their_bonus() -> void:
     var game = await _game()
     var run: ContractRun = game.contract.run
-    run.mark_detected(1)
+    run.mark_detected(ContractRun.GHOST_FLOOR)
     run.mark_general_alarm()
-    game.contract.use_elevator(1)
-    game.contract.use_elevator(2)
-    game.player.global_position = game.contract.floors[2].to_world(Vector3(0, 1.0, 3.0))
+    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+        game.contract.use_elevator(from_floor)
+    game.player.global_position = game.contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
     await _frames(3)
     run.mark_boss_heal()
     var boss: YakuzaBoss = game.contract.boss
@@ -154,7 +156,7 @@ func test_each_new_victory_pays_again_and_the_board_shows_it() -> void:
     terminal.select_tab(terminal.tabs().find("CONTRACTS"))
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
     for text in ["base 800 cr", "max 1775 cr", "base 1200 cr", "max 2500 cr", "base 1700 cr", "max 3520 cr",
-            "GHOST ON FLOOR 1", "NO GENERAL ALARM", "FLOOR 2 CLEARED", "BOSS WITHOUT HEALING",
+            "GHOST IN THE BATHHOUSE", "NO GENERAL ALARM", "FLOOR CLEARED", "BOSS WITHOUT HEALING",
             "2 contracts completed", "base 1200 + bonus 1000 = 2200 cr", "pays 0"]:
         assert_str(listing).contains(text)
     terminal.close()

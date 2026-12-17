@@ -1,0 +1,10 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "pack_furniture_per_floor": {
+    "1": 55,
+    "2": 0,
+    "3": 14
+  },
+  "renderer": "Intel(R) Graphics",
+  "size": "(1280, 720)"
+}

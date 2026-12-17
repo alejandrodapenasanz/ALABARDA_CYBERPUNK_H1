@@ -17,6 +17,7 @@ var quits := 0
 func before_test() -> void:
     World.release_all()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = false  # D-087: these suites start on floor 1, without the intro
     Main.contract_session = {}
     reloads = 0
     quits = 0
@@ -27,6 +28,7 @@ func after_test() -> void:
     get_tree().paused = false
     World.release_all()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = true
     Main.contract_session = {}
     GameSettings.defaults().apply_bindings()
     GameSettings.current = null

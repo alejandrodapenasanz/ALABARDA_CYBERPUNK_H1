@@ -1,5 +1,73 @@
 # DECISIONS — registro maestro vigente
 
+## D-090 · Terma Yakuza, piso 1: el contrato empieza en la terma · 2026-12-17 · APROBADA
+
+El creador no encuentra en el contrato la recepcionista, el vestuario ni los baños, y pide pensar cómo se distribuye una terma y hacerla. Es la parte 3 de D-087. Hasta ahora la planta 1 era la de oficinas de la torre; la terma no existía.
+
+- **Distribución de baño público japonés (sento)**, en `Bathhouse` (`scripts/world/bathhouse.gd`), 40 × 32 m:
+  - **Vestíbulo:** entrada con puertas de cristal, zapateros a los dos lados y cortina noren; mostrador de recepción con la recepcionista detrás (hace una reverencia de vez en cuando); zona de espera con sofá, sillones, televisor, máquina expendedora y dispensador de agua.
+  - **Vestuarios de hombres y de mujeres:** dos filas de taquillas cada uno, tocador con espejos y taburetes a lo largo de la pared, banco, estantería de cestas y sillón de masaje. Entre los dos, la sala del personal, detrás del mostrador, con puertas a ambos vestuarios.
+  - **Baños de hombres y de mujeres:** duchas sentado (taburete, cubo, grifos, espejo) a lo largo de la pared exterior; piscina grande; baño caliente (hombres) o baño frío (mujeres); sauna (mujeres); mural del monte Fuji en la pared del fondo; bañistas en remojo con la toalla en la cabeza; un murete de azulejo entre los dos baños que no llega al techo.
+  - **Salida:** el ascensor de servicio al fondo, entre los dos baños.
+- **Rutas.** Por el lado de hombres, por el de mujeres o cambiando de lado por la sala del personal.
+- **Seguridad.** Cinco guardias, dos cámaras y dos paneles de alarma. Nadie ve la llegada: los zapateros miden 2 m para tapar al guardia de la sala de espera.
+- **Vapor (`SteamZone`).** Si el guardia o el jugador están en el vapor de los baños, la visión del guardia se multiplica por 0,4 (valor provisional, a probar). Las partículas son ligeras y no ocultan al jugador ninguna amenaza.
+- **Civiles.** Recepcionista y bañistas son decoración propia de primitivas: ni enemigos ni objetivos.
+- **Recorrido del contrato.** Cuatro plantas: 1 terma, 2 oficinas, 3 servidores (combate), 4 antesala y jefe. `ContractRun` tiene una constante por función de planta (`GHOST_FLOOR`, `OFFICE_FIRST_FLOOR`, `COMBAT_FLOOR`, `BOSS_FLOOR`), que usan el código y las pruebas. Así el piso 2 de la terma (parte 4) solo cambia números.
+- **Objetivos.** `ghost_floor_1` mide ahora la terma (GHOST IN THE BATHHOUSE) y `floor_2_cleared` la planta de combate de la torre (FLOOR CLEARED). Los ids no cambian.
+- **Alarma general (D-003 y D-087 §6).** Se arrastra a las plantas siguientes del mismo edificio. La torre empieza tranquila tras una alarma en la terma, pero el objetivo `NO GENERAL ALARM` queda perdido.
+- **Pendiente de la parte 4.** Piso 2 de la terma (seguridad, servidores, hackeo) y fundido al cambiar de edificio.
+
+## D-089 · Barra de salud del jefe y Hudson como pistola inicial · 2026-12-17 · APROBADA
+
+El creador pide una barra de salud para el jefe final y que su pistola por defecto sea la Hudson. También pregunta por las «vvv» rojas.
+
+- **Barra del jefe (`BossHealthBar`).** Arriba en el centro: nombre y fase, barra roja con una marca donde empieza la fase 2, y un rastro claro que baja tras cada golpe. Aparece al empezar la pelea y desaparece cuando el jefe cae.
+- **Hudson.** `pistol_suppressed.tres` pasa de `BERETTA_M9` a `HUDSON` (con su láser, D-082). La Beretta y la Heavy siguen en la galería de tiro para comparar.
+- **«vvv» rojas.** No es un fallo: es el indicador de dirección del daño de D-076. «vvv» bajo la mira = te han dado por la espalda; «<<<» y «>>>», por los lados; «^^^», de frente. Sin cambios.
+
+## D-088 · Mobiliario del pack OFFICE en el contrato Yakuza · 2026-12-17 · APROBADA
+
+El creador pide usar los assets de oficina del proyecto en la intro, en la terma y en el escenario del jefe Yakuza. El pack es A-006 OFFICE (valsekamerplant, CC0 verificada), ya registrado para la oficina Yakuza.
+
+- **Copias.** 28 GLB nuevos del pack se copian sin cambios a `resources/art_samples/office/`, junto a los seis que ya usaba la guarida. `assets/` no se importa.
+- **`OfficeProps`.** Coloca un mueble por la base de su huella, con giro y escala uniforme, y le da materiales mates como los de la guarida. Los modelos están en metros y miran a +Z, salvo las sillas, que miran a -Z.
+- **Intro.** La mesa, la silla, la carpeta y las patas de primitivas pasan a ser del pack: `desk2_weathered` a 0,86 (tablero a 0,765 m), `office_chair_fancy`, teléfono, papeles, bolígrafo y vaso. Alrededor, en la penumbra: moqueta, librería, archivadores, sillón de cuero y reloj de pared. La lámpara, la figura, el cenicero y la sala siguen siendo propios. Sigue habiendo una sola luz.
+- **Torre, planta 1 (oficinas).** Mostrador de recepción con dos mesas, terminal, teléfono y silla; sofá de espera; dispensador de agua; escritorios con CRT, teclado y silla; biombos de madera; pizarra; archivadores y librerías en los despachos; sofá largo y máquina expendedora en el vestíbulo.
+- **Torre, planta 3 (jefe).** Sofás de cuero enfrentados, librerías y sillones en la antesala. En la sala del jefe: mesa de reuniones con su sillón, teléfono y papeles detrás del estrado, librerías al fondo y sofás largos en los laterales. Los faroles y pilares se conservan.
+- **Colisión.** Los muebles grandes llevan una caja de colisión de su huella en `WORLD` y entran en la navegación, como los bloques. Sillas y objetos pequeños no tienen colisión, para no cerrar rutas. Las rutas de patrulla y los puntos del jefe no cambian.
+- **Terma.** Se construirá en las partes 3 y 4 con este mismo ayudante. La planta 2 de la torre (servidores) queda sin muebles hasta la parte 5 (sala de juego clandestina).
+
+## D-087 · Contrato Yakuza v2: intro en despacho, terma y oficina · 2026-12-17 · APROBADA
+
+El creador encarga definir y hacer el primer contrato con una intro y escenarios.
+
+- **Sustitución.** Sustituye el recorrido del contrato de H19 y sigue siendo el único del MVP. Se conservan sus sistemas: plantas, seguridad, ascensores, jefe, objetivos y pago.
+- **Recorrido.** Intro en un despacho con cámara fija: una sola luz, figura sin cara y texto en pantalla. Escenario 1, terma Yakuza: piso 1 con recepción, vestuario y baños; piso 2 con seguridad y servidores, donde el hackeo da el paso al escenario 2. Escenario 2: oficina Yakuza de varias plantas con el jefe final. Escenario 3: no, de momento.
+- **Entrega.** Por partes, con capturas y el visto bueno del creador en cada una.
+
+El creador aprueba el [diseño](CONTRACT_YAKUZA_DESIGN.md) y responde a sus seis preguntas:
+
+- texto de la intro y clan Kuroda, aceptados;
+- la planta 2 de la oficina pasa a ser una sala de juego clandestina;
+- la oficina empieza sin la alarma de la terma;
+- la intro se repite en cada intento y se puede saltar;
+- se añade el objetivo `hack_undetected`;
+- el vapor reduce la visión de los guardias, a probar.
+
+El juego conserva el contrato actual hasta la parte 5.
+
+**Parte 2 · intro (2026-12-17).** El despacho es `ContractBriefing` y el cuadro de texto, `BriefingDialog`. Cada intento de contrato empieza con la intro y, al terminar o saltarla, el jugador queda en la planta 1 igual que antes.
+
+- **Sala.** Despacho bajo tierra, lejos del resto, con una sola `SpotLight3D` de 40° sobre la mesa y una cámara fija con entorno propio de relleno oscuro (9 %).
+- **Luces del mundo.** Las direccionales se apagan durante la intro y vuelven al terminar, porque atravesaban el techo.
+- **Figura.** De primitivas, sentada; respira y da golpecitos con una mano. La cabeza queda fuera del cono.
+- **Texto.** Las cinco líneas aprobadas, a 42 caracteres/s. F, clic o Intro avanzan y Espacio salta. Esc abre la pausa.
+- **Mientras dura.** Jugador, plantas, HUD, mira y reloj del contrato en espera.
+- **Pruebas.** `Main.briefing_enabled` permite a las suites que prueban las plantas empezar sin la intro.
+
+[Resultados y capturas](../validation/B06/contract_v2_intro_20261217/TEST_RESULTS.md). Aprobación visual pendiente. La captura de referencia solo aporta estructura; no se copian su arte ni su texto.
+
 ## D-086 · Cera derretida bajo la vela pequeña · 2026-12-17 · APROBADA como encargo
 
 El creador pide una mancha blanca de cera derretida bajo la vela pequeña de D-085, con la misma textura que la vela.

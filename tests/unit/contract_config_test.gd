@@ -42,7 +42,7 @@ func test_payout_maths_per_difficulty() -> void:
     assert_bool(config.max_payout("normal") < config.max_payout("hard")).is_true()
     var partial := config.payout("normal", ["ghost_floor_1"])
     assert_int(partial.total).is_equal(1600)
-    assert_str(partial.bonuses[0].name).is_equal("GHOST ON FLOOR 1")
+    assert_str(partial.bonuses[0].name).is_equal("GHOST IN THE BATHHOUSE")
 
 
 func test_unknown_and_repeated_objectives_pay_nothing() -> void:
@@ -78,8 +78,8 @@ func test_invalid_configs_are_detected() -> void:
 
 func test_all_objectives_can_be_achieved_in_one_run() -> void:
     var run := ContractRun.start("normal", "one-run")
-    assert_bool(run.ride_elevator(2)).is_true()
-    assert_bool(run.ride_elevator(3, 0)).is_true()
+    for to_floor in range(2, ContractRun.BOSS_FLOOR + 1):
+        assert_bool(run.ride_elevator(to_floor, 0)).is_true()  # combat floor left cleared
     run.start_boss_fight()
     assert_bool(run.win()).is_true()
     var completed := run.completed_objectives()

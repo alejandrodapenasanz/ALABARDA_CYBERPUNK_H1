@@ -253,7 +253,8 @@ func test_each_pistol_emits_one_temporary_casing_only_on_a_confirmed_shot() -> v
 
 func test_heavy_framing_follows_fov_and_restores_the_same_grip_and_wall_bounds() -> void:
     var settings := GameSettings.defaults()
-    assert_bool(player.pick_up_weapon(&"hudson")).is_true()
+    # D-089 · the Hudson is the default suppressed pistol: it is already in hand at spawn
+    assert_str(player.weapon.data.pistol_model).is_equal("HUDSON")
     await _settle()
     var hudson := player.weapon.rigged_viewmodel.bounds as AABB
     settings.set_fov(GameSettings.FOV_RANGE.x)
@@ -282,12 +283,15 @@ func test_heavy_framing_follows_fov_and_restores_the_same_grip_and_wall_bounds()
 
 
 func test_hudson_laser_dot_lands_on_the_camera_ray_and_other_pistols_have_none() -> void:
-    for weapon in player.weapon_slots.weapons:
-        if weapon != null and weapon.rigged_viewmodel != null:
-            assert_object(weapon.rigged_viewmodel.get("laser")).is_null()
-    world.add_block(Vector3(0, 1.5, -6.0), Vector3(12, 6, 0.2))
-    assert_bool(player.pick_up_weapon(&"hudson")).is_true()
+    # D-089 · the Hudson is the default pistol (slot 2); the other two range pistols carry no laser
+    for id in Slots.extra_range_pistols():
+        assert_bool(player.pick_up_weapon(id)).is_true()
+        await _settle()
+        assert_object(player.weapon.rigged_viewmodel.get("laser")).override_failure_message(String(id)).is_null()
+    assert_bool(player.pick_up_weapon(&"pistol_suppressed")).is_true()
     await _settle()
+    assert_str(player.weapon.data.pistol_model).is_equal("HUDSON")
+    world.add_block(Vector3(0, 1.5, -6.0), Vector3(12, 6, 0.2))
     await _frames(2)
     var laser: Node3D = player.weapon.rigged_viewmodel.laser
     assert_object(laser).is_not_null()

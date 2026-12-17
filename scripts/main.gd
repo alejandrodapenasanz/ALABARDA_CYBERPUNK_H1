@@ -28,6 +28,9 @@ static var respawn_in_hideout := false
 ## B6 · Active contract session ({} = none, {"active": true} = the next attempts are the Yakuza contract).
 ## Only for this run of the program: closing the game mid-contract simply loses that attempt (no reward).
 static var contract_session: Dictionary = {}
+## D-087 · The contract intro (fixed-camera briefing) plays at the start of every contract attempt.
+## Static so it survives the scene reload of a retry; suites that do not test the intro turn it off.
+static var briefing_enabled := true
 
 @export var capture_mouse_on_start := true
 ## B4 · Save file of this game ("" = user://saves/progress.json or --save-slot). Tests set an isolated path.
@@ -48,6 +51,8 @@ var hud_ultimate: Label
 var hud_stealth: Label
 var hud_alarm: Label
 var aimbot_hud: AimbotHud
+## D-089 · Boss health bar (top centre), bound to the contract boss when there is one.
+var boss_bar: BossHealthBar
 var hud_slots: Label
 var hud_state: Label
 var hud_prompt: Label
@@ -63,6 +68,9 @@ var sector: InfiltrationSector
 var navigation: NavigationRegion3D
 ## B6 · Contract of this attempt (null outside a contract session).
 var contract: YakuzaContract
+var briefing: ContractBriefing
+## D-087 · Directional lights of the world switched off during the intro (they cross any ceiling).
+var _suns_off: Array[DirectionalLight3D] = []
 var hud_contract: Label
 ## B6 · Countdown back to the safehouse after a victory (-1 = none).
 var contract_return_left := -1.0
@@ -194,6 +202,42 @@ func _ready() -> void:
         _feedback("YAKUZA CONTRACT · FLOOR 1 · %s" % DifficultyProfile.load_profile(run_state.difficulty_id).display_name, 3.0)
     elif resumed_in_hideout:
         _feedback("ATTEMPT RESTARTED IN THE SAFEHOUSE · changes applied", 2.5)
+    if contract != null and briefing_enabled:
+        _start_briefing()
+
+
+## D-087 · Contract intro: the briefing camera takes over, the player and every floor wait frozen, the HUD
+## hides and the contract clock stops (like the PC, D-075). When it ends (or is skipped) the player is on
+## floor 1 exactly as without the intro.
+func _start_briefing() -> void:
+    briefing = ContractBriefing.new()
+    add_child(briefing)
+    contract.hold(true)
+    player.input_enabled = false
+    player.process_mode = Node.PROCESS_MODE_DISABLED
+    _on_pc_view_changed(true)
+    for sun: DirectionalLight3D in find_children("*", "DirectionalLight3D", true, false):
+        if sun.visible:
+            sun.visible = false
+            _suns_off.append(sun)
+    briefing.finished.connect(_on_briefing_finished, CONNECT_ONE_SHOT)
+    briefing.begin()
+
+
+func _on_briefing_finished(_skipped: bool) -> void:
+    contract.hold(false)
+    contract.place_player()
+    player.process_mode = Node.PROCESS_MODE_INHERIT
+    player.input_enabled = true
+    player.camera.make_current()
+    for sun in _suns_off:
+        if is_instance_valid(sun):
+            sun.visible = true
+    _suns_off.clear()
+    briefing.queue_free()
+    briefing = null
+    _on_pc_view_changed(false)
+    _feedback("YAKUZA CONTRACT · FLOOR 1 · %s" % DifficultyProfile.load_profile(run_state.difficulty_id).display_name, 3.0)
 
 
 ## B6 · H19 · Builds the contract tower for this attempt and puts the player on floor 1.
@@ -614,6 +658,10 @@ func _setup_hud() -> void:
             end_contract_session())
     aimbot_hud = AimbotHud.new()  # D-083: replaces the plain head diamonds
     root.add_child(aimbot_hud)
+    boss_bar = BossHealthBar.new()
+    root.add_child(boss_bar)
+    if contract != null:
+        boss_bar.bind(contract.boss)
     help_label = _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
     help_label.text = "WASD move  |  double tap WW/AA/SS/DD dash  |  SHIFT sprint  |  SPACE jump  |  F interact  |  E hold = heal\n" \
             + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload  |  Q ultimate\n" \
@@ -635,7 +683,7 @@ func _setup_hud() -> void:
         if contract != null:
             contract.run.pause_clock())
     pause_menu.resumed.connect(func():
-        if contract != null:
+        if contract != null and briefing == null:  # D-087: the clock stays stopped during the intro
             contract.run.resume_clock())
     pause_menu.abandon_requested.connect(abandon_contract)
     pause_menu.quit_requested.connect(func():
@@ -674,7 +722,7 @@ func _on_pc_view_changed(active: bool) -> void:
 
 func _refresh_crosshair() -> void:
     crosshair.visible = not (pause_menu.visible or terminal.visible or arsenal.visible or hideout.pc_access.busy()
-            or result_panel.visible or player.is_dead())
+            or result_panel.visible or player.is_dead() or briefing != null)
 
 
 func _label(parent: Control, pos: Vector2, font_size: int, color: Color) -> Label:

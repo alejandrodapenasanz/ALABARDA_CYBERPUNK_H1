@@ -18,6 +18,7 @@ func before_test() -> void:
     World.release_all()
     WorldClock.reset()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = true  # D-087: the real loop, intro included
     Main.contract_session = {}
     reloads = 0
     save_dir = Fixture.new_dir("e2e_matrix")
@@ -111,19 +112,35 @@ func test_full_loop_in_the_three_difficulties() -> void:
         assert_int(contract.run.floor).is_equal(1)
         assert_str(String(game.player.weapon_slots.loadout[completed % 3])).is_equal(loadout[completed % 3])
         assert_str(String(game.player.ultimate.equipped)).is_equal(ultimates[difficulty])
+        # D-087 · every contract attempt opens with the intro (fixed camera, no control); the player skips it
+        assert_object(game.briefing).is_not_null()
+        assert_bool(game.player.input_enabled).is_false()
+        game.briefing.dialog.skip()
+        for i in range(240):
+            if game.briefing == null:
+                break
+            await get_tree().process_frame
+        assert_object(game.briefing).is_null()
         await _assert_not_stuck(game, "floor 1 " + difficulty)
         game.player.energy.set_energy(10.0)
         assert_bool(contract.use_elevator(1)).is_true()
         assert_float(game.player.energy.energy).is_equal(150.0)
         await _frames(3)
         await _assert_not_stuck(game, "floor 2 " + difficulty)
-        for enemy in contract.floors[1].enemies:
+        # D-090 · bathhouse (floor 1) → tower: offices, then the combat floor cleared, then the boss
+        for from_floor in range(2, ContractRun.COMBAT_FLOOR):
+            assert_bool(contract.use_elevator(from_floor)).is_true()
+            await _frames(3)
+            await _assert_not_stuck(game, "floor %d %s" % [from_floor + 1, difficulty])
+        var combat: ContractFloor = contract.floor_node(ContractRun.COMBAT_FLOOR)
+        for enemy in combat.enemies:
             _kill(enemy, game.player)
         await _frames(2)
-        assert_int(contract.floors[1].alive_enemies()).is_equal(0)
-        assert_bool(contract.use_elevator(2)).is_true()
-        assert_bool(contract.use_elevator(3)).is_false()  # no elevator above the boss floor
-        game.player.global_position = contract.floors[2].to_world(Vector3(0, 1.0, 3.0))
+        assert_int(combat.alive_enemies()).is_equal(0)
+        for from_floor in range(ContractRun.COMBAT_FLOOR, ContractRun.BOSS_FLOOR):
+            assert_bool(contract.use_elevator(from_floor)).is_true()
+        assert_bool(contract.use_elevator(ContractRun.BOSS_FLOOR)).is_false()  # no elevator above the boss floor
+        game.player.global_position = contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
         await _frames(3)
         assert_bool(contract.boss.is_active()).is_true()
         await _assert_not_stuck(game, "boss " + difficulty)
