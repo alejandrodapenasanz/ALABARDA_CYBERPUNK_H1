@@ -1,5 +1,39 @@
 # DECISIONS — registro maestro vigente
 
+## D-086 · Cera derretida bajo la vela pequeña · 2026-12-17 · APROBADA como encargo
+
+El creador pide una mancha blanca de cera derretida bajo la vela pequeña de D-085, con la misma textura que la vela.
+
+- **Forma.** `HideoutWorkstation._wax_puddle()` construye una malla propia: una cúpula baja (4 mm) que se adelgaza hasta la mesa, con el borde lobulado e irregular. Mide unos 4,2 cm de radio desde la base de la vela, desplazada 6 mm en x y 1 cm en z hacia el frente.
+- **Textura.** Usa la textura original de la vela (A-029). Las UV caen en la cara superior de la cera del atlas: el hexágono claro de arriba en el centro, u 0,51–0,80, v 0,18–0,48. La textura se toma del material importado y no del activo, que PsxLook puede haber sustituido ya por un shader.
+- **Material.** Opaco, con el color al 85 %, porque la luz de las velas queda muy cerca y la quemaba. Sin sombra propia.
+- No toca la vela grande ni sale de la mesa.
+
+Prueba de las velas en `hideout_test.gd` ampliada y captura nueva en `tools/art/candle_probe.gd`. Godot 4.7.2: estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. [Resultados y capturas](../validation/B07/candle_20261217/TEST_RESULTS.md). Aprobación visual pendiente.
+
+## D-085 · Segunda vela, más pequeña, junto a la de D-084 · 2026-12-17 · APROBADA como encargo
+
+El creador pide una vela más pequeña al lado de la de D-084. Usa el mismo modelo (A-029).
+
+- **Vela pequeña.** Mide 0,13 m con la llama, frente a 0,20 m de la grande. Su base está centrada en x 1,31, z 0,45 del puesto, un poco por delante y a la izquierda de la grande y sin tocarla. Está girada −0,9 rad.
+- **Llama.** La animación `idle` arranca desfasada un 45 % para que las dos llamas no se muevan a la vez.
+- **Luz.** No se añade una segunda luz: la de D-084 alumbra las dos.
+- `_place_candle()` coloca cada vela; `_candle()` pone las dos.
+
+Prueba de la vela en `hideout_test.gd` ampliada y sonda `tools/art/candle_probe.gd` actualizada. Godot 4.7.2: estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. [Resultados y capturas](../validation/B07/candle_20261217/TEST_RESULTS.md). Aprobación visual pendiente.
+
+## D-084 · Vela en la esquina delantera derecha de la mesa de la guarida · 2026-12-17 · APROBADA como encargo
+
+El creador pide añadir una vela en una esquina de la mesa del PC con el asset de `assets/PROPS/CANDLE/`, y elige la esquina derecha delantera. El asset figuraba como UNVERIFIED (D-050). El creador declara que tiene licencia y autoriza usarlo (A-029, uso local como el Retro Pc de D-046).
+
+- **Modelo.** Copia sin cambios del GLB en `resources/local_experiments/candle/candle.glb`, con su malla con esqueleto, su textura emisiva y su animación `idle`, la llama, que pasa a bucle continuo.
+- **Colocación.** `HideoutWorkstation._candle()` la escala a 0,20 m de alto con la llama, la apoya en el tablero (0,891 m) y la centra en x 1,42, z 0,38 del puesto, entre el CRT «Radar» y el borde. Está girada 0,6 rad. No tiene colisión ni interacción.
+- **Luz.** `OmniLight3D` cálida (`ffb35c`, 0,55, alcance 1,3 m) sobre la llama, con un parpadeo irregular que nunca la apaga. Se detiene con `animations_enabled`.
+- **Medida.** La caja en reposo de la malla con esqueleto mide el doble de alto y está 0,89 unidades por encima de lo que se dibuja, así que con ella la cera quedaba dentro de la mesa. `skinned_bounds()` mide los vértices ya deformados por los huesos.
+- Si falta el archivo local, la mesa queda sin vela. Lo demás no cambia.
+
+Prueba nueva en `hideout_test.gd` y sonda `tools/art/candle_probe.gd`. Godot 4.7.2: estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. [Resultados y capturas](../validation/B07/candle_20261217/TEST_RESULTS.md). Aprobación visual pendiente.
+
 ## D-083 · HUD de la Aimbot: anillo del cono, temporizador y fijación · 2026-12-16 · APROBADA como encargo
 
 El creador pide cambiar el aspecto de la ult Aimbot tomando como referencia la ult de un héroe de otro shooter (imagen en el chat): un círculo donde se apunta a los objetivos, una marca sobre el objetivo elegido y el tiempo restante junto a la mira. Se toma solo esa estructura de interfaz. El dibujo es propio y sigue la estética del juego y el lenguaje «hacker» de D-038; no se copia arte, forma ni colores de la referencia.

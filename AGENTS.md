@@ -1,5 +1,11 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-17 · D-086**. Mancha de cera derretida bajo la vela pequeña: malla propia baja e irregular con la textura de la cera de la vela. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente.
+
+**2026-12-17 · D-085**. Segunda vela, más pequeña (0,13 m), junto a la de D-084 y con la llama desfasada; la misma luz alumbra las dos. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente.
+
+**2026-12-17 · D-084**. Vela (A-029, licencia declarada por el creador) en la esquina delantera derecha de la mesa de la guarida: llama animada en bucle y luz cálida con parpadeo. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente.
+
 **2026-12-16 · D-083**. HUD de la Aimbot: anillo con el cono real de asistencia, temporizador segmentado alrededor de la mira y marcas de objetivo con LOCK ámbar, a baja resolución con el CRT del HUD. Esqueleto D-038 pendiente. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin commit, merge ni push.
 
 **2026-12-16 · D-082**. Puntero láser en la Hudson H9 (primera persona): módulo bajo el cañón, haz rojo que se desvanece y punto donde cae el disparo. Solo visual. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin commit, merge ni push.

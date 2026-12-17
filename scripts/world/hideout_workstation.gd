@@ -51,6 +51,28 @@ var _loop_time := 0.0
 var _until_update := 0.0
 ## D-072 · Laptop screen, used by PcAccessSequence.
 const LOGIN_FEED_SIZE := Vector2i(1272, 800)  # D-074: 2x LAPTOP_FEED_SIZE
+## D-084 · Candle (creator's declared licence, local trial) on the front-right corner of the desk top
+## (desk top y 0.891, x ±1.63, z ±0.55, front +Z; the Radar CRT ends at z 0.18). Height in metres.
+const LOCAL_CANDLE := "res://resources/local_experiments/candle/candle.glb"
+const DESK_TOP := 0.891
+const CANDLE_SPOT := Vector2(1.42, 0.38)
+const CANDLE_HEIGHT := 0.20
+const CANDLE_LIGHT_ENERGY := 0.55
+## D-085 · Smaller candle beside it, a little closer to the player and to the laptop.
+const SMALL_CANDLE_SPOT := Vector2(1.31, 0.45)
+const SMALL_CANDLE_HEIGHT := 0.13
+var candle_node: Node3D
+var small_candle_node: Node3D
+## D-086 · Melted wax puddle under the small candle: an irregular low dome (radius in metres, measured
+## from the candle's axis) textured with the candle's own atlas. The light hexagon at the top middle
+## of the 128 px atlas, u 0.51-0.80 v 0.18-0.48, is the top face of the wax; the puddle maps onto it.
+const WAX_PUDDLE_RADIUS := 0.042
+const WAX_PUDDLE_HEIGHT := 0.004
+const WAX_PUDDLE_SHIFT := Vector2(0.006, 0.01)
+const WAX_UV_CENTER := Vector2(0.655, 0.33)
+const WAX_UV_RADIUS := 0.1
+var wax_puddle: MeshInstance3D
+var candle_light: OmniLight3D
 var laptop_node: Node3D
 var laptop_material: StandardMaterial3D
 var _login_viewport: SubViewport
@@ -124,12 +146,18 @@ func _ready() -> void:
     glow.light_energy = 0.45
     glow.omni_range = 2.8
     add_child(glow)
+    _candle()
 
 
 func _process(delta: float) -> void:
     if animations_enabled:
         _elapsed = fposmod(_elapsed + delta, DiagnosticDisplay.PERIOD)
         _loop_time = fposmod(_loop_time + delta, 3600.0)
+        if candle_light != null:
+            # Two slow sines and a fast one: an irregular flame flicker, never dark.
+            var t := _loop_time
+            candle_light.light_energy = CANDLE_LIGHT_ENERGY * (0.86 + 0.08 * sin(t * 7.3) + 0.04 * sin(t * 13.1 + 1.7)
+                    + 0.02 * sin(t * 31.0))
     _until_update -= delta
     if _until_update > 0.0:
         return
@@ -199,6 +227,49 @@ func _local_bounds(node: Node3D) -> AABB:
         box = part if first else box.merge(part)
         first = false
     return box
+
+
+## D-084 · Bounds in this node's space of the vertices as the skeleton actually deforms them (bone
+## poses × bind poses × weights). The rest AABB of the candle's skinned mesh is about twice its real
+## height and 0.89 units too high, so _local_bounds cannot place it. Unskinned meshes use their AABB.
+func skinned_bounds(node: Node3D) -> AABB:
+    var to_local := global_transform.affine_inverse() if is_inside_tree() else Transform3D.IDENTITY
+    var points := PackedVector3Array()
+    for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+        if mesh.mesh == null:
+            continue
+        var skeleton := mesh.get_node_or_null(mesh.skeleton) as Skeleton3D
+        if mesh.skin == null or skeleton == null:
+            var box := (to_local * mesh.global_transform) * mesh.get_aabb()
+            for corner in 8:
+                points.append(box.get_endpoint(corner))
+            continue
+        var joints: Array[Transform3D] = []
+        for bind in mesh.skin.get_bind_count():
+            var bone := mesh.skin.get_bind_bone(bind)
+            if bone < 0:
+                bone = skeleton.find_bone(mesh.skin.get_bind_name(bind))
+            joints.append(skeleton.get_bone_global_pose(bone) * mesh.skin.get_bind_pose(bind))
+        var to_space := to_local * skeleton.global_transform
+        for surface in mesh.mesh.get_surface_count():
+            var arrays := mesh.mesh.surface_get_arrays(surface)
+            var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+            var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+            var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+            var per := bones.size() / maxi(vertices.size(), 1)
+            for v in vertices.size():
+                var skinned := Vector3.ZERO
+                for k in per:
+                    var weight := weights[v * per + k]
+                    if weight > 0.0:
+                        skinned += (joints[bones[v * per + k]] * vertices[v]) * weight
+                points.append(to_space * skinned)
+    if points.is_empty():
+        return AABB()
+    var result := AABB(points[0], Vector3.ZERO)
+    for point in points:
+        result = result.expand(point)
+    return result
 
 
 func _instance(path: String, label: String) -> Node3D:
@@ -280,6 +351,95 @@ func end_login() -> void:
     if _login_viewport != null:
         _login_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
     laptop_material.albedo_texture = _laptop_feed
+
+
+## D-084 · Candle with its own looping "idle" flame animation and a small warm flickering light.
+## The model is scaled to CANDLE_HEIGHT and its real base rests on the desk top. Without the
+## local file the desk simply has no candle.
+## D-085 · A second, smaller candle stands just in front of it and to its left, its flame out of
+## phase with the first. The single light serves both.
+func _candle() -> void:
+    candle_node = _place_candle("Candle", CANDLE_SPOT, CANDLE_HEIGHT, 0.6, 0.0)
+    if candle_node == null:
+        return
+    small_candle_node = _place_candle("SmallCandle", SMALL_CANDLE_SPOT, SMALL_CANDLE_HEIGHT, -0.9, 0.45)
+    if small_candle_node != null:
+        wax_puddle = _wax_puddle(small_candle_node)
+    var light := OmniLight3D.new()
+    light.name = "CandleLight"
+    light.position = Vector3(CANDLE_SPOT.x, DESK_TOP + CANDLE_HEIGHT * 1.05, CANDLE_SPOT.y)
+    light.light_color = Color("ffb35c")
+    light.light_energy = CANDLE_LIGHT_ENERGY
+    light.omni_range = 1.3
+    light.omni_attenuation = 1.6
+    add_child(light)
+    candle_light = light
+
+
+## D-086 · Flat irregular blob of melted wax around the base of `candle`, slightly off-centre, a low
+## dome that thins to the desk at its lobed rim. Uses the candle's own albedo texture, opaque.
+func _wax_puddle(candle: Node3D) -> MeshInstance3D:
+    var base := skinned_bounds(candle)
+    var center := Vector3(base.get_center().x + WAX_PUDDLE_SHIFT.x, DESK_TOP, base.get_center().z + WAX_PUDDLE_SHIFT.y)
+    var segments := 28
+    var rings := [0.0, 0.45, 0.8, 1.0]  # fraction of the radius
+    var heights := [1.0, 0.92, 0.6, 0.0]  # fraction of the height
+    var tool := SurfaceTool.new()
+    tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var grid: Array = []
+    for ring in rings.size():
+        var row: Array[Vector3] = []
+        for i in segments:
+            var angle := TAU * i / segments
+            var lobes := 1.0 + 0.16 * sin(3.0 * angle + 0.7) + 0.09 * sin(5.0 * angle + 2.1) + 0.05 * sin(8.0 * angle)
+            var radius: float = WAX_PUDDLE_RADIUS * float(rings[ring]) * lobes
+            row.append(Vector3(cos(angle) * radius, WAX_PUDDLE_HEIGHT * float(heights[ring]) + 0.0008, sin(angle) * radius))
+        grid.append(row)
+    var reach := WAX_PUDDLE_RADIUS * 1.3
+    for ring in rings.size() - 1:
+        for i in segments:
+            var j := (i + 1) % segments
+            var quad: Array[Vector3] = [grid[ring][i], grid[ring + 1][i], grid[ring + 1][j], grid[ring][j]]
+            for corner in [0, 1, 2, 0, 2, 3]:  # Godot front faces wind clockwise: these face up
+                var point: Vector3 = quad[corner]
+                tool.set_uv(WAX_UV_CENTER + Vector2(point.x, point.z) / reach * WAX_UV_RADIUS)
+                tool.add_vertex(point)
+    tool.generate_normals()
+    var puddle := MeshInstance3D.new()
+    puddle.name = "WaxPuddle"
+    puddle.mesh = tool.commit()
+    puddle.position = center
+    var material := StandardMaterial3D.new()
+    for mesh: MeshInstance3D in candle.find_children("*", "MeshInstance3D", true, false):
+        # The imported material, not the active one: PsxLook may already have swapped that for a shader.
+        var source := mesh.mesh.surface_get_material(0) as BaseMaterial3D
+        if source != null:
+            material.albedo_texture = source.albedo_texture
+    material.albedo_color = Color(0.85, 0.85, 0.85)  # the candle light sits close above: keep it from blowing out
+    material.roughness = 0.55
+    material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    puddle.material_override = material
+    puddle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(puddle)
+    return puddle
+
+
+## One candle `height` m tall (flame included), its real base centred on `spot` (x, z) of the desk top.
+func _place_candle(label: String, spot: Vector2, height: float, yaw: float, phase: float) -> Node3D:
+    var candle := _instance(LOCAL_CANDLE, label)
+    if candle == null:
+        return null
+    var native := skinned_bounds(candle)
+    candle.scale = Vector3.ONE * (height / maxf(native.size.y, 0.001))
+    candle.rotation.y = yaw
+    var bounds := skinned_bounds(candle)
+    candle.position = Vector3(spot.x - bounds.get_center().x, DESK_TOP - bounds.position.y, spot.y - bounds.get_center().z)
+    for player: AnimationPlayer in candle.find_children("*", "AnimationPlayer", true, false):
+        if player.has_animation("idle"):
+            player.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
+            player.play("idle")
+            player.seek(phase * player.get_animation("idle").length, true)
+    return candle
 
 
 func _retro_pc(at: Vector3, yaw: float, size: float, label: String, sheet: String) -> bool:

@@ -1,5 +1,11 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+**2026-12-17 · D-086**. Cera derretida bajo la vela pequeña (`HideoutWorkstation._wax_puddle()`). En `B6-B7`. [Resultados](../validation/B07/candle_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
+
+**2026-12-17 · D-085**. Segunda vela, más pequeña, junto a la de D-084 (`HideoutWorkstation._place_candle()`). En `B6-B7`. [Resultados](../validation/B07/candle_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
+
+**2026-12-17 · D-084**. Vela en la esquina delantera derecha de la mesa de la guarida (`HideoutWorkstation._candle()`, `resources/local_experiments/candle/`), con su animación de llama y una luz cálida. En `B6-B7`. [Resultados](../validation/B07/candle_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
+
 **2026-12-16 · D-083**. HUD de la Aimbot (`scripts/ui/aimbot_hud.gd`): anillo del cono, temporizador y fijación; sustituye a los rombos de texto. Sin commit en `B6-B7`. [Resultados](../validation/B07/aimbot_hud_20261216/TEST_RESULTS.md). Estático, importación, 205 unitarias, 237 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
 
 **2026-12-16 · D-082**. Puntero láser en la Hudson H9: módulo bajo el cañón, haz y punto en el rayo de la cámara. `scripts/combat/laser_sight.gd`, sin commit en `B6-B7`. [Resultados](../validation/B05/laser_20261216/TEST_RESULTS.md). Estático, importación, 205 unitarias, 236 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.

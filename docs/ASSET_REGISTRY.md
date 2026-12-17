@@ -1,5 +1,13 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-084 · A-029 Vela · 2026-12-17
+
+El creador encarga poner la vela de `assets/PROPS/CANDLE/` en la mesa de la guarida y declara que tiene licencia («Tengo licencia, úsalo»). Se registra esa declaración para el uso local, como A-016 en D-046. No se inventan autor, URL, texto de licencia, atribución ni permisos de distribución o uso comercial, que siguen UNVERIFIED. Hay que documentarlos antes de publicar.
+
+- **A-029 Vela:** fuente `assets/PROPS/CANDLE/source/candle_1.glb`, SHA `01cba7e9624b3fc18b408133d280e83116628b4c53351ad2cb6de7370b32bffd` (Blender glTF I/O 5.2.39, sin datos de autor). Una malla con esqueleto de cinco huesos, material con transparencia y textura emisiva embebidas, y la animación `idle`. Se copia sin cambios en `resources/local_experiments/candle/candle.glb`. En el juego solo cambian por instancia la escala, la posición, el giro y el bucle de la animación. Las texturas sueltas de `assets/PROPS/CANDLE/textures/` no se usan.
+- **D-085:** una segunda instancia del mismo GLB, más pequeña, junto a la primera. Mismas condiciones de uso.
+- **D-086:** el charco de cera es una malla propia que reutiliza la textura del GLB (zona de la cara superior de la cera). Mismas condiciones de uso.
+
 ## D-066 · A-018, A-008 y A-028 · 2026-12-13
 
 Se reutilizan los recursos locales registrados. La captura del creador sirve de referencia para los parámetros de Barras XL. Las miniaturas usan instancias de la misma escena de la mira. Se conservan sin cambios los archivos originales del addon.
