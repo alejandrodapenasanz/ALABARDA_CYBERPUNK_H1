@@ -310,6 +310,32 @@
     "polygons": 588,
     "visibility": "reload clips only"
   },
+  "rear_sight_revision": {
+    "removed_disks": 2,
+    "removed_faces": 52,
+    "front_disk_preserved": true
+  },
+  "right_thumb_revision": {
+    "idle_opposition_degrees": {
+      "Right1": 35.0,
+      "Right2": -35.0
+    },
+    "local_rotation_offsets_wxyz": {
+      "Right1": [
+        0.953717052936554,
+        0.004675546661019325,
+        0.0831800028681755,
+        0.2889346778392792
+      ],
+      "Right2": [
+        0.9537168741226196,
+        0.007070282474160194,
+        -0.1679445058107376,
+        -0.24933646619319916
+      ]
+    },
+    "clips_adjusted": 19
+  },
   "arms_binding": {
     "upper_arm.R": "Right_U_Arm",
     "forearm.R": "Right_L_Arm",
@@ -366,8 +392,8 @@
   ],
   "missing_source_material": "v_hands unused: source hands replaced by creator-selected A-008 arms and gloves",
   "output_sha256": {
-    "revolver_eotech.glb": "cf23facafc812097ae29c44b32ffcaadda0b24153199f208cb822a7e470d2f8b",
-    "revolver_eotech_world.glb": "3717ad41f50c3e748bc1b90c2e4b0b865d63579f41c5a435cff08167cf7c326a"
+    "revolver_eotech.glb": "059e9d8217358841e1aa8d01bc62ae5f6871740825f2b524ad4350cb59e5ab7a",
+    "revolver_eotech_world.glb": "6927591bfcbd520d3775558679280102c7533bc392bcd782d501d0ae9211fb30"
   },
   "scope": "Creator-authorized local trial. D-050 allows versioning. No new distribution rights."
 }

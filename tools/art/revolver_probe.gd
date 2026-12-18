@@ -25,6 +25,9 @@ func _run() -> void:
     game.capture_mouse_on_start = false
     game.save_path = Fixture.path_in(save_dir)
     root.add_child(game)
+    # Inspect the grip without the arena turret covering it with damage/glitch effects.
+    game.player.health.invulnerable = true
+    game.help_label.visible = false
     await _frames(5)
     game.player.input_enabled = false
     # Preview the actual equipped model without granting or saving a purchased weapon.

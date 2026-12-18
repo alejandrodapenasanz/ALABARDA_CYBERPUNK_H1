@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-085 · Pulgar y mira del revólver · 2026-12-18
+
+Revisión local de A-018/A-008 a partir de la captura del creador: retirada de dos discos traseros `sightdot` (52 caras) en los derivados FPS y de exposición; ajuste de la articulación del pulgar derecho sobre el rig existente. No se incorpora la captura como textura. Originales y licencias conservados; producción reproducible en `tools/art/prepare_revolver_eotech.py`, inventario en `resources/local_experiments/revolver_eotech/conversion.json`.
+
 ## D-084 · Revólver a una mano · 2026-12-16
 
 Reutilización local de A-018 y A-008 por encargo del creador. El conversor Blender separa la malla de brazos en derecha y apoyo izquierdo conservando UV, pesos, materiales y rig. La izquierda solo se muestra durante la recarga; reposo, disparo y sacar/guardar usan la derecha. Se conservan el tamaño D-066, encuadre, 44 huesos y 19 clips. Originales intactos; mismas licencias y permisos registrados. Inventario y hashes en `resources/local_experiments/revolver_eotech/conversion.json`.

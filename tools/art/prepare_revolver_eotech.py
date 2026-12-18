@@ -185,6 +185,72 @@ def enlarge_weapon(rig, actions, factor=WEAPON_SCALE):
             curve.keyframe_points.insert(actions[name]['duration'] * 120, factor)
 
 
+def remove_rear_sight_dots(gun):
+    """D-085: remove the two rear sight billboards identified in the creator's image."""
+    evaluated = gun.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    mesh = evaluated.to_mesh()
+    dots = [p for p in mesh.polygons if gun.data.materials[p.material_index].name == 'Eotech_sightdot']
+    if len(dots) != 78:
+        raise RuntimeError('Expected three 26-face sight disks before removing the rear pair')
+    # In the normalized idle pose the barrel points along +Y in Blender. Two disks
+    # sit together at the rear; the third is farther forward, beyond the optic.
+    positions = {v: (evaluated.matrix_world @ mesh.vertices[v].co).y for p in dots for v in p.vertices}
+    cutoff = (min(positions.values()) + max(positions.values())) * 0.5
+    rear = {p.index for p in dots if all(positions[v] < cutoff for v in p.vertices)}
+    evaluated.to_mesh_clear()
+    if len(rear) != 52:
+        raise RuntimeError('Rear sight selection must contain exactly two disks')
+    bm = bmesh.new()
+    bm.from_mesh(gun.data)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in sorted(rear)], context='FACES')
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bm.to_mesh(gun.data)
+    bm.free()
+    gun.data.update()
+    return {'removed_disks': 2, 'removed_faces': len(rear), 'front_disk_preserved': True}
+
+
+def fit_right_thumb(rig, actions):
+    """D-085: oppose the thumb around the enlarged grip, then bend its distal joint.
+
+    Calibrate in idle; apply the same local offsets to the supplied rotations in all
+    clips. Skin weights, bone rests, the wrist and the other fingers stay untouched.
+    """
+    angles = {'Right1': 35.0, 'Right2': -35.0}
+    offsets = {}
+    axis = rig.matrix_world.to_quaternion().inverted() @ Vector((0, 0, 1))
+    for name, angle in angles.items():
+        bone = rig.pose.bones[name]
+        original = bone.rotation_quaternion.copy()
+        pivot = bone.head.copy()
+        bone.matrix = (Matrix.Translation(pivot) @ Matrix.Rotation(math.radians(angle), 4, axis)
+                       @ Matrix.Translation(-pivot) @ bone.matrix)
+        bpy.context.view_layer.update()
+        offsets[name] = bone.rotation_quaternion @ original.inverted()
+    for action_name in actions:
+        action = bpy.data.actions[action_name]
+        for name, offset in offsets.items():
+            path = f'pose.bones["{name}"].rotation_quaternion'
+            curves = [action.fcurves.find(path, index=i) for i in range(4)]
+            if any(c is None for c in curves):
+                raise RuntimeError(f'Missing thumb rotations in {action_name}: {name}')
+            for key in range(len(curves[0].keyframe_points)):
+                original = Quaternion(tuple(c.keyframe_points[key].co.y for c in curves))
+                adjusted = (offset @ original).normalized()
+                for i, curve in enumerate(curves):
+                    point = curve.keyframe_points[key]
+                    delta = adjusted[i] - point.co.y
+                    point.co.y += delta
+                    point.handle_left.y += delta
+                    point.handle_right.y += delta
+    bpy.context.scene.frame_set(1)
+    bpy.context.scene.frame_set(0)
+    bpy.context.view_layer.update()
+    return {'idle_opposition_degrees': angles, 'local_rotation_offsets_wxyz':
+            {name: list(q) for name, q in offsets.items()}, 'clips_adjusted': len(actions)}
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -326,6 +392,13 @@ def main(sourceio):
 
     enlarge_weapon(rig, actions)
 
+    rig.animation_data.action = bpy.data.actions['idle1']
+    rig.animation_data.action_slot = bpy.data.actions['idle1'].slots[0]
+    bpy.context.scene.frame_set(0)
+    bpy.context.view_layer.update()
+    rear_sight_revision = remove_rear_sight_dots(gun)
+    thumb_revision = fit_right_thumb(rig, actions)
+
     # Hands belong to the player's body, not the weapon collision hull. Including their full
     # reach made the guard tuck/freeze the whole viewmodel out of sight when picking it up.
     # Keep every mechanical pose of the weapon itself in the world collision envelope.
@@ -390,6 +463,8 @@ def main(sourceio):
                             'polygons': len(hands.data.polygons), 'binding': 'ARMATURE modifier to RevolverRig'},
               'support_arm_mesh': {'name': support.name, 'vertices': len(support.data.vertices),
                                    'polygons': len(support.data.polygons), 'visibility': 'reload clips only'},
+              'rear_sight_revision': rear_sight_revision,
+              'right_thumb_revision': thumb_revision,
               'arms_binding': arms_mapping, 'weapon_scale_relative_to_hands': WEAPON_SCALE,
               'framing_change_m': [-0.02, 0.03, 0.12],
               'missing_source_material': 'v_hands unused: source hands replaced by creator-selected A-008 arms and gloves',

@@ -1,5 +1,7 @@
 # Third-party notices — H03/H04 experimental samples
 
+D-085 (2026-12-18): local A-018/A-008 revision removes the two rear sight disks and adjusts the right thumb articulation. Original source files and existing credits/license conditions are retained.
+
 D-084 (2026-12-16): the existing A-008 arm mesh bound to A-018 is split into right and left parts in Blender. The revolver uses the right hand to hold/fire and the left only for reloading. Original sources, UVs, weights, credits and license conditions are retained; no additional third-party assets.
 
 ## D-065 · Customizable Crosshair 1.2.1 · 2026-12-13
