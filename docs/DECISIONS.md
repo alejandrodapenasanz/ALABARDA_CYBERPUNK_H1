@@ -4,6 +4,8 @@
 
 Tras D-084, el creador señala que el pulgar derecho no se ve bien y pide retirar las dos formas redondas marcadas en su captura. Son los dos discos traseros del material `sightdot`. Se retiran de los modelos FPS y del mundo, conservando el visor y el disco delantero. Se ajusta la articulación del pulgar derecho para apoyarlo por fuera de la empuñadura; conserva las animaciones del resto de la mano y del arma, escala y encuadre. Se mantiene el agarre a una mano de D-084 y la izquierda solo durante recargas. Aprobación visual pendiente; sin merge ni push.
 
+**Resultado D-084/D-085:** C `dfb235f`; estático, importación, 45 regresiones de armas/slots/paredes, arranque y dos sondas gráficas PASS. [Entrega y capturas](../validation/B05/revolver_20261218/TEST_HANDOFF.md). Aprobación artística pendiente del creador.
+
 ## D-084 · Revólver a una mano · 2026-12-16 · APROBADA como encargo
 
 El creador precisa que el revólver se sostiene con una mano. Se conserva el agarre derecho, tamaño y encuadre D-066. La malla izquierda se separa en Blender y queda oculta en reposo, disparo, desenfundado y enfundado; interviene únicamente durante las recargas existentes. Cada clip restablece su visibilidad para que interrumpir una recarga no deje un agarre a dos manos. No cambia munición, tiempos, daño, colisión ni modelos del mundo. Se conservan los 44 huesos y 19 clips del pack. Revisión artística del creador pendiente. Sin merge ni push.

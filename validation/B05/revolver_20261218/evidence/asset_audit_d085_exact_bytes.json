@@ -1,0 +1,236 @@
+{
+  "status": "FAIL",
+  "checks": {
+    "source_files_unchanged": true,
+    "arms_source_unchanged": true,
+    "bones_unchanged": true,
+    "animations_unchanged": true,
+    "wall_bounds_unchanged": true,
+    "holster_start_bounds_unchanged": true,
+    "weapon_scale_relative_to_hands_unchanged": true,
+    "framing_change_m_unchanged": true,
+    "arms_mesh_unchanged": true,
+    "support_arm_mesh_unchanged": true,
+    "only_two_thumb_rotations_changed_per_clip": false,
+    "nineteen_clips": true,
+    "rear_disks_removed": true,
+    "fps_one_sight_disk": true,
+    "world_one_sight_disk": true
+  },
+  "changed_animation_channels": {
+    "draw1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "draw2": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "idle1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "reload": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw1_draw1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw1_idle1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw1_reload": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw1_shoot1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw1_shoot2": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw1_shoot_empty": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw2_draw2": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw2_idle1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw2_reload": [
+      "Right1:rotation",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw2_shoot1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw2_shoot2": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "separate_draw2_shoot_empty": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "shoot1": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "shoot2": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ],
+    "shoot_empty": [
+      "Right1:rotation",
+      "Right1:scale",
+      "Right2:translation",
+      "Right2:rotation",
+      "Right2:scale",
+      "Right3:translation",
+      "Right3:rotation",
+      "Right3:scale"
+    ]
+  },
+  "revision": {
+    "idle_opposition_degrees": {
+      "Right1": 35.0,
+      "Right2": -35.0
+    },
+    "local_rotation_offsets_wxyz": {
+      "Right1": [
+        0.953717052936554,
+        0.004675546661019325,
+        0.0831800028681755,
+        0.2889346778392792
+      ],
+      "Right2": [
+        0.9537168741226196,
+        0.007070282474160194,
+        -0.1679445058107376,
+        -0.24933646619319916
+      ]
+    },
+    "clips_adjusted": 19
+  },
+  "sha256": {
+    "revolver_eotech.glb": "059e9d8217358841e1aa8d01bc62ae5f6871740825f2b524ad4350cb59e5ab7a",
+    "revolver_eotech_world.glb": "6927591bfcbd520d3775558679280102c7533bc392bcd782d501d0ae9211fb30"
+  }
+}

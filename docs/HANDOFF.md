@@ -1,5 +1,7 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+**2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](../validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
+
 **2026-12-16 · D-083**. HUD de la Aimbot (`scripts/ui/aimbot_hud.gd`): anillo del cono, temporizador y fijación; sustituye a los rombos de texto. Sin commit en `B6-B7`. [Resultados](../validation/B07/aimbot_hud_20261216/TEST_RESULTS.md). Estático, importación, 205 unitarias, 237 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
 
 **2026-12-16 · D-082**. Puntero láser en la Hudson H9: módulo bajo el cañón, haz y punto en el rayo de la cámara. `scripts/combat/laser_sight.gd`, sin commit en `B6-B7`. [Resultados](../validation/B05/laser_20261216/TEST_RESULTS.md). Estático, importación, 205 unitarias, 236 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.

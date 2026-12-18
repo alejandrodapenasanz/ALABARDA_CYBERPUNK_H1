@@ -1,0 +1,76 @@
+import hashlib
+import json
+from pathlib import Path
+import struct
+import subprocess
+
+root = Path('C:/dev/ALABARDA_CYBERPUNK_H1')
+rel = 'resources/local_experiments/revolver_eotech/'
+out = Path(__file__).parent
+
+def previous(name):
+    return subprocess.check_output(['git', 'show', '648941a:' + rel + name], cwd=root)
+
+def unpack(raw):
+    size = struct.unpack_from('<I', raw, 12)[0]
+    return json.loads(raw[20:20 + size]), raw[28 + size:]
+
+def accessor(doc, data, index):
+    a = doc['accessors'][index]
+    view = doc['bufferViews'][a['bufferView']]
+    width = {5121: 1, 5123: 2, 5125: 4, 5126: 4}[a['componentType']]
+    width *= {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]
+    stride = view.get('byteStride', width)
+    offset = view.get('byteOffset', 0) + a.get('byteOffset', 0)
+    return b''.join(data[offset + i * stride:offset + i * stride + width] for i in range(a['count']))
+
+def motions(raw):
+    doc, data = unpack(raw)
+    result = {}
+    for animation in doc['animations']:
+        channels = {}
+        for channel in animation['channels']:
+            target = channel['target']
+            sampler = animation['samplers'][channel['sampler']]
+            key = doc['nodes'][target['node']]['name'] + ':' + target['path']
+            channels[key] = (sampler.get('interpolation', 'LINEAR'),
+                             accessor(doc, data, sampler['input']), accessor(doc, data, sampler['output']))
+        result[animation['name']] = channels
+    return result
+
+before = json.loads(previous('conversion.json'))
+after = json.loads((root / rel / 'conversion.json').read_text())
+old = motions(previous('revolver_eotech.glb'))
+new = motions((root / rel / 'revolver_eotech.glb').read_bytes())
+changed = {clip: [key for key, value in old[clip].items() if new[clip][key] != value] for clip in old}
+checks = {key + '_unchanged': before[key] == after[key] for key in [
+    'source_files', 'arms_source', 'bones', 'animations', 'wall_bounds', 'holster_start_bounds',
+    'weapon_scale_relative_to_hands', 'framing_change_m', 'arms_mesh', 'support_arm_mesh']}
+roundoff = {}
+for clip, keys in changed.items():
+    for key in keys:
+        if key in ['Right1:rotation', 'Right2:rotation']:
+            continue
+        a, b = old[clip][key], new[clip][key]
+        if a[:2] != b[:2] or len(a[2]) != len(b[2]):
+            roundoff[clip + '/' + key] = 1.0
+            continue
+        x = struct.unpack('<' + 'f' * (len(a[2]) // 4), a[2])
+        y = struct.unpack('<' + 'f' * (len(b[2]) // 4), b[2])
+        roundoff[clip + '/' + key] = max(abs(v-w) for v,w in zip(x,y))
+checks['only_thumb_channels_changed'] = all(all(key.startswith(('Right1:', 'Right2:', 'Right3:')) for key in keys) for keys in changed.values())
+checks['other_thumb_changes_are_float_roundoff'] = max(roundoff.values(), default=0) < 0.000001
+checks['nineteen_clips'] = len(old) == len(new) == 19
+checks['rear_disks_removed'] = after['rear_sight_revision']['removed_disks'] == 2 and after['rear_sight_revision']['removed_faces'] == 52
+
+def dot_faces(raw):
+    doc, blob = unpack(raw)
+    return sum(doc['accessors'][p['indices']]['count'] // 3 for mesh in doc['meshes'] for p in mesh['primitives'] if doc['materials'][p['material']]['name'] == 'Eotech_sightdot')
+checks['fps_one_sight_disk'] = dot_faces((root / rel / 'revolver_eotech.glb').read_bytes()) == 26
+checks['world_one_sight_disk'] = dot_faces((root / rel / 'revolver_eotech_world.glb').read_bytes()) == 26
+record = {'status': 'PASS' if all(checks.values()) else 'FAIL', 'checks': checks,
+          'changed_animation_channels': changed, 'maximum_thumb_roundoff': max(roundoff.values(), default=0), 'revision': after['right_thumb_revision'],
+          'sha256': after['output_sha256']}
+(out / 'asset_audit_d085.json').write_text(json.dumps(record, indent=2) + '\n')
+print(json.dumps(record, indent=2))
+raise SystemExit(0 if all(checks.values()) else 1)

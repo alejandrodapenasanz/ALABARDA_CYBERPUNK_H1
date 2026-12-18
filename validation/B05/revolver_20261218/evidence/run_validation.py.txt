@@ -1,0 +1,61 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+root = Path('C:/dev/ALABARDA_CYBERPUNK_H1')
+sys.path.insert(0, str(root / 'tools'))
+from run_tests import execute, xml_results
+
+out = Path(__file__).parent / 'attempt_03'
+out.mkdir(exist_ok=False)
+godot = 'C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe'
+commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+def saves():
+    base = Path(os.environ['APPDATA']) / 'Godot/app_userdata/ALABARDA -- Cyberpunk/saves'
+    return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in base.glob('*') if p.is_file()}
+before = saves()
+records = []
+def run(label, args, timeout=180):
+    record, log = execute(out, label, [godot] + args, timeout)
+    record['code_commit'] = commit
+    records.append(record)
+    return record
+run('version', ['--version'])
+imported = run('import', ['--headless', '--path', str(root), '--editor', '--import', '--quit'], 300)
+if imported['status'] != 'PASS':
+    raise SystemExit(1)
+for suite in ['weapons', 'weapon_slots', 'weapon_wall']:
+    reports = out / (suite + '_reports')
+    script = 'tests/integration/' + suite + '_test.gd'
+    record = run(suite, ['--headless', '--path', str(root), '--fixed-fps', '60', '-s',
+        'res://addons/gdUnit4/bin/GdUnitCmdTool.gd', '-a', 'res://' + script,
+        '--ignoreHeadlessMode', '-rd', str(reports)], 300)
+    counts = xml_results(reports)
+    expected = len(re.findall(r'(?m)^func test_\w+\(', (root / script).read_text(encoding='utf-8')))
+    record['junit'] = counts
+    record['declared_tests'] = expected
+    if not counts or counts['tests'] != expected or counts['failures'] or counts['errors'] or counts['skipped']:
+        record['status'] = 'FAIL'
+    (out / (suite + '.json')).write_text(json.dumps(record, indent=2))
+    print(suite, record['status'], counts, flush=True)
+graphics = ['--path', str(root), '--windowed', '--position', '4000,4000', '--fixed-fps', '60',
+            '--resolution', '1280x720', '--audio-driver', 'Dummy', '--quit-after', '2400']
+for label, script, extra in [('revolver', 'revolver_probe.gd', []),
+                              ('pickup', 'weapon_hands_probe.gd', ['--revolver-only'])]:
+    record = run(label, graphics + ['-s', 'res://tools/art/' + script, '--', '--output=' + str(out / label)] + extra)
+    report = out / label / 'probe.json'
+    if not report.exists() or json.loads(report.read_text())['status'] != 'PASS':
+        record['status'] = 'FAIL'
+run('smoke', ['--headless', '--path', str(root), '--fixed-fps', '60', '--quit-after', '600',
+              '--', '--save-slot=d085_validation_20261218'])
+after = saves()
+summary = {'code_commit': commit, 'status': 'PASS' if all(r['status'] == 'PASS' for r in records) and before == after else 'FAIL',
+           'results': records, 'saves_before': before, 'saves_after': after,
+           'tracked_changes_after': subprocess.check_output(['git', 'diff', '--name-only', 'HEAD'], cwd=root, text=True)}
+(out / 'summary.json').write_text(json.dumps(summary, indent=2))
+print('D084', summary['status'], flush=True)
+raise SystemExit(0 if summary['status'] == 'PASS' else 1)

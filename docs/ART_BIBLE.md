@@ -1,5 +1,9 @@
 # ART_BIBLE — GoldSrc-to-Early-Source Cyberpunk
 
+## D-084/D-085 · Revólver a una mano · 2026-12-18
+
+Por encargo del creador, el revólver se sostiene y dispara con la derecha; el pulgar apoya por fuera de la empuñadura. Se retiran los dos discos traseros marcados en su captura. La izquierda solo interviene en las recargas. Tamaño/encuadre D-066 conservados. Acabado y transiciones pendientes del creador.
+
 **D-057 · 2026-12-12**. En la Beretta, separar visualmente el deslizamiento rápido de la corredera y el arco de recuperación del conjunto mano/pistola. Mantener el extremo visible durante varios fotogramas con D-054. La cámara permanece estable. Ajuste local pendiente de valoración visual.
 
 **D-056 · 2026-12-11:** mejora local de definición de la Beretta con Blender: recuperar las imágenes mayores del propio pack, conservar UV/silueta/animaciones/encuadre, material oscuro propio en silenciador y gatillo. La revisión no altera el aspecto global **D-054** (PS1–PS2, F10), que prevalece sobre las restricciones históricas de posprocesado inferiores. Acabado pendiente del creador; [entrega](../validation/B05/texture_review_20261211/TEST_HANDOFF.md).

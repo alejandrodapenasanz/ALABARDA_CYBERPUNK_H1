@@ -1,3 +1,5 @@
+**2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Resultados](../validation/B05/revolver_20261218/TEST_RESULTS.md).
+
 > **2026-12-13 · D-066**. Esc → Mira ofrece siete tipos, incluidas Barras XL y Barras. Revólver ampliado un 24,4 % con el agarre original. C `edd3972` en `B6-B7`. Análisis, importación, 194 unitarias, 232 de integración, arranque y tres pruebas gráficas PASS. [Resultados](../validation/B07/hud_20261213/TEST_RESULTS.md). Aprobación visual pendiente.
 
 > **2026-12-13 ·** D-065. Customizable Crosshair 1.2.1 en F5. Esc → Mira ofrece vista previa y guardado. C `a08fabe` en `B6-B7`, comprobación gráfica `1bda861`. Análisis, importación, 194 unitarias, 230 de integración, arranque y tres resoluciones PASS. [Resultados](../validation/B07/crosshair_20261213/TEST_RESULTS.md). Aprobación visual pendiente.

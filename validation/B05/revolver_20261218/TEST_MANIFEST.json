@@ -1,0 +1,515 @@
+{
+  "schema_version": "1.0.0",
+  "is_template": false,
+  "batch_id": "B5",
+  "milestones": [
+    "H16",
+    "H17",
+    "H18"
+  ],
+  "code_commit": "dfb235fbfee736ec90b15d2fd3b9e6b5a618df69",
+  "previous_approved_commit": "7ca6a09194c394d6a2a7045064c93578b131b25e",
+  "branch": "B6-B7",
+  "created_at": "2026-12-18T21:04:22.256408+01:00",
+  "state": "CODE_READY",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "python": "3.13.15",
+    "framework": "GdUnit4 6.2.3",
+    "blender": "4.5.3 LTS",
+    "renderer": "GL Compatibility, 1280x720"
+  },
+  "tests": [
+    {
+      "id": "D085-STATIC",
+      "name": "Análisis de scripts y recursos",
+      "purpose": "Sin errores estáticos nuevos.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "static",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "python"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "Sin errores estáticos nuevos.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "Sin errores estáticos nuevos."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [],
+      "log_path": "evidence/static.json",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${PYTHON_BIN}",
+        "args": [
+          "-X",
+          "utf8",
+          "tools/pipeline/check_godot_static.py",
+          "--json",
+          "${EVIDENCE_DIR}/static.json"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-IMPORT",
+      "name": "Importación del modelo separado",
+      "purpose": "Importación sin errores.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "import",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "Importación sin errores.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "Importación sin errores."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [],
+      "log_path": "evidence/attempt_03/import.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--editor",
+          "--import",
+          "--quit"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-WEAPONS",
+      "name": "Regresión weapons",
+      "purpose": "11 casos PASS, cero fallos, errores u omisiones.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "11 casos PASS, cero fallos, errores u omisiones.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "11 casos PASS, cero fallos, errores u omisiones."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D085-IMPORT"
+      ],
+      "log_path": "evidence/attempt_03/weapons.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/weapons_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}/weapons_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-WEAPON_SLOTS",
+      "name": "Regresión weapon_slots",
+      "purpose": "18 casos PASS, cero fallos, errores u omisiones.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "18 casos PASS, cero fallos, errores u omisiones.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "18 casos PASS, cero fallos, errores u omisiones."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D085-IMPORT"
+      ],
+      "log_path": "evidence/attempt_03/weapon_slots.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/weapon_slots_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}/weapon_slots_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-WEAPON_WALL",
+      "name": "Regresión weapon_wall",
+      "purpose": "16 casos PASS, cero fallos, errores u omisiones.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "16 casos PASS, cero fallos, errores u omisiones.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "16 casos PASS, cero fallos, errores u omisiones."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D085-IMPORT"
+      ],
+      "log_path": "evidence/attempt_03/weapon_wall.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/weapon_wall_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}/weapon_wall_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-REVOLVER",
+      "name": "Prueba gráfica de revolver",
+      "purpose": "19 clips y 44 huesos; derecha en reposo/disparo, izquierda solo en recarga; interrupción y Overdrive correctos.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "graphics",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "19 clips y 44 huesos; derecha en reposo/disparo, izquierda solo en recarga; interrupción y Overdrive correctos.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "19 clips y 44 huesos; derecha en reposo/disparo, izquierda solo en recarga; interrupción y Overdrive correctos."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D085-IMPORT"
+      ],
+      "log_path": "evidence/attempt_03/revolver.stdout.log",
+      "artifacts": [
+        "evidence/attempt_03/revolver/probe.json"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--path",
+          ".",
+          "--windowed",
+          "--position",
+          "4000,4000",
+          "--fixed-fps",
+          "60",
+          "--resolution",
+          "1280x720",
+          "--audio-driver",
+          "Dummy",
+          "--quit-after",
+          "2400",
+          "-s",
+          "res://tools/art/revolver_probe.gd",
+          "--",
+          "--output=${EVIDENCE_DIR}/revolver"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-PICKUP",
+      "name": "Prueba gráfica de pickup",
+      "purpose": "Recogida con F mirando al suelo, arma y mano visibles, montaje restaurado y guardar/sacar correctos.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "graphics",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "Recogida con F mirando al suelo, arma y mano visibles, montaje restaurado y guardar/sacar correctos.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "Recogida con F mirando al suelo, arma y mano visibles, montaje restaurado y guardar/sacar correctos."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D085-IMPORT"
+      ],
+      "log_path": "evidence/attempt_03/pickup.stdout.log",
+      "artifacts": [
+        "evidence/attempt_03/pickup/probe.json"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--path",
+          ".",
+          "--windowed",
+          "--position",
+          "4000,4000",
+          "--fixed-fps",
+          "60",
+          "--resolution",
+          "1280x720",
+          "--audio-driver",
+          "Dummy",
+          "--quit-after",
+          "2400",
+          "-s",
+          "res://tools/art/weapon_hands_probe.gd",
+          "--",
+          "--output=${EVIDENCE_DIR}/pickup",
+          "--revolver-only"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-SMOKE",
+      "name": "Arranque F5 aislado",
+      "purpose": "600 fotogramas sin errores de motor.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "integration",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "600 fotogramas sin errores de motor.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "600 fotogramas sin errores de motor."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D085-IMPORT"
+      ],
+      "log_path": "evidence/attempt_03/smoke.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "--quit-after",
+          "600",
+          "--",
+          "--save-slot=d085_validation_20261218"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D085-VISUAL",
+      "name": "Aprobación visual del creador",
+      "purpose": "Valorar el agarre, pulgar y retirada de los dos discos traseros.",
+      "milestones": [
+        "H18"
+      ],
+      "type": "manual",
+      "critical": false,
+      "owner": "CREATOR",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "Proyecto importado y partida de prueba."
+      ],
+      "cwd": ".",
+      "expected": "El creador acepta el agarre y la recarga.",
+      "pass_criteria": [
+        "Aceptación expresa del creador."
+      ],
+      "fail_criteria": [
+        "Agarre o transición rechazados por el creador."
+      ],
+      "timeout_seconds": 900,
+      "depends_on": [
+        "D085-REVOLVER",
+        "D085-PICKUP"
+      ],
+      "log_path": "evidence/manual/revision.md",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": {
+        "scene": "scenes/main.tscn",
+        "open": "Abrir project.godot en Godot 4.7.2.",
+        "run": "F5",
+        "controls": [
+          "F",
+          "Clic izquierdo",
+          "R",
+          "1/2/3",
+          "F10"
+        ],
+        "initial_state": "Jugador en la arena; revólver del suelo disponible.",
+        "steps": [
+          "Recoger el revólver con F: una mano, pulgar apoyado por fuera y dos discos traseros retirados.",
+          "Disparar, vaciar el tambor y recargar: la izquierda aparece solo en la recarga.",
+          "Guardar/sacar y alternar F10; valorar el agarre y las transiciones."
+        ],
+        "repeat": "Repetir tras cambios de pose, malla o animaciones."
+      }
+    }
+  ]
+}

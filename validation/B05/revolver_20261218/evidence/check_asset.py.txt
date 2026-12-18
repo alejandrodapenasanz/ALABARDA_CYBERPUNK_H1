@@ -1,0 +1,55 @@
+import hashlib
+import json
+from pathlib import Path
+import struct
+import subprocess
+
+root = Path('C:/dev/ALABARDA_CYBERPUNK_H1')
+rel = 'resources/local_experiments/revolver_eotech/'
+out = Path(__file__).parent
+
+def previous(name):
+    return subprocess.check_output(['git', 'show', 'a54bb35:' + rel + name], cwd=root)
+
+def unpack(raw):
+    size = struct.unpack_from('<I', raw, 12)[0]
+    return json.loads(raw[20:20 + size]), raw[28 + size:]
+
+def accessor(doc, data, index):
+    a = doc['accessors'][index]
+    view = doc['bufferViews'][a['bufferView']]
+    width = {5121: 1, 5123: 2, 5125: 4, 5126: 4}[a['componentType']]
+    width *= {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]
+    stride = view.get('byteStride', width)
+    offset = view.get('byteOffset', 0) + a.get('byteOffset', 0)
+    return b''.join(data[offset + i * stride:offset + i * stride + width] for i in range(a['count']))
+
+def motions(raw):
+    doc, data = unpack(raw)
+    result = {}
+    for animation in doc['animations']:
+        channels = {}
+        for channel in animation['channels']:
+            target = channel['target']
+            sampler = animation['samplers'][channel['sampler']]
+            key = doc['nodes'][target['node']]['name'] + ':' + target['path']
+            channels[key] = (sampler.get('interpolation', 'LINEAR'),
+                             accessor(doc, data, sampler['input']), accessor(doc, data, sampler['output']))
+        result[animation['name']] = channels
+    return result
+
+before = json.loads(previous('conversion.json'))
+after = json.loads((root / rel / 'conversion.json').read_text())
+checks = {key + '_unchanged': before[key] == after[key] for key in [
+    'source_files', 'arms_source', 'bones', 'animations', 'wall_bounds', 'holster_start_bounds',
+    'weapon_scale_relative_to_hands', 'framing_change_m']}
+checks['world_glb_unchanged'] = previous('revolver_eotech_world.glb') == (root / rel / 'revolver_eotech_world.glb').read_bytes()
+checks['all_animation_keys_byte_identical'] = motions(previous('revolver_eotech.glb')) == motions((root / rel / 'revolver_eotech.glb').read_bytes())
+checks['split_preserves_polygon_count'] = before['arms_mesh']['polygons'] == after['arms_mesh']['polygons'] + after['support_arm_mesh']['polygons']
+checks['split_preserves_vertex_count'] = before['arms_mesh']['vertices'] == after['arms_mesh']['vertices'] + after['support_arm_mesh']['vertices']
+record = {'status': 'PASS' if all(checks.values()) else 'FAIL', 'checks': checks,
+          'right': after['arms_mesh'], 'left': after['support_arm_mesh'],
+          'sha256': after['output_sha256']}
+(out / 'asset_audit.json').write_text(json.dumps(record, indent=2) + '\n')
+print(json.dumps(record, indent=2))
+raise SystemExit(0 if all(checks.values()) else 1)

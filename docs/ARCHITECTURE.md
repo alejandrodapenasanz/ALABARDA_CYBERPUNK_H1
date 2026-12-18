@@ -1,5 +1,9 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 y B7 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
+## D-084/D-085 · Revólver a una mano · 2026-12-18
+
+`prepare_revolver_eotech.py` separa los brazos por pesos Left/Right, articula Right1/Right2 con offsets locales constantes en los 19 clips y retira los dos discos traseros de sightdot. `RevolverViewmodel` etiqueta ambas mallas como brazos y añade visibilidad de `PSXSupportArm` a cada clip: solo visible en recarga. El rig y la envolvente mecánica no cambian.
+
 ## Fusiles · D-059 · 2026-12-12
 
 `WeaponData.rifle_model` selecciona la apariencia de `rifle_suppressed`. `RiggedViewmodel` obtiene las rutas del GLB de primera persona, el modelo de exposición y el manifiesto desde la misma variante. Se mantiene la representación básica si faltan derivados. Las manos van en el GLB de primera persona y quedan fuera de los límites de colisión. La animación de guardar ya está incluida en esos límites. El adaptador solo suma el desplazamiento de `Model` para los modelos con guardado procedural. [Flujo Blender](../art_sources/rifles/README.md).
