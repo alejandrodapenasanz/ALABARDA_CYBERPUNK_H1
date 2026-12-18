@@ -89,12 +89,28 @@ func _run() -> void:
         _check(support.visible, "left hand operates reload")
     weapon.interrupt()
     animator.advance(0.0)
+    # The player immediately restarts an empty reload on READY. This is still a reload,
+    # so the support hand must stay available; test a cancelled partial reload below.
+    _check(weapon.attack_machine.state == AttackStateMachine.State.RELOAD, "empty reload restarts automatically")
     if support != null:
-        _check(not support.visible, "interrupted reload returns to one hand")
+        _check(support.visible, "support hand follows restarted empty reload")
     _check(weapon.attack_machine.ammo == 0, "interrupted reload adds no ammo")
     weapon.request_reload()
     await _advance(weapon.data.reload_anim_s + 0.03)
     _check(weapon.attack_machine.ammo == 6, "reload refills")
+    _check(weapon.trigger(), "partial reload setup shot")
+    await _advance(weapon.data.attack_anim_s + weapon.data.recovery_anim_s + 0.03)
+    _check(weapon.request_reload(), "partial reload accepted")
+    await _advance(weapon.data.reload_anim_s * 0.5)
+    if support != null:
+        _check(support.visible, "left hand operates partial reload")
+    weapon.interrupt()
+    animator.advance(0.0)
+    _check(weapon.attack_machine.state == AttackStateMachine.State.READY, "partial reload cancelled")
+    _check(weapon.attack_machine.ammo == 5, "cancelled partial reload adds no ammo")
+    if support != null:
+        _check(not support.visible, "interrupted partial reload returns to one hand")
+    await _capture("interrupted_reload.png")
     for attempt in range(4):
         weapon.draw()
         await _advance(weapon.data.draw_anim_s + 0.03)
