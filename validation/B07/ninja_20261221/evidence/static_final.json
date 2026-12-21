@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "gd_files": 6,
+  "text_resources": 0,
+  "errors": [],
+  "known_accepted": 0,
+  "lint_warnings": [
+    "scripts/main.gd:82: Definition out of order in global scope (class-definitions-order)",
+    "scripts/main.gd:83: Definition out of order in global scope (class-definitions-order)",
+    "scripts/main.gd:85: Definition out of order in global scope (class-definitions-order)"
+  ],
+  "scope": "Static only, no Godot. PASS never implies import/test/VALIDATED."
+}

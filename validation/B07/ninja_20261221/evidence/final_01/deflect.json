@@ -1,0 +1,41 @@
+{
+  "label": "deflect",
+  "date": "2026-12-21T14:03:43.818349+01:00",
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "argv": [
+    "C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+    "-a",
+    "res://tests/integration/deflect_test.gd",
+    "--ignoreHeadlessMode",
+    "-rd",
+    "C:\\dev\\ALABARDA_NINJA_D086\\final_01\\deflect_reports"
+  ],
+  "powershell": "& 'C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe' '--headless' '--path' 'C:\\dev\\ALABARDA_CYBERPUNK_H1' '--fixed-fps' '60' '-s' 'res://addons/gdUnit4/bin/GdUnitCmdTool.gd' '-a' 'res://tests/integration/deflect_test.gd' '--ignoreHeadlessMode' '-rd' 'C:\\dev\\ALABARDA_NINJA_D086\\final_01\\deflect_reports'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS",
+  "code_commit": "1706d5cb588c74abeb4795da6f079d5f3b2d5f04",
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "names": [
+      "test_katana_stance_deflects_front_bullet_toward_crosshair",
+      "test_without_stance_the_bullet_hits",
+      "test_bullet_from_behind_is_not_deflected",
+      "test_other_weapons_do_not_deflect",
+      "test_non_deflectable_projectile_still_hits",
+      "test_deflected_bullet_never_returns_to_player"
+    ]
+  },
+  "declared_tests": 6
+}

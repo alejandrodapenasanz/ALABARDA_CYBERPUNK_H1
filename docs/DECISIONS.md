@@ -8,6 +8,8 @@ Un solo `NinjaEnemy` en el fondo izquierdo de la arena F5; consola **NINJA // TE
 
 Parámetros solo de prueba: salud/daño/cadencia del squishy existente, detección a 10 m, guardia con 0,16 s de preparación + 0,85 s de bloqueo y 1,45 s de descanso, cono frontal de 120°. Sin alarma ni incorporación al contrato. La petición no aprueba balance ni acabado; aprobación visual pendiente. Se conserva `B6-B7`, sin merge, push ni inicio de B8.
 
+**Resultado 2026-12-21:** C `1706d5c`; estático, importación, 92 regresiones, arranque y sonda gráfica PASS. La mano de apoyo queda vinculada al arma y se comprueba el agarre en clips y transiciones. [Entrega y capturas](../validation/B07/ninja_20261221/TEST_HANDOFF.md). Aprobación visual pendiente del creador.
+
 ## D-085 · Pulgar derecho y dos discos de la mira del revólver · 2026-12-18 · APROBADA como encargo
 
 Tras D-084, el creador señala que el pulgar derecho no se ve bien y pide retirar las dos formas redondas marcadas en su captura. Son los dos discos traseros del material `sightdot`. Se retiran de los modelos FPS y del mundo, conservando el visor y el disco delantero. Se ajusta la articulación del pulgar derecho para apoyarlo por fuera de la empuñadura; conserva las animaciones del resto de la mano y del arma, escala y encuadre. Se mantiene el agarre a una mano de D-084 y la izquierda solo durante recargas. Aprobación visual pendiente; sin merge ni push.

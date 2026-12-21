@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-21 · D-086**. Ninja de pruebas con rig Blender, agarre de katana, guardia, defensa que rebota balas y tres ataques. F reinicia al oponente en la consola NINJA, al fondo izquierdo de la arena. C `1706d5c`; estático, importación, 92 regresiones, arranque y sonda gráfica PASS. Aprobación visual pendiente. Sin merge ni push; B8 no iniciado. [Entrega](validation/B07/ninja_20261221/TEST_HANDOFF.md).
+
 **2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
 
 **2026-12-16 · D-083**. HUD de la Aimbot: anillo con el cono real de asistencia, temporizador segmentado alrededor de la mira y marcas de objetivo con LOCK ámbar, a baja resolución con el CRT del HUD. Esqueleto D-038 pendiente. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin commit, merge ni push.

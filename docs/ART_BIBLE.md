@@ -1,5 +1,9 @@
 # ART_BIBLE — GoldSrc-to-Early-Source Cyberpunk
 
+## D-086 · Ninja de pruebas · 2026-12-21
+
+Por encargo expreso del creador, A-029 es un ninja experimental de la arena. Guardia y defensa agarran la katana con ambas manos y dedos cerrados; tres ataques diferenciados con recuperación visible. Rig preparado en Blender, texturas originales y acabado general D-054. La aceptación artística y el balance siguen pendientes.
+
 ## D-084/D-085 · Revólver a una mano · 2026-12-18
 
 Por encargo del creador, el revólver se sostiene y dispara con la derecha; el pulgar apoya por fuera de la empuñadura. Se retiran los dos discos traseros marcados en su captura. La izquierda solo interviene en las recargas. Tamaño/encuadre D-066 conservados. Acabado y transiciones pendientes del creador.

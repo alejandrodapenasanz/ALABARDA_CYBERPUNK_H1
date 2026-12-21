@@ -1,0 +1,719 @@
+{
+  "schema_version": "1.0.0",
+  "is_template": false,
+  "batch_id": "B7",
+  "milestones": [
+    "H22"
+  ],
+  "code_commit": "1706d5cb588c74abeb4795da6f079d5f3b2d5f04",
+  "previous_approved_commit": "7ca6a09194c394d6a2a7045064c93578b131b25e",
+  "branch": "B6-B7",
+  "created_at": "2026-12-21T13:04:34.663429+00:00",
+  "state": "CODE_READY",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "python": "3.13.15",
+    "framework": "GdUnit4 6.2.3",
+    "blender": "4.5.3 LTS",
+    "renderer": "GL Compatibility, 1280x720"
+  },
+  "tests": [
+    {
+      "id": "D086-STATIC",
+      "name": "Analisis estatico de los scripts afectados",
+      "purpose": "Sin errores estáticos nuevos.",
+      "milestones": [
+        "H22"
+      ],
+      "type": "static",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "python"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "Sin errores estáticos nuevos.",
+      "pass_criteria": [
+        "Exit 0 y sin errores de motor.",
+        "Sin errores estáticos nuevos."
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [],
+      "log_path": "evidence/static_final.json",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${PYTHON_BIN}",
+        "args": [
+          "-X",
+          "utf8",
+          "tools/pipeline/check_godot_static.py",
+          "scripts/ai/ninja_enemy.gd",
+          "scripts/world/ninja_test_range.gd",
+          "scripts/combat/hitscan.gd",
+          "scripts/main.gd",
+          "tests/integration/ninja_test.gd",
+          "tools/art/ninja_probe.gd",
+          "--json",
+          "${EVIDENCE_DIR}/static_final.json"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-IMPORT",
+      "name": "Ninja: import",
+      "purpose": "Exit 0 sin errores de motor",
+      "milestones": [
+        "H22"
+      ],
+      "type": "import",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "Exit 0 sin errores de motor",
+      "pass_criteria": [
+        "Exit 0 sin errores de motor"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [],
+      "log_path": "evidence/final_01/import.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--editor",
+          "--import",
+          "--quit"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-NINJA",
+      "name": "Ninja: ninja",
+      "purpose": "8 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "8 casos PASS sin omisiones",
+      "pass_criteria": [
+        "8 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/ninja.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/ninja_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\ninja_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-ENEMY",
+      "name": "Ninja: enemy",
+      "purpose": "13 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "13 casos PASS sin omisiones",
+      "pass_criteria": [
+        "13 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/enemy.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/enemy_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\enemy_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-COMBAT",
+      "name": "Ninja: combat",
+      "purpose": "15 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "15 casos PASS sin omisiones",
+      "pass_criteria": [
+        "15 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/combat.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/combat_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\combat_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-WEAPONS",
+      "name": "Ninja: weapons",
+      "purpose": "11 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "11 casos PASS sin omisiones",
+      "pass_criteria": [
+        "11 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/weapons.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/weapons_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\weapons_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-DEFLECT",
+      "name": "Ninja: deflect",
+      "purpose": "6 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "6 casos PASS sin omisiones",
+      "pass_criteria": [
+        "6 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/deflect.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/deflect_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\deflect_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-ULTIMATES",
+      "name": "Ninja: ultimates",
+      "purpose": "18 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "18 casos PASS sin omisiones",
+      "pass_criteria": [
+        "18 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/ultimates.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/ultimates_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\ultimates_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-MAIN_SCENE",
+      "name": "Ninja: main_scene",
+      "purpose": "9 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "9 casos PASS sin omisiones",
+      "pass_criteria": [
+        "9 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/main_scene.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/main_scene_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\main_scene_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-PAUSE_MENU",
+      "name": "Ninja: pause_menu",
+      "purpose": "12 casos PASS sin omisiones",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "12 casos PASS sin omisiones",
+      "pass_criteria": [
+        "12 casos PASS sin omisiones"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/pause_menu.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+          "-a",
+          "res://tests/integration/pause_menu_test.gd",
+          "--ignoreHeadlessMode",
+          "-rd",
+          "${EVIDENCE_DIR}\\pause_menu_reports"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-GRAPHICS",
+      "name": "Ninja: graphics",
+      "purpose": "67 huesos, diez clips, agarre de ambas manos en clips y transiciones, defensa y pausa PASS; capturas reales",
+      "milestones": [
+        "H22"
+      ],
+      "type": "graphics",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "67 huesos, diez clips, agarre de ambas manos en clips y transiciones, defensa y pausa PASS; capturas reales",
+      "pass_criteria": [
+        "67 huesos, diez clips, agarre de ambas manos en clips y transiciones, defensa y pausa PASS; capturas reales"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/graphics.stdout.log",
+      "artifacts": [
+        "evidence/final_01/graphics/probe.json"
+      ],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--path",
+          ".",
+          "--windowed",
+          "--position",
+          "4000,4000",
+          "--resolution",
+          "1280x720",
+          "--audio-driver",
+          "Dummy",
+          "--fixed-fps",
+          "60",
+          "--quit-after",
+          "1200",
+          "-s",
+          "res://tools/art/ninja_probe.gd",
+          "--",
+          "--output=${EVIDENCE_DIR}\\graphics"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-SMOKE",
+      "name": "Ninja: smoke",
+      "purpose": "Exit 0 sin errores de motor",
+      "milestones": [
+        "H22"
+      ],
+      "type": "regression",
+      "critical": true,
+      "owner": "CODEX",
+      "requires": [
+        "godot"
+      ],
+      "preconditions": [
+        "Código y derivados del candidato indicado; evidencia en un directorio nuevo.",
+        "Pruebas con fixtures aislados; no usar la partida real."
+      ],
+      "cwd": ".",
+      "expected": "Exit 0 sin errores de motor",
+      "pass_criteria": [
+        "Exit 0 sin errores de motor"
+      ],
+      "fail_criteria": [
+        "Errores, casos omitidos, informe ausente o resultado distinto del esperado."
+      ],
+      "timeout_seconds": 300,
+      "depends_on": [
+        "D086-IMPORT"
+      ],
+      "log_path": "evidence/final_01/smoke.stdout.log",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": null,
+      "command": {
+        "executable": "${GODOT_BIN}",
+        "args": [
+          "--headless",
+          "--path",
+          ".",
+          "--fixed-fps",
+          "60",
+          "--quit-after",
+          "600",
+          "--",
+          "--save-slot=d086_final_20261221"
+        ]
+      },
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "D086-VISUAL",
+      "name": "Revisión del ninja por el creador",
+      "purpose": "Aprobar agarre, poses y combate de prueba",
+      "milestones": [
+        "H22"
+      ],
+      "type": "manual",
+      "critical": false,
+      "owner": "CREATOR",
+      "requires": [
+        "godot",
+        "desktop"
+      ],
+      "preconditions": [
+        "Proyecto importado y partida de prueba."
+      ],
+      "cwd": ".",
+      "expected": "Aceptación expresa del creador",
+      "pass_criteria": [
+        "Aceptación expresa del creador."
+      ],
+      "fail_criteria": [
+        "Agarre o transición rechazados por el creador."
+      ],
+      "timeout_seconds": 900,
+      "depends_on": [
+        "D086-GRAPHICS"
+      ],
+      "log_path": "evidence/manual/revision.md",
+      "artifacts": [],
+      "initial_status": "NOT_RUN",
+      "manual": {
+        "scene": "scenes/main.tscn",
+        "open": "Abrir project.godot en Godot 4.7.2.",
+        "run": "F5",
+        "controls": [
+          "WASD",
+          "F",
+          "Clic izquierdo",
+          "R",
+          "Q",
+          "Esc"
+        ],
+        "initial_state": "F5, arena, al fondo izquierdo junto a NINJA // TEST ENEMY",
+        "steps": [
+          "Acercarse al ninja y revisar manos alrededor de la empuñadura en guardia y desplazamiento.",
+          "Provocar combate: defensa frontal con rebote visible y tres ataques con recuperación. Probar disparos por la espalda y melee.",
+          "Matarlo, pulsar F en su consola para reiniciarlo, comprobar pausa y Dead Eye."
+        ],
+        "repeat": "Repetir tras cambios de rig, animación o combate."
+      }
+    }
+  ]
+}

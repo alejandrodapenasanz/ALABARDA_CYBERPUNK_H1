@@ -1,5 +1,9 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 y B7 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
+## D-086 · Ninja de pruebas · 2026-12-21
+
+`NinjaEnemy` extiende Enemy; adapta el modelo, la cabeza animada y la defensa. Hitscan consulta opcionalmente al deflector antes de aplicar daño; los otros objetivos conservan su ruta. La bala devuelta usa DamageProjectile y los mismos límites de paredes. `NinjaTestRange` aloja un único enemigo y su reinicio con F. Animaciones avanzadas manualmente con WorldClock; pruebas y poses en tools/art.
+
 ## D-084/D-085 · Revólver a una mano · 2026-12-18
 
 `prepare_revolver_eotech.py` separa los brazos por pesos Left/Right, articula Right1/Right2 con offsets locales constantes en los 19 clips y retira los dos discos traseros de sightdot. `RevolverViewmodel` etiqueta ambas mallas como brazos y añade visibilidad de `PSXSupportArm` a cada clip: solo visible en recarga. El rig y la envolvente mecánica no cambian.

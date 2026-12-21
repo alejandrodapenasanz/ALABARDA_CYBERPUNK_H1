@@ -1,5 +1,7 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+**2026-12-21 · D-086**. Ninja de pruebas con rig Blender, agarre de katana, guardia, defensa que rebota balas y tres ataques. F reinicia al oponente en la consola NINJA, al fondo izquierdo de la arena. C `1706d5c`; estático, importación, 92 regresiones, arranque y sonda gráfica PASS. Aprobación visual pendiente. Sin merge ni push; B8 no iniciado. [Entrega](../validation/B07/ninja_20261221/TEST_HANDOFF.md).
+
 **2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](../validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
 
 **2026-12-16 · D-083**. HUD de la Aimbot (`scripts/ui/aimbot_hud.gd`): anillo del cono, temporizador y fijación; sustituye a los rombos de texto. Sin commit en `B6-B7`. [Resultados](../validation/B07/aimbot_hud_20261216/TEST_RESULTS.md). Estático, importación, 205 unitarias, 237 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
