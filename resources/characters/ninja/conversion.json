@@ -1,0 +1,71 @@
+{
+  "source": "assets\\NPC\\Modern Rebel Soldier Character\\ninja_character_psx_style.glb",
+  "source_sha256": "4ea8c24fb0294c156512c6de1aa5e0042d5136b11f1dd9b2f175ef50ab8893e6",
+  "attribution": {
+    "author": "vinrax (https://sketchfab.com/vinrax)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/ninja-character-psx-style-160f0a294cee42979c782f63c0becb03",
+    "title": "Ninja Character PSX Style"
+  },
+  "blender": "4.5.3 LTS",
+  "bones": 67,
+  "meshes": {
+    "NinjaBody": {
+      "vertices": 733,
+      "triangles": 924
+    },
+    "NinjaKatana": {
+      "vertices": 32,
+      "triangles": 33
+    }
+  },
+  "height_m": 1.75,
+  "scale": 1.0558708366137142,
+  "clips": {
+    "guard": {
+      "duration": 2.0,
+      "loop": true
+    },
+    "walk": {
+      "duration": 0.8,
+      "loop": true
+    },
+    "run": {
+      "duration": 0.48333333333333334,
+      "loop": true
+    },
+    "defense": {
+      "duration": 1.0,
+      "loop": true
+    },
+    "parry": {
+      "duration": 0.24166666666666667,
+      "loop": false
+    },
+    "attack_slash": {
+      "duration": 1.1,
+      "loop": false
+    },
+    "attack_sweep": {
+      "duration": 1.1,
+      "loop": false
+    },
+    "attack_thrust": {
+      "duration": 1.1,
+      "loop": false
+    },
+    "hit": {
+      "duration": 0.3,
+      "loop": false
+    },
+    "death": {
+      "duration": 1.0,
+      "loop": false
+    }
+  },
+  "finger_vertices_reweighted": {
+    "L": 46,
+    "R": 48
+  },
+  "export_sha256": "f9728fe4ddb978594d46519399dff5463e7a8a7a090cf31d0352624a778d43fa"
+}

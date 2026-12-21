@@ -1,5 +1,11 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-086 · A-029 Ninja Character PSX Style · 2026-12-19
+
+Modelo GLB suministrado por el creador en `assets/NPC/Modern Rebel Soldier Character/ninja_character_psx_style.glb`; es un recurso distinto del soldado de esa carpeta. Autor **vinrax**, [fuente](https://sketchfab.com/3d-models/ninja-character-psx-style-160f0a294cee42979c782f63c0becb03), versión sin numerar. `asset.extras` del original identifica título, autor, fuente y **CC BY 4.0**. Consulta del 19-12-2026: ficha no accesible con el navegador; se conserva la declaración incrustada y su hash, sin fingir verificación web de la ficha. [Licencia oficial](https://creativecommons.org/licenses/by/4.0/): permite adaptación, redistribución y uso comercial con atribución, enlace e indicación de cambios, sin restricciones adicionales.
+
+Encargo local: preparar el rig existente en Blender, crear guardia, defensa con rebote de balas y ataques, e incorporar un enemigo de pruebas a la arena. Se conservan malla, UV y textura; se normalizan pose de enlace/escala/orientación y se crean diez animaciones propias. Los pesos originales se conservan salvo en 46 vértices de la mano izquierda y 48 de la derecha: se vinculan a los dedos para cerrar el agarre, pues las manos originales solo seguían las muñecas. Fuente editable `art_sources/ninja/ninja.blend`, conversor `tools/art/prepare_ninja.py`, derivados e inventario `resources/characters/ninja/`. Original intacto. Atribución en THIRD_PARTY_NOTICES. No se integra el soldado contiguo ni se inicia B8; aceptación visual pendiente del creador.
+
 ## D-085 · Pulgar y mira del revólver · 2026-12-18
 
 Revisión local de A-018/A-008 a partir de la captura del creador: retirada de dos discos traseros `sightdot` (52 caras) en los derivados FPS y de exposición; ajuste de la articulación del pulgar derecho sobre el rig existente. No se incorpora la captura como textura. Originales y licencias conservados; producción reproducible en `tools/art/prepare_revolver_eotech.py`, inventario en `resources/local_experiments/revolver_eotech/conversion.json`.

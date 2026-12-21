@@ -1,5 +1,13 @@
 # DECISIONS — registro maestro vigente
 
+## D-086 · Ninja con rig, guardia, defensa y ataques en la arena · 2026-12-20 · APROBADA como encargo
+
+El creador pide adaptar con Blender el ninja suministrado y ponerlo como enemigo de pruebas; amplía el encargo con pose de guardia, defensa que rebote balas y ataques, y exige que agarre la katana. El GLB ya trae 67 huesos y pesos de cuerpo, pero no animaciones; sus manos estaban vinculadas solo a las muñecas. Se prepara ese rig, se añaden pesos a los dedos y diez clips propios. Guardia y defensa usan las dos manos sobre la empuñadura; corte descendente, barrido y estocada alternan con recuperación. Escala de pie 1,75 m, fuente editable `.blend`, original conservado. Reutiliza A-029 de vinrax, CC BY 4.0 según metadatos suministrados; [registro](ASSET_REGISTRY.md).
+
+Un solo `NinjaEnemy` en el fondo izquierdo de la arena F5; consola **NINJA // TEST ENEMY**, F reinicia al oponente. Reutiliza `Enemy` para navegación, visión, aviso de ataque, hitboxes, salud y muerte. Cabeza vinculada a la pose real. Defensa frontal temporal contra hitscan y proyectiles: devuelve la bala como proyectil visible, sin seguimiento; se puede esquivar y las paredes la detienen. Una reflexión por bala. Al levantar la katana, entre defensas, durante ataques y en recuperación queda expuesto. No bloquea melee ni impactos por la espalda. Guardia, animaciones y efectos siguen Dead Eye y la pausa.
+
+Parámetros solo de prueba: salud/daño/cadencia del squishy existente, detección a 10 m, guardia con 0,16 s de preparación + 0,85 s de bloqueo y 1,45 s de descanso, cono frontal de 120°. Sin alarma ni incorporación al contrato. La petición no aprueba balance ni acabado; aprobación visual pendiente. Se conserva `B6-B7`, sin merge, push ni inicio de B8.
+
 ## D-085 · Pulgar derecho y dos discos de la mira del revólver · 2026-12-18 · APROBADA como encargo
 
 Tras D-084, el creador señala que el pulgar derecho no se ve bien y pide retirar las dos formas redondas marcadas en su captura. Son los dos discos traseros del material `sightdot`. Se retiran de los modelos FPS y del mundo, conservando el visor y el disco delantero. Se ajusta la articulación del pulgar derecho para apoyarlo por fuera de la empuñadura; conserva las animaciones del resto de la mano y del arma, escala y encuadre. Se mantiene el agarre a una mano de D-084 y la izquierda solo durante recargas. Aprobación visual pendiente; sin merge ni push.

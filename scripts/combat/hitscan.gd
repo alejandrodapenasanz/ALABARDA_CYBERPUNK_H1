@@ -24,5 +24,9 @@ static func fire(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3, i
     if hit.collider is Hitbox:
         var box: Hitbox = hit.collider
         result.zone = box.zone
+        if box.deflector != null and box.deflector.has_method("try_deflect_hitscan") \
+                and box.deflector.try_deflect_hitscan(info, (to - from).normalized(), hit.position):
+            result["deflected"] = true
+            return result
         result.applied = box.receive_hit(info, hit.position)
     return result

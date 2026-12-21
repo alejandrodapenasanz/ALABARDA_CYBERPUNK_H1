@@ -60,6 +60,7 @@ var energy_bar: ProgressBar
 var energy_label: Label
 var restart_left := -1.0
 var sector: InfiltrationSector
+var ninja_range: NinjaTestRange
 var navigation: NavigationRegion3D
 ## B6 · Contract of this attempt (null outside a contract session).
 var contract: YakuzaContract
@@ -131,6 +132,9 @@ func _ready() -> void:
         if not success:
             _feedback("WAIT FOR THE ACTIVE ULTIMATE TO END", 1.5))
     _setup_targets_and_hazards()
+    ninja_range = NinjaTestRange.new()
+    ninja_range.name = "NinjaTestRange"
+    add_child(ninja_range)
     difficulty_console = _add_console(Vector3(-16, 1.4, 4), "F  ·  DIFFICULTY: change (restarts the attempt)",
             _on_difficulty_console)
     var difficulty_label := Label3D.new()

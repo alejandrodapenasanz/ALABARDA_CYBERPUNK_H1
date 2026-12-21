@@ -69,3 +69,8 @@ D-058 añade una superficie cilíndrica con textura propia y una pose sobre A-00
 No se declara permiso comercial o de distribución ni se publica esta revisión.
 Detalle y hashes en `docs/ASSET_REGISTRY.md` y
 `resources/local_experiments/beretta_m9/texture_revision.json`.
+# Ninja Character PSX Style (D-086 / A-029)
+
+"Ninja Character PSX Style" by vinrax (https://sketchfab.com/vinrax), supplied GLB from https://sketchfab.com/3d-models/ninja-character-psx-style-160f0a294cee42979c782f63c0becb03.
+Licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ (attribution and license recorded in the supplied GLB's asset.extras).
+Changes by ALABARDA, 2026-12-19: bind-pose and scale normalization, Blender rig preparation, original guard, movement, defense, attack, hit and death animations, and Godot integration. No endorsement by the original author is implied. Original supplied model remains unchanged.
