@@ -1,5 +1,9 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-087 · Física sobre A-029 y figuras provisionales · 2026-12-22
+
+Se reutilizan el GLB y `.blend` del ninja de D-086 sin modificar sus bytes, UV, pesos ni animaciones. El ragdoll se construye en Godot; al morir cambia únicamente la jerarquía/pose de la instancia y suelta la katana. Los demás enemigos y el jefe conservan mallas/materiales procedurales del proyecto. No se incorpora ningún recurso de las demos enlazadas por la guía de Godot; código propio usando la API del motor. Atribución de vinrax y condiciones CC BY 4.0 de A-029 intactas. Sin nuevos recursos de terceros.
+
 ## D-086 · A-029 Ninja Character PSX Style · 2026-12-19
 
 Modelo GLB suministrado por el creador en `assets/NPC/Modern Rebel Soldier Character/ninja_character_psx_style.glb`; es un recurso distinto del soldado de esa carpeta. Autor **vinrax**, [fuente](https://sketchfab.com/3d-models/ninja-character-psx-style-160f0a294cee42979c782f63c0becb03), versión sin numerar. `asset.extras` del original identifica título, autor, fuente y **CC BY 4.0**. Consulta del 19-12-2026: ficha no accesible con el navegador; se conserva la declaración incrustada y su hash, sin fingir verificación web de la ficha. [Licencia oficial](https://creativecommons.org/licenses/by/4.0/): permite adaptación, redistribución y uso comercial con atribución, enlace e indicación de cambios, sin restricciones adicionales.

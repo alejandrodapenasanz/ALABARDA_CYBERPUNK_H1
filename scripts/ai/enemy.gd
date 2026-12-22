@@ -77,6 +77,8 @@ var last_projectile: DamageProjectile
 var alarm_target: AlarmPanel = null
 ## H12 · As a corpse: already found by some enemy (found once).
 var discovered := false
+## D-087: created on death; owns physical bodies through the enemy's visual skeleton.
+var ragdoll: EnemyRagdoll
 
 var _player: PlayerController
 var _path := PackedVector3Array()
@@ -290,11 +292,11 @@ func _look_for_corpses(dt: float) -> void:
         var corpse := node as Enemy
         if corpse == null or corpse == self or corpse.discovered:
             continue
-        var point := corpse.global_position + Vector3(0, 0.4, 0)
+        var point := corpse.corpse_position()
         if EnemyPerception.can_see(space, eye_position(), forward(), point, archetype.vision_fov_deg, range_m):
             corpse.discovered = true
-            brain.notify(corpse.global_position, EnemyBrain.Clue.CORPSE)
-            corpse_found.emit(self, corpse, corpse.global_position)
+            brain.notify(point, EnemyBrain.Clue.CORPSE)
+            corpse_found.emit(self, corpse, point)
             return
 
 
@@ -593,6 +595,7 @@ func _on_damaged(info: DamageInfo, _applied: float) -> void:
 
 
 func _on_died() -> void:
+    var momentum := velocity
     remove_from_group(NoiseEvents.LISTENER_GROUP)
     add_to_group(CORPSE_GROUP)
     cancel_alarm_run()
@@ -603,11 +606,23 @@ func _on_died() -> void:
     body_hitbox.collision_layer = 0
     head_hitbox.collision_layer = 0
     collision_layer = 0
-    collision_mask = PhysicsLayers.WORLD
-    visual.rotation.x = -PI * 0.5
-    visual.position = Vector3(0, archetype.body_radius_m * 0.6, archetype.body_height_m * 0.45)
+    collision_mask = 0
+    _start_ragdoll.call_deferred(momentum)
     _refresh_look()
     defeated.emit(self)
+
+
+func _start_ragdoll(momentum: Vector3) -> void:
+    if not is_inside_tree() or ragdoll != null:
+        return
+    ragdoll = EnemyRagdoll.new()
+    add_child(ragdoll)
+    ragdoll.from_greybox(visual, archetype.body_height_m, archetype.body_radius_m)
+    ragdoll.start(health.last_damage, momentum, forward())
+
+
+func corpse_position() -> Vector3:
+    return ragdoll.corpse_position() if ragdoll != null else global_position + Vector3(0, 0.4, 0)
 
 
 func _on_armor_broken() -> void:

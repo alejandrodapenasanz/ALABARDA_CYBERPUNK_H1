@@ -45,6 +45,7 @@ var body_hitbox: Hitbox
 var head_hitbox: Hitbox
 var phase_change_count := 0
 var history: Array[String] = []
+var ragdoll: EnemyRagdoll
 var _telegraph_root: Node3D
 var _lines: Array[MeshInstance3D] = []
 var _disc: MeshInstance3D
@@ -266,21 +267,30 @@ func _start_phase_2() -> void:
 
 
 func _on_died() -> void:
+    var momentum := velocity * WorldClock.scale
     _enter(State.DEAD, 0.0)
     _set_telegraph(false)
     _show_disc_off()
     collision_layer = 0
+    collision_mask = 0
     body_hitbox.collision_layer = 0
     head_hitbox.collision_layer = 0
     velocity = Vector3.ZERO
     clear_shurikens()
-    if _visual_root() != null:
-        _visual_root().rotation.x = -PI * 0.5
-        _visual_root().position = Vector3(0, RADIUS * 0.6, HEIGHT * 0.45)
+    _start_ragdoll.call_deferred(momentum)
     _label.text = "%s · DEFEATED" % config.display_name
     if not _defeated_emitted:
         _defeated_emitted = true
         defeated.emit(self)
+
+
+func _start_ragdoll(momentum: Vector3) -> void:
+    if not is_inside_tree() or ragdoll != null:
+        return
+    ragdoll = EnemyRagdoll.new()
+    add_child(ragdoll)
+    ragdoll.from_greybox(_visual_root(), HEIGHT, RADIUS)
+    ragdoll.start(health.last_damage, momentum, -global_basis.z)
 
 
 ## Removes every shuriken still flying in this scene (victory, death of the boss).

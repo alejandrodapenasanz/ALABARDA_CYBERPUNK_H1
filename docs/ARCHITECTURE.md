@@ -1,5 +1,13 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 y B7 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
+## D-087 · Muerte física · 2026-12-22
+
+`EnemyRagdoll` se crea solo al morir desde Enemy/NinjaEnemy/YakuzaBoss. El ninja pausa AnimationPlayer y usa su Skeleton3D; los greybox crean siete huesos y distribuyen sus mallas entre los cuerpos, dividiendo las piernas en rodilla. PhysicalBoneSimulator3D aplica la simulación; codos/rodillas usan bisagra limitada y el resto articulaciones 6DOF con traslación bloqueada. Los conos del primer prototipo fueron inestables en algunas poses de ataque; no se usan en la entrega.
+
+La mano de apoyo importada precede en índice a su padre anatómico. Tras restaurar ese padre al morir, `modification_processed` reaplica la pose física de la mano antes del skinning; la prueba compara todos los huesos físicos con la pose renderizada. La katana conserva su skin y simula por separado. `RagdollBone` integra gravedad/amortiguación según WorldClock, reescala velocidades al cambiar Dead Eye y conserva Engine.time_scale=1. La pausa del árbol detiene el sistema. Tras movimiento bajo sostenido se solicita reposo al servidor físico; no se eliminan cadáveres por tiempo.
+
+DamageInfo incorpora dirección entrante (copia por zona); hitscan y proyectiles la rellenan al contacto sin modificar el evento original. La física usa capa 0/máscara WORLD; las cápsulas vivas y hitboxes quedan sin capas/máscaras de bloqueo al morir. `Enemy.corpse_position()` devuelve la pelvis simulada para percepción/alarma. El reinicio o cambio de escena libera el rig completo. No se modifica la configuración global de física ni el modelo de guardado.
+
 ## D-086 · Ninja de pruebas · 2026-12-21
 
 `NinjaEnemy` extiende Enemy; adapta el modelo, la cabeza animada y la defensa. Hitscan consulta opcionalmente al deflector antes de aplicar daño; los otros objetivos conservan su ruta. La bala devuelta usa DamageProjectile y los mismos límites de paredes. `NinjaTestRange` aloja un único enemigo y su reinicio con F. Animaciones avanzadas manualmente con WorldClock; pruebas y poses en tools/art.

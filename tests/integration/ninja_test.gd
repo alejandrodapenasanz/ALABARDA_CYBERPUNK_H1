@@ -166,11 +166,12 @@ func test_world_clock_scales_guard_and_animation_and_death_rewards_once() -> voi
     ninja.health.apply_damage(DamageInfo.create(1000, DamageInfo.MELEE, player))
     assert_bool(ninja.is_defending()).is_false()
     assert_int(ninja.head_hitbox.collision_layer).is_equal(0)
-    assert_str(ninja.animator.current_animation).is_equal("death")
+    assert_bool(ninja.animator.active).is_false()
     ninja.health.apply_damage(DamageInfo.create(1000, DamageInfo.MELEE, player))
     assert_float(player.energy.energy).is_equal(15.0)
-    ninja.step(0.5)
-    assert_float(ninja.animator.current_animation_position).is_greater(0.4)
+    await _frames(3)
+    assert_bool(ninja.ragdoll.started).is_true()
+    assert_bool(ninja.ragdoll.simulator.is_simulating_physics()).is_true()
 
 
 func test_training_console_replaces_dead_opponent_without_duplicates() -> void:

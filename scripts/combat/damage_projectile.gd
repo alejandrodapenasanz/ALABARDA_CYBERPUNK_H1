@@ -60,7 +60,9 @@ func step(delta: float) -> void:
         if hit.collider is Hitbox and deflectable and (hit.collider as Hitbox).deflector != null                 and (hit.collider as Hitbox).deflector.try_deflect(self, hit.position):
             return  # redirected: keeps flying from the contact point with its new owner/direction
         if hit.collider is Hitbox and info != null:
-            applied = (hit.collider as Hitbox).receive_hit(info, hit.position)
+            var contact := info.for_zone(info.hit_zone, 1.0, hit.position)
+            contact.direction = direction
+            applied = (hit.collider as Hitbox).receive_hit(contact, hit.position)
         _finish(hit.collider, applied)
         return
     global_position = to

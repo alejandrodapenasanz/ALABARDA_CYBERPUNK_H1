@@ -2,7 +2,7 @@ class_name NinjaEnemy
 extends Enemy
 ## D-086 · Arena test enemy. Shared Enemy AI/damage/navigation with a Blender-skinned visual.
 ## Guard -> visible defensive window -> exposed recovery; three alternating katana attacks.
-## All timing follows WorldClock, including the death animation and deflection sparks.
+## All timing follows WorldClock, including physical death and deflection sparks.
 
 signal bullet_deflected(at: Vector3)
 
@@ -55,6 +55,9 @@ func step(delta: float) -> void:
     if health == null or not is_finite(delta) or delta <= 0.0:
         return
     var dt := WorldClock.world_delta(delta)
+    if health.is_dead():
+        _update_spark(dt)
+        return
     if not health.is_dead():
         _update_guard(dt)
         super.step(delta)
@@ -122,16 +125,25 @@ func _start_windup() -> void:
 
 func _on_damaged(info: DamageInfo, applied: float) -> void:
     super._on_damaged(info, applied)
-    if not health.is_dead() and attack_phase == AttackPhase.IDLE and guard_age < 0.0:
+    if health.health > 0.0 and attack_phase == AttackPhase.IDLE and guard_age < 0.0:
         _play(&"hit", 0.04, true)
         _one_shot_left = 0.3
 
 
 func _on_died() -> void:
+    animator.pause()
+    animator.active = false
     super._on_died()
-    visual.transform = Transform3D.IDENTITY
     guard_age = -1.0
-    _play(&"death", 0.08, true)
+
+
+func _start_ragdoll(momentum: Vector3) -> void:
+    if not is_inside_tree() or ragdoll != null:
+        return
+    ragdoll = EnemyRagdoll.new()
+    add_child(ragdoll)
+    ragdoll.from_ninja(skeleton)
+    ragdoll.start(health.last_damage, momentum, forward())
 
 
 func _play(clip: StringName, blend: float = 0.1, restart := false) -> void:

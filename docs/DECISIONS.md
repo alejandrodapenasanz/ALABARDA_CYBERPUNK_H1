@@ -1,5 +1,13 @@
 # DECISIONS — registro maestro vigente
 
+## D-087 · Ragdoll de enemigos · 2026-12-22 · APROBADA como encargo
+
+El creador pide muertes realistas mediante ragdoll y aporta la [guía oficial de Godot](https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html). El encargo abarca al ninja, los tres arquetipos provisionales y el jefe; no cambia la muerte del jugador ni inicia B8. `PhysicalBoneSimulator3D` y `PhysicalBone3D` toman la pose actual al morir, con articulaciones limitadas y reacción acotada en la dirección del impacto. Se cancela combate/animación; salud, recompensa única y victoria conservan su contrato.
+
+El ninja usa 17 cuerpos (incluida la katana que se suelta); dedos y huesos auxiliares siguen el rig sin física individual. Al morir se restaura la jerarquía anatómica de la mano derecha de D-086 y se libera el arma, conservando la pose global. Los enemigos provisionales y el jefe usan siete cuerpos articulados sobre sus piezas existentes. Las masas, fricción y fuerza de reacción son ajustes visuales provisionales, pendientes del creador.
+
+Los cadáveres colisionan con el escenario y respetan pausa/Dead Eye; no bloquean al jugador, enemigos ni rayos de combate. No hay colisión entre cadáveres ni autocolisión de extremidades, para evitar conflictos entre cápsulas que se solapan en las poses. La detección de cadáveres sigue la pelvis física. F en la consola del ninja destruye también los cuerpos anteriores. Se conserva el GLB, `.blend`, materiales y clips de D-086; el antiguo clip de muerte queda disponible como referencia, sustituido en gameplay por física. No se añaden assets externos. Rama `B6-B7`, aprobación visual pendiente, sin merge ni push.
+
 ## D-086 · Ninja con rig, guardia, defensa y ataques en la arena · 2026-12-20 · APROBADA como encargo
 
 El creador pide adaptar con Blender el ninja suministrado y ponerlo como enemigo de pruebas; amplía el encargo con pose de guardia, defensa que rebote balas y ataques, y exige que agarre la katana. El GLB ya trae 67 huesos y pesos de cuerpo, pero no animaciones; sus manos estaban vinculadas solo a las muñecas. Se prepara ese rig, se añaden pesos a los dedos y diez clips propios. Guardia y defensa usan las dos manos sobre la empuñadura; corte descendente, barrido y estocada alternan con recuperación. Escala de pie 1,75 m, fuente editable `.blend`, original conservado. Reutiliza A-029 de vinrax, CC BY 4.0 según metadatos suministrados; [registro](ASSET_REGISTRY.md).

@@ -19,6 +19,8 @@ var multiplier := 1.0
 var armor_multiplier := 1.0
 var source: Node = null
 var position := Vector3.ZERO
+## Incoming world direction, used only for the physical death reaction. Zero = unspecified.
+var direction := Vector3.ZERO
 
 
 static func create(base_amount: float, type: StringName = HITSCAN, from: Node = null) -> DamageInfo:
@@ -48,4 +50,5 @@ func for_zone(zone: StringName, zone_multiplier: float, at: Vector3 = Vector3.ZE
     copy.multiplier = multiplier * zone_multiplier
     copy.armor_multiplier = armor_multiplier
     copy.position = at
+    copy.direction = direction
     return copy
