@@ -8,6 +8,8 @@ El ninja usa 17 cuerpos (incluida la katana que se suelta); dedos y huesos auxil
 
 Los cadáveres colisionan con el escenario y respetan pausa/Dead Eye; no bloquean al jugador, enemigos ni rayos de combate. No hay colisión entre cadáveres ni autocolisión de extremidades, para evitar conflictos entre cápsulas que se solapan en las poses. La detección de cadáveres sigue la pelvis física. F en la consola del ninja destruye también los cuerpos anteriores. Se conserva el GLB, `.blend`, materiales y clips de D-086; el antiguo clip de muerte queda disponible como referencia, sustituido en gameplay por física. No se añaden assets externos. Rama `B6-B7`, aprobación visual pendiente, sin merge ni push.
 
+**Resultado 2026-12-22:** C `6be0920`, 147 regresiones, estático, importación, arranque y dos sondas gráficas PASS. [Entrega y límites](../validation/B07/ragdoll_20261222/TEST_HANDOFF.md). Aprobación visual pendiente.
+
 ## D-086 · Ninja con rig, guardia, defensa y ataques en la arena · 2026-12-20 · APROBADA como encargo
 
 El creador pide adaptar con Blender el ninja suministrado y ponerlo como enemigo de pruebas; amplía el encargo con pose de guardia, defensa que rebote balas y ataques, y exige que agarre la katana. El GLB ya trae 67 huesos y pesos de cuerpo, pero no animaciones; sus manos estaban vinculadas solo a las muñecas. Se prepara ese rig, se añaden pesos a los dedos y diez clips propios. Guardia y defensa usan las dos manos sobre la empuñadura; corte descendente, barrido y estocada alternan con recuperación. Escala de pie 1,75 m, fuente editable `.blend`, original conservado. Reutiliza A-029 de vinrax, CC BY 4.0 según metadatos suministrados; [registro](ASSET_REGISTRY.md).

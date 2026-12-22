@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-12-22" name="report_1" tests="4" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="contract_economy_test" package="tests/integration" timestamp="2026-12-22T08:50:29" hostname="localhost" tests="4" failures="0" errors="0" skipped="0" flaky="0" time="4.861">
+		<testcase name="test_victory_pays_the_breakdown_once_and_shows_it" classname="contract_economy_test" time="0.845">
+		</testcase>
+		<testcase name="test_detection_alarm_and_healing_remove_their_bonus" classname="contract_economy_test" time="0.801">
+		</testcase>
+		<testcase name="test_defeat_and_abandon_pay_nothing" classname="contract_economy_test" time="1.009">
+		</testcase>
+		<testcase name="test_each_new_victory_pays_again_and_the_board_shows_it" classname="contract_economy_test" time="2.181">
+		</testcase>
+	</testsuite>
+</testsuites>

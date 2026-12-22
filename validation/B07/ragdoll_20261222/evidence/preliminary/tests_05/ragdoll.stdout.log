@@ -1,0 +1,60 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mSet write reports to C:\dev\ALABARDA_RAGDOLL_D087\tests_05\ragdoll_reports[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ninja_starts_from_attack_pose_releases_sword_and_stops_combat[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ninja_starts_from_attack_pose_releases_sword_and_stops_combat[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ninja_lands_and_remains_stable_above_floor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ninja_lands_and_remains_stable_above_floor[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 107ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opposite_hits_produce_opposite_reactions[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opposite_hits_produce_opposite_reactions[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_raised_platform_and_wall_support_the_body[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_raised_platform_and_wall_support_the_body[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 67ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_slows_free_fall_and_restores_velocity_without_launching[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dead_eye_slows_free_fall_and_restores_velocity_without_launching[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_greybox_archetypes_and_boss_have_articulated_deaths[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_greybox_archetypes_and_boss_have_articulated_deaths[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 86ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_frees_every_physical_body_and_corpse_clue_tracks_pelvis[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reset_frees_every_physical_body_and_corpse_clue_tracks_pelvis[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 33ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_combat_pose_can_die_at_ground_level_without_exploding[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_combat_pose_can_die_at_ground_level_without_exploding[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 402ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rendered_skeleton_matches_physics_including_reparented_support_hand[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/integration/ragdoll_test.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_rendered_skeleton_matches_physics_including_reparented_support_hand[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 56ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;255;69;0mExpecting to be less than:[0m
+ [38;2;30;144;255m0.005000[0m but was [38;2;30;144;255m0.700931[0m[0m[38;2;173;216;230m	at 'test_rendered_skeleton_matches_physics_including_reparented_support_hand' in res://tests/integration/ragdoll_test.gd:193
+	at '_frames' in res://tests/integration/ragdoll_test.gd:23[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 9 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;178;34;34m[1m FAILED[0m[38;2;100;149;237m 844ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 9 test cases | 0 errors | 1 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (1/1)[0m
+[38;2;233;150;122mExecuted test cases : (9/9)[0m
+[38;2;233;150;122mTotal execution time: 844ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///C:%5Cdev/ALABARDA_RAGDOLL_D087/tests_05/ragdoll_reports/report_1/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///C:%5Cdev/ALABARDA_RAGDOLL_D087/tests_05/ragdoll_reports/report_1/index.html[0m
+[38;2;178;34;34mExit code: 100[0m
+Run dispose test resources

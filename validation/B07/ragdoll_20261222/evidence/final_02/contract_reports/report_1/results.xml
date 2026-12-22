@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-12-22" name="report_1" tests="13" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="contract_test" package="tests/integration" timestamp="2026-12-22T08:50:07" hostname="localhost" tests="13" failures="0" errors="0" skipped="0" flaky="0" time="17.594">
+		<testcase name="test_contract_attempt_builds_three_closed_floors_and_starts_on_floor_1" classname="contract_test" time="0.778">
+		</testcase>
+		<testcase name="test_outside_a_contract_session_nothing_is_built" classname="contract_test" time="0.674">
+		</testcase>
+		<testcase name="test_floors_are_closed_rooms" classname="contract_test" time="0.856">
+		</testcase>
+		<testcase name="test_floor_1_guards_patrol_on_the_baked_navigation" classname="contract_test" time="0.949">
+		</testcase>
+		<testcase name="test_sb27_real_elevator_sets_energy_150_and_keeps_health" classname="contract_test" time="3.075">
+		</testcase>
+		<testcase name="test_elevators_only_go_up_and_reach_the_boss_floor" classname="contract_test" time="0.862">
+		</testcase>
+		<testcase name="test_f_on_the_elevator_panel_rides_and_e_never_does" classname="contract_test" time="0.915">
+		</testcase>
+		<testcase name="test_death_fails_the_attempt_and_the_next_attempt_restarts_on_floor_1" classname="contract_test" time="1.229">
+		</testcase>
+		<testcase name="test_abandon_returns_to_the_safehouse_without_reward" classname="contract_test" time="1.038">
+		</testcase>
+		<testcase name="test_p011_start_needs_one_weapon_and_saves_the_chosen_difficulty" classname="contract_test" time="0.945">
+		</testcase>
+		<testcase name="test_floor_1_detection_fails_the_ghost_objective" classname="contract_test" time="0.751">
+		</testcase>
+		<testcase name="test_general_alarm_follows_the_player_to_the_next_floors" classname="contract_test" time="1.014">
+		</testcase>
+		<testcase name="test_three_difficulties_scale_the_contract_guards" classname="contract_test" time="4.475">
+		</testcase>
+	</testsuite>
+</testsuites>

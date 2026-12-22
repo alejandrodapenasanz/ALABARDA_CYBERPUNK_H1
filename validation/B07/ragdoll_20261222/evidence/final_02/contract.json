@@ -1,0 +1,48 @@
+{
+  "label": "contract",
+  "date": "2026-12-22T09:50:04.047170+01:00",
+  "cwd": "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+  "argv": [
+    "C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "C:\\dev\\ALABARDA_CYBERPUNK_H1",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+    "-a",
+    "res://tests/integration/contract_test.gd",
+    "--ignoreHeadlessMode",
+    "-rd",
+    "C:\\dev\\ALABARDA_RAGDOLL_D087\\final_01\\contract_reports"
+  ],
+  "powershell": "& 'C:/Users/aleja/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe' '--headless' '--path' 'C:\\dev\\ALABARDA_CYBERPUNK_H1' '--fixed-fps' '60' '-s' 'res://addons/gdUnit4/bin/GdUnitCmdTool.gd' '-a' 'res://tests/integration/contract_test.gd' '--ignoreHeadlessMode' '-rd' 'C:\\dev\\ALABARDA_RAGDOLL_D087\\final_01\\contract_reports'",
+  "exit_code": 0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "engine_errors": [],
+  "status": "PASS",
+  "code_commit": "6be092098c24a48f094df29ea948aecfe4853a31",
+  "junit": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "names": [
+      "test_contract_attempt_builds_three_closed_floors_and_starts_on_floor_1",
+      "test_outside_a_contract_session_nothing_is_built",
+      "test_floors_are_closed_rooms",
+      "test_floor_1_guards_patrol_on_the_baked_navigation",
+      "test_sb27_real_elevator_sets_energy_150_and_keeps_health",
+      "test_elevators_only_go_up_and_reach_the_boss_floor",
+      "test_f_on_the_elevator_panel_rides_and_e_never_does",
+      "test_death_fails_the_attempt_and_the_next_attempt_restarts_on_floor_1",
+      "test_abandon_returns_to_the_safehouse_without_reward",
+      "test_p011_start_needs_one_weapon_and_saves_the_chosen_difficulty",
+      "test_floor_1_detection_fails_the_ghost_objective",
+      "test_general_alarm_follows_the_player_to_the_next_floors",
+      "test_three_difficulties_scale_the_contract_guards"
+    ]
+  },
+  "declared_tests": 13
+}
