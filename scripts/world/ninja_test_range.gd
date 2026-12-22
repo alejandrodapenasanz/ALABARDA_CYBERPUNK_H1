@@ -32,6 +32,8 @@ func reset_enemy() -> bool:
     for child in get_children():
         if child is DamageProjectile:
             child.queue_free()
+        elif child is EnemyBlood:
+            child.clear()
     enemy = NinjaEnemy.new()
     enemy.name = "Ninja"
     enemy.archetype = BASE.duplicate()

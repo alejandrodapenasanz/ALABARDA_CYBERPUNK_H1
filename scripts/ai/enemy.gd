@@ -586,7 +586,8 @@ func _flat(v: Vector3) -> Vector3:
 
 # --- Health ---------------------------------------------------------------------------------------
 
-func _on_damaged(info: DamageInfo, _applied: float) -> void:
+func _on_damaged(info: DamageInfo, applied: float) -> void:
+    EnemyBlood.hit(self, info, applied)
     if health.is_dead() or info == null:
         return
     var source := info.source as Node3D
@@ -595,6 +596,7 @@ func _on_damaged(info: DamageInfo, _applied: float) -> void:
 
 
 func _on_died() -> void:
+    EnemyBlood.died(self)
     var momentum := velocity
     remove_from_group(NoiseEvents.LISTENER_GROUP)
     add_to_group(CORPSE_GROUP)

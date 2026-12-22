@@ -245,7 +245,8 @@ func _slash() -> void:
         hitbox.receive_hit(DamageInfo.create(config.slash_damage, DamageInfo.MELEE, self), target.global_position)
 
 
-func _on_damaged(_info: DamageInfo, _applied: float) -> void:
+func _on_damaged(info: DamageInfo, applied: float) -> void:
+    EnemyBlood.hit(self, info, applied)
     if state == State.INACTIVE:
         activate(target)
     if phase == 1 and not health.is_dead() and health.health <= health.max_health * config.phase_2_threshold:
@@ -267,6 +268,7 @@ func _start_phase_2() -> void:
 
 
 func _on_died() -> void:
+    EnemyBlood.died(self)
     var momentum := velocity * WorldClock.scale
     _enter(State.DEAD, 0.0)
     _set_telegraph(false)

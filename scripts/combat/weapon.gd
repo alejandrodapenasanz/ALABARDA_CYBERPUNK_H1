@@ -232,6 +232,7 @@ func _melee_sweep() -> Dictionary:
             continue
         struck[box.health.get_instance_id()] = true
         var info := DamageInfo.create(data.damage * damage_scale, DamageInfo.MELEE, shooter)
+        info.direction = direction
         info.armor_multiplier = data.armor_damage_scale
         _merge(result, {"hit": true, "collider": box, "position": hit.position, "zone": box.zone,
                 "applied": box.receive_hit(info, hit.position)})
