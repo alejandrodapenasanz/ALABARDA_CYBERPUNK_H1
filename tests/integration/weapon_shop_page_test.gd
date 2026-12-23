@@ -71,10 +71,13 @@ func test_weapons_window_shows_the_web_shop_instead_of_the_text_panel() -> void:
     for id in WeaponSlots.CATALOG_ORDER:
         assert_bool(page.has_hit("card_%s" % String(id))).is_true()
         assert_object(page._photos.get(id)).is_not_null()  # one photo viewport per product
-    # Other options keep the text panel.
+    # D-096: the other options are web pages of their own; the classic open() keeps the text panel.
     terminal.close_window()
     assert_bool(page.visible).is_false()
     assert_bool(terminal.open_window("FIRMWARE")).is_true()
+    assert_object(terminal.web_page).is_instanceof(FirmwarePage)
+    terminal.close()
+    assert_bool(terminal.open()).is_true()
     assert_object(terminal.web_page).is_null()
 
 

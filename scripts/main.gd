@@ -638,10 +638,11 @@ func _setup_hud() -> void:
     hud_feedback = _label(root, Vector2(24, 132), 20, Color("ddfaff"))
     hud_slots = _label(root, Vector2(24, 160), 18, Color("efde99"))
     hud_ultimate = _label(root, Vector2(24, 186), 18, Color("ff9fe8"))
-    hud_stealth = _label(root, Vector2(900, 16), 22, Color("ffc23d"))
-    hud_alarm = _label(root, Vector2(900, 46), 22, Color("ff4a4a"))
-    hud_progress = _label(root, Vector2(900, 76), 18, Color("9fe8b0"))
-    hud_contract = _label(root, Vector2(860, 104), 17, Color("ffcf6a"))
+    # D-095 · right column flush with the right edge: HomeVideo is wider than the old default font
+    hud_stealth = _right_label(root, 16, 20, Color("ffc23d"), HORIZONTAL_ALIGNMENT_RIGHT)
+    hud_alarm = _right_label(root, 44, 20, Color("ff4a4a"), HORIZONTAL_ALIGNMENT_RIGHT)
+    hud_progress = _right_label(root, 72, 18, Color("9fe8b0"), HORIZONTAL_ALIGNMENT_RIGHT)
+    hud_contract = _right_label(root, 100, 16, Color("ffcf6a"), HORIZONTAL_ALIGNMENT_LEFT)
     terminal = ShopTerminal.new()
     terminal.game_state = game_state
     terminal.player = player
@@ -668,10 +669,11 @@ func _setup_hud() -> void:
         boss_bar.bind(contract.boss)
     help_label = _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
     help_label.text = "WASD move  |  double tap WW/AA/SS/DD dash  |  SHIFT sprint  |  SPACE jump  |  F interact  |  E hold = heal\n" \
-            + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload  |  Q ultimate (DEAD EYE: CLICK mark, Q fire)\n" \
+            + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload\n" \
+            + "Q ultimate (DEAD EYE: CLICK mark, Q fire)  |  MOUSE look  |  ESC pause and options\n" \
             + "WEAPONS ON THE FLOOR: F pick up into the selected slot  |  ULTIMATES CONSOLE: F switch / Q activate\n" \
             + "DIFFICULTY CONSOLE: F change (restarts the attempt)  |  SAFEHOUSE (west door): PC / ARSENAL / WORKBENCH with F\n" \
-            + "MOUSE look  |  ESC pause and options  |  F1 hide this help  |  F10 PSX effect"
+            + "F1 hide this help  |  F10 PSX effect"
     if settings.first_launch:
         # H22 · onboarding while no options file exists (opening the game writes nothing, B4); it goes away
         # once the player saves any option (F1, F10 or the pause menu)
@@ -737,6 +739,19 @@ func _label(parent: Control, pos: Vector2, font_size: int, color: Color) -> Labe
     label.add_theme_color_override("font_color", color)
     label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     parent.add_child(label)
+    return label
+
+
+## D-095 · HUD label anchored to the top-right corner: it grows leftwards, so long lines never leave the
+## screen. `align` places the lines inside the block (RIGHT for one-liners, LEFT for lists).
+func _right_label(parent: Control, top: float, font_size: int, color: Color, align: HorizontalAlignment) -> Label:
+    var label := _label(parent, Vector2.ZERO, font_size, color)
+    label.horizontal_alignment = align
+    label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+    label.offset_left = -24.0
+    label.offset_right = -24.0
+    label.offset_top = top
     return label
 
 

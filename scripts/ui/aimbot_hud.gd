@@ -23,8 +23,10 @@ const RING_SPIN := 0.35  # rad/s
 const TIMER_RADIUS := 46.0
 const TIMER_SEGMENTS := 24
 const BLINK_BELOW_S := 2.0
-const SIZE := 16
-const SMALL := 16
+## D-097 · Size of the texts on the full-resolution label layer (HomeVideo reads best at 20 px).
+const LABEL_SIZE := 20
+## Lines of the caption block under the crosshair.
+const LINE_STEP := 30.0
 ## Milder RGB split than the damage HUD: thin magenta strokes fall apart with the default 1.0.
 const ABERRATION := 0.35
 
@@ -37,18 +39,16 @@ var ring_radius := 0.0
 var markers: Array[Dictionary] = []
 var age := 0.0
 
-var _font: FontFile
 var _viewport: SubViewport
 var _canvas: Control
 var _screen: TextureRect
+var _labels: Control
 
 
 func _ready() -> void:
     name = "AimbotHud"
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    _font = FONT.duplicate()
-    _font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
     _viewport = SubViewport.new()
     _viewport.name = "LowRes"
     _viewport.transparent_bg = true
@@ -73,6 +73,14 @@ func _ready() -> void:
     material.set_shader_parameter("aberration", ABERRATION)
     _screen.material = material
     add_child(_screen)
+    # D-097 · texts at full resolution over the CRT layer: inside it they were rasterised at half size
+    # without antialiasing and then split by the RGB aberration, which made them unreadable.
+    _labels = Control.new()
+    _labels.name = "Labels"
+    _labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _labels.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _labels.draw.connect(_paint_labels)
+    add_child(_labels)
     resized.connect(_fit_viewport)
     _fit_viewport()
     visible = false
@@ -102,6 +110,7 @@ func sync(ultimate: UltimateController, camera: Camera3D, shown: bool = true) ->
     visible = active
     markers.clear()
     if not active:
+        _labels.queue_redraw()
         return
     time_left = ultimate.time_left
     duration = ultimate.duration
@@ -118,6 +127,7 @@ func sync(ultimate: UltimateController, camera: Camera3D, shown: bool = true) ->
         markers.append({"pos": pos, "inside": pos.distance_to(center()) <= ring_radius,
                 "locked": head == ultimate.locked_head, "distance": origin.distance_to(point)})
     _canvas.queue_redraw()
+    _labels.queue_redraw()
 
 
 ## Screen radius of a cone of `full_deg` around the view axis (works for any FOV and aspect).
@@ -144,6 +154,7 @@ func _process(delta: float) -> void:
     if active:
         age += delta
         _canvas.queue_redraw()
+        _labels.queue_redraw()
 
 
 func _paint() -> void:
@@ -154,7 +165,17 @@ func _paint() -> void:
     _draw_timer(c)
     for marker in markers:
         _draw_marker(marker)
-    _draw_labels(c)
+
+
+## D-097 · Texts, drawn at full resolution: a tag on the locked head and a caption block under the
+## crosshair (name and seconds left, then how many heads are inside the ring).
+func _paint_labels() -> void:
+    if not active:
+        return
+    for marker in markers:
+        if marker.locked:
+            _draw_lock_tag(marker)
+    _draw_labels(center())
 
 
 func _draw_ring(c: Vector2) -> void:
@@ -189,9 +210,6 @@ func _draw_timer(c: Vector2) -> void:
         var from := -PI * 0.5 + i * step + step * 0.18
         var on := i < lit and not warn
         _arc(c, TIMER_RADIUS, from, from + step * 0.64, MAGENTA if on else Color(MAGENTA, 0.2), 6.0)
-    var seconds := "%04.1f" % maxf(time_left, 0.0)
-    _text(c + Vector2(-_width(seconds, SIZE) * 0.5, TIMER_RADIUS + 14.0), seconds, SIZE,
-            LOCK if time_left < BLINK_BELOW_S else MAGENTA)
 
 
 func _draw_marker(marker: Dictionary) -> void:
@@ -206,11 +224,6 @@ func _draw_marker(marker: Dictionary) -> void:
         for i in 5:
             points.append(p + Vector2.from_angle(spin + i * PI * 0.5) * 6.0)
         _polyline(points, LOCK, 4.0)
-        # Keep the tag clear of the timer ring while the lock sits on the crosshair.
-        var clear := TIMER_RADIUS + 12.0 - p.distance_to(center())
-        var tag := p + Vector2(maxf(half + 8.0, clear), -half)
-        _text(tag, "LOCK", SMALL, LOCK)
-        _text(tag + Vector2(0, 18), "%.1fM" % distance, SMALL, LOCK)
     elif marker.inside:
         _brackets(p, half, MAGENTA)
     else:
@@ -220,22 +233,41 @@ func _draw_marker(marker: Dictionary) -> void:
         _polyline(points, dim, 4.0)
 
 
+## Tag beside the locked head: LOCKED and its distance, clear of the timer ring.
+func _draw_lock_tag(marker: Dictionary) -> void:
+    var p: Vector2 = marker.pos
+    var half := clampf(260.0 / maxf(marker.distance, 0.1), 9.0, 30.0) + 5.0
+    var clear := TIMER_RADIUS + 16.0 - p.distance_to(center())
+    var tag := p + Vector2(maxf(half + 12.0, clear), -half + LABEL_SIZE * 0.5)
+    _text(tag, "LOCKED", LOCK)
+    _text(tag + Vector2(0, LABEL_SIZE + 8), "%.1f m" % marker.distance, LOCK)
+
+
 func _draw_labels(c: Vector2) -> void:
-    var r := ring_radius
-    var corner := c + Vector2(-r, -r) * 0.72
+    var y := maxf(screen_size().y * 0.78, c.y + ring_radius + 40.0)
+    var warn := time_left < BLINK_BELOW_S
     if age < BANNER_S:
-        var banner := "> AIMBOT.EXE  ONLINE"
+        var banner := "AIMBOT ONLINE"
         var shown := int(clampf(age / (BANNER_S * 0.4), 0.0, 1.0) * banner.length())
-        _text(corner + Vector2(-_width(banner, SMALL) + 8.0, -6.0), banner.substr(0, shown), SMALL, MAGENTA)
+        _caption(y, banner.substr(0, shown), MAGENTA)
     else:
-        var title := "ASSIST CONE %02d" % roundi(cone_deg)
-        _text(corner + Vector2(-_width(title, SMALL) + 8.0, -6.0), title, SMALL, Color(MAGENTA, 0.85))
+        _caption(y, "AIMBOT  %.1f s" % maxf(time_left, 0.0), LOCK if warn else MAGENTA)
+    _caption(y + LINE_STEP, heads_text(inside_count()), Color(MAGENTA, 0.9))
+
+
+func inside_count() -> int:
     var inside := 0
     for marker in markers:
         if marker.inside:
             inside += 1
-    var count := "TGT %02d" % inside
-    _text(c + Vector2(r, r) * 0.72 + Vector2(-4.0, 16.0), count, SMALL, Color(MAGENTA, 0.85))
+    return inside
+
+
+## D-097 · Plain-language count of the heads the assist can pull to.
+static func heads_text(count: int) -> String:
+    if count <= 0:
+        return "no head inside the ring"
+    return "1 head inside the ring" if count == 1 else "%d heads inside the ring" % count
 
 
 func _brackets(p: Vector2, half: float, color: Color) -> void:
@@ -267,18 +299,22 @@ func _polyline(points: PackedVector2Array, color: Color, width: float) -> void:
     _canvas.draw_polyline(points, color, width)
 
 
-func _width(text: String, font_size: int) -> float:
-    return CyborgDamageFx.char_width(font_size) * text.length()
+func _width(text: String) -> float:
+    return FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE).x
 
 
-## Fixed character grid, same as CyborgDamageFx, so the HUD fonts line up.
-func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:
-    var step := CyborgDamageFx.char_width(font_size)
+## D-097 · Text on the full-resolution label layer: HomeVideo at LABEL_SIZE on a dark plate, with a
+## dark offset copy, so it reads over targets and bright walls.
+func _text(pos: Vector2, text: String, color: Color) -> void:
     pos = pos.round()
-    # Dark plate behind the text so it reads over targets and bright walls.
-    _canvas.draw_rect(Rect2(pos + Vector2(-3, -font_size - 1), Vector2(step * text.length() + 6, font_size + 6)),
-            Color(SHADOW, 0.6 * color.a))
-    for i in text.length():
-        if text[i] != " ":
-            _canvas.draw_char(_font, pos + Vector2(i * step + 2, 2), text[i], font_size, Color(SHADOW, SHADOW.a * color.a))
-            _canvas.draw_char(_font, pos + Vector2(i * step, 0), text[i], font_size, color)
+    var width := _width(text)
+    _labels.draw_rect(Rect2(pos + Vector2(-6, -LABEL_SIZE - 2), Vector2(width + 12, LABEL_SIZE + 9)),
+            Color(SHADOW, 0.7 * color.a))
+    _labels.draw_string(FONT, pos + Vector2(2, 2), text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE,
+            Color(SHADOW, SHADOW.a * color.a))
+    _labels.draw_string(FONT, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE, color)
+
+
+## Centred line of the caption block under the crosshair.
+func _caption(y: float, text: String, color: Color) -> void:
+    _text(Vector2(screen_size().x * 0.5 - _width(text) * 0.5, y), text, color)

@@ -22,7 +22,6 @@ const GRID_COLUMNS := 4
 const CARD := Vector2(150.0, 150.0)
 const CARD_GAP := 10.0
 const PHOTO_SIZE := Vector2i(320, 192)
-const PIXEL_FONT := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const CATEGORIES: Array[Dictionary] = [
     {"id": "all", "label": "All products"},
     {"id": "sidearms", "label": "Sidearms"},
@@ -44,6 +43,8 @@ const BLURBS := {
     &"revolver": "Heavy-calibre six-shooter. Massive damage per round and a report that everyone in the building will hear.",
     &"uzi": "Compact automatic SMG with a large magazine. Spray, reload, repeat.",
 }
+const BANNER_ADS := ["drone", "visitor", "money"]
+const SIDE_ADS := ["smileys", "ringtones", "chrome"]
 const MARQUEE := "***  FREE DOOR DELIVERY ON EVERY ORDER  ***  ASSEMBLE IT ON YOUR WORKBENCH  ***  NO QUESTIONS ASKED  ***  NEW IN STOCK: UZI  ***  KAGE ARMS: TRUSTED SINCE 1999  "
 const LINK := Color("0000ee")
 const LINK_ACTIVE := Color("cc0000")
@@ -60,6 +61,8 @@ var category := "all"
 var product: StringName = &""
 ## Result of the last purchase, shown in a yellow box on the product page.
 var notice := ""
+## D-096 · Period banner ads; a click opens their pop-up (modal while open).
+var ads := RetroAds.new()
 var _rect := Rect2()
 var _canvas: Control
 ## Clickable areas of the last paint: [{rect: Rect2 (page units), action: Callable}].
@@ -68,20 +71,21 @@ var _hits: Array[Dictionary] = []
 var _photos: Dictionary = {}
 var _time := 0.0
 var _font: Font
-var _bold: FontVariation
-var _pixel: FontFile
+var _bold: Font
+## D-095 · Logo (Impact) and digital readouts (Courier New bold).
+var _logo: Font
+var _mono: Font
 
 
 func _ready() -> void:
     name = "WeaponShopPage"
     process_mode = Node.PROCESS_MODE_ALWAYS
     mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _font = ThemeDB.fallback_font
-    _bold = FontVariation.new()
-    _bold.base_font = _font
-    _bold.variation_embolden = 0.8
-    _pixel = PIXEL_FONT.duplicate()
-    _pixel.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+    # D-095 · period web fonts: a 2000s web shop in Verdana, its logo in Impact
+    _font = WebFonts.verdana()
+    _bold = WebFonts.verdana(true)
+    _logo = WebFonts.impact()
+    _mono = WebFonts.courier(true)
     _canvas = Control.new()
     _canvas.name = "Page"
     _canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -108,6 +112,7 @@ func open_page() -> void:
     category = "all"
     product = &""
     notice = ""
+    ads.close()
     for id in WeaponSlots.CATALOG_ORDER:
         _photo(id)
     refresh()
@@ -344,6 +349,9 @@ func _paint() -> void:
     else:
         _draw_catalog()
     _draw_footer(h)
+    if ads.is_open():
+        _hits.clear()  # modal: only the pop-up answers
+        ads.draw_popup(_canvas, BASE_WIDTH, h, _hit)
     _canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -353,15 +361,16 @@ func _draw_header() -> void:
         var x := BASE_WIDTH * i / bands
         _canvas.draw_rect(Rect2(x, 0, BASE_WIDTH / bands + 1.0, HEADER_H),
                 Color("1a0000").lerp(Color("8a0000"), float(i) / bands))
-    _canvas.draw_string(_pixel, Vector2(20, 42), "KAGE ARMS", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color.BLACK)
-    _canvas.draw_string(_pixel, Vector2(18, 40), "KAGE ARMS", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color("ffd000"))
-    _txt(Vector2(20, 58), "Quality hardware for discreet professionals  ·  Est. 1999", 11, Color("ffcc99"))
+    _canvas.draw_string(_logo, Vector2(20, 42), "KAGE ARMS", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color.BLACK)
+    _canvas.draw_string(_logo, Vector2(18, 40), "KAGE ARMS", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color("ffd000"))
+    _txt(Vector2(20, 58), "Quality hardware for discreet professionals  ·  Est. 1999", 10, Color("ffcc99"))
     _link(Vector2(250, 30), "[ HOME ]", 11, select_category.bind("all"), Color("ffffff"), "home_banner")
+    _ad(Rect2(390, 6, 208, 44), "banner", BANNER_ADS)
     var account := Rect2(610, 12, 176, 42)
     _canvas.draw_rect(account, Color.BLACK)
     _canvas.draw_rect(account, Color("c0c0c0"), false, 1.0)
     _txt(account.position + Vector2(8, 14), "ACCOUNT BALANCE", 10, Color("c0c0c0"))
-    _canvas.draw_string(_pixel, account.position + Vector2(8, 36), price_text(terminal.game_state.credits()),
+    _canvas.draw_string(_mono, account.position + Vector2(8, 36), price_text(terminal.game_state.credits()),
             HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("40ff40"))
 
 
@@ -393,7 +402,7 @@ func _draw_sidebar(h: float) -> void:
     _txt(Vector2(12, y), "VISITORS", 10, Color("505050"), _bold)
     var counter := Rect2(12, y + 6, 92, 20)
     _canvas.draw_rect(counter, Color.BLACK)
-    _canvas.draw_string(_pixel, counter.position + Vector2(5, 16), "%07d" % (31337 + terminal.game_state.contracts_completed()),
+    _canvas.draw_string(_mono, counter.position + Vector2(5, 16), "%07d" % (31337 + terminal.game_state.contracts_completed()),
             HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("40ff40"))
     var badge := Rect2(12, y + 36, 112, 18)
     _canvas.draw_rect(badge, Color("ffd000"))
@@ -401,6 +410,9 @@ func _draw_sidebar(h: float) -> void:
     _txt(badge.position + Vector2(6, 13), "128-BIT SECURE", 10, Color("402000"), _bold)
     _txt(Vector2(12, y + 72), "Best viewed at 800x600", 9, Color("606060"))
     _txt(Vector2(12, y + 85), "with KageNet Navigator 4", 9, Color("606060"))
+    var ad_top := y + 106
+    _txt(Vector2(12, ad_top - 2), "advertisement", 8, Color("909090"))
+    _ad(Rect2(12, ad_top, SIDEBAR_W - 24, h - FOOTER_H - 8 - ad_top), "side", SIDE_ADS, 1)
 
 
 func _draw_catalog() -> void:
@@ -462,7 +474,7 @@ func _draw_product(id: StringName) -> void:
     var frame := Rect2(MAIN_X, top + 12, 290, 174)
     _canvas.draw_rect(frame, Color("a0a0a0"), false, 1.0)
     _draw_photo(id, frame.grow(-3.0))
-    _txt(Vector2(MAIN_X, frame.end.y + 14), "Actual product. Delivered to your door, assembly on your workbench.", 9, MUTED)
+    _txt(Vector2(MAIN_X, frame.end.y + 14), "Actual product. Delivered to your door.", 9, MUTED)
     # Name, price, status, specs and the buy button on the right.
     var right := MAIN_X + 305.0
     var width := MAIN_X + MAIN_W - right
@@ -516,6 +528,15 @@ func _draw_footer(h: float) -> void:
 
 
 # --- Primitives ----------------------------------------------------------------------------------
+
+## D-096 · One ad slot: the ad of `pool` for the current time; a click opens its pop-up.
+func _ad(rect: Rect2, slot: String, pool: Array, offset: int = 0) -> void:
+    if rect.size.x < 60.0 or rect.size.y < 30.0:
+        return
+    var id := RetroAds.rotating(pool, _time, offset)
+    ads.draw_ad(_canvas, rect, id, _time)
+    _hit(rect, ads.open.bind(id), "ad_%s" % slot)
+
 
 func _txt(pos: Vector2, text: String, size: int, color: Color, font: Font = null) -> void:
     _canvas.draw_string(font if font != null else _font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)

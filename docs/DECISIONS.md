@@ -1,5 +1,45 @@
 # DECISIONS — registro maestro vigente
 
+## D-098 · Limpieza del proyecto: fuera evidencias, capturas, sondas e históricos · 2026-12-23 · APROBADA
+
+El creador pide eliminar las imágenes de prueba y dejar lo imprescindible. Elige mantener los tests automáticos y retirar evidencias e imágenes, sondas de captura, prompts e históricos y fuentes de arte.
+
+- **Retirado del árbol:** `validation/` (paquetes B02–B07 con capturas y resultados), `docs/evidence/`, `reports/`, `tools/art/` (sondas y scripts de preparación de arte), `prompts/`, `next_prompt.md`, `ALABARDA_MASTER_PIPELINE_MIGRATION_v2_1.md`, `docs/history/`, `docs/PROMPTS_INDEX.md`, `docs/PIPELINE_MIGRATION_REPORT.md`, `docs/DOCUMENTATION_AUDIT.md`, `docs/GDD_TECNICO_H1.md`, `docs/h02_*.json`, `art_sources/` y las herramientas de `tools/pipeline` que solo comprobaban ese material (manifiestos, checkout, documentos).
+- **Se mantiene:** el juego (`scenes/`, `scripts/`, `resources/`, `assets/`, `addons/`), los tests (`tests/`, gdUnit4, `tools/run_tests.py`, `tools/perf_probe.gd`), `tools/pipeline/check_godot_static.py` y los documentos vigentes.
+- **Recuperable:** todo sigue en Git, commit `3e9880e`. Los enlaces de entradas anteriores a esas rutas apuntan a ese historial.
+- **Desde ahora:** no se guardan capturas ni paquetes de evidencia en el repositorio. Las capturas de revisión son temporales y se borran. Los resultados de los tests se anotan en la decisión correspondiente.
+
+## D-097 · Textos de las ultimates legibles · 2026-12-23 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador dice que el texto de las ultis no se entiende bien. Hay dos causas: (1) los textos de `AimbotHud` y `DeadEyeHud` se dibujaban dentro de la capa CRT de media resolución (D-076/D-083), así que un texto de 16 px se rasterizaba a 8 px sin suavizado, se ampliaba al doble y además lo separaba el desdoble RGB; (2) abreviaturas poco claras.
+
+- **Capa de textos a resolución completa (`Labels`)** encima de la capa CRT, en HomeVideo a 20 px con placa oscura y sombra. Anillo, temporizador, corchetes y X de marca siguen en la capa CRT.
+- **Bloque centrado bajo la mira, igual en las dos ultis:**
+  - Aimbot: «AIMBOT ONLINE» al activarse, luego «AIMBOT 4.2 s» (ámbar en los 2 últimos segundos) y «2 heads inside the ring». En la cabeza fijada: «LOCKED» y la distancia en metros. Se quitan «ASSIST CONE 30», «TGT 03» y los segundos dentro del anillo temporizador.
+  - Dead Eye: «DEAD EYE 4.2 s» o «DEAD EYE - FIRING», «3 targets marked» y «CLICK: mark a target     Q: fire now».
+- **Pruebas:** `tests/unit/ultimate_hud_text_test.gd` (textos y capa fuera del SubViewport, por encima de la CRT). PASS con Godot 4.7.2.
+
+## D-096 · Todas las páginas del PC como webs de los 2000, con publicidad de época · 2026-12-23 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide «acabar todas las páginas del PC» y ponerles «publicidad dos mil era». Las tres opciones que seguían con el panel de texto pasan a ser webs, con el mismo mecanismo que D-093/D-094 (`ShopTerminal.has_web_page` ya devuelve verdadero para las cinco). El panel de texto clásico (`open()` sin ventana) no cambia.
+
+- **Base común (`RetroWebPage`)**: lienzo en unidades de página (800 de ancho), clics registrados al pintar, diálogo OK/Cancel tipo Windows, caja de aviso y huecos de anuncio. Las páginas nuevas la extienden; KAGE ARMS y The Black Ledger no se refactorizan, solo reciben los anuncios.
+- **FIRMWARE · «KAGEWARE.net Firmware Center» (`FirmwarePage`)**: portal de descargas azul, pestañas por rama (REFLEX/ASSAULT/SYSTEM), tabla de archivos (chip, versión y tamaño falsos, precio, botón verde «Download »»). Comprar es la misma transacción que la fila del terminal (`purchase_firmware`): el USB llega a la puerta. Caja «My system» con instalados, USB en camino, valor de reembolso y **Uninstall all...**, que pide confirmación y hace el mismo respec con reembolso exacto (`respec_now`; en la web no se usa R×2).
+- **UPGRADES · «STREET STEEL Performance Parts» (`UpgradesPage`)**: tienda de tuning negra con llamas animadas y logo cromado; lista de armas a la izquierda (gris si no la tienes), tarjetas de pieza con pegatina STAGE, precio y **BUY NOW!** (`purchase_upgrade`). Sin el arma no se puede comprar (LOCKED, «You need this weapon first»). Dyno, Forum y Guestbook dicen «UNDER CONSTRUCTION».
+- **DELIVERIES · «SILENT RUNNER Courier» (`DeliveriesPage`)**: web de seguimiento de paquetes. Tabla con número de seguimiento (`SR-xxxxx-W/U/F`), artículo, estado y progreso en tres pasos (enviado → puerta → banco), historial del paquete seleccionado y estado del servicio. Solo lectura: la cola real de H17 no cambia. Ship/Rates/Locations/Help dicen «unavailable in your area».
+- **Publicidad (`RetroAds`)**: ocho anuncios originales del mundo del juego que parodian los de la época, sin marcas reales: PUNCH THE DRONE, visitante 1.000.000 (brazo cibernético gratis), aviso falso de virus en el implante con barra de escaneo, 5.000 cr a la semana desde casa, synth-noodles en tu zona, tonos para el teléfono-cráneo, smileys gratis y «LOSE 10 KG OF MEAT – go full chrome». Animados (parpadeo, arcoíris, dron que huye de la mira, $ que suben, vapor, notas, smiley que bota) y rotan cada 7 s. Cada página tiene un banner en la cabecera y otro en la columna lateral. Un clic abre un pop-up gris modal con su chiste (OK/x lo cierran); nunca se compra ni se envía nada.
+- **Textos en inglés (D-078).** Webs, marcas y anuncios ficticios y propios.
+- **Pruebas:** nuevo `tests/integration/retro_web_pages_test.gd`: las cinco opciones son webs con anuncios, el pop-up es modal, compra de firmware y desbloqueo del siguiente, desinstalar con cancelar/confirmar y reembolso exacto, mejoras solo de armas propias, cola de entregas real, rotación de anuncios. `weapon_shop_page_test` se actualiza: FIRMWARE ya no es panel de texto. PASS con Godot 4.7.2: 209 unitarias y 275 de integración.
+
+## D-095 · HomeVideo en todo el juego; las webs del PC con fuentes de época · 2026-12-23 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide que «los textos y números del juego» usen HomeVideo, «incluido la de las ultis». Después precisa que las webs **no** deben usar HomeVideo, sino las fuentes que se usaban entonces.
+
+- **Juego:** HomeVideo (A-003) pasa a ser la fuente del proyecto (`gui/theme/custom_font`). La usan el HUD (vida, energía, munición, estado, slots), la línea y los avisos de las ultimates, los rótulos 3D sin fuente propia y cualquier texto nuevo. Sustituye para el HUD la limitación «no imponerla a todo el HUD» de ART_BIBLE/ASSET_REGISTRY (D-020); la legibilidad a cada tamaño sigue pendiente de revisión visual.
+- **Ajustes del HUD por la fuente más ancha:** la columna derecha (sigilo, alarma, progreso, contrato) se ancla al borde derecho y crece hacia la izquierda, así que no se sale de la pantalla. La ayuda F1 se reparte en más líneas (máx. 112 caracteres).
+- **Webs del PC (`WebFonts`):** fuentes «core fonts for the web» de los PC de 2000, leídas del sistema (`SystemFont`), sin copiar archivos al proyecto: Verdana (KAGE ARMS, KAGEWARE, STREET STEEL, SILENT RUNNER); Tahoma para The Black Ledger, como los foros tipo phpBB, con su título en Times New Roman (HTML sin estilo); Courier New para contadores, saldos y números de seguimiento; Impact, Arial Black y Comic Sans MS para logos y anuncios. Cada lista acaba en equivalentes de Linux/macOS; si no hay ninguna, Godot usa la del sistema. El escritorio y el arranque del portátil siguen en HomeVideo.
+- **Pruebas:** en `retro_web_pages_test.gd` (fuente del proyecto en las etiquetas del HUD y la ult, anclaje de la columna derecha, `SystemFont` en las webs). PASS con Godot 4.7.2. Pendiente: los rótulos 3D pequeños del campo de pruebas se leen mal con HomeVideo.
+
 ## D-094 · Tablón de contratos estilo dark web: THE BLACK LEDGER · 2026-12-18 · APROBADA (pendiente de prueba y aprobación visual)
 
 El creador pide la página de contratos del escritorio (D-092) con estilo dark web. Sigue el mismo mecanismo que D-093: el terminal muestra la página en lugar de su texto en la ventana CONTRACTS; el panel de texto sin intro no cambia.

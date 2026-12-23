@@ -23,7 +23,6 @@ const MAIN_X := 160.0
 const MAIN_W := 630.0
 const FOOTER_H := 20.0
 const CONFIG_PATH := "res://resources/progress/contract_yakuza.tres"
-const PIXEL_FONT := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 const ADDRESS := "http://blkledg3rx7q2vd4.onion/board"
 const USER := "anon_4417"
 const BG := Color("000000")
@@ -48,7 +47,7 @@ const LISTING_TITLES := {
 	"hard": "Kagemori tower job (full alert)",
 }
 const FLOOR_INTEL := {
-	ContractRun.GHOST_FLOOR: "Bathhouse. Guards, cameras and a lot of steam. Do not get seen.",
+	ContractRun.GHOST_FLOOR: "Bathhouse. Guards, cameras, lots of steam.",
 	ContractRun.OFFICE_FIRST_FLOOR: "Clan offices. Quiet, if you are.",
 	ContractRun.COMBAT_FLOOR: "Server floor. They will be waiting.",
 	ContractRun.BOSS_FLOOR: "Top floor. The boss. That is the job.",
@@ -59,6 +58,8 @@ const FEEDBACK: Array[Array] = [
 	["n3on_kat", "-1", "3rd floor was HOT. bring something louder than a knife"],
 ]
 const MARQUEE := "!!! ALWAYS CHECK THE .ONION ADDRESS - PHISHING MIRRORS EVERYWHERE !!!     *** ESCROW ONLY - NEVER PAY UPFRONT ***     NEW LISTING FROM KAGEMORI-GUMI     *** NO NAMES. NO FACES. NO REFUNDS. ***     "
+const BANNER_ADS := ["virus", "money", "chrome"]
+const SIDE_ADS := ["visitor", "drone", "noodles"]
 const OFFLINE := "This section is offline (mirror down). Try again later."
 
 ## A ShopTerminal (game_state, request_contract).
@@ -70,6 +71,8 @@ var pending := ""
 ## Answer of the last request (or an offline section), shown in a box on the page.
 var notice := ""
 var config: ContractConfig
+## D-096 · Period banner ads; a click opens their pop-up (modal while open).
+var ads := RetroAds.new()
 var _rect := Rect2()
 var _canvas: Control
 ## Clickable areas of the last paint: [{rect: Rect2 (page units), action: Callable, key: String}].
@@ -78,8 +81,10 @@ var _hits: Array[Dictionary] = []
 var _visited: Dictionary = {}
 var _time := 0.0
 var _font: Font
-var _bold: FontVariation
-var _pixel: FontFile
+var _bold: Font
+## D-095 · Unstyled-HTML heading (Times New Roman) and counters/keys (Courier New).
+var _title: Font
+var _mono: Font
 
 
 func _ready() -> void:
@@ -87,12 +92,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	config = load(CONFIG_PATH) as ContractConfig
-	_font = ThemeDB.fallback_font
-	_bold = FontVariation.new()
-	_bold.base_font = _font
-	_bold.variation_embolden = 0.8
-	_pixel = PIXEL_FONT.duplicate()
-	_pixel.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	# D-095 · period fonts of a 2000s dark-web board: Tahoma body like the phpBB-style forums, the
+	# heading in plain Times New Roman (unstyled HTML) and Courier New for counters and PGP keys
+	_font = WebFonts.tahoma()
+	_bold = WebFonts.tahoma(true)
+	_title = WebFonts.times(true)
+	_mono = WebFonts.courier(true)
 	_canvas = Control.new()
 	_canvas.name = "Page"
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -118,6 +123,7 @@ func open_page() -> void:
 	listing = ""
 	pending = ""
 	notice = ""
+	ads.close()
 	_visited.clear()
 	refresh()
 
@@ -258,6 +264,9 @@ func _paint() -> void:
 	if pending != "":
 		_hits.clear()  # modal: only the dialog answers
 		_draw_dialog(h)
+	elif ads.is_open():
+		_hits.clear()
+		ads.draw_popup(_canvas, BASE_WIDTH, h, _hit)
 	_canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -276,15 +285,16 @@ func _draw_background(h: float) -> void:
 
 
 func _draw_header() -> void:
-	_canvas.draw_string(_pixel, Vector2(16, 36), "The Black Ledger", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color("700000"))
-	_canvas.draw_string(_pixel, Vector2(14, 34), "The Black Ledger", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color("eeeeee"))
+	_canvas.draw_string(_title, Vector2(16, 36), "The Black Ledger", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color("700000"))
+	_canvas.draw_string(_title, Vector2(14, 34), "The Black Ledger", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color("eeeeee"))
 	_txt(Vector2(16, 52), "anonymous contract exchange  -  escrow since 2001", 11, MUTED)
+	_ad(Rect2(330, 8, 244, 46), "banner", BANNER_ADS)
 	var box := Rect2(586, 8, 202, 48)
 	_table_box(box, "Welcome back")
 	_txt(box.position + Vector2(6, 30), "logged in as", 10, MUTED)
-	_txt(box.position + Vector2(70, 30), USER, 10, TEXT, _bold)
+	_txt(box.position + Vector2(84, 30), USER, 10, TEXT, _bold)
 	_txt(box.position + Vector2(6, 43), "balance", 10, MUTED)
-	_txt(box.position + Vector2(70, 43), credits_text(terminal.game_state.credits()), 11, MONEY, _bold)
+	_txt(box.position + Vector2(84, 43), credits_text(terminal.game_state.credits()), 11, MONEY, _bold)
 
 
 func _draw_nav() -> void:
@@ -340,10 +350,13 @@ func _draw_sidebar() -> void:
 	var counter := Rect2(10, y + 4, 84, 18)
 	_canvas.draw_rect(counter, Color("000000"))
 	_canvas.draw_rect(counter, Color("333333"), false, 1.0)
-	_canvas.draw_string(_pixel, counter.position + Vector2(4, 15), "%07d" % (66613 + terminal.game_state.contracts_completed()),
+	_canvas.draw_string(_mono, counter.position + Vector2(4, 15), "%07d" % (66613 + terminal.game_state.contracts_completed()),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 15, WARN)
-	_txt(Vector2(10, y + 38), "JavaScript OFF recommended", 9, Color("5a5a5a"))
+	_txt(Vector2(10, y + 38), "JavaScript OFF advised", 9, Color("5a5a5a"))
 	_txt(Vector2(10, y + 50), "Best viewed in 800x600", 9, Color("5a5a5a"))
+	var ad_top := y + 64
+	_txt(Vector2(6, ad_top - 2), "sponsored", 8, Color("4a4a4a"))
+	_ad(Rect2(6, ad_top, SIDEBAR_W - 10, logical_height() - FOOTER_H - 8 - ad_top), "side", SIDE_ADS, 1)
 
 
 func _draw_home() -> void:
@@ -373,7 +386,7 @@ func _draw_home() -> void:
 				"listing_%s" % difficulty, _bold)
 		if difficulty == "hard" and int(_time * 2.0) % 2 == 0:
 			_hot_badge(row.position + Vector2(10 + width, 5))
-		var sub := "by kagemori-gumi  -  4 floors  -  bonus %s" % scale_text(float(config.bonus_scale.get(difficulty, 1.0)))
+		var sub := "kagemori-gumi - 4 floors - bonus %s" % scale_text(float(config.bonus_scale.get(difficulty, 1.0)))
 		_txt(row.position + Vector2(6, 28), sub, 9, MUTED)
 		if difficulty == current:
 			_txt(row.position + Vector2(cols[1] - 70, 28), "« your level", 9, HOT)
@@ -423,13 +436,13 @@ func _draw_listing(difficulty: String) -> void:
 	_table_box(left, "Job description")
 	var lx := left.position.x + 8
 	var ly := left.position.y + 34
-	_txt(Vector2(lx, ly), "Target: the clan boss, top floor of the Kagemori tower.", 10, TEXT)
+	_txt(Vector2(lx, ly), "Target: the clan boss, top floor of the tower.", 10, TEXT)
 	for level in range(1, ContractRun.FLOOR_COUNT + 1):
 		_txt(Vector2(lx, ly + level * 14), "Floor %d:" % level, 10, TEXT, _bold)
-		_txt(Vector2(lx + 46, ly + level * 14), FLOOR_INTEL.get(level, "?"), 10, MUTED)
+		_fit_txt(Vector2(lx + 56, ly + level * 14), FLOOR_INTEL.get(level, "?"), left.size.x - 70.0, 10, MUTED)
 	var rules_y := ly + (ContractRun.FLOOR_COUNT + 1) * 14 + 6
-	_txt(Vector2(lx, rules_y), "Only a finished job pays. Die or walk away and you get nothing.", 9, WARN)
-	_txt(Vector2(lx, rules_y + 12), "Dying sends you back to floor 1. Every new win pays again.", 9, MUTED)
+	_fit_txt(Vector2(lx, rules_y), "Only a finished job pays. Die or walk away and you get nothing.", left.size.x - 16.0, 9, WARN)
+	_fit_txt(Vector2(lx, rules_y + 12), "Dying sends you back to floor 1. Every new win pays again.", left.size.x - 16.0, 9, MUTED)
 	# Terms on the right.
 	var right := Rect2(MAIN_X + 350, top + 32, MAIN_W - 350, 150)
 	var terms := [
@@ -492,7 +505,7 @@ func _draw_kit(pos: Vector2) -> void:
 	var names := loadout_names()
 	var deployable := can_deploy()
 	_txt(pos, "Your kit:", 10, MUTED)
-	_txt(pos + Vector2(50, 0), ", ".join(names), 10, TEXT)
+	_txt(pos + Vector2(60, 0), ", ".join(names), 10, TEXT)
 	var status := "ready to go" if deployable else "no weapons - visit the arsenal first"
 	_txt(pos + Vector2(MAIN_W - _width(status, 10, _bold), 0), status, 10, MONEY if deployable else WARN, _bold)
 
@@ -502,10 +515,10 @@ func _draw_history(pos: Vector2) -> void:
 	var last: Dictionary = terminal.game_state.last_contract()
 	_txt(pos, "Your order history:", 10, MUTED)
 	if last.is_empty():
-		_txt(pos + Vector2(104, 0), "no completed orders yet.", 10, TEXT)
+		_txt(pos + Vector2(120, 0), "no completed orders yet.", 10, TEXT)
 		return
 	var seconds := int(last.get("seconds", 0))
-	_txt(pos + Vector2(104, 0), "%d completed. Last: %s, %s paid, %02d:%02d, %d kills." % [done,
+	_txt(pos + Vector2(120, 0), "%d completed. Last: %s, %s paid, %02d:%02d, %d kills." % [done,
 			DifficultyProfile.load_profile(String(last.get("difficulty", "normal"))).display_name,
 			credits_text(int(last.get("total", 0))), seconds / 60, seconds % 60, int(last.get("kills", 0))], 10, TEXT)
 
@@ -557,6 +570,15 @@ func _draw_dialog(h: float) -> void:
 
 
 # --- Primitives ----------------------------------------------------------------------------------
+
+## D-096 · One ad slot: the ad of `pool` for the current time; a click opens its pop-up.
+func _ad(rect: Rect2, slot: String, pool: Array, offset: int = 0) -> void:
+	if rect.size.x < 60.0 or rect.size.y < 30.0:
+		return
+	var id := RetroAds.rotating(pool, _time, offset)
+	ads.draw_ad(_canvas, rect, id, _time)
+	_hit(rect, ads.open.bind(id), "ad_%s" % slot)
+
 
 func _listing_title(difficulty: String) -> String:
 	return String(LISTING_TITLES.get(difficulty, "Kagemori tower job"))

@@ -18,7 +18,9 @@ const TINT := Color(0.62, 0.34, 0.12, 0.14)
 const SHADOW := Color(0.04, 0.0, 0.02, 0.75)
 const MARK_HALF := 9.0
 const BURST_S := 0.18
-const SIZE := 16
+## D-097 · Size of the texts on the full-resolution label layer (HomeVideo reads best at 20 px).
+const LABEL_SIZE := 20
+const LINE_STEP := 30.0
 const ABERRATION := 0.35
 
 var active := false
@@ -31,18 +33,16 @@ var age := 0.0
 ## Mark index → seconds since its shot was seen (burst animation).
 var _bursts: Dictionary = {}
 
-var _font: FontFile
 var _viewport: SubViewport
 var _canvas: Control
 var _screen: TextureRect
+var _labels: Control
 
 
 func _ready() -> void:
     name = "DeadEyeHud"
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    _font = FONT.duplicate()
-    _font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
     _viewport = SubViewport.new()
     _viewport.name = "LowRes"
     _viewport.transparent_bg = true
@@ -67,6 +67,14 @@ func _ready() -> void:
     material.set_shader_parameter("aberration", ABERRATION)
     _screen.material = material
     add_child(_screen)
+    # D-097 · texts at full resolution over the CRT layer: inside it they were rasterised at half size
+    # without antialiasing and then split by the RGB aberration, which made them unreadable.
+    _labels = Control.new()
+    _labels.name = "Labels"
+    _labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _labels.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _labels.draw.connect(_paint_labels)
+    add_child(_labels)
     resized.connect(_fit_viewport)
     _fit_viewport()
     visible = false
@@ -94,6 +102,7 @@ func sync(ultimate: UltimateController, camera: Camera3D, shown: bool = true) ->
     markers.clear()
     if not active:
         _bursts.clear()
+        _labels.queue_redraw()
         return
     executing = ultimate.is_executing()
     time_left = ultimate.time_left
@@ -111,6 +120,7 @@ func sync(ultimate: UltimateController, camera: Camera3D, shown: bool = true) ->
             continue
         markers.append({"pos": camera.unproject_position(point), "fired": mark.fired, "index": index})
     _canvas.queue_redraw()
+    _labels.queue_redraw()
 
 
 func _process(delta: float) -> void:
@@ -120,6 +130,7 @@ func _process(delta: float) -> void:
     for index in _bursts:
         _bursts[index] += delta
     _canvas.queue_redraw()
+    _labels.queue_redraw()
 
 
 func _paint() -> void:
@@ -131,7 +142,12 @@ func _paint() -> void:
             _draw_burst(marker.pos, _bursts.get(marker.index, 0.0) / BURST_S)
         else:
             _draw_x(marker.pos)
-    _draw_labels()
+
+
+## D-097 · Texts at full resolution (see _ready).
+func _paint_labels() -> void:
+    if active:
+        _draw_labels()
 
 
 func _draw_tint() -> void:
@@ -170,28 +186,36 @@ func _draw_burst(p: Vector2, t: float) -> void:
 
 
 func _draw_labels() -> void:
-    var screen := screen_size()
-    var base := Vector2(screen.x * 0.5, screen.y * 0.78).round()
-    var title := "DEAD EYE  //  EXECUTING" if executing else "DEAD EYE  %04.1f" % maxf(time_left, 0.0)
-    _text(base + Vector2(-_width(title) * 0.5, 0.0), title, TEXT)
-    var count := "MARKS %02d" % mark_count
-    _text(base + Vector2(-_width(count) * 0.5, 24.0), count, TEXT)
+    var y := roundf(screen_size().y * 0.78)
+    _caption(y, "DEAD EYE  -  FIRING" if executing else "DEAD EYE  %.1f s" % maxf(time_left, 0.0), TEXT)
+    _caption(y + LINE_STEP, marks_text(mark_count), TEXT)
     if not executing:
-        var hint := "LMB MARK  //  Q FIRE"
-        _text(base + Vector2(-_width(hint) * 0.5, 48.0), hint, Color(TEXT, 0.75))
+        _caption(y + LINE_STEP * 2.0, "CLICK: mark a target     Q: fire now", Color(TEXT, 0.8))
+
+
+## D-097 · Plain-language count of the shots queued.
+static func marks_text(count: int) -> String:
+    if count <= 0:
+        return "no targets marked"
+    return "1 target marked" if count == 1 else "%d targets marked" % count
 
 
 func _width(text: String) -> float:
-    return CyborgDamageFx.char_width(SIZE) * text.length()
+    return FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE).x
 
 
-## Fixed character grid, same as CyborgDamageFx and AimbotHud.
+## D-097 · Text on the full-resolution label layer: HomeVideo at LABEL_SIZE on a dark plate, with a
+## dark offset copy, so it reads over targets and bright walls.
 func _text(pos: Vector2, text: String, color: Color) -> void:
-    var step := CyborgDamageFx.char_width(SIZE)
     pos = pos.round()
-    _canvas.draw_rect(Rect2(pos + Vector2(-3, -SIZE - 1), Vector2(step * text.length() + 6, SIZE + 6)),
-            Color(SHADOW, 0.6 * color.a))
-    for i in text.length():
-        if text[i] != " ":
-            _canvas.draw_char(_font, pos + Vector2(i * step + 2, 2), text[i], SIZE, Color(SHADOW, SHADOW.a * color.a))
-            _canvas.draw_char(_font, pos + Vector2(i * step, 0), text[i], SIZE, color)
+    var width := _width(text)
+    _labels.draw_rect(Rect2(pos + Vector2(-6, -LABEL_SIZE - 2), Vector2(width + 12, LABEL_SIZE + 9)),
+            Color(SHADOW, 0.7 * color.a))
+    _labels.draw_string(FONT, pos + Vector2(2, 2), text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE,
+            Color(SHADOW, SHADOW.a * color.a))
+    _labels.draw_string(FONT, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE, color)
+
+
+## Centred line of the caption block under the crosshair.
+func _caption(y: float, text: String, color: Color) -> void:
+    _text(Vector2(screen_size().x * 0.5 - _width(text) * 0.5, y), text, color)

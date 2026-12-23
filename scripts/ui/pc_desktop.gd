@@ -35,10 +35,13 @@ const DARK := Color("000000")
 const NAVY := Color("000080")
 const TITLE_END := Color("1084d0")
 const OPTIONS: Array[Dictionary] = [
-    {"tab": "FIRMWARE", "label": "Firmware.exe", "url": "firmware", "icon": "chip"},
+    {"tab": "FIRMWARE", "label": "Firmware.exe", "url": "firmware", "icon": "chip",
+            "address": "http://www.kageware.net/downloads/firmware.asp"},  # D-096
     {"tab": "WEAPONS", "label": "Weapons", "url": "weapons", "icon": "pistol"},
-    {"tab": "UPGRADES", "label": "Upgrades", "url": "upgrades", "icon": "wrench"},
-    {"tab": "DELIVERIES", "label": "Deliveries", "url": "deliveries", "icon": "box"},
+    {"tab": "UPGRADES", "label": "Upgrades", "url": "upgrades", "icon": "wrench",
+            "address": "http://www.streetsteel.com/parts.html"},  # D-096
+    {"tab": "DELIVERIES", "label": "Deliveries", "url": "deliveries", "icon": "box",
+            "address": "http://track.silentrunner.net/track.cgi"},  # D-096
     {"tab": "CONTRACTS", "label": "Contracts", "url": "contracts", "icon": "contract",
             "address": "http://blkledg3rx7q2vd4.onion/board"},  # D-094: dark-web board
 ]

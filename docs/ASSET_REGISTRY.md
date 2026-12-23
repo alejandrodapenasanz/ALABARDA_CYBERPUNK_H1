@@ -1,5 +1,13 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-095 / D-096 · Fuentes de las webs y publicidad del PC · 2026-12-23
+
+Sin archivos nuevos en el proyecto.
+
+- **HomeVideo (A-003, CC0 1.0 ya verificada)** pasa a ser la fuente del proyecto (`gui/theme/custom_font`): HUD, ultimates y rótulos (D-095). La licencia no cambia. La legibilidad a cada tamaño queda pendiente de revisión visual.
+- **Fuentes de las webs del portátil (`WebFonts`):** Verdana, Tahoma, Arial, Arial Black, Times New Roman, Courier New, Impact y Comic Sans MS se **leen del sistema del jugador** (`SystemFont`). No se copian, empaquetan ni redistribuyen, así que no entran en el repositorio ni en la exportación. Si faltan, Godot usa equivalentes (DejaVu, Liberation) o la fuente del sistema. Antes de copiar a `assets/` alguna de estas fuentes de Microsoft habría que registrar su licencia, que no permite redistribuirlas libremente.
+- **Publicidad (`RetroAds`) y webs FIRMWARE/UPGRADES/DELIVERIES:** propias, dibujadas por código (degradados, llamas, dron, smiley, chip, barras). Marcas, productos y textos son inventados y parodian anuncios genéricos de la época, sin marcas, logotipos ni personajes reales.
+
 ## D-092 · A-030 Fondo del escritorio del portátil · 2026-12-18
 
 El creador pega una imagen para el fondo del escritorio vintage del portátil y declara que tiene derechos para usarla (respuesta «Usar la foto: tengo derechos» del 2026-12-18). Es una fotografía de un salón con un cuadro grande de remeros en la pared. Se registra la declaración para el uso local, como A-029 en D-084. No se inventan fotógrafo, autor del cuadro, URL, texto de licencia, atribución ni permisos de distribución o uso comercial: siguen UNVERIFIED. **La foto y la obra que aparece en ella pueden tener derechos de terceros distintos: hay que documentar ambos antes de publicar.**

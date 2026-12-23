@@ -19,6 +19,9 @@ extends Control
 ## D-093 · A window whose option has a web page (WEB_PAGES) shows that page instead of the text panel:
 ## WEAPONS is the KAGE ARMS web shop (WeaponShopPage). The page gets the left clicks; ESC/TAB still close.
 ## D-094 · CONTRACTS is THE BLACK LEDGER dark-web board (ContractBoardPage).
+## D-096 · The other three options are web pages too: FIRMWARE is KAGEWARE.net (FirmwarePage), UPGRADES
+## is STREET STEEL (UpgradesPage) and DELIVERIES is SILENT RUNNER courier tracking (DeliveriesPage). Every
+## desktop window is now a web page with period ads; the text panel stays for the classic open().
 
 signal opened(mode: String)
 signal closed(effects_changed: bool)
@@ -156,7 +159,7 @@ func panel_rect() -> Rect2:
 
 ## D-093 · Options that open as a web page in the desktop window.
 static func has_web_page(tab_name: String) -> bool:
-    return tab_name == "WEAPONS" or tab_name == "CONTRACTS"
+    return tab_name in ["FIRMWARE", "WEAPONS", "UPGRADES", "DELIVERIES", "CONTRACTS"]
 
 
 func _new_web_page(tab_name: String) -> Control:
@@ -165,6 +168,12 @@ func _new_web_page(tab_name: String) -> Control:
             return WeaponShopPage.new()
         "CONTRACTS":
             return ContractBoardPage.new()
+        "FIRMWARE":
+            return FirmwarePage.new()
+        "UPGRADES":
+            return UpgradesPage.new()
+        "DELIVERIES":
+            return DeliveriesPage.new()
     return null
 
 
@@ -197,6 +206,47 @@ func purchase_weapon(id: String) -> String:
     _buy_weapon(id)
     refresh()
     return last_message
+
+
+## D-096 · Firmware purchase from a web page: same transaction and message as the text row.
+func purchase_firmware(id: String) -> String:
+    _buy_firmware(id)
+    refresh()
+    return last_message
+
+
+## D-096 · Upgrade purchase from a web page: same transaction and message as the text row.
+func purchase_upgrade(id: String) -> String:
+    _buy_upgrade(id)
+    refresh()
+    return last_message
+
+
+## D-096 · Full firmware respec from a web page (the page asks to confirm first, so no R×2 here).
+## Same transaction, refund and message as the text panel. Returns the message.
+func respec_now() -> String:
+    respec_armed = true
+    var before := tab
+    tab = maxi(tabs().find("FIRMWARE"), 0)
+    request_respec()
+    tab = before
+    return last_message
+
+
+## D-096 · Status line of a firmware perk (bought ones show where their USB is).
+func firmware_status_text(id: String) -> String:
+    var status := game_state.firmware_status(id)
+    if status == SaveData.PURCHASED:
+        return "USB " + _pending_text(SaveData.KIND_FIRMWARE, id, "PENDING")
+    return STATUS_TEXT.get(status, status)
+
+
+## D-096 · Status line of a physical upgrade.
+func upgrade_status_text(id: String) -> String:
+    var status := game_state.upgrade_status(id)
+    if status == GameState.LOCKED:
+        return UPGRADE_LOCKED_TEXT
+    return _pending_text(SaveData.KIND_UPGRADE, id, STATUS_TEXT.get(status, status))
 
 
 ## D-094 · Contract request from a web page: same check and signal as the contract row. Returns the
