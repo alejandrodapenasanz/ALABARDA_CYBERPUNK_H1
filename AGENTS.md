@@ -1,5 +1,13 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-18 · D-094**. La ventana CONTRACTS del escritorio es un mercado dark web de los 2000, «The Black Ledger» (.onion): tabla de anuncios (uno por dificultad, con cifras reales), ficha de cada anuncio con condiciones y objetivos, vendedor, comentarios, equipo e historial. Order pide confirmación en un diálogo tipo Windows. Rediseñada tras la primera versión tipo terminal. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
+**2026-12-18 · D-093**. La ventana WEAPONS del escritorio es una tienda web de los 2000, «KAGE ARMS»: categorías, tarjetas con la foto renderizada del modelo de cada arma y una ficha al hacer clic (descripción, características, precio y BUY NOW!). Mismas compras que el terminal. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
+**2026-12-18 · D-092**. Tras el acceso al PC aparece un escritorio vintage con la imagen del creador de fondo (A-030, licencia declarada por él; foto y cuadro UNVERIFIED, no publicar) y un icono por opción (Firmware, Weapons, Upgrades, Deliveries, Contracts). El doble clic abre cada opción como web en una ventana «KageNet Navigator»; ESC o la X vuelven al escritorio y SHUT DOWN sale. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
+**2026-12-18 · D-091**. Dead Eye con arma de fuego pasa a ser de marcar y disparar: mundo al 10 %, jugador quieto, clic izquierdo marca (ilimitadas, X como hit marker) y, al acabar el tiempo o con Q, ráfaga de un disparo por marca sin gastar balas. Con cuerpo a cuerpo sigue la ralentización de D-009. Contorno blanco en los enemigos vivos. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
 **2026-12-17 · D-090**. Terma Yakuza piso 1 (sento: recepcionista, vestuarios, baños con vapor que reduce la visión de los guardias). El contrato pasa a 4 plantas: terma → oficinas → servidores → jefe, con constantes de planta en `ContractRun`. [Decisión](docs/DECISIONS.md). Pruebas PASS, aprobación visual pendiente.
 
 **2026-12-17 · D-089**. Barra de salud del jefe (arriba, centro) y Hudson como pistola silenciada inicial. Las «vvv» rojas son el indicador de daño por la espalda (D-076). [Decisión](docs/DECISIONS.md).

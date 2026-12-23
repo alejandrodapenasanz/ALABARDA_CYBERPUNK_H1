@@ -51,6 +51,7 @@ var hud_ultimate: Label
 var hud_stealth: Label
 var hud_alarm: Label
 var aimbot_hud: AimbotHud
+var dead_eye_hud: DeadEyeHud
 ## D-089 · Boss health bar (top centre), bound to the contract boss when there is one.
 var boss_bar: BossHealthBar
 var hud_slots: Label
@@ -409,6 +410,7 @@ func _process(delta: float) -> void:
     hud_progress.text = progress_text()
     hud_prompt.text = prompt_of(player.focused_interactable)
     aimbot_hud.sync(player.ultimate, player.camera, crosshair.visible)
+    dead_eye_hud.sync(player.ultimate, player.camera, crosshair.visible)
     if crosshair.crosshairDynamic:
         var velocity := player.velocity
         crosshair.set_motion(Vector2(velocity.x, velocity.z).length() / player.config.sprint_speed_mps)
@@ -658,13 +660,15 @@ func _setup_hud() -> void:
             end_contract_session())
     aimbot_hud = AimbotHud.new()  # D-083: replaces the plain head diamonds
     root.add_child(aimbot_hud)
+    dead_eye_hud = DeadEyeHud.new()  # D-091: mark X hit markers and burst
+    root.add_child(dead_eye_hud)
     boss_bar = BossHealthBar.new()
     root.add_child(boss_bar)
     if contract != null:
         boss_bar.bind(contract.boss)
     help_label = _label(root, Vector2(24, 218), 16, Color("b6c4d6"))
     help_label.text = "WASD move  |  double tap WW/AA/SS/DD dash  |  SHIFT sprint  |  SPACE jump  |  F interact  |  E hold = heal\n" \
-            + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload  |  Q ultimate\n" \
+            + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload  |  Q ultimate (DEAD EYE: CLICK mark, Q fire)\n" \
             + "WEAPONS ON THE FLOOR: F pick up into the selected slot  |  ULTIMATES CONSOLE: F switch / Q activate\n" \
             + "DIFFICULTY CONSOLE: F change (restarts the attempt)  |  SAFEHOUSE (west door): PC / ARSENAL / WORKBENCH with F\n" \
             + "MOUSE look  |  ESC pause and options  |  F1 hide this help  |  F10 PSX effect"
@@ -676,7 +680,8 @@ func _setup_hud() -> void:
     pause_menu = PauseMenu.new()
     pause_menu.settings = settings
     pause_menu.recapture_mouse = capture_mouse_on_start
-    pause_menu.can_open = func() -> bool: return not terminal.is_open() and not arsenal.is_open()
+    pause_menu.can_open = func() -> bool: return not terminal.is_open() and not arsenal.is_open() \
+            and not hideout.pc_access.busy()  # D-092: ESC on the PC desktop shuts it down
     pause_menu.in_contract = func() -> bool: return contract != null and contract.run.is_active()
     pause_menu.settings_changed.connect(apply_settings)
     pause_menu.opened.connect(func():

@@ -1,5 +1,12 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-092 · A-030 Fondo del escritorio del portátil · 2026-12-18
+
+El creador pega una imagen para el fondo del escritorio vintage del portátil y declara que tiene derechos para usarla (respuesta «Usar la foto: tengo derechos» del 2026-12-18). Es una fotografía de un salón con un cuadro grande de remeros en la pared. Se registra la declaración para el uso local, como A-029 en D-084. No se inventan fotógrafo, autor del cuadro, URL, texto de licencia, atribución ni permisos de distribución o uso comercial: siguen UNVERIFIED. **La foto y la obra que aparece en ella pueden tener derechos de terceros distintos: hay que documentar ambos antes de publicar.**
+
+- **A-030 Fondo de escritorio:** original suministrado `assets/PC/desktop_wallpaper.png`, PNG RGB de 860 × 1204, SHA-256 `7d8589bfcf3143d7b99ed74048fb6eb25bf4ab241deb279c5a7225179889d36e`. Se copia sin cambios en `resources/local_experiments/pc_desktop/wallpaper.png`. En el juego solo se recorta al dibujarlo (`PcDesktop`, que cubre la pantalla centrando el recorte al 45 % de la altura para que se vea el cuadro). Si falta el archivo, el escritorio usa un fondo turquesa liso.
+- **Resto del escritorio:** propio, dibujado por código (biseles, barras de título, iconos de 16 × 16 píxeles). Usa la fuente HomeVideo (A-003, ya registrada). Aspecto genérico de finales de los 90, sin logotipos, nombres ni elementos de ningún sistema operativo real.
+
 ## D-088 · A-006 OFFICE en el contrato Yakuza · 2026-12-17
 
 El creador pide usar el pack de oficina en la intro, la terma y el escenario del jefe. A-006 (valsekamerplant, CC0 verificada) ya estaba registrado para la oficina Yakuza; la licencia no cambia.

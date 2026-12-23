@@ -3,6 +3,9 @@ extends GdUnitTestSuite
 ## close-up of the laptop screen, hides weapon/hands and the HUD, swallows every input (no skip, no pause),
 ## plays the login animation on the laptop screen and then opens the existing shop panel; closing it glides
 ## back and gives the FPS back exactly as before.
+## D-092 · After the login a vintage desktop fills the laptop screen; each option is an icon that opens
+## (double click) as a page in a browser window; closing the window returns to the desktop and SHUT DOWN
+## (or ESC on the desktop) leaves the PC.
 
 const World = preload("res://tests/support/test_world.gd")
 const Fixture = preload("res://tests/support/save_fixture.gd")
@@ -117,18 +120,49 @@ func test_close_up_login_panel_and_back() -> void:
     assert_bool(game.terminal.is_open()).is_false()
     assert_object(game.terminal.panel_rect().position).is_equal(ShopTerminal.PANEL_POS)  # classic panel again
     _advance(access, 0.3)
-    assert_bool(game.terminal.is_open()).is_true()
+    # D-092: the desktop, not the shop, follows the login.
+    var desktop: PcDesktop = access.desktop
     assert_int(access.state).is_equal(PcAccessSequence.State.PANEL)
     assert_bool(get_tree().paused).is_true()
-    # The menu sits inside the laptop screen and the close-up holds still (no sway).
-    var screen_rect := access.laptop_screen_rect().grow(1.0)
-    assert_bool(screen_rect.encloses(game.terminal.panel_rect())).override_failure_message(
-            "%s outside %s" % [game.terminal.panel_rect(), screen_rect]).is_true()
+    assert_bool(desktop.visible).is_true()
+    assert_bool(desktop.can_process()).is_true()
+    assert_bool(game.terminal.is_open()).is_false()
+    assert_bool(desktop.has_wallpaper()).is_true()
+    var whole_screen := access.laptop_screen_rect(0.0).grow(1.0)
+    for index in range(PcDesktop.OPTIONS.size()):
+        assert_bool(whole_screen.encloses(desktop.icon_rect(index))).is_true()
+    assert_bool(whole_screen.encloses(desktop.shutdown_button_rect())).is_true()
+    # One click selects an icon, a double click opens its page in the browser window.
+    var icon := desktop.icon_rect(1).get_center()
+    assert_bool(desktop.handle_click(icon, false)).is_true()
+    assert_int(desktop.selected).is_equal(1)
+    assert_bool(game.terminal.is_open()).is_false()
+    assert_bool(desktop.handle_click(icon, true)).is_true()
+    assert_bool(game.terminal.is_open()).is_true()
+    assert_str(desktop.window_tab).is_equal("WEAPONS")
+    assert_int(game.terminal.tabs().size()).is_equal(1)  # one option per window
+    assert_str(game.terminal.tabs()[0]).is_equal("WEAPONS")
+    assert_bool(desktop.handle_click(desktop.content_rect().get_center(), false)).is_false()  # the page's click
+    # The page sits inside the window, inside the laptop screen; the close-up holds still (no sway).
+    assert_bool(desktop.content_rect().grow(1.0).encloses(game.terminal.panel_rect())).override_failure_message(
+            "%s outside %s" % [game.terminal.panel_rect(), desktop.content_rect()]).is_true()
+    assert_bool(whole_screen.encloses(desktop.window_rect())).is_true()
     var held: Transform3D = access.camera.global_transform
     _advance(access, 1.0)
     assert_bool(access.camera.global_transform.is_equal_approx(held)).is_true()
-    # Closing the panel glides back and restores the FPS.
-    game.terminal.close()
+    # ESC closes the window only: back on the desktop, still at the PC. Another icon opens another page.
+    game.terminal.close_window()
+    assert_bool(game.terminal.is_open()).is_false()
+    assert_str(desktop.window_tab).is_equal("")
+    assert_int(access.state).is_equal(PcAccessSequence.State.PANEL)
+    assert_bool(access.open_option("CONTRACTS")).is_true()
+    assert_str(game.terminal.tabs()[0]).is_equal("CONTRACTS")
+    assert_bool(desktop.handle_click(desktop.close_button_rect().get_center(), false)).is_true()  # window X
+    assert_bool(game.terminal.is_open()).is_false()
+    assert_int(access.state).is_equal(PcAccessSequence.State.PANEL)
+    # SHUT DOWN glides back and restores the FPS.
+    assert_bool(desktop.handle_click(desktop.shutdown_button_rect().get_center(), false)).is_true()
+    assert_bool(desktop.visible).is_false()
     assert_int(access.state).is_equal(PcAccessSequence.State.RETURN)
     assert_bool(player.input_enabled).is_false()
     _advance(access, PcAccessSequence.RETURN_S + 0.1)

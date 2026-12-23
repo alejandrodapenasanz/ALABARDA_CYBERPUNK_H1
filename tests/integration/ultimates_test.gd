@@ -2,6 +2,9 @@ extends GdUnitTestSuite
 ## H09 · Ultimates on the live player: threshold 99/100/150, consume all, duration only, one active,
 ## Dead Eye separate clocks (projectiles slow, player normal), Aimbot occlusion/cone/no auto-fire,
 ## Overdrive firearms only with animation cadence, restoration on end, death and tree exit (SB-23/24/26).
+## D-091 · Dead Eye with a firearm is mark-and-execute (world 10 %, player still, LMB marks, Q or time
+## out fires one shot per mark, no magazine round); with melee/unarmed it keeps the D-009 slowdown.
+## Living targets get a white outline (material_overlay) that is removed on end.
 
 const World = preload("res://tests/support/test_world.gd")
 
@@ -65,8 +68,8 @@ func test_sb24_consumes_all_and_duration_uses_energy_before() -> void:
 func test_only_one_ultimate_active_and_no_switch_while_active() -> void:
     player.energy.set_energy(150.0)
     assert_bool(player.activate_ultimate()).is_true()
-    player.energy.set_energy(150.0)
-    assert_bool(player.activate_ultimate()).is_false()
+    # D-091: Q during Dead Eye marking now fires the marks, so the second activation is checked on the controller.
+    assert_bool(player.ultimate.activate()).is_false()
     assert_bool(player.ultimate.cycle_equipped()).is_false()
     player.ultimate.end()
     assert_bool(player.ultimate.cycle_equipped()).is_true()
@@ -75,8 +78,8 @@ func test_only_one_ultimate_active_and_no_switch_while_active() -> void:
 
 func test_ultimate_ends_after_duration_and_restores() -> void:
     player.energy.set_energy(100.0)
-    player.activate_ultimate()
-    assert_float(WorldClock.scale).is_equal(0.5)
+    player.activate_ultimate()  # pistol equipped: Dead Eye marking (D-091); no marks → ends at time out
+    assert_float(WorldClock.scale).is_equal(0.1)
     var ended := []
     player.ultimate.ended.connect(func(id: StringName): ended.append(id))
     player.ultimate.tick(5.9)
@@ -87,7 +90,16 @@ func test_ultimate_ends_after_duration_and_restores() -> void:
     assert_bool(ended == [&"dead_eye"]).is_true()
 
 
+func _equip_melee() -> void:
+    player.select_slot(0)
+    for frame in range(60):
+        if not player.weapon.attack_machine.is_busy():
+            break
+        await get_tree().process_frame
+
+
 func test_dead_eye_slows_projectiles_but_not_player() -> void:
+    await _equip_melee()  # D-091: the classic slowdown with a free player is the melee/unarmed mode
     var normal := DamageProjectile.new()
     world.add_child(normal)
     normal.launch(Vector3(0, 5, 0), Vector3(1, 0, 0), DamageInfo.create(1.0, DamageInfo.PROJECTILE))
@@ -101,7 +113,7 @@ func test_dead_eye_slows_projectiles_but_not_player() -> void:
     await _frames(15)
     var walk_normal := player.global_position.distance_to(start)
     player.energy.set_energy(150.0)
-    player.activate_ultimate()  # Dead Eye with the pistol: any weapon works
+    player.activate_ultimate()  # Dead Eye with the katana: classic slowdown (D-009/D-091)
     var slow := DamageProjectile.new()
     world.add_child(slow)
     slow.launch(Vector3(0, 5, 0), Vector3(1, 0, 0), DamageInfo.create(1.0, DamageInfo.PROJECTILE))
@@ -118,14 +130,148 @@ func test_dead_eye_slows_projectiles_but_not_player() -> void:
 
 
 func test_dead_eye_works_with_melee_too() -> void:
-    player.select_slot(0)
-    for frame in range(60):
-        if not player.weapon.attack_machine.is_busy():
-            break
-        await get_tree().process_frame
+    await _equip_melee()
     player.energy.set_energy(100.0)
     assert_bool(player.activate_ultimate()).is_true()
     assert_float(WorldClock.scale).is_equal(0.5)
+    assert_bool(player.ultimate.is_marking()).is_false()
+    assert_bool(player.ultimate.locks_player()).is_false()
+    assert_bool(player.mark_dead_eye()).is_false()
+
+
+func _aim_at(point: Vector3) -> void:
+    for i in range(6):
+        player.ultimate._turn_toward(point, PI)
+
+
+func _dead_eye_marking() -> void:
+    player.energy.set_energy(150.0)
+    assert_bool(player.activate_ultimate()).is_true()
+    assert_bool(player.ultimate.is_marking()).is_true()
+
+
+func _await_ultimate_end(max_frames: int = 120) -> void:
+    for frame in range(max_frames):
+        if not player.ultimate.is_active():
+            return
+        await get_tree().physics_frame
+
+
+func test_dead_eye_firearm_marks_then_q_fires_one_shot_per_mark() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10))
+    await _frames(2)
+    var ammo_before: int = player.weapon.attack_machine.ammo
+    await _dead_eye_marking()
+    assert_float(WorldClock.scale).is_equal(0.1)
+    assert_bool(player.ultimate.locks_player()).is_true()
+    _aim_at(dummy.head_hitbox.aim_point())
+    assert_bool(player.mark_dead_eye()).is_true()
+    _aim_at(dummy.body_hitbox.aim_point())
+    assert_bool(player.mark_dead_eye()).is_true()
+    assert_int(player.ultimate.marks.size()).is_equal(2)
+    assert_bool(player.ultimate.marks[0].target == dummy.head_hitbox).is_true()
+    assert_float(dummy.health.health).is_equal(500.0)  # marking never shoots
+    var fired := []
+    player.ultimate.mark_fired.connect(func(_mark: Dictionary, result: Dictionary): fired.append(result))
+    assert_bool(player.activate_ultimate()).is_true()  # Q again: fire now
+    assert_bool(player.ultimate.is_executing()).is_true()
+    await _await_ultimate_end()
+    assert_bool(player.ultimate.is_active()).is_false()
+    assert_int(fired.size()).is_equal(2)
+    assert_str(String(fired[0].zone)).is_equal(String(DamageInfo.ZONE_HEAD))
+    assert_str(String(fired[1].zone)).is_equal(String(DamageInfo.ZONE_BODY))
+    assert_float(dummy.health.health).is_equal_approx(500.0 - 30.0 * Hitbox.HEAD_MULTIPLIER_PROVISIONAL - 30.0, 0.01)
+    assert_int(player.weapon.attack_machine.ammo).is_equal(ammo_before)  # the burst spends no rounds
+    assert_float(WorldClock.scale).is_equal(1.0)
+
+
+func test_dead_eye_unlimited_marks() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10))
+    await _frames(2)
+    await _dead_eye_marking()
+    _aim_at(dummy.body_hitbox.aim_point())
+    for i in range(player.weapon.attack_machine.magazine_size + 5):
+        assert_bool(player.mark_dead_eye()).is_true()
+    assert_int(player.ultimate.marks.size()).is_equal(player.weapon.attack_machine.magazine_size + 5)
+
+
+func test_dead_eye_time_out_fires_the_marks() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10))
+    await _frames(2)
+    await _dead_eye_marking()
+    _aim_at(dummy.body_hitbox.aim_point())
+    player.mark_dead_eye()
+    player.ultimate.tick(player.ultimate.duration + 0.05)
+    assert_bool(player.ultimate.is_executing()).is_true()
+    await _await_ultimate_end()
+    assert_float(dummy.health.health).is_equal_approx(470.0, 0.01)
+
+
+func test_dead_eye_without_marks_ends_on_q() -> void:
+    await _dead_eye_marking()
+    assert_bool(player.activate_ultimate()).is_true()
+    assert_bool(player.ultimate.is_active()).is_false()
+    assert_float(WorldClock.scale).is_equal(1.0)
+
+
+func test_dead_eye_skips_marks_on_targets_already_dead() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10), 40.0)
+    await _frames(2)
+    await _dead_eye_marking()
+    _aim_at(dummy.head_hitbox.aim_point())
+    player.mark_dead_eye()
+    player.mark_dead_eye()
+    var fired := []
+    player.ultimate.mark_fired.connect(func(mark: Dictionary, _result: Dictionary): fired.append(mark))
+    player.activate_ultimate()
+    var marks := player.ultimate.marks.duplicate()
+    await _await_ultimate_end()
+    assert_bool(dummy.health.is_dead()).is_true()
+    assert_int(fired.size()).is_equal(1)
+    assert_bool(marks[1].skipped).is_true()
+
+
+func test_dead_eye_mark_rides_on_its_target() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10))
+    await _frames(2)
+    await _dead_eye_marking()
+    _aim_at(dummy.head_hitbox.aim_point())
+    player.mark_dead_eye()
+    var before := player.ultimate.mark_point(player.ultimate.marks[0])
+    dummy.global_position += Vector3(1.0, 0.0, 0.0)
+    var after := player.ultimate.mark_point(player.ultimate.marks[0])
+    assert_float(after.x - before.x).is_equal_approx(1.0, 0.001)
+
+
+func test_dead_eye_marking_holds_the_player_still() -> void:
+    await _dead_eye_marking()
+    var start := player.global_position
+    Input.action_press(InputActions.MOVE_FORWARD)
+    await _frames(20)
+    Input.action_release(InputActions.MOVE_FORWARD)
+    assert_float(Vector2(player.global_position.x - start.x, player.global_position.z - start.z).length()).is_less(0.05)
+    assert_bool(player.select_slot(0)).is_false()
+    assert_bool(player.reload()).is_false()
+    assert_bool(player.ultimate.is_marking()).is_true()
+
+
+func test_dead_eye_outlines_living_targets_and_restores() -> void:
+    var dummy := _dummy(Vector3(0, 0, -10))
+    var corpse := _dummy(Vector3(3, 0, -10), 10.0)
+    await _frames(2)
+    corpse.health.apply_damage(DamageInfo.create(100.0, DamageInfo.HITSCAN))
+    var meshes: Array = []
+    for child in dummy.get_children():
+        if child is MeshInstance3D:
+            meshes.append(child)
+    await _dead_eye_marking()
+    assert_bool(player.ultimate.is_outlined(dummy)).is_true()
+    assert_bool(player.ultimate.is_outlined(corpse)).is_false()
+    for mesh in meshes:
+        assert_object(mesh.material_overlay).is_not_null()
+    player.ultimate.end()
+    for mesh in meshes:
+        assert_object(mesh.material_overlay).is_null()
 
 
 func test_sb26_death_ends_ultimate_and_restores_clock() -> void:

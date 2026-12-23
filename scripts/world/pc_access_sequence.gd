@@ -10,6 +10,10 @@ extends Node
 ## weapon and hands are hidden meanwhile and restored afterwards.
 ## D-075 · While the player is at the PC (from F until the camera is back) the whole world is frozen,
 ## like the pause menu (SceneTree.paused): only this sequence and the shop terminal keep running.
+## D-092 · After the login a vintage desktop (PcDesktop) fills the laptop screen: one icon per terminal
+## option, double click opens it as a web page in a browser window (ShopTerminal.open_window, fitted to
+## the window's page area). Closing the window goes back to the desktop; SHUT DOWN or ESC on the desktop
+## ends the session (ShopTerminal.close → closed) and the camera returns as before.
 
 enum State { IDLE, APPROACH, LOGIN, PANEL, RETURN }
 
@@ -24,6 +28,7 @@ var state := State.IDLE
 var hideout: Hideout
 var camera: Camera3D
 var screen: PcLoginScreen
+var desktop: PcDesktop
 var player: PlayerController
 var _time := 0.0
 var _from: Transform3D
@@ -39,6 +44,10 @@ func setup(owner: Hideout) -> void:
     add_child(camera)
     screen = PcLoginScreen.new()
     screen.name = "PcLogin"
+    desktop = PcDesktop.new()
+    desktop.option_requested.connect(open_option)
+    desktop.window_close_requested.connect(_close_window)
+    desktop.shutdown_requested.connect(shut_down)
 
 
 func _exit_tree() -> void:
@@ -47,6 +56,8 @@ func _exit_tree() -> void:
     # The login screen lives in the laptop's viewport only once used; free it if it never was.
     if is_instance_valid(screen) and screen.get_parent() == null:
         screen.free()
+    if is_instance_valid(desktop) and desktop.get_parent() == null:
+        desktop.free()
 
 
 func busy() -> bool:
@@ -115,15 +126,55 @@ func advance(delta: float) -> void:
                 _finish()
 
 
+## D-092 · After the login: the desktop over the whole laptop screen (the shop opens from its icons).
 func _open_panel() -> void:
     var terminal := hideout.terminal
     if not terminal.closed.is_connected(_on_terminal_closed):
         terminal.closed.connect(_on_terminal_closed)
+    if not terminal.window_closed.is_connected(_on_window_closed):
+        terminal.window_closed.connect(_on_window_closed)
     state = State.PANEL
     camera.global_transform = _target
-    terminal.fit_to(laptop_screen_rect())
-    if terminal.open(ShopTerminal.SHOP):
-        hideout.workstation.set_session_active(true)
+    if desktop.get_parent() == null:
+        terminal.get_parent().add_child(desktop)  # after the terminal: it sees clicks first (window X)
+        desktop.z_index = -1  # ...and is drawn under the page
+    desktop.fit_to(laptop_screen_rect(0.0))
+    desktop.open_desktop()
+    if player.capture_mouse_on_ready:
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    hideout.workstation.set_session_active(true)
+
+
+## D-092 · Double click on a desktop icon: that option as a page in the browser window.
+func open_option(tab_name: String) -> bool:
+    if state != State.PANEL:
+        return false
+    var terminal := hideout.terminal
+    if terminal.is_open():
+        terminal.close_window()
+    desktop.set_window(tab_name)
+    terminal.fit_to(desktop.content_rect())
+    if terminal.open_window(tab_name):
+        return true
+    desktop.set_window("")
+    return false
+
+
+func _close_window() -> void:
+    hideout.terminal.close_window()
+
+
+func _on_window_closed() -> void:
+    if state == State.PANEL:
+        desktop.set_window("")
+
+
+## D-092 · SHUT DOWN / ESC on the desktop: ends the terminal session (if a page was opened) and leaves.
+func shut_down() -> void:
+    if state != State.PANEL:
+        return
+    if hideout.terminal.session:
+        hideout.terminal.close()  # closed → _on_terminal_closed → return
     else:
         _begin_return()
 
@@ -133,18 +184,19 @@ func _on_terminal_closed(_effects_changed: bool) -> void:
         _begin_return()
 
 
-## Viewport rectangle of the laptop screen seen from the close-up, minus PANEL_INSET on each side.
-func laptop_screen_rect() -> Rect2:
+## Viewport rectangle of the laptop screen seen from the close-up, minus `inset` of its size on each side.
+func laptop_screen_rect(inset: float = PANEL_INSET) -> Rect2:
     var corners: Array = hideout.workstation.laptop_screen_corners()
     var rect := Rect2(camera.unproject_position(corners[0]), Vector2.ZERO)
     for corner in corners:
         rect = rect.expand(camera.unproject_position(corner))
-    return rect.grow_individual(-rect.size.x * PANEL_INSET, -rect.size.y * PANEL_INSET,
-            -rect.size.x * PANEL_INSET, -rect.size.y * PANEL_INSET)
+    return rect.grow_individual(-rect.size.x * inset, -rect.size.y * inset,
+            -rect.size.x * inset, -rect.size.y * inset)
 
 
 func _begin_return() -> void:
     hideout.terminal.fit_to(Rect2())
+    desktop.close_desktop()
     player.input_enabled = false  # the terminal gives control back; the camera is still away
     _from = camera.global_transform
     _time = 0.0
@@ -156,6 +208,8 @@ func _finish() -> void:
     player.camera.visible = true
     player.camera.make_current()
     player.input_enabled = true
+    if player.capture_mouse_on_ready:
+        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED  # D-092: the desktop showed the cursor
     hideout.workstation.end_login()
     hideout.workstation.set_session_active(false)
     if PsxLook.current != null:
