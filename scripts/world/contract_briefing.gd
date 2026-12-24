@@ -9,7 +9,7 @@ extends Node3D
 ## phone, papers and glass on the desk, carpet, bookcase, filing cabinet, armchair and wall clock in the
 ## half-dark around it. Primitives remain only where the pack has nothing (room shell, lamp, ashtray).
 ##
-## Text goes in a BriefingDialog at the bottom: letter by letter, F/click/Enter completes or advances,
+## Text goes in a BriefingDialog at the bottom, beside the client's codec portrait (D-100): letter by letter, F/click/Enter completes or advances,
 ## SPACE skips the whole intro. It plays on every attempt (also after a death) and can always be skipped
 ## (creator, D-087). Esc still opens the pause menu, which freezes this scene like everything else.
 ## `finished(skipped)` fires once, after the closing fade to black.
@@ -34,13 +34,14 @@ const CHAIR_YAW := PI
 const CAMERA_AT := Vector3(0, 1.38, 2.55)
 const CAMERA_LOOK := Vector3(0, 1.02, -0.45)
 const HEAD := Vector3(0, 1.5, -0.66)
-## Player-visible text (D-078: English). Approved by the creator in the design (D-087, answer 1).
+## Player-visible text (D-078: English). D-100 · YUBITSUME story approved by the creator: four
+## lieutenants are the fingers of Kuroda's hand; each level cuts one, the tower is the hand itself.
 const LINES: Array[String] = [
     "Sit. You were recommended, and I do not like recommendations.",
-    "The Kuroda clan has a new head. He moves between safehouses every night and none of my people can say which one he sleeps in.",
-    "His men keep the records in a bathhouse in the harbour district. Steam, towels, and a server room nobody is supposed to know about.",
-    "Get into the bathhouse. Reach the servers. Take the location.",
-    "Then go to him and finish it. Quietly if you can. Completely either way.",
+    "Kuroda took the clan last month. He hides behind his men like a fist hides a coin.",
+    "Four lieutenants. Four fingers. Cut them, one by one.",
+    "Start at the bathhouse in the harbour district. His shadows train there.",
+    "When the hand is open, go to the tower and take what is inside.",
 ]
 const SPEAKER := "THE CLIENT"
 

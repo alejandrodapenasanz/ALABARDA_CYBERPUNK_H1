@@ -1,5 +1,25 @@
 # DECISIONS — registro maestro vigente
 
+## D-100 · Historia YUBITSUME: el contrato Kuroda en cinco niveles, nueva intro y retrato de códec · 2026-12-24 · APROBADA (pendiente de aprobación visual del retrato)
+
+El creador quiere lanzar en Steam con cinco niveles y sacar después cada contrato como DLC de cinco niveles. Los contratos son independientes entre sí. El sigilo se mantiene. Pide un hilo conductor basado en cine yakuza y boomer shooters, con la terma al inicio y la torre al final.
+
+- **Historia:** YUBITSUME. Cuatro lugartenientes son los dedos de la mano de Kuroda y cada nivel corta uno: terma (maestro ninja, con 5 ninjas arriba), casino (gerente), mercado de pescado del puerto (contrabandista), clínica de implantes (*wakagashira*) y torre (Kuroda). Detalle en [CONTRACT_YAKUZA_DESIGN §11](CONTRACT_YAKUZA_DESIGN.md). Sustituye el casino como planta de la torre.
+- **Intro nueva** (`ContractBriefing.LINES`, en inglés): «Sit. You were recommended…», «Kuroda took the clan last month…», «Four lieutenants. Four fingers…», «Start at the bathhouse…», «When the hand is open…».
+- **Retrato de códec** (`BriefingDialog`, nodo `Portrait`): abajo a la izquierda, cuadrado y de la misma altura que el cuadro de texto, con silueta, un «?» en la cara, líneas de barrido y parpadeo mientras habla. El texto va a su derecha.
+- **Pendiente:** el detalle de cada nivel, uno a uno, empezando por la terma.
+- **Pruebas:** `tests/unit/briefing_portrait_test.gd` (posición del retrato, texto al lado, «?», parpadeo al hablar, texto de la intro). Godot 4.7.2: unit 212 y integration 275 PASS, import y smoke PASS; comprobación estática PASS. Captura real a 1280×720 revisada y borrada.
+
+## D-099 · Dead Eye: retícula de bloqueo cyberpunk en lugar de la X roja · 2026-12-24 · APROBADA (pendiente de aprobación visual)
+
+Al creador no le gusta la X roja tipo hitmarker de Dead Eye y pide un icono más cyberpunk.
+
+- **Marca (`DeadEyeHud._draw_lock`)**: hexágono de aristas partidas en cian que gira despacio, copia fantasma magenta desplazada (efecto glitch; mismo magenta que la Aimbot), cuatro marcas exteriores y un rombo blanco en el centro. Aparece encajando desde el doble de tamaño (0,15 s). Sigue en la capa CRT.
+- **Orden de disparo**: junto a cada marca, «01», «02»… en HomeVideo a 16 px en la capa de textos a resolución completa (`order_tag`).
+- **Disparo (`_draw_burst`)**: el hexágono se abre y se desvanece, cortado por una franja glitch magenta y blanca (0,22 s).
+- Se retiran la X roja y sus colores (`MARK`, `RIM`). El tinte cálido y los textos de D-097 no cambian.
+- **Pruebas:** `tests/unit/ultimate_hud_text_test.gd` añade el orden de disparo. Godot 4.7.2: unit 210 y integration 275 PASS, import y smoke PASS; comprobación estática PASS.
+
 ## D-098 · Limpieza del proyecto: fuera evidencias, capturas, sondas e históricos · 2026-12-23 · APROBADA
 
 El creador pide eliminar las imágenes de prueba y dejar lo imprescindible. Elige mantener los tests automáticos y retirar evidencias e imágenes, sondas de captura, prompts e históricos y fuentes de arte.

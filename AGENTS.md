@@ -1,5 +1,9 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-24 · D-100**. Historia YUBITSUME: el juego sale en Steam con el contrato Kuroda en 5 niveles (terma con 5 ninjas, casino, mercado de pescado, clínica de implantes, torre) y cada contrato futuro es un DLC independiente de 5 niveles. El sigilo se mantiene. Nueva intro y retrato de códec del contratista con «?» abajo a la izquierda. Detalle en CONTRACT_YAKUZA_DESIGN §11.
+
+**2026-12-24 · D-099**. La X roja de Dead Eye pasa a ser una retícula de bloqueo cyberpunk: hexágono cian partido que gira, fantasma glitch magenta, rombo blanco central y orden de disparo «01», «02»… en HomeVideo. Al disparar se abre con una franja glitch.
+
 **2026-12-23 · D-098**. Limpieza pedida por el creador: se retiran del árbol las evidencias y capturas (`validation/`, `docs/evidence/`, `reports/`), las sondas de captura (`tools/art/`), prompts e históricos (`prompts/`, `next_prompt.md`, `docs/history/`, migración v2.1, índice de prompts, auditoría, GDD H1), `art_sources/` y las herramientas de manifiestos que solo revisaban ese material. **Se mantienen los tests** (`tests/`, gdUnit4, `tools/run_tests.py`) y la comprobación estática. Todo lo retirado sigue en Git: commit `3e9880e`. Los enlaces a esas rutas en entradas anteriores apuntan a ese historial.
 
 **2026-12-23 · D-097**. Los textos de Aimbot y Dead Eye se dibujan a resolución completa sobre la capa CRT (HomeVideo 20 px) y con frases claras en un bloque bajo la mira. [Decisión](docs/DECISIONS.md). Pruebas PASS (Godot 4.7.2, 209 unitarias + 275 de integración). Pendiente la revisión manual del creador. Aprobación visual pendiente.

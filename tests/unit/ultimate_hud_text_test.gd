@@ -15,6 +15,12 @@ func test_dead_eye_counts_marks_in_plain_words() -> void:
 	assert_str(DeadEyeHud.marks_text(4)).is_equal("4 targets marked")
 
 
+## D-099 · Each Dead Eye lock reticle shows its firing order.
+func test_dead_eye_marks_show_their_firing_order() -> void:
+	assert_str(DeadEyeHud.order_tag(0)).is_equal("01")
+	assert_str(DeadEyeHud.order_tag(9)).is_equal("10")
+
+
 func test_texts_are_drawn_outside_the_low_res_crt_layer() -> void:
 	for hud in [AimbotHud.new(), DeadEyeHud.new()]:
 		add_child(hud)
