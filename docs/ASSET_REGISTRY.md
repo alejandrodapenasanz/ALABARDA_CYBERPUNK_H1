@@ -35,21 +35,21 @@ El creador pega una imagen para el fondo del escritorio vintage del portátil y 
 - **A-030 Fondo de escritorio:** original suministrado `assets/PC/desktop_wallpaper.png`, PNG RGB de 860 × 1204, SHA-256 `7d8589bfcf3143d7b99ed74048fb6eb25bf4ab241deb279c5a7225179889d36e`. Se copia sin cambios en `resources/local_experiments/pc_desktop/wallpaper.png`. En el juego solo se recorta al dibujarlo (`PcDesktop`, que cubre la pantalla centrando el recorte al 45 % de la altura para que se vea el cuadro). Si falta el archivo, el escritorio usa un fondo turquesa liso.
 - **Resto del escritorio:** propio, dibujado por código (biseles, barras de título, iconos de 16 × 16 píxeles). Usa la fuente HomeVideo (A-003, ya registrada). Aspecto genérico de finales de los 90, sin logotipos, nombres ni elementos de ningún sistema operativo real.
 
-## D-087 · Física sobre A-029 y figuras provisionales · 2026-12-22
+## D-105 · Física sobre A-031 y figuras provisionales · 2026-12-22
 
-Se reutilizan el GLB y `.blend` del ninja de D-086 sin modificar sus bytes, UV, pesos ni animaciones. El ragdoll se construye en Godot; al morir cambia únicamente la jerarquía/pose de la instancia y suelta la katana. Los demás enemigos y el jefe conservan mallas/materiales procedurales del proyecto. No se incorpora ningún recurso de las demos enlazadas por la guía de Godot; código propio usando la API del motor. Atribución de vinrax y condiciones CC BY 4.0 de A-029 intactas. Sin nuevos recursos de terceros.
+Se reutilizan el GLB y `.blend` del ninja de D-104 sin modificar sus bytes, UV, pesos ni animaciones. El ragdoll se construye en Godot; al morir cambia únicamente la jerarquía/pose de la instancia y suelta la katana. Los demás enemigos y el jefe conservan mallas/materiales procedurales del proyecto. No se incorpora ningún recurso de las demos enlazadas por la guía de Godot; código propio usando la API del motor. Atribución de vinrax y condiciones CC BY 4.0 de A-029 intactas. Sin nuevos recursos de terceros.
 
-## D-086 · A-029 Ninja Character PSX Style · 2026-12-19
+## D-104 · A-031 Ninja Character PSX Style · 2026-12-19
 
 Modelo GLB suministrado por el creador en `assets/NPC/Modern Rebel Soldier Character/ninja_character_psx_style.glb`; es un recurso distinto del soldado de esa carpeta. Autor **vinrax**, [fuente](https://sketchfab.com/3d-models/ninja-character-psx-style-160f0a294cee42979c782f63c0becb03), versión sin numerar. `asset.extras` del original identifica título, autor, fuente y **CC BY 4.0**. Consulta del 19-12-2026: ficha no accesible con el navegador; se conserva la declaración incrustada y su hash, sin fingir verificación web de la ficha. [Licencia oficial](https://creativecommons.org/licenses/by/4.0/): permite adaptación, redistribución y uso comercial con atribución, enlace e indicación de cambios, sin restricciones adicionales.
 
 Encargo local: preparar el rig existente en Blender, crear guardia, defensa con rebote de balas y ataques, e incorporar un enemigo de pruebas a la arena. Se conservan malla, UV y textura; se normalizan pose de enlace/escala/orientación y se crean diez animaciones propias. Los pesos originales se conservan salvo en 46 vértices de la mano izquierda y 48 de la derecha: se vinculan a los dedos para cerrar el agarre, pues las manos originales solo seguían las muñecas. Fuente editable `art_sources/ninja/ninja.blend`, conversor `tools/art/prepare_ninja.py`, derivados e inventario `resources/characters/ninja/`. Original intacto. Atribución en THIRD_PARTY_NOTICES. No se integra el soldado contiguo ni se inicia B8; aceptación visual pendiente del creador.
 
-## D-085 · Pulgar y mira del revólver · 2026-12-18
+## D-103 · Pulgar y mira del revólver · 2026-12-18
 
 Revisión local de A-018/A-008 a partir de la captura del creador: retirada de dos discos traseros `sightdot` (52 caras) en los derivados FPS y de exposición; ajuste de la articulación del pulgar derecho sobre el rig existente. No se incorpora la captura como textura. Originales y licencias conservados; producción reproducible en `tools/art/prepare_revolver_eotech.py`, inventario en `resources/local_experiments/revolver_eotech/conversion.json`.
 
-## D-084 · Revólver a una mano · 2026-12-16
+## D-102 · Revólver a una mano · 2026-12-16
 
 Reutilización local de A-018 y A-008 por encargo del creador. El conversor Blender separa la malla de brazos en derecha y apoyo izquierdo conservando UV, pesos, materiales y rig. La izquierda solo se muestra durante la recarga; reposo, disparo y sacar/guardar usan la derecha. Se conservan el tamaño D-066, encuadre, 44 huesos y 19 clips. Originales intactos; mismas licencias y permisos registrados. Inventario y hashes en `resources/local_experiments/revolver_eotech/conversion.json`.
 

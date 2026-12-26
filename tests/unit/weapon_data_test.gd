@@ -134,6 +134,12 @@ func test_animation_tracks_have_a_supported_collision_envelope() -> void:
                     assert_bool(weapon.rigged_viewmodel.bounds.has_volume()).is_true()
                 elif kind == Animation.TYPE_METHOD:
                     assert_bool(path in [NodePath("AttackStateMachine"), NodePath(".")]).is_true()
+                elif weapon.rigged_viewmodel != null and kind == Animation.TYPE_VALUE \
+                        and path.get_concatenated_subnames() == "visible":
+                    # D-102: the one-handed revolver shows its support arm only while reloading.
+                    var arm := weapon.get_node(NodePath(path.get_concatenated_names())) as MeshInstance3D
+                    assert_object(arm).is_not_null()
+                    assert_bool(arm.get_meta("viewmodel_arms", false)).is_true()
                 else:
                     assert_bool(kind == Animation.TYPE_METHOD or (kind == Animation.TYPE_VALUE
                             and path == NodePath("Model:position"))).is_true()

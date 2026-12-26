@@ -1,6 +1,6 @@
 class_name RagdollBone
 extends PhysicalBone3D
-## D-087: world-clock integration without slowing the player through Engine.time_scale.
+## D-105: world-clock integration without slowing the player through Engine.time_scale.
 
 var clock_scale := 1.0
 

@@ -1,6 +1,6 @@
 class_name NinjaEnemy
 extends Enemy
-## D-086 · Arena test enemy. Shared Enemy AI/damage/navigation with a Blender-skinned visual.
+## D-104 · Arena test enemy. Shared Enemy AI/damage/navigation with a Blender-skinned visual.
 ## Guard -> visible defensive window -> exposed recovery; three alternating katana attacks.
 ## All timing follows WorldClock, including physical death and deflection sparks.
 

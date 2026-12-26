@@ -1,6 +1,6 @@
 # ARCHITECTURE — implementación H1–H04, núcleo aprobado, B2 aprobado (D-039), B3 aprobado (D-041), B4 aprobado (D-043), B5 INTEGRATION_READY, B6 y B7 INTEGRATION_READY (rama B6-B7) y contratos futuros
 
-## D-087 · Muerte física · 2026-12-22
+## D-105 · Muerte física · 2026-12-22
 
 `EnemyRagdoll` se crea solo al morir desde Enemy/NinjaEnemy/YakuzaBoss. El ninja pausa AnimationPlayer y usa su Skeleton3D; los greybox crean siete huesos y distribuyen sus mallas entre los cuerpos, dividiendo las piernas en rodilla. PhysicalBoneSimulator3D aplica la simulación; codos/rodillas usan bisagra limitada y el resto articulaciones 6DOF con traslación bloqueada. Los conos del primer prototipo fueron inestables en algunas poses de ataque; no se usan en la entrega.
 
@@ -8,11 +8,11 @@ La mano de apoyo importada precede en índice a su padre anatómico. Tras restau
 
 DamageInfo incorpora dirección entrante (copia por zona); hitscan y proyectiles la rellenan al contacto sin modificar el evento original. La física usa capa 0/máscara WORLD; las cápsulas vivas y hitboxes quedan sin capas/máscaras de bloqueo al morir. `Enemy.corpse_position()` devuelve la pelvis simulada para percepción/alarma. El reinicio o cambio de escena libera el rig completo. No se modifica la configuración global de física ni el modelo de guardado.
 
-## D-086 · Ninja de pruebas · 2026-12-21
+## D-104 · Ninja de pruebas · 2026-12-21
 
 `NinjaEnemy` extiende Enemy; adapta el modelo, la cabeza animada y la defensa. Hitscan consulta opcionalmente al deflector antes de aplicar daño; los otros objetivos conservan su ruta. La bala devuelta usa DamageProjectile y los mismos límites de paredes. `NinjaTestRange` aloja un único enemigo y su reinicio con F. Animaciones avanzadas manualmente con WorldClock; pruebas y poses en tools/art.
 
-## D-084/D-085 · Revólver a una mano · 2026-12-18
+## D-102/D-103 · Revólver a una mano · 2026-12-18
 
 `prepare_revolver_eotech.py` separa los brazos por pesos Left/Right, articula Right1/Right2 con offsets locales constantes en los 19 clips y retira los dos discos traseros de sightdot. `RevolverViewmodel` etiqueta ambas mallas como brazos y añade visibilidad de `PSXSupportArm` a cada clip: solo visible en recarga. El rig y la envolvente mecánica no cambian.
 

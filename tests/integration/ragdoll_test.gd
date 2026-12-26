@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## D-087: real physics frames, floor/obstacle contacts, pose handoff and existing death contracts.
+## D-105: real physics frames, floor/obstacle contacts, pose handoff and existing death contracts.
 
 const World = preload("res://tests/support/test_world.gd")
 const BASE := preload("res://resources/enemies/squishy.tres")

@@ -1,6 +1,6 @@
 class_name EnemyRagdoll
 extends Node
-## D-087: physical death shared by the supplied ninja and the provisional enemies/boss.
+## D-105: physical death shared by the supplied ninja and the provisional enemies/boss.
 ## Built only on death. World-only collision avoids blocking players and combat rays.
 ## Joint limits, masses and impact strengths are visual tuning, pending creator review.
 
@@ -17,7 +17,7 @@ var _support_hand: RagdollBone
 
 func from_ninja(rig: Skeleton3D) -> void:
     skeleton = rig
-    # D-086 locks the support hand to the hilt while alive. Restore anatomical parenting
+    # D-104 locks the support hand to the hilt while alive. Restore anatomical parenting
     # at death and release the prop, preserving both global rest and current pose.
     _reparent_bone("Right hand_029", "Right elbow_028")
     _reparent_bone("prop_katana_025", "_rootJoint")

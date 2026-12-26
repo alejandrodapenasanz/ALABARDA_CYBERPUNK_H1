@@ -1,14 +1,14 @@
 # ART_BIBLE — GoldSrc-to-Early-Source Cyberpunk
 
-## D-087 · Caídas de enemigos · 2026-12-22
+## D-105 · Caídas de enemigos · 2026-12-22
 
 Encargo expreso de ragdoll: transición desde la pose actual, articulaciones con límites, caída por gravedad y respuesta moderada al impacto. El ninja suelta la katana al morir; el agarre de ambas manos sigue intacto durante combate. Los tres arquetipos y el jefe conservan su aspecto provisional. Reutiliza A-029 sin alterar fuentes ni materiales. Acabado de las caídas y parámetros visuales pendientes del creador; no aprueba la futura muerte del protagonista D-029.
 
-## D-086 · Ninja de pruebas · 2026-12-21
+## D-104 · Ninja de pruebas · 2026-12-21
 
-Por encargo expreso del creador, A-029 es un ninja experimental de la arena. Guardia y defensa agarran la katana con ambas manos y dedos cerrados; tres ataques diferenciados con recuperación visible. Rig preparado en Blender, texturas originales y acabado general D-054. La aceptación artística y el balance siguen pendientes.
+Por encargo expreso del creador, A-031 es un ninja experimental de la arena. Guardia y defensa agarran la katana con ambas manos y dedos cerrados; tres ataques diferenciados con recuperación visible. Rig preparado en Blender, texturas originales y acabado general D-054. La aceptación artística y el balance siguen pendientes.
 
-## D-084/D-085 · Revólver a una mano · 2026-12-18
+## D-102/D-103 · Revólver a una mano · 2026-12-18
 
 Por encargo del creador, el revólver se sostiene y dispara con la derecha; el pulgar apoya por fuera de la empuñadura. Se retiran los dos discos traseros marcados en su captura. La izquierda solo interviene en las recargas. Tamaño/encuadre D-066 conservados. Acabado y transiciones pendientes del creador.
 

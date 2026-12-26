@@ -77,7 +77,7 @@ var last_projectile: DamageProjectile
 var alarm_target: AlarmPanel = null
 ## H12 · As a corpse: already found by some enemy (found once).
 var discovered := false
-## D-087: created on death; owns physical bodies through the enemy's visual skeleton.
+## D-105: created on death; owns physical bodies through the enemy's visual skeleton.
 var ragdoll: EnemyRagdoll
 
 var _player: PlayerController

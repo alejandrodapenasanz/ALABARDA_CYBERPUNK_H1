@@ -1,11 +1,11 @@
 # ROADMAP — H02–H24 y lotes B0–B8
 
-**2026-12-22 · D-087**. Ragdoll del ninja, tres arquetipos y jefe: caída desde la pose actual, límites articulares, reacción al impacto y katana que se suelta. Pausa/Dead Eye, cadáveres, recompensa y victoria conservados. C `6be0920`; estático, importación, 147 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push; estados de lote intactos y B8 no iniciado. [Entrega](../validation/B07/ragdoll_20261222/TEST_HANDOFF.md).
+**2026-12-22 · D-105**. Ragdoll del ninja, tres arquetipos y jefe: caída desde la pose actual, límites articulares, reacción al impacto y katana que se suelta. Pausa/Dead Eye, cadáveres, recompensa y victoria conservados. C `6be0920`; estático, importación, 147 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push; estados de lote intactos y B8 no iniciado. [Entrega](../validation/B07/ragdoll_20261222/TEST_HANDOFF.md).
 
 
-**2026-12-21 · D-086**. Ninja de pruebas con rig Blender, agarre de katana, guardia, defensa que rebota balas y tres ataques. F reinicia al oponente en la consola NINJA, al fondo izquierdo de la arena. C `1706d5c`; estático, importación, 92 regresiones, arranque y sonda gráfica PASS. Aprobación visual pendiente. Sin merge ni push; B8 no iniciado. [Entrega](../validation/B07/ninja_20261221/TEST_HANDOFF.md).
+**2026-12-21 · D-104**. Ninja de pruebas con rig Blender, agarre de katana, guardia, defensa que rebota balas y tres ataques. F reinicia al oponente en la consola NINJA, al fondo izquierdo de la arena. C `1706d5c`; estático, importación, 92 regresiones, arranque y sonda gráfica PASS. Aprobación visual pendiente. Sin merge ni push; B8 no iniciado. [Entrega](../validation/B07/ninja_20261221/TEST_HANDOFF.md).
 
-**2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](../validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
+**2026-12-18 · D-102/D-103**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](../validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
 
 **2026-12-13 · D-066**. Esc → Mira ofrece siete tipos, incluidas Barras XL y Barras. Revólver ampliado un 24,4 % con el agarre original. C `edd3972` en `B6-B7`. [Revisión local](../validation/B07/hud_20261213/TEST_HANDOFF.md). Se mantienen los estados de B5, B6 y B7. B8 no iniciado.
 

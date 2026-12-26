@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## D-086: actual ray/projectile contacts, exposed windows, animation/AI clocks and reset.
+## D-104: actual ray/projectile contacts, exposed windows, animation/AI clocks and reset.
 
 const World = preload("res://tests/support/test_world.gd")
 const BASE := preload("res://resources/enemies/squishy.tres")

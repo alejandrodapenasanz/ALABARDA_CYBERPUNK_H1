@@ -1,8 +1,8 @@
 # Third-party notices — H03/H04 experimental samples
 
-D-085 (2026-12-18): local A-018/A-008 revision removes the two rear sight disks and adjusts the right thumb articulation. Original source files and existing credits/license conditions are retained.
+D-103 (2026-12-18): local A-018/A-008 revision removes the two rear sight disks and adjusts the right thumb articulation. Original source files and existing credits/license conditions are retained.
 
-D-084 (2026-12-16): the existing A-008 arm mesh bound to A-018 is split into right and left parts in Blender. The revolver uses the right hand to hold/fire and the left only for reloading. Original sources, UVs, weights, credits and license conditions are retained; no additional third-party assets.
+D-102 (2026-12-16): the existing A-008 arm mesh bound to A-018 is split into right and left parts in Blender. The revolver uses the right hand to hold/fire and the left only for reloading. Original sources, UVs, weights, credits and license conditions are retained; no additional third-party assets.
 
 ## D-065 · Customizable Crosshair 1.2.1 · 2026-12-13
 
@@ -69,7 +69,7 @@ D-058 añade una superficie cilíndrica con textura propia y una pose sobre A-00
 No se declara permiso comercial o de distribución ni se publica esta revisión.
 Detalle y hashes en `docs/ASSET_REGISTRY.md` y
 `resources/local_experiments/beretta_m9/texture_revision.json`.
-# Ninja Character PSX Style (D-086 / A-029)
+# Ninja Character PSX Style (D-104 / A-031)
 
 "Ninja Character PSX Style" by vinrax (https://sketchfab.com/vinrax), supplied GLB from https://sketchfab.com/3d-models/ninja-character-psx-style-160f0a294cee42979c782f63c0becb03.
 Licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ (attribution and license recorded in the supplied GLB's asset.extras).

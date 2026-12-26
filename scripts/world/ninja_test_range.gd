@@ -1,6 +1,6 @@
 class_name NinjaTestRange
 extends Node3D
-## D-086 · One repeatable training opponent, separate from the contract and its rewards.
+## D-104 · One repeatable training opponent, separate from the contract and its rewards.
 
 const BASE := preload("res://resources/enemies/squishy.tres")
 const SPAWN := Vector3(-14, 0.05, -15)
