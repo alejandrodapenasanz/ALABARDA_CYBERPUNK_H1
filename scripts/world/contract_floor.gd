@@ -248,7 +248,8 @@ func elevator_cabin(local: Vector3, facing: Vector3, with_panel: bool, next_floo
 # --- Security and enemies (local positions) ---------------------------------------------------------
 
 func spawn_enemy(data: EnemyArchetype, local_points: Array) -> Enemy:
-    var enemy := Enemy.new()
+    # D-106 · the ninja archetype uses the skinned NinjaEnemy (katana, guard that deflects bullets).
+    var enemy: Enemy = NinjaEnemy.new() if data.id == &"ninja" else Enemy.new()
     enemy.archetype = effects.archetype(data) if effects != null else data
     enemy.security_config = security_config
     var typed: Array[Vector3] = []

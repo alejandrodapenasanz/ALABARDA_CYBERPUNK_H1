@@ -295,7 +295,7 @@ func _build_offices(f: ContractFloor) -> void:
     f.spawn_enemy(InfiltrationSector.SQUISHY, [Vector3(-12, 0, 3.5), Vector3(-12, 0, 12)])
     f.spawn_enemy(InfiltrationSector.TANK, [Vector3(-8, 0, -0.6), Vector3(8, 0, -0.6), Vector3(8, 0, -6.2), Vector3(-8, 0, -6.2)])
     f.spawn_enemy(InfiltrationSector.RANGED, [Vector3(14.5, 0, -5.5), Vector3(14.5, 0, 9.0)])
-    f.spawn_enemy(InfiltrationSector.SQUISHY, [Vector3(-8, 0, -10.5), Vector3(8, 0, -10.5)])
+    f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(-8, 0, -10.5), Vector3(8, 0, -10.5)])
     var panel_a := f.add_panel(Vector3(-6, 1.2, -14.4), Vector3.BACK)
     var panel_b := f.add_panel(Vector3(-17.4, 1.2, -1.5), Vector3.RIGHT)
     f.add_camera(Vector3(16.6, 3.4, 13.6), Vector3(-1, 0, -1), panel_b)
@@ -329,7 +329,7 @@ func _build_servers(f: ContractFloor) -> void:
     f.spawn_enemy(InfiltrationSector.TANK, [Vector3(0, 0, 4.5), Vector3(0, 0, -5.5)])
     f.spawn_enemy(InfiltrationSector.TANK, [Vector3(-5, 0, -12.5), Vector3(5, 0, -12.5)])
     f.spawn_enemy(InfiltrationSector.SQUISHY, [Vector3(-17.5, 0, -9), Vector3(-17.5, 0, 8)])
-    f.spawn_enemy(InfiltrationSector.SQUISHY, [Vector3(17.5, 0, 7), Vector3(17.5, 0, -10)])
+    f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(17.5, 0, 7), Vector3(17.5, 0, -10)])
     var panel := f.add_panel(Vector3(19.4, 1.2, -6.0), Vector3.LEFT)
     f.add_camera(Vector3(19.4, 3.4, 12.0), Vector3(-1, 0, -0.6), panel)
 
@@ -395,5 +395,5 @@ func _build_anteroom(f: ContractFloor) -> void:
         light.light_energy = 1.6
         light.omni_range = 13.0
         f.add_child(light)
-    f.spawn_enemy(InfiltrationSector.SQUISHY, [Vector3(-7.5, 0, 9.2), Vector3(7.5, 0, 9.2)])
+    f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(-7.5, 0, 9.2), Vector3(7.5, 0, 9.2)])
     f.spawn_enemy(InfiltrationSector.RANGED, [Vector3(8.0, 0, 14.0), Vector3(8.0, 0, 9.5)])

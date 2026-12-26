@@ -14,6 +14,8 @@ const NAV_GROUP := &"navigation_geometry"
 const SQUISHY := preload("res://resources/enemies/squishy.tres")
 const RANGED := preload("res://resources/enemies/ranged.tres")
 const TANK := preload("res://resources/enemies/tank.tres")
+## D-106 · Contract ninjas (the D-104 skinned enemy) mixed with the guards; squishy numbers, own name.
+const NINJA := preload("res://resources/enemies/ninja.tres")
 const DOOR_MIN_X := 6.0
 const DOOR_MAX_X := 10.0
 const GOAL := Vector3(0, 0, -47)

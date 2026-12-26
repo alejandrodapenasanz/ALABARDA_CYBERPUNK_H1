@@ -385,8 +385,8 @@ static func _security(f: ContractFloor) -> void:
     f.spawn_enemy(InfiltrationSector.TANK, [Vector3(-14, 0, 6.8), Vector3(-14, 0, -1.8), Vector3(-7, 0, -1.8),
             Vector3(-7, 0, 6.8)])
     f.spawn_enemy(InfiltrationSector.RANGED, [Vector3(-17.2, 0, -6.0), Vector3(-17.2, 0, -5.0)])
-    f.spawn_enemy(InfiltrationSector.SQUISHY, [Vector3(17.0, 0, -10.5), Vector3(17.0, 0, -11.5)])
-    f.spawn_enemy(InfiltrationSector.SQUISHY, [Vector3(-11, 0, -4.5), Vector3(-3, 0, -12.0), Vector3(3, 0, -12.0),
+    f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(17.0, 0, -10.5), Vector3(17.0, 0, -11.5)])
+    f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(-11, 0, -4.5), Vector3(-3, 0, -12.0), Vector3(3, 0, -12.0),
             Vector3(11, 0, -4.5)])
     var lobby_panel := f.add_panel(Vector3(-6.0, 1.2, LOBBY_Z + 0.4), Vector3.BACK)
     var staff_panel := f.add_panel(Vector3(0, 1.2, BATH_Z + 0.4), Vector3.BACK)
