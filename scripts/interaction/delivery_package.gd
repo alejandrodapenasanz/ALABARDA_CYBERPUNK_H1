@@ -9,6 +9,9 @@ extends StaticBody3D
 
 const CASE_PATH := "res://resources/art_kit/transit_case.glb"
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
+## D-106 · USB Stick (A-033, ZwiebelGames, CC BY 4.0): authored about 3.5 units long; 0.025 = ~9 cm.
+const USB_STICK := "res://resources/art_samples/attrezzo/usb_stick.glb"
+const USB_STICK_SCALE := 0.025
 
 var key := ""
 var kind := ""
@@ -72,7 +75,12 @@ func _build_crate(size: Vector3) -> void:
 func _build_usb_mailer(size: Vector3) -> void:
     _box(Vector3(0, size.y * 0.5, 0), size, Color("2c4a4a"))
     _box(Vector3(0, size.y + 0.005, 0), Vector3(size.x * 0.7, 0.01, 0.05), Color("3fd0a0"), true)
-    _lid = _box(Vector3(0, size.y + 0.03, 0), Vector3(0.12, 0.03, 0.05), Color("d8ffe9"), true)
+    # D-106 · the firmware travels on a real USB stick lying on the mailer (box fallback if missing).
+    _lid = OfficeProps.spawn(self, USB_STICK, Vector3(0.04, size.y + 0.01, 0.04), 0.35, USB_STICK_SCALE)
+    if _lid == null:
+        _lid = _box(Vector3(0, size.y + 0.03, 0), Vector3(0.12, 0.03, 0.05), Color("d8ffe9"), true)
+    else:
+        _lid.name = "UsbStick"
 
 
 func _box(pos: Vector3, size: Vector3, tint: Color, glow: bool = false) -> MeshInstance3D:

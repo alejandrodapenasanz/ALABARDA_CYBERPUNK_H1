@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 ## D-106 · The D-104 ninjas are mixed with the guards of the real contract: every floor with guards has
-## at least one ninja and one ordinary guard, all on the floor's own security network.
+## at least one ninja and one ordinary guard, all on the floor's own security network. Also the new
+## attrezzo: drug packs lying on surfaces of the contract rooms and the USB stick of the safehouse.
 
 const World = preload("res://tests/support/test_world.gd")
 const Fixture = preload("res://tests/support/save_fixture.gd")
@@ -30,8 +31,8 @@ func after_test() -> void:
     Fixture.cleanup(save_dir)
 
 
-func test_ninjas_are_mixed_with_the_guards_on_every_floor() -> void:
-    Main.contract_session = {"active": true}
+func _game(in_contract: bool) -> Node:
+    Main.contract_session = {"active": true} if in_contract else {}
     var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
     var game := scene.instantiate()
     game.capture_mouse_on_start = false
@@ -41,6 +42,11 @@ func test_ninjas_are_mixed_with_the_guards_on_every_floor() -> void:
     nodes.append(game)
     for i in range(5):
         await get_tree().physics_frame
+    return game
+
+
+func test_ninjas_are_mixed_with_the_guards_on_every_floor() -> void:
+    var game = await _game(true)
     var contract: YakuzaContract = game.contract
     var total := 0
     for floor in contract.floors:
@@ -53,3 +59,28 @@ func test_ninjas_are_mixed_with_the_guards_on_every_floor() -> void:
             assert_bool(floor.network.enemies.has(ninja)).is_true()
         total += ninjas.size()
     assert_int(total).is_equal(5)
+
+
+func test_drug_packs_lie_on_surfaces_of_the_contract_rooms() -> void:
+    var game = await _game(true)
+    var floors: Array = game.contract.floors
+    var counts := floors.map(func(f): return f.find_children("DrugPack*", "Node3D", false, false).size())
+    assert_array(counts).is_equal([5, 2, 0, 4])
+    for floor in floors:
+        for pack: Node3D in floor.find_children("DrugPack*", "Node3D", false, false):
+            # lying flat: thinner than wide, never below the surface it was put on
+            assert_float(OfficeProps.footprint(pack).y).is_less(0.1)
+            assert_float(pack.position.y).is_greater(0.6)
+
+
+func test_usb_stick_on_the_bench_reader_and_on_every_firmware_mailer() -> void:
+    var game = await _game(false)
+    var stick := game.hideout.find_child("ReaderUsbStick", true, false) as Node3D
+    assert_object(stick).is_not_null()
+    assert_str(stick.get_meta("model", "")).is_equal(DeliveryPackage.USB_STICK)
+    var package := DeliveryPackage.new()
+    package.kind = SaveData.KIND_FIRMWARE
+    package.display_name = "TEST"
+    add_child(package)
+    nodes.append(package)
+    assert_object(package.find_child("UsbStick", false, false)).is_not_null()

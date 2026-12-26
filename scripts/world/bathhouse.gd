@@ -207,6 +207,8 @@ static func _staff_room(f: ContractFloor) -> void:
         f.furniture("file_cabinet_small", Vector3(1.62, 0, z), -PI * 0.5)
     f.block(Vector3(1.3, 0.3, 6.6), Vector3(0.6, 0.6, 0.8), Color("8a8f86"))  # laundry cart
     f.decor(Vector3(1.3, 0.62, 6.6), Vector3(0.5, 0.08, 0.7), Color("ece8dc"))
+    f.drug_packs(Vector3(1.3, 0.66, 6.6), 3, 0.0)  # D-106 · hidden under the towels of the cart
+    f.drug_packs(Vector3(-1.5, 1.45, -0.2), 2, PI * 0.5)  # D-106 · behind the towels of the shelf
     f.fluorescent(Vector3(0, 0, 2.5), Color("eef2e0"), 0.8, 6.0)
 
 

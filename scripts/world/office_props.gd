@@ -12,7 +12,8 @@ const DIR := "res://resources/art_samples/office/"
 
 
 static func path(model: String) -> String:
-    return DIR + model + ".glb"
+    # D-106 · a full res:// path places any other curated copy (attrezzo) with the same footprint rules.
+    return model if model.begins_with("res://") else DIR + model + ".glb"
 
 
 static func exists(model: String) -> bool:

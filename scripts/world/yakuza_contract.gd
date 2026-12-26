@@ -263,6 +263,7 @@ func _build_offices(f: ContractFloor) -> void:
     f.furniture("computer_keyboard", Vector3(-0.8, 0.89, 5.55), PI, 1.0, false)
     f.furniture("desk_phone_with_cable", Vector3(1.2, 0.89, 5.9), PI - 0.3, 1.0, false)
     f.furniture("paper_stack", Vector3(0.5, 0.89, 6.1), 0.4, 1.0, false)
+    f.drug_packs(Vector3(-1.6, 0.89, 6.2), 2, 0.3)  # D-106
     f.furniture("office_chair_grey", Vector3(-0.8, 0, 4.9), PI + 0.1, 1.0, false)
     f.add_sign("RECEPTION", Vector3(0, 2.6, 0.8), PI, 40, Color("ffcf6a"))
     f.furniture("couch_pattern", Vector3(-14.0, 0, 12.6), PI)
@@ -380,6 +381,7 @@ func _build_anteroom(f: ContractFloor) -> void:
     f.furniture("office_chair_fancy", Vector3(0, 0, -23.35), PI, 1.05, false)
     f.furniture("desk_phone_with_cable", Vector3(1.3, 0.79, -22.4), -0.3, 1.0, false)
     f.furniture("paper_stack", Vector3(-0.9, 0.79, -22.3), 0.2, 1.0, false)
+    f.drug_packs(Vector3(-0.1, 0.79, -22.5), 4, 0.0)  # D-106 · the boss's stock on his desk
     for x in [-9.0, 9.0]:
         f.furniture("book_case_with_back", Vector3(x, 0, -23.73))
         f.furniture("couch_large_red", Vector3(signf(x) * 13.3, 0, -9.0), -PI * 0.5 * signf(x))

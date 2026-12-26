@@ -326,6 +326,11 @@ func _build_bench() -> void:
         solid(Vector3(-7.1, 0.42, z), Vector3(1.1, 0.84, 0.12), dark)
     visual(Vector3(-7.6, 1.08, 2.15), Vector3(0.22, 0.12, 0.3), dark)  # USB reader
     visual(Vector3(-7.48, 1.13, 2.15), Vector3(0.02, 0.03, 0.12), _emissive(Color("3fd0a0")))
+    # D-106 · a USB stick plugged into the reader, the medium of every firmware update.
+    var stick := OfficeProps.spawn(self, DeliveryPackage.USB_STICK, Vector3(-7.58, 1.14, 2.15), PI * 0.5,
+            DeliveryPackage.USB_STICK_SCALE)
+    if stick != null:
+        stick.name = "ReaderUsbStick"
     visual(Vector3(-7.55, 1.0, -0.1), Vector3(0.35, 0.1, 0.5), warm)  # tool tray
     visual(Vector3(-7.9, 1.6, 1.0), Vector3(0.05, 1.2, 2.6), metal)  # pegboard
     for z in [0.2, 0.7, 1.3, 1.8]:

@@ -192,6 +192,28 @@ func furniture(model: String, local: Vector3, yaw: float = 0.0, size: float = 1.
     return pivot
 
 
+## D-106 · Drug pack bricks (A-032, streetpharmacy, CC BY 4.0) lying flat on a surface at `local`
+## (y = top of the surface), side by side across their short side and stacked two high. Decoration only: no collider.
+const DRUG_PACK := "res://resources/art_samples/attrezzo/drug_pack.glb"
+
+
+func drug_packs(local: Vector3, count: int, yaw: float = 0.0) -> Array[Node3D]:
+    var packs: Array[Node3D] = []
+    for i in count:
+        var column := i / 2
+        var level := i % 2
+        var columns := (count + 1) / 2
+        var at := local + Vector3(sin(yaw), 0, cos(yaw)) * ((column - (columns - 1) * 0.5) * 0.19)
+        var pivot := OfficeProps.spawn(self, DRUG_PACK, at, yaw + (0.08 if level else 0.0), 1.0)
+        if pivot == null:
+            break
+        # The imported brick already lies on its face (0.064 m high): stack the second level on the first.
+        pivot.position.y += level * 0.064
+        pivot.name = "DrugPack%d" % packs.size()
+        packs.append(pivot)
+    return packs
+
+
 ## Office desk (D-088: desk1_weathered at 0.85, 1.88 × 0.76 × 0.93) with a CRT, keyboard and chair on the
 ## +Z side for yaw 0 (the pack chairs face -Z at yaw 0). Solid, waist high: cover for a crouching read, not for a body.
 func desk(local: Vector3, yaw: float = 0.0, model: String = "desk1_weathered") -> void:
