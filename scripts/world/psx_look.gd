@@ -158,6 +158,9 @@ func _convert(mesh: MeshInstance3D) -> void:
         var converted: Material = null
         if mesh.get_surface_override_material(surface) == null:
             converted = _psx_material(mesh.mesh.surface_get_material(surface))
+            # D-106 · per-asset texture filter (imported PSX guns with tiny textures)
+            if converted != null and mesh.has_meta("psx_texture_filter"):
+                (converted as ShaderMaterial).set_shader_parameter("texture_filter", mesh.get_meta("psx_texture_filter"))
         sources.append(converted)
         any = any or converted != null
     if not any:

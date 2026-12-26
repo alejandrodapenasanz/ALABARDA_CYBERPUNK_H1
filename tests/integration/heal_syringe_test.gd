@@ -58,12 +58,17 @@ func test_syringe_hidden_until_heal_and_raised_while_healing() -> void:
     assert_bool(player.heal_syringe.visible).is_false()
 
 
-func test_no_syringe_without_energy() -> void:
-    player.take_damage(40.0)
+func test_syringe_shows_on_e_even_with_nothing_to_heal() -> void:
+    # full HP and no energy: nothing is healed, but pressing E still brings the syringe up
     player.energy.set_energy(0.0)
     Input.action_press(InputActions.HEAL)
     await _frames(20)
+    assert_bool(player.is_healing()).is_false()
+    assert_bool(player.is_using_syringe()).is_true()
+    assert_bool(player.heal_syringe.visible).is_true()
+    assert_float(player.health.health).is_equal(100.0)
     Input.action_release(InputActions.HEAL)
+    await _frames(30)
     assert_bool(player.heal_syringe.visible).is_false()
 
 

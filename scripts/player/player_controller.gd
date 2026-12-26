@@ -85,6 +85,8 @@ var clock: Callable
 var manual_heal: ManualHeal
 ## D-106 · Left hand with the adrenaline syringe shown while healing.
 var heal_syringe: HealSyringe
+## D-106 · E held (player in control): the syringe comes up even when there is nothing to heal.
+var heal_held := false
 @onready var ultimate: UltimateController = $UltimateController
 
 ## Currently equipped weapon, or null when unarmed.
@@ -270,6 +272,7 @@ func _physics_process(delta: float) -> void:
         velocity.y -= config.gravity * delta
     if move_state == MoveState.DISABLED:
         manual_heal.stop()
+        heal_held = false
         _update_heal_hand(delta)
         velocity.x = move_toward(velocity.x, 0.0, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, 0.0, config.acceleration * delta)
@@ -310,14 +313,15 @@ func _physics_process(delta: float) -> void:
         set_secondary_held(aiming and Input.is_action_pressed(InputActions.SECONDARY))
     if unlocked and aiming and Input.is_action_pressed(InputActions.FIRE):
         fire()
-    manual_heal.tick(delta, unlocked and Input.is_action_pressed(InputActions.HEAL))
+    heal_held = unlocked and Input.is_action_pressed(InputActions.HEAL)
+    manual_heal.tick(delta, heal_held)
     _update_heal_hand(delta)
 
 
-## D-106 · Syringe in the left hand while ManualHeal recovers HP; a reload in progress is interrupted
-## (it needs that hand; interrupted reloads add nothing) and a two-handed weapon lets go with the left.
+## D-106 · Syringe in the left hand while E is held; a reload in progress is interrupted (it needs that
+## hand; interrupted reloads add nothing) and a two-handed weapon lets go with the left.
 func _update_heal_hand(delta: float) -> void:
-    var healing := is_healing()
+    var healing := is_using_syringe()
     if heal_syringe != null:
         heal_syringe.tick(delta, healing)
     if weapon != null:
@@ -387,7 +391,7 @@ func fire() -> bool:
 
 ## D-106 · Reloading needs the left hand, which holds the heal syringe while healing.
 func reload() -> bool:
-    if not can_act() or weapon == null or is_healing():
+    if not can_act() or weapon == null or is_using_syringe():
         return false
     return weapon.request_reload()
 
@@ -395,7 +399,7 @@ func reload() -> bool:
 ## D-106 · The left hand holds the heal syringe: a two-handed weapon can neither attack nor use its
 ## right-click action; one-handed weapons (pistols, revolver) keep firing.
 func hands_busy() -> bool:
-    return is_healing() and weapon != null and not weapon.is_one_handed()
+    return is_using_syringe() and weapon != null and not weapon.is_one_handed()
 
 
 ## Right click press: shotgun fires both barrels (one if only one shell). Hold actions use
@@ -534,6 +538,11 @@ func register_kill(victim: HealthComponent, _info: DamageInfo) -> float:
 ## Elevator interface for H19 (not built yet): energy to 150, HP untouched.
 func refill_from_elevator() -> float:
     return energy.refill_from_elevator()
+
+
+## D-106 · The left hand holds the syringe (E held while alive), whether or not HP is being recovered.
+func is_using_syringe() -> bool:
+    return heal_held and not health.is_dead()
 
 
 func is_healing() -> bool:

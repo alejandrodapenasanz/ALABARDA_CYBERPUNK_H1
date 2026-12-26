@@ -20,9 +20,13 @@ const FLASH := "res://resources/local_experiments/uzi/muzzle.png"
 const PISTOL_GRIP := Vector3(-0.01, -0.2, 0.08)
 ## The pistol pose closes its fist a little left of and in front of the palm bone.
 const PISTOL_HAND := Vector3(-0.035, -0.01, 0.0)
+## psx_shader texture_filter: these packs ship tiny PSX textures meant to be seen with crisp texels
+## (their samplers ask for nearest); the N64 Desert Eagle uses the N64 3-point filter.
+const FILTER_NEAREST := 0
+const FILTER_N64 := 1
 
 const SPECS := {
-    &"smg_suppressed": {"scene": "mp5sd.glb", "rot": Vector3(0, PI, 0), "length": 0.62,
+    &"smg_suppressed": {"scene": "mp5sd.glb", "rot": Vector3(0, PI, 0), "length": 0.85,
             "grip": Vector3(0.5, 0.15, 0.72), "at": Vector3(-0.01, -0.19, 0.12), "pose": &"rifle_suppressed",
             "fore": Vector3(0.5, 0.3, 0.4), "keep_aim": true},
     &"tec9": {"scene": "tec9.glb", "rot": Vector3(0, PI, 0), "length": 0.27, "grip": Vector3(0.5, 0.25, 0.92),
@@ -31,8 +35,8 @@ const SPECS := {
     &"deagle": {"scene": "deagle_n64.glb", "rot": Vector3(0, -PI * 0.5, 0), "length": 0.27, "grip": Vector3(0.5, 0.2, 0.82),
             "at": PISTOL_GRIP, "pose": &"pistol_suppressed", "one_hand": true, "muzzle_y": 0.85, "laser": 0.55,
             "hand_offset": PISTOL_HAND},
-    &"mac10": {"scene": "mac10.glb", "rot": Vector3(0, PI, 0), "length": 0.30, "grip": Vector3(0.5, 0.2, 0.6),
-            "at": PISTOL_GRIP, "pose": &"pistol_suppressed", "muzzle_y": 0.85, "fore": Vector3(0.5, 0.0, 0.45)},
+    &"mac10": {"scene": "mac10.glb", "rot": Vector3(0, PI, 0), "length": 0.30, "grip": Vector3(0.5, 0.42, 0.55),
+            "at": PISTOL_GRIP, "pose": &"pistol_suppressed", "muzzle_y": 0.85, "hand_offset": PISTOL_HAND},
     &"shotgun_double": {"scene": "spas12.glb", "rot": Vector3(0, PI, 0), "length": 1.0, "exclude": [&"Arm"],
             "grip": Vector3(0.5, 0.25, 0.7), "at": Vector3(-0.01, -0.19, 0.14), "pose": &"shotgun_double",
             "muzzle_y": 0.8, "fore": Vector3(0.5, 0.3, 0.35)},
@@ -54,6 +58,7 @@ static func spec(data: WeaponData) -> Dictionary:
     if data.id == &"deagle":
         result.scene = DEAGLE_SCENES.get(data.deagle_model, DEAGLE_SCENES.N64)
         result.rot = DEAGLE_ROT.get(data.deagle_model, DEAGLE_ROT.N64)
+        result.filter = FILTER_NEAREST if data.deagle_model == "PS1" else FILTER_N64
         if data.deagle_model == "PS1":
             result.only = PS1_ASSEMBLED
     return result
@@ -99,10 +104,14 @@ static func build(model: Node3D, data: WeaponData, first_person: bool) -> AABB:
         instance.name = source.name
         instance.mesh = entry.shape
         instance.transform = placement * entry.pose
+        # Materials stay on the mesh (no overrides) so PsxLook converts them like every other gun.
         instance.material_override = source.material_override
         for i in range(mini(source.mesh.get_surface_count(), entry.shape.get_surface_count())):
-            instance.set_surface_override_material(i, source.get_active_material(i))
+            var own := source.get_surface_override_material(i)
+            if own != null:
+                instance.set_surface_override_material(i, own)
         instance.set_meta("static_gun", true)
+        instance.set_meta("psx_texture_filter", info.get("filter", FILTER_NEAREST))
         model.add_child(instance)
     imported.free()
     model.set_meta("local_asset", path)

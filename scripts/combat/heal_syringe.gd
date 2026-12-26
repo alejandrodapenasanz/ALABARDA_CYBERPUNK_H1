@@ -9,16 +9,17 @@ const FirstPersonArms := preload("res://scripts/combat/first_person_arms.gd")
 const SYRINGE := "res://resources/art_samples/attrezzo/adrenaline_syringe.glb"
 const MOUNT := Transform3D(Basis.IDENTITY, Vector3(0.32, -0.28, -0.55))  # WeaponSlots.MOUNT
 const RAISE_S := 0.18
-## Syringe length in metres and its turn in the hand (needle towards the chest).
-const SYRINGE_LENGTH := 0.15
-const SYRINGE_TURN := Vector3(-1.2, 0.0, 0.0)
-const SYRINGE_OFFSET := Vector3(0.0, 0.03, -0.02)
+## Syringe length in metres and its place in the left fist (hand.L space: +Y towards the fingers):
+## held like a dagger, plunger up and needle down towards the chest.
+const SYRINGE_LENGTH := 0.22
+const SYRINGE_TURN := Vector3(PI, 0.0, 0.0)
+const SYRINGE_OFFSET := Vector3(0.0, 0.09, 0.05)
 ## Where the left hand goes in camera space (metres: x right, y up, -z forward) and the arm's turn:
 ## lowered below the view, and at the chest (low, a little left of centre, syringe towards the body).
 const LOWERED_TURN := Vector3(-0.6, 0.0, 0.0)
 const LOWERED_HAND := Vector3(-0.14, -0.62, -0.3)
 const CHEST_TURN := Vector3(0.35, 0.25, 0.0)
-const CHEST_HAND := Vector3(-0.1, -0.23, -0.33)
+const CHEST_HAND := Vector3(-0.1, -0.2, -0.36)
 
 ## 0 lowered and hidden, 1 at the chest.
 var amount := 0.0
