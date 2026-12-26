@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-26 · D-101**. Trama YUBITSUME definitiva: terma (Kage), casino (Saitō), club de striptease Red Lotus (Madame Ren, chantaje), hospital con ala cyborg (wakagashira Ishida) y torre (Kuroda). Sustituye el mercado de pescado y la clínica de D-100. Epílogo con giro: el contratista es el antiguo oyabun. Detalle en CONTRACT_YAKUZA_DESIGN §12.
+
 **2026-12-24 · D-100**. Historia YUBITSUME: el juego sale en Steam con el contrato Kuroda en 5 niveles (terma con 5 ninjas, casino, mercado de pescado, clínica de implantes, torre) y cada contrato futuro es un DLC independiente de 5 niveles. El sigilo se mantiene. Nueva intro y retrato de códec del contratista con «?» abajo a la izquierda. Detalle en CONTRACT_YAKUZA_DESIGN §11.
 
 **2026-12-24 · D-099**. La X roja de Dead Eye pasa a ser una retícula de bloqueo cyberpunk: hexágono cian partido que gira, fantasma glitch magenta, rombo blanco central y orden de disparo «01», «02»… en HomeVideo. Al disparar se abre con una franja glitch.

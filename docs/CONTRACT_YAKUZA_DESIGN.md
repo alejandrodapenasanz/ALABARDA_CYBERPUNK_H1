@@ -2,6 +2,7 @@
 
 **Estado:** APROBADO por el creador el 2026-12-17, con las respuestas de §10 · rama `B6-B7`.
 **Actualización D-100 (2026-12-24):** la historia y la estructura del contrato pasan a ser **YUBITSUME, cinco niveles** (§11). Prevalece §11 sobre §1, §2 y §5 donde choquen; el texto de la intro de §3 queda sustituido.
+**Actualización D-101 (2026-12-26):** trama definitiva con club de striptease y hospital (§12). Prevalece §12 sobre la tabla de §11 donde choquen.
 
 Sustituye el recorrido del contrato Yakuza de H19 (torre de tres plantas: oficinas, servidores y antesala). Se conservan sus sistemas. El juego conserva el contrato actual hasta que llegue la parte 5.
 
@@ -160,3 +161,28 @@ Cada parte: estático, importación, unitarias, integración, arranque y sonda g
 - **Tono:** cine yakuza (violencia seca, jerarquía *oyabun–kobun*, *sakazuki*, tatuajes *irezumi* en la terma, santuario en la azotea de la torre) y ritmo de boomer shooter. Inspiración general, sin copiar obras concretas.
 
 **Queda sustituido:** el casino como planta 2 de la torre (§5 y respuesta 2 de §10) pasa a ser el nivel 2 propio. El hackeo de los servidores de la terma (§4, piso 2) se revisa al detallar el nivel 1, porque ahora el piso de arriba es la pelea con los ninjas.
+
+## 12. Trama definitiva · D-101 (2026-12-26)
+
+**Decisión del creador:** los niveles son terma, casino, club de striptease, hospital y torre. Se mantienen el hilo YUBITSUME, la intro de §3 y los recursos de §11 (el clan escala, Kuroda habla desde el nivel 2, la mano tachada en el tablón, el tono). Sustituye en §11 el mercado de pescado (nivel 3) y la clínica (nivel 4).
+
+**Premisa.** Hace un mes, Kuroda se hizo con el clan con un golpe interno. Es intocable mientras conserve la mano: cuatro lugartenientes, cada uno con un negocio que lo protege. Un contratista sin rostro encarga cortar los dedos uno a uno, en el orden del yubitsume real: del meñique al pulgar.
+
+| Nivel | Escenario | Dedo · lugarteniente | Negocio | Sigilo | Momento ruidoso | Pista al siguiente | El clan… |
+|---|---|---|---|---|---|---|---|
+| 1 | Terma | Meñique · *Sensei Kage*, maestro de la escuadra de sombras | Protección e información: el clan se reúne y entrena aquí | Recepción, vestuario y baños con vapor; conversaciones del clan | Dojo de arriba: 5 ninjas y después Kage | Suena su teléfono: el gerente del casino tiene los libros listos | …no sabe quién eres |
+| 2 | Casino ilegal | Anular · *Goro Saitō, «el Crupier»*, jugador nato con anillos de oro | Dinero: todo el clan cobra a través del casino | Entras como cliente por la sala de juego hasta la sala de recuento | Cierre total: persianas blindadas y todo el casino contra ti | Los libros muestran pagos al club Red Lotus por «servicios de archivo» | …sospecha |
+| 3 | Club de striptease **Red Lotus** | Corazón · *Madame Ren*, dueña del club, la más lista de los cuatro | Chantaje: cámaras ocultas en los reservados VIP; controla a policías, jueces y médicos | Escenario, barra, camerinos y reservados; la música tapa los pasos y los neones delatan | Emboscada: el casino avisó; se va la luz, para la música y entran sus guardaespaldas | El archivo revela al director médico del hospital central comprado y una planta «cerrada por obras» | …te tiende una trampa |
+| 4 | **Hospital** central, de noche | Índice · *wakagashira Ishida*, mano derecha de Kuroda, a medio convertir en cyborg | El ejército: el ala cerrada fabrica cyborgs con implantes militares | Urgencias y pasillos casi vacíos hasta el ala cerrada | Los cyborgs salen de las cápsulas; contrahackers bloquean las ultis; Ishida se levanta de la mesa de operaciones | El chip de su cráneo tiene los códigos de la torre | …se adapta a ti |
+| 5 | Torre | Pulgar · Kuroda | El clan entero | — | Todos los tipos de enemigo juntos; jefe de dos fases en el santuario de la azotea | — | …te espera |
+
+**Civiles.** En el club, bailarinas y clientes son civiles que huyen, no objetivos; en el hospital, el ala está cerrada y casi vacía. Tono de cine yakuza, nada explícito.
+
+**Kuroda por megafonía (propuestas, en inglés):**
+
+- Nivel 2, megafonía y tragaperras: `You cut a finger. Do you know how many hands I have?`
+- Nivel 4: `Ishida was my son in all but blood.`
+
+**Epílogo (giro).** Vuelta al despacho de la intro: misma luz, misma figura sin cara. Esta vez apoya la mano en el cono de luz y le faltan dedos. Es el antiguo oyabun al que Kuroda derrocó, que se cortó los dedos como penitencia ante él. Última línea (propuesta): `Now the hand is mine again.` Para sembrarlo, en la intro su mano puede mostrar ya un dedo de menos sin llamar la atención.
+
+**Pendiente:** el detalle jugable de cada nivel, uno a uno, empezando por la terma.

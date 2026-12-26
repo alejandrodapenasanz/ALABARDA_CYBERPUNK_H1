@@ -1,5 +1,16 @@
 # DECISIONS — registro maestro vigente
 
+## D-101 · Trama YUBITSUME definitiva: club de striptease y hospital, dedos con nombre y epílogo · 2026-12-26 · APROBADA
+
+El creador cambia los niveles del contrato Yakuza a terma, casino, club de striptease, hospital y torre, y aprueba la trama que se propone sobre ellos.
+
+- **Niveles:** 1 terma (meñique, *Sensei Kage*, maestro de las sombras), 2 casino (anular, *Goro Saitō «el Crupier»*), 3 club **Red Lotus** (corazón, *Madame Ren*, archivo de chantaje), 4 **hospital** con un ala cerrada que fabrica cyborgs (índice, *wakagashira Ishida*) y 5 torre (pulgar, Kuroda). Los dedos siguen el orden del yubitsume real.
+- **Sustituye** en D-100 el mercado de pescado (nivel 3) y la clínica clandestina (nivel 4).
+- **Club:** bailarinas y clientes son civiles que huyen, no objetivos. Tono de cine yakuza, nada explícito.
+- **Epílogo (giro):** el contratista apoya la mano en la luz y le faltan dedos: es el antiguo oyabun que Kuroda derrocó. En la intro su mano puede mostrar ya un dedo de menos.
+- **El texto de la intro no cambia.** Las líneas en inglés de Kuroda y del epílogo son propuestas.
+- Detalle en [CONTRACT_YAKUZA_DESIGN §12](CONTRACT_YAKUZA_DESIGN.md). Solo documentación: no cambia código ni pruebas.
+
 ## D-100 · Historia YUBITSUME: el contrato Kuroda en cinco niveles, nueva intro y retrato de códec · 2026-12-24 · APROBADA (pendiente de aprobación visual del retrato)
 
 El creador quiere lanzar en Steam con cinco niveles y sacar después cada contrato como DLC de cinco niveles. Los contratos son independientes entre sí. El sigilo se mantiene. Pide un hilo conductor basado en cine yakuza y boomer shooters, con la terma al inicio y la torre al final.
