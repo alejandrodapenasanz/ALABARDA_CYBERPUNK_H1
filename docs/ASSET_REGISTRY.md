@@ -20,6 +20,22 @@ El creador solicita expresamente subir todos los assets nuevos a B6-B7. Se archi
 | `assets/PROPS/usb_stick.glb` | `5c3c53fd1489343bd5481fd3d465de204f9db686ae4fe2478c15b321bcbf089a` | ZwiebelGames (https://sketchfab.com/ZwiebelGames); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/usb-stick-066385e7e4fa4602b9bb6cf799bb8097 (metadatos incrustados, sin nueva consulta web). |
 | `assets/PROPS/weed_bag_half_full.glb` | `91100a72e2cce3dabd5a51156118bb7f3093c1056b8fb6dd1580b2ae2f5551db` | streetpharmacy (https://sketchfab.com/streetpharmacy); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/weed-bag-half-full-c8e17ed670fe4c87b71d977f92f777fb (metadatos incrustados, sin nueva consulta web). |
 
+## D-106 · A-032…A-040 Armas, attrezzo y jeringuilla integrados · 2026-12-26
+
+Integración en el juego de nueve originales archivados el mismo día (tabla anterior). Copias byte a byte (mismo SHA-256 que el original) en `resources/art_samples/`, porque `assets/` lleva `.gdignore`. En el juego solo cambian por instancia escala, giro, posición y, en las armas, una pose estática de los brazos A-008; no se editan mallas, UV ni texturas. Las mallas con piel se aplanan en Godot a su pose de reposo (misma geometría, sin animaciones). Sin Blender en este PC.
+
+- **A-032 Drug Pack** · streetpharmacy · CC BY 4.0 (metadatos del GLB) · `resources/art_samples/attrezzo/drug_pack.glb`. Attrezzo en terma y torre (`ContractFloor.drug_packs`).
+- **A-033 USB Stick** · ZwiebelGames · CC BY 4.0 · `resources/art_samples/attrezzo/usb_stick.glb`. Lápiz de los paquetes de firmware y del lector del banco de la guarida.
+- **A-034 PSX Adrenaline Syringe** · `resources/art_samples/attrezzo/adrenaline_syringe.glb` · **licencia declarada por el creador** (respuesta «Los declaro yo», 2026-12-26), como A-029. Autor, URL y texto de licencia UNVERIFIED: no publicar sin documentarlos.
+- **A-035 [Retro] MP5SD** · Firewarden3D · CC BY 4.0 · `resources/art_samples/guns/mp5sd.glb`. Subfusil silenciado `smg_suppressed`.
+- **A-036 Lowpoly Tec9 Rigged** · void · CC BY 4.0 · `resources/art_samples/guns/tec9.glb`. Pistola `tec9`.
+- **A-037 Desert Eagle N64** · dactilardesign · CC BY 4.0 · `resources/art_samples/guns/deagle_n64.glb`. Modelo por defecto de `deagle`.
+- **A-038 PS1/PSX Style Desert Eagle** · Disme_B_red · CC BY 4.0 · `resources/art_samples/guns/deagle_ps1.glb`. Segundo modelo de `deagle` (solo las piezas montadas de la lámina; recogida aparte en la arena para comparar).
+- **A-039 PSX MAC-10** · `resources/art_samples/guns/mac10.glb` · **licencia declarada por el creador** (2026-12-26). Autor/URL UNVERIFIED.
+- **A-040 Franchi SPAS-12 PS1 style** · `resources/art_samples/guns/spas12.glb` · **licencia declarada por el creador** (2026-12-26). Sustituye el modelo de `shotgun_double` (se excluye la malla `Arm` del pack). Autor/URL UNVERIFIED.
+
+Atribuciones CC BY en THIRD_PARTY_NOTICES. Weed Bag Half Full y el keypad no se integran.
+
 ## D-095 / D-096 · Fuentes de las webs y publicidad del PC · 2026-12-23
 
 Sin archivos nuevos en el proyecto.

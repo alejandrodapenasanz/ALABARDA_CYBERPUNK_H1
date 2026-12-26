@@ -85,3 +85,16 @@ Declaraciones conservadas de los metadatos de los modelos suministrados; sin mod
 - **Drug Pack** ? streetpharmacy (https://sketchfab.com/streetpharmacy). Fuente: https://sketchfab.com/3d-models/drug-pack-af40636101a3437786e2998f96b716f4. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/PROPS/drug_pack.glb`.
 - **USB Stick** ? ZwiebelGames (https://sketchfab.com/ZwiebelGames). Fuente: https://sketchfab.com/3d-models/usb-stick-066385e7e4fa4602b9bb6cf799bb8097. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/PROPS/usb_stick.glb`.
 - **Weed Bag Half Full** ? streetpharmacy (https://sketchfab.com/streetpharmacy). Fuente: https://sketchfab.com/3d-models/weed-bag-half-full-c8e17ed670fe4c87b71d977f92f777fb. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/PROPS/weed_bag_half_full.glb`.
+
+## D-106 integration · 2026-12-26
+
+Used in the game, unchanged bytes (scale, rotation, position and a static rest-pose flatten in Godot only). Each is licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ (license recorded in the supplied GLB's asset.extras). No endorsement by the original authors is implied.
+
+- "[Retro] MP5SD" by Firewarden3D (https://sketchfab.com/Firewarden), https://sketchfab.com/3d-models/retro-mp5sd-eaf0a97afd4e45c599d769a816490b30
+- "Lowpoly Tec9 Rigged" by void (https://sketchfab.com/void22), https://sketchfab.com/3d-models/lowpoly-tec9-rigged-573d0a2bbb4143008fdc6afdbaa2c0c9
+- "Desert Eagle N64" by dactilardesign (https://sketchfab.com/dactilardesign), https://sketchfab.com/3d-models/desert-eagle-n64-0ffb11b6938c4ab8a7fd33714cebb9ad
+- "PS1 / PSX STYLE - Desert Eagle - LOWPOLY" by Disme_B_red (https://sketchfab.com/Disme_B_red), https://sketchfab.com/3d-models/ps1-psx-style-desert-eagle-lowpoly-697b277695254870bc23a312868478ca (only the assembled parts of the sheet are shown)
+- "Drug Pack" by streetpharmacy (https://sketchfab.com/streetpharmacy), https://sketchfab.com/3d-models/drug-pack-af40636101a3437786e2998f96b716f4
+- "USB Stick" by ZwiebelGames (https://sketchfab.com/ZwiebelGames), https://sketchfab.com/3d-models/usb-stick-066385e7e4fa4602b9bb6cf799bb8097
+
+PSX MAC-10, Franchi SPAS-12 PS1 style and PSX Adrenaline Syringe: licence declared by the creator (2026-12-26); author and source UNVERIFIED, not for publication until documented.

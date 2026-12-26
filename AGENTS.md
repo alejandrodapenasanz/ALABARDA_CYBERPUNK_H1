@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-26 · D-106**. Ninjas mezclados en el contrato (5), drug packs en salas, USB en firmware y guarida, MP5SD silenciado, TEC-9, Desert Eagle con láser (N64 y PS1 para elegir), MAC-10, modelo SPAS-12 en la escopeta y jeringuilla de curación con E (dos manos: no dispara). Valores provisionales. 213 + 305 PASS. Aprobación visual pendiente. [Decisión](docs/DECISIONS.md).
+
 **2026-12-22 · D-105**. Ragdoll del ninja, tres arquetipos y jefe: caída desde la pose actual, límites articulares, reacción al impacto y katana que se suelta. Pausa/Dead Eye, cadáveres, recompensa y victoria conservados. C `6be0920`; estático, importación, 147 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push; estados de lote intactos y B8 no iniciado. [Entrega](validation/B07/ragdoll_20261222/TEST_HANDOFF.md).
 
 

@@ -1,5 +1,9 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+## D-106 · Integración de los assets nuevos · 2026-12-26
+
+Ninjas en el contrato, drug packs, USB, MP5SD, TEC-9, Desert Eagle (N64 por defecto; PS1 en la arena para elegir), MAC-10, modelo SPAS-12 y jeringuilla con E. Commits `cf058be`…`f75b238` más documentación. Godot 4.7.2: 213 unitarias + 305 integración, importación, arranque y estático PASS. Pendiente del creador: elegir Desert Eagle, decidir si la SPAS-12 pasa a corredera, aprobar agarres (sin Blender) y valores provisionales. Keypad no hecho. Detalle en DECISIONS D-106.
+
 ## Assets nuevos · 2026-12-26
 
 Por encargo posterior del creador se añaden los 13 archivos nuevos de assets/GUNS y assets/PROPS antes pendientes. Originales intactos, hashes y procedencia en ASSET_REGISTRY; atribuciones en THIRD_PARTY_NOTICES. Solo archivo y envío a B6-B7, sin integración nueva en runtime. Godot y Blender NOT_RUN para esta subida.

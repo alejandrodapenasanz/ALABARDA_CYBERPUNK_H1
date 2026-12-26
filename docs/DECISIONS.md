@@ -2,6 +2,20 @@
 
 > **Renumeración 2026-12-26:** estas cuatro entradas se registraron en el otro PC como D-084 a D-087, números ya usados aquí (velas y contrato v2). Pasan a D-102 (revólver), D-103 (pulgar), D-104 (ninja) y D-105 (ragdoll), y el ninja de A-029 (ya era la vela) a A-031. Se conservan sus fechas originales. `weapon_data_test` admite ahora la pista de visibilidad del brazo de apoyo del revólver (D-102), que hacía fallar la batería tras la fusión. Godot 4.7.2: unit 212 y integration 297 PASS, import y smoke PASS; comprobación estática PASS.
 
+## D-106 · Ninjas en el contrato, attrezzo, cuatro armas nuevas, SPAS-12 y jeringuilla de curación · 2026-12-26 · APROBADA como encargo
+
+El creador pide poner los ninjas de D-104 como enemigos («mezclados en el contrato») e integrar los assets nuevos. Licencias de MAC-10, SPAS-12 y jeringuilla declaradas por él («Los declaro yo»); el keypad no se hace («no hagas nada»). Registro A-032…A-040.
+
+- **Ninjas:** arquetipo `ninja` (`resources/enemies/ninja.tres`, valores del squishy) que `ContractFloor` crea como `NinjaEnemy`. Cinco en el contrato: dos en la terma (guardia de la sala de personal y patrulla de los baños) y uno en cada planta de la torre, en lugar de squishies.
+- **Attrezzo:** pilas planas de drug packs en la terma (carro y estante de toallas) y la torre (recepción y mesa del jefe). El lápiz USB sustituye a la tapa del paquete de firmware y descansa en el lector del banco de la guarida.
+- **Armas (valores PROVISIONAL_VALUE / PENDING_PLAYTEST):** `smg_suppressed` MP5SD (14 daño, 30 balas, silenciada), `tec9` TEC-9 semiautomática (18, 20, cadencia 0,06 s: más lenta que los subfusiles), `deagle` Desert Eagle (60, 7, láser como la Hudson) y `mac10` MAC-10 (12, 30, cadencia 0,03 s, la más alta). Tienda KAGE ARMS con precio y dos mejoras cada una; arsenal de la guarida ampliado a 3 × 4 huecos. Catálogo de 11 armas.
+- **Dos Desert Eagle:** N64 por defecto (`WeaponData.deagle_model`) y PS1 como recogida aparte en la arena (`deagle_ps1`) para que el creador elija; luego se retira la otra.
+- **SPAS-12:** solo sustituye el modelo de la escopeta, ahora «SPAS-12 SHOTGUN». Mecánica de dos cartuchos sin cambios a la espera de que el creador decida si pasa a corredera.
+- **Adaptador `StaticGuns`:** los GLB sin clips se muestran con brazos A-008 en pose estática y retroceso procedural del modelo. Sin Blender en este PC: agarres aproximados por huesos de la palma, pendientes de aprobación visual.
+- **Jeringuilla (E):** mientras E recupera HP, la mano izquierda lleva la jeringuilla al pecho (`HealSyringe`, solo visual; ManualHeal conserva reglas y cifras). Con arma a dos manos la izquierda suelta el agarre y no se puede disparar, apuntar ni recargar. Con arma de una mano (pistolas, revólver, TEC-9, Desert Eagle) se sigue disparando. Decisiones propias a revisar: curar también bloquea la recarga e interrumpe una en curso; katana y motosierra cuentan como dos manos.
+
+**Resultado 2026-12-26:** C `cf058be`, `965eef1`, `54442ab`, `f75b238`. Godot 4.7.2: importación, 213 unitarias, 305 de integración, arranque y comprobación estática PASS, sin errores de motor. Capturas temporales revisadas y no guardadas (D-098). Aprobación visual pendiente.
+
 ## D-105 · Ragdoll de enemigos · 2026-12-22 · APROBADA como encargo
 
 El creador pide muertes realistas mediante ragdoll y aporta la [guía oficial de Godot](https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html). El encargo abarca al ninja, los tres arquetipos provisionales y el jefe; no cambia la muerte del jugador ni inicia B8. `PhysicalBoneSimulator3D` y `PhysicalBone3D` toman la pose actual al morir, con articulaciones limitadas y reacción acotada en la dirección del impacto. Se cancela combate/animación; salud, recompensa única y victoria conservan su contrato.
