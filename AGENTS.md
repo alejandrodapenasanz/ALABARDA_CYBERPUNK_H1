@@ -7,6 +7,28 @@
 
 **2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
 
+**2026-12-26 · D-101**. Trama YUBITSUME definitiva: terma (Kage), casino (Saitō), club de striptease Red Lotus (Madame Ren, chantaje), hospital con ala cyborg (wakagashira Ishida) y torre (Kuroda). Sustituye el mercado de pescado y la clínica de D-100. Epílogo con giro: el contratista es el antiguo oyabun. Detalle en CONTRACT_YAKUZA_DESIGN §12.
+
+**2026-12-24 · D-100**. Historia YUBITSUME: el juego sale en Steam con el contrato Kuroda en 5 niveles (terma con 5 ninjas, casino, mercado de pescado, clínica de implantes, torre) y cada contrato futuro es un DLC independiente de 5 niveles. El sigilo se mantiene. Nueva intro y retrato de códec del contratista con «?» abajo a la izquierda. Detalle en CONTRACT_YAKUZA_DESIGN §11.
+
+**2026-12-24 · D-099**. La X roja de Dead Eye pasa a ser una retícula de bloqueo cyberpunk: hexágono cian partido que gira, fantasma glitch magenta, rombo blanco central y orden de disparo «01», «02»… en HomeVideo. Al disparar se abre con una franja glitch.
+
+**2026-12-23 · D-098**. Limpieza pedida por el creador: se retiran del árbol las evidencias y capturas (`validation/`, `docs/evidence/`, `reports/`), las sondas de captura (`tools/art/`), prompts e históricos (`prompts/`, `next_prompt.md`, `docs/history/`, migración v2.1, índice de prompts, auditoría, GDD H1), `art_sources/` y las herramientas de manifiestos que solo revisaban ese material. **Se mantienen los tests** (`tests/`, gdUnit4, `tools/run_tests.py`) y la comprobación estática. Todo lo retirado sigue en Git: commit `3e9880e`. Los enlaces a esas rutas en entradas anteriores apuntan a ese historial.
+
+**2026-12-23 · D-097**. Los textos de Aimbot y Dead Eye se dibujan a resolución completa sobre la capa CRT (HomeVideo 20 px) y con frases claras en un bloque bajo la mira. [Decisión](docs/DECISIONS.md). Pruebas PASS (Godot 4.7.2, 209 unitarias + 275 de integración). Pendiente la revisión manual del creador. Aprobación visual pendiente.
+
+**2026-12-23 · D-096**. Las cinco opciones del escritorio son webs de los 2000: nuevas FIRMWARE («KAGEWARE.net», compra y desinstalar todo con confirmación), UPGRADES («STREET STEEL», piezas solo de armas propias) y DELIVERIES («SILENT RUNNER», seguimiento de la cola real). Todas llevan publicidad de época original y animada (`RetroAds`) con pop-up al clicar. [Decisión](docs/DECISIONS.md). Pruebas PASS (Godot 4.7.2). Pendiente la revisión manual del creador. Aprobación visual pendiente.
+
+**2026-12-23 · D-095**. HomeVideo es la fuente del proyecto: HUD, ultimates y rótulos. Las webs del PC usan fuentes de sistema de la época (Verdana, Tahoma, Times New Roman, Courier New, Impact; `WebFonts`). Columna derecha del HUD anclada al borde. [Decisión](docs/DECISIONS.md). Pruebas PASS (Godot 4.7.2). Pendiente la revisión manual del creador. Aprobación visual pendiente.
+
+**2026-12-18 · D-094**. La ventana CONTRACTS del escritorio es un mercado dark web de los 2000, «The Black Ledger» (.onion): tabla de anuncios (uno por dificultad, con cifras reales), ficha de cada anuncio con condiciones y objetivos, vendedor, comentarios, equipo e historial. Order pide confirmación en un diálogo tipo Windows. Rediseñada tras la primera versión tipo terminal. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
+**2026-12-18 · D-093**. La ventana WEAPONS del escritorio es una tienda web de los 2000, «KAGE ARMS»: categorías, tarjetas con la foto renderizada del modelo de cada arma y una ficha al hacer clic (descripción, características, precio y BUY NOW!). Mismas compras que el terminal. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
+**2026-12-18 · D-092**. Tras el acceso al PC aparece un escritorio vintage con la imagen del creador de fondo (A-030, licencia declarada por él; foto y cuadro UNVERIFIED, no publicar) y un icono por opción (Firmware, Weapons, Upgrades, Deliveries, Contracts). El doble clic abre cada opción como web en una ventana «KageNet Navigator»; ESC o la X vuelven al escritorio y SHUT DOWN sale. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
+**2026-12-18 · D-091**. Dead Eye con arma de fuego pasa a ser de marcar y disparar: mundo al 10 %, jugador quieto, clic izquierdo marca (ilimitadas, X como hit marker) y, al acabar el tiempo o con Q, ráfaga de un disparo por marca sin gastar balas. Con cuerpo a cuerpo sigue la ralentización de D-009. Contorno blanco en los enemigos vivos. [Decisión](docs/DECISIONS.md). Pruebas NOT_RUN (sin Godot en este PC); estático PASS. Aprobación visual pendiente.
+
 **2026-12-17 · D-090**. Terma Yakuza piso 1 (sento: recepcionista, vestuarios, baños con vapor que reduce la visión de los guardias). El contrato pasa a 4 plantas: terma → oficinas → servidores → jefe, con constantes de planta en `ContractRun`. [Decisión](docs/DECISIONS.md). Pruebas PASS, aprobación visual pendiente.
 
 **2026-12-17 · D-089**. Barra de salud del jefe (arriba, centro) y Hudson como pistola silenciada inicial. Las «vvv» rojas son el indicador de daño por la espalda (D-076). [Decisión](docs/DECISIONS.md).
@@ -117,9 +139,9 @@
 4. [ARCHITECTURE](docs/ARCHITECTURE.md), [GAME_DESIGN](docs/GAME_DESIGN.md), [HEALTH_ENERGY_CONTRACT](docs/HEALTH_ENERGY_CONTRACT.md), [CONTROLS](docs/CONTROLS.md) y [BALANCE_PROVISIONAL](docs/BALANCE_PROVISIONAL.md).
 5. [ART_BIBLE](docs/ART_BIBLE.md) y [ASSET_REGISTRY](docs/ASSET_REGISTRY.md) íntegros antes de afectar escenarios, personajes, armas, interfaces, animaciones, modelos o audio.
 6. [TEST_STRATEGY](docs/TEST_STRATEGY.md), [VALIDATION](docs/VALIDATION.md), [HANDOFF](docs/HANDOFF.md), implementación/tests reales y `git status`.
-7. Prompt del lote, todos sus hitos y paquete de transferencia si existe. [Índice](docs/PROMPTS_INDEX.md).
+7. Encargo del creador y sus hitos.
 
-Señalar documentos ausentes sin fingir lectura. H02 autorizó la consolidación: no recrear alias españoles ni copias `(1)`. [Histórico H02](docs/history/pre_h02/manifest.json) y [originales anteriores a v2.1](docs/history/pre_pipeline_v2_1/manifest.json) trazados por hash. El GDD H1 y los históricos no son especificación vigente.
+Señalar documentos ausentes sin fingir lectura. H02 autorizó la consolidación: no recrear alias españoles ni copias `(1)`. Los históricos (H02, originales anteriores a v2.1, prompts y evidencias) se retiraron del árbol en D-098 y están en Git (`3e9880e`). El GDD H1 y los históricos no son especificación vigente.
 
 ## 1. Autoridad y alcance
 
@@ -150,7 +172,7 @@ Antes de editar: leer §0, examinar repo/índice, diagnosticar alcance, criterio
 
 Durante: solo lote autorizado, incrementos con checkpoint por hito (archivos, interfaces, tests preparados/ejecutados, dependencias, bugs y commit separado cuando sea posible). Puede continuar los hitos autorizados del mismo lote sin fingir aprobación intermedia. Preferir Resources de configuración y señales desacopladas cuando aporten claridad; conservar estilo, sin dependencias innecesarias ni refactors ajenos. No marcar cerrado por haber escrito código.
 
-Después: entregar `validation/BXX/TEST_HANDOFF.md`, `TEST_MANIFEST.json`, `TEST_RESULTS.md` y `evidence/` según plantillas. Manifest versionado, SHA exacto y tests reproducibles. Mantener VALIDATION/HANDOFF/ROADMAP y documentos afectados; informar archivos, comandos, resultados, bugs y pendientes humanos. INTEGRATION_READY exige paquete completo.
+Después: ejecutar los tests (`tools/run_tests.py`) y la comprobación estática, y registrar comandos, resultados reales, bugs y pendientes en DECISIONS/HANDOFF. Desde D-098 no se guardan en el repositorio capturas, sondas ni paquetes de evidencia; las capturas de revisión son temporales y se borran. El creador revisa a mano.
 
 No comenzar otro lote sin encargo explícito. Solapar lotes autorizados solo con ramas aisladas, interfaces estables y sin bloqueos críticos/decisiones creativas pendientes, según workflow. No fusionar a estable código sin validar. No cerrar lote/hito sin pruebas críticas satisfechas y aprobación manual expresa.
 
@@ -170,4 +192,4 @@ Muestras suministradas experimentales, no finales. Malorian opcional local, fuer
 
 Consultar P-001…P-017: balance, perks/economía, niveles/IA/boss, compatibilidades, controles sin decidir, duplicados/slots vacíos, retorno entre plantas, remates independientes y alcance final. No borrar remates al retirar extracción; su adaptación requiere revisión. Decisiones con fecha, fuente y estado `APROBADA`, `PENDIENTE`, `DESCARTADA` o `SUPERSEDED`; conservar sustituciones históricas.
 
-Cada prompt empieza leyendo este archivo, distingue rol, lote/hitos, objetivo, requisitos, fuera de alcance, archivos, pruebas y aceptación. Plantillas operativas obligatorias. Al terminar un chat, HANDOFF debe permitir continuar sin memoria del chat. La confirmación de H1 y cierres H02–H04 conservan su alcance exacto, sin inventar ejecuciones.
+Cada prompt empieza leyendo este archivo, distingue rol, lote/hitos, objetivo, requisitos, fuera de alcance, archivos, pruebas y aceptación. Al terminar un chat, HANDOFF debe permitir continuar sin memoria del chat. La confirmación de H1 y cierres H02–H04 conservan su alcance exacto, sin inventar ejecuciones.

@@ -1,5 +1,20 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## D-095 / D-096 · Fuentes de las webs y publicidad del PC · 2026-12-23
+
+Sin archivos nuevos en el proyecto.
+
+- **HomeVideo (A-003, CC0 1.0 ya verificada)** pasa a ser la fuente del proyecto (`gui/theme/custom_font`): HUD, ultimates y rótulos (D-095). La licencia no cambia. La legibilidad a cada tamaño queda pendiente de revisión visual.
+- **Fuentes de las webs del portátil (`WebFonts`):** Verdana, Tahoma, Arial, Arial Black, Times New Roman, Courier New, Impact y Comic Sans MS se **leen del sistema del jugador** (`SystemFont`). No se copian, empaquetan ni redistribuyen, así que no entran en el repositorio ni en la exportación. Si faltan, Godot usa equivalentes (DejaVu, Liberation) o la fuente del sistema. Antes de copiar a `assets/` alguna de estas fuentes de Microsoft habría que registrar su licencia, que no permite redistribuirlas libremente.
+- **Publicidad (`RetroAds`) y webs FIRMWARE/UPGRADES/DELIVERIES:** propias, dibujadas por código (degradados, llamas, dron, smiley, chip, barras). Marcas, productos y textos son inventados y parodian anuncios genéricos de la época, sin marcas, logotipos ni personajes reales.
+
+## D-092 · A-030 Fondo del escritorio del portátil · 2026-12-18
+
+El creador pega una imagen para el fondo del escritorio vintage del portátil y declara que tiene derechos para usarla (respuesta «Usar la foto: tengo derechos» del 2026-12-18). Es una fotografía de un salón con un cuadro grande de remeros en la pared. Se registra la declaración para el uso local, como A-029 en D-084. No se inventan fotógrafo, autor del cuadro, URL, texto de licencia, atribución ni permisos de distribución o uso comercial: siguen UNVERIFIED. **La foto y la obra que aparece en ella pueden tener derechos de terceros distintos: hay que documentar ambos antes de publicar.**
+
+- **A-030 Fondo de escritorio:** original suministrado `assets/PC/desktop_wallpaper.png`, PNG RGB de 860 × 1204, SHA-256 `7d8589bfcf3143d7b99ed74048fb6eb25bf4ab241deb279c5a7225179889d36e`. Se copia sin cambios en `resources/local_experiments/pc_desktop/wallpaper.png`. En el juego solo se recorta al dibujarlo (`PcDesktop`, que cubre la pantalla centrando el recorte al 45 % de la altura para que se vea el cuadro). Si falta el archivo, el escritorio usa un fondo turquesa liso.
+- **Resto del escritorio:** propio, dibujado por código (biseles, barras de título, iconos de 16 × 16 píxeles). Usa la fuente HomeVideo (A-003, ya registrada). Aspecto genérico de finales de los 90, sin logotipos, nombres ni elementos de ningún sistema operativo real.
+
 ## D-087 · Física sobre A-029 y figuras provisionales · 2026-12-22
 
 Se reutilizan el GLB y `.blend` del ninja de D-086 sin modificar sus bytes, UV, pesos ni animaciones. El ragdoll se construye en Godot; al morir cambia únicamente la jerarquía/pose de la instancia y suelta la katana. Los demás enemigos y el jefe conservan mallas/materiales procedurales del proyecto. No se incorpora ningún recurso de las demos enlazadas por la guía de Godot; código propio usando la API del motor. Atribución de vinrax y condiciones CC BY 4.0 de A-029 intactas. Sin nuevos recursos de terceros.

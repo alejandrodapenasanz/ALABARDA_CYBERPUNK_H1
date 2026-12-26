@@ -32,6 +32,10 @@ enabled=PackedStringArray("res://addons/customizableCrosshair/plugin.cfg")
 
 import/blender/enabled=false
 
+[gui]
+
+theme/custom_font="res://resources/art_samples/font/HomeVideo-Regular.ttf"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

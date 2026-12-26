@@ -6,6 +6,7 @@ extends Node3D
 ## Firearms: hitscan pellets on the hit frame (deterministic spread), magazine + infinite reserve.
 ## Melee: a fan of short rays on the hit frame; each target is damaged once per swing.
 ## Overdrive (H09) scales attack/recovery playback and damage of firearms only.
+## D-091 · Dead Eye burst: ultimate_shot() fires one shot at a given point outside the state machine.
 ## D-051/D-052: the suppressed pistol (Beretta M9) and the Uzi use their imported rigs and clips (RiggedViewmodel) instead
 ## of the procedural Model recoil; racks/pickups use their static world GLB.
 
@@ -172,6 +173,25 @@ func set_overdrive(active: bool, rate_scale: float, power_scale: float) -> void:
     damage_scale = power_scale if enabled else 1.0
 
 
+## D-091 · One Dead Eye execution shot straight at `point`: same pellets, damage and `fired` signal as
+## a normal shot, but outside the attack state machine (no magazine round, no cadence wait). Only the
+## look of a shot is played (attack clip sped up to fit `playback_s`, muzzle flash, casing, sounds).
+func ultimate_shot(point: Vector3, playback_s: float = 0.12) -> Dictionary:
+    if not is_firearm():
+        return {}
+    interrupt()
+    if rigged_viewmodel != null:
+        rigged_viewmodel.prepare_attack(animation_player, data, false)
+    if animation_player.has_animation(AttackStateMachine.ANIM_ATTACK):
+        var length := animation_player.get_animation(AttackStateMachine.ANIM_ATTACK).length
+        animation_player.play(AttackStateMachine.ANIM_ATTACK, -1, maxf(1.0, length / maxf(playback_s, 0.01)))
+    if rigged_viewmodel != null and rigged_viewmodel.has_method("on_fire"):
+        rigged_viewmodel.on_fire()
+    var result := _fire_pellets(1, point)
+    fired.emit(result)
+    return result
+
+
 func _on_hit_frame() -> void:
     if rigged_viewmodel != null and rigged_viewmodel.has_method("on_fire"):
         rigged_viewmodel.on_fire()
@@ -197,10 +217,15 @@ static func pellet_offsets(count: int, spread_deg: float) -> Array[Vector2]:
     return offsets
 
 
-func _fire_pellets(barrels: int) -> Dictionary:
+## `toward` (D-091): aim pellet 0 at that world point instead of the view axis. ZERO = view axis.
+func _fire_pellets(barrels: int, toward: Vector3 = Vector3.ZERO) -> Dictionary:
     var origin := _origin()
     var basis := origin.global_transform.basis
     var from := origin.global_position
+    if toward != Vector3.ZERO and from.distance_to(toward) > 0.001:
+        var forward := (toward - from).normalized()
+        if absf(forward.dot(Vector3.UP)) < 0.999:
+            basis = Basis.looking_at(forward, Vector3.UP)
     var count := data.pellets_per_shot * maxi(1, barrels)
     var result := _empty_result(count)
     for offset in pellet_offsets(count, data.spread_deg):

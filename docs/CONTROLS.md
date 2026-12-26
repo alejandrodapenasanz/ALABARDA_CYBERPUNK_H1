@@ -14,7 +14,7 @@
 | Apuntar/disparar | Clic izquierdo ataca; clic derecho = secundaria por arma (D-033) | Rifle: mantener = mira. Escopeta: 2 cañones (1 si solo queda uno). Katana: mantener = guardia que rebota balas hacia la mira. Resto: sin efecto |
 | Salto/sprint | Espacio/Shift actuales | Continuidad H1; remapeo futuro |
 | Recargar | R (D-033) + automática al vaciar | En el juego actual R recarga (D-033); el reinicio de blancos con R pertenece solo a la fixture histórica H1 |
-| Ultimate | Q (D-033) | Implementada en B2 (H09); requiere 100 de energía |
+| Ultimate | Q (D-033) | Implementada en B2 (H09); requiere 100 de energía. Dead Eye con arma de fuego (D-091): clic izquierdo marca, Q otra vez dispara las marcas |
 | Menú/pausa/cursor | **Esc = menú de pausa** (D-055) | Esc congela el mundo y abre MENÚ / OPCIONES / CONTROLES / MIRA. Esc de nuevo reanuda. |
 | Mira | **Esc → Mira → Tipo de mira** | D-066. Pulsa una de las siete miniaturas o usa ←/→ en la primera fila. Barras XL reproduce la referencia del creador. Barras es la versión pequeña. ↑/↓ eligen la fila y ←/→ cambian el valor. Clic izquierdo avanza y derecho retrocede. Se guarda cada cambio. «Restablecer mira» recupera los valores de [la escena](../scenes/ui/crosshair.tscn). |
 | Guantes | Esc → Opciones → Guantes | D-063. Desactivados por defecto. La selección se guarda en las opciones y se conserva al alternar F10. |

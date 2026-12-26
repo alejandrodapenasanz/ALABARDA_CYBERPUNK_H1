@@ -16,6 +16,9 @@ extends CharacterBody3D
 ## HealthComponent child advances auto regen honouring that flag; kill rewards arrive immediately
 ## from the damaging event (weapon hit frame or projectile step), never twice per victim life.
 ## H09 · UltimateController child: Q activates the equipped ultimate (D-033); death ends it.
+## D-091 · While Dead Eye marks or fires its burst the player stands still: no movement, jump, dash,
+## slots, reload, heal or interaction. While marking the mouse still looks, left click drops a mark and
+## Q fires the marks at once; during the burst the camera belongs to the ultimate.
 ## H11 · Noise for stealth (StealthConfig, provisional): every weapon attack by its id (suppressed
 ## quiet, revolver/shotgun loud), footsteps (walking quiet, sprinting loud), dash and hard landings.
 ## Delivered with NoiseEvents to listeners (enemies), which apply hearing and wall attenuation.
@@ -153,6 +156,9 @@ func apply_config() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+    if ultimate.locks_player():
+        _dead_eye_input(event)
+        return
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         look(event.relative)
         return
@@ -182,7 +188,30 @@ func _unhandled_input(event: InputEvent) -> void:
         secondary_fire()
 
 
+## D-091 · Input while Dead Eye holds the player: look, mark (left click) and Q to fire the marks.
+func _dead_eye_input(event: InputEvent) -> void:
+    if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+        look(event.relative)
+    elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+            and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and capture_mouse_on_ready:
+        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+        get_viewport().set_input_as_handled()
+    elif event.is_action_pressed(InputActions.FIRE, false):
+        mark_dead_eye()
+    elif event.is_action_pressed(InputActions.ULTIMATE, false):
+        activate_ultimate()
+
+
+## D-091 · Left click during Dead Eye marking.
+func mark_dead_eye() -> bool:
+    if not input_enabled or health.is_dead():
+        return false
+    return ultimate.add_mark()
+
+
 func look(relative: Vector2) -> void:
+    if ultimate.is_executing():
+        return  # D-091: the burst drives the camera
     var sensitivity := config.mouse_sensitivity * sensitivity_scale * camera.fov / base_fov  # slower while scoped
     ultimate.manual_look(Vector2(-relative.x, -relative.y) * sensitivity)
     var target_pitch := clampf(pitch - relative.y * sensitivity, -1.45, 1.45)
@@ -198,6 +227,8 @@ func assist_turn(yaw_delta: float, pitch_delta: float) -> void:
 
 
 func activate_ultimate() -> bool:
+    if ultimate.is_marking():  # D-091: Q again fires the marks now
+        return input_enabled and not health.is_dead() and ultimate.finish_marking()
     if not can_act():
         return false
     return ultimate.activate()
@@ -239,16 +270,19 @@ func _physics_process(delta: float) -> void:
         velocity.z = move_toward(velocity.z, 0.0, config.acceleration * delta)
         wall_guard.move_and_slide()
         return
-    if input_enabled and is_on_floor() and Input.is_action_pressed(InputActions.JUMP):
+    var unlocked := input_enabled and not ultimate.locks_player()  # D-091: Dead Eye stands the player still
+    if ultimate.locks_player():
+        dash.cancel()
+    if unlocked and is_on_floor() and Input.is_action_pressed(InputActions.JUMP):
         velocity.y = config.jump_velocity
     var input_dir := Vector2.ZERO
-    if input_enabled:
+    if unlocked:
         input_dir = Input.get_vector(InputActions.MOVE_LEFT, InputActions.MOVE_RIGHT,
                 InputActions.MOVE_FORWARD, InputActions.MOVE_BACK)
     var direction := (global_transform.basis * Vector3(input_dir.x, 0.0, input_dir.y))
     direction.y = 0.0
     direction = direction.normalized()
-    var speed := config.sprint_speed_mps if input_enabled and Input.is_action_pressed(InputActions.SPRINT) \
+    var speed := config.sprint_speed_mps if unlocked and Input.is_action_pressed(InputActions.SPRINT) \
             else config.walk_speed_mps
     if dash.is_dashing():
         var dash_velocity := dash.velocity_for()
@@ -266,10 +300,12 @@ func _physics_process(delta: float) -> void:
     _refresh_state()
     _refresh_focus()
     var aiming := input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
-    set_secondary_held(aiming and Input.is_action_pressed(InputActions.SECONDARY))
-    if aiming and Input.is_action_pressed(InputActions.FIRE):
+    # D-091: the scope still works while marking; the burst keeps whatever zoom it started with.
+    if not ultimate.is_executing():
+        set_secondary_held(aiming and Input.is_action_pressed(InputActions.SECONDARY))
+    if unlocked and aiming and Input.is_action_pressed(InputActions.FIRE):
         fire()
-    manual_heal.tick(delta, input_enabled and Input.is_action_pressed(InputActions.HEAL))
+    manual_heal.tick(delta, unlocked and Input.is_action_pressed(InputActions.HEAL))
 
 
 ## Emits a noise of `radius_m` at the player (H11). Returns how many listeners were notified.
@@ -318,8 +354,10 @@ func _set_state(state: int) -> void:
     move_state_changed.emit(state)
 
 
+## D-091 · Dead Eye marking/burst also blocks every normal action (attack, reload, slots, pick-ups).
 func can_act() -> bool:
-    return input_enabled and move_state != MoveState.DISABLED and not health.is_dead() and carried == null
+    return input_enabled and move_state != MoveState.DISABLED and not health.is_dead() and carried == null \
+            and not ultimate.locks_player()
 
 
 ## Starts an attack with the equipped weapon if alive and READY. Cadence comes from its animations.
@@ -345,7 +383,7 @@ func secondary_fire() -> bool:
 
 ## Hold state of the right click: rifle scope FOV and katana deflect stance.
 func set_secondary_held(held: bool) -> void:
-    secondary_held = held and can_act() and weapon != null
+    secondary_held = held and (can_act() or ultimate.is_marking()) and weapon != null  # D-091: scope while marking
     var scoped := false
     if secondary_held and weapon.data.secondary == WeaponData.Secondary.SCOPE:
         var state := weapon.attack_machine.state

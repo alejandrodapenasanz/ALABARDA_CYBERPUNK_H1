@@ -1,8 +1,0 @@
-﻿{
-  "status": "FAIL",
-  "mode": "schema",
-  "commands_executed_from_manifest": 0,
-  "errors": [
-    "D086-STATIC: duplicate evidence path evidence/static_final.json"
-  ]
-}

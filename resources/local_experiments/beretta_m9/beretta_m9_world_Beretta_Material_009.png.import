@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpauh16i3ihnj"
+uid="uid://clkfqcjq82gsc"
 path.s3tc="res://.godot/imported/beretta_m9_world_Beretta_Material_009.png-d04c58eb275f930bd9fdcf2080242e93.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "b44f57d7b894d20b6896de69d2e0b95f"
 }
 
 [deps]

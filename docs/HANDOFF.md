@@ -1,5 +1,9 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+## Sincronizaci?n B6-B7 ? 2026-12-26
+
+Subida solicitada por el creador. Integrados los cambios locales de rev?lver, ninja, ragdoll y sangre con origin/B6-B7 `e897488`. Conflictos documentales resueltos conservando ambas aportaciones; herramientas del rev?lver retiradas conforme a D-098. Fuentes y evidencias locales recuperables en `e6a73e6`; juego, modelos y tests conservados. No cambia la aprobaci?n visual ni los estados de lote; main intacta. Comprobaci?n est?tica PASS (172 scripts, 35 recursos, 0 errores); comprobaci?n del diff PASS. Pruebas Godot no ejecutadas para esta sincronizaci?n. Los nuevos packs sin seguimiento de assets/GUNS y assets/PROPS quedan locales, fuera de esta subida de c?digo.
+
 **2026-12-22 · D-087**. Ragdoll del ninja, tres arquetipos y jefe: caída desde la pose actual, límites articulares, reacción al impacto y katana que se suelta. Pausa/Dead Eye, cadáveres, recompensa y victoria conservados. C `6be0920`; estático, importación, 147 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push; estados de lote intactos y B8 no iniciado. [Entrega](../validation/B07/ragdoll_20261222/TEST_HANDOFF.md).
 
 

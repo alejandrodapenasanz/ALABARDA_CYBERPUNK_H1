@@ -1,8 +1,0 @@
-{
-  "status": "FAIL",
-  "mode": "schema",
-  "commands_executed_from_manifest": 0,
-  "errors": [
-    "Milestones do not match the complete ordered batch"
-  ]
-}

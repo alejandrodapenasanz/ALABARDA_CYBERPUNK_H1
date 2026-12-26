@@ -30,6 +30,125 @@ Tras D-084, el creador señala que el pulgar derecho no se ve bien y pide retira
 
 El creador precisa que el revólver se sostiene con una mano. Se conserva el agarre derecho, tamaño y encuadre D-066. La malla izquierda se separa en Blender y queda oculta en reposo, disparo, desenfundado y enfundado; interviene únicamente durante las recargas existentes. Cada clip restablece su visibilidad para que interrumpir una recarga no deje un agarre a dos manos. No cambia munición, tiempos, daño, colisión ni modelos del mundo. Se conservan los 44 huesos y 19 clips del pack. Revisión artística del creador pendiente. Sin merge ni push.
 
+## D-101 · Trama YUBITSUME definitiva: club de striptease y hospital, dedos con nombre y epílogo · 2026-12-26 · APROBADA
+
+El creador cambia los niveles del contrato Yakuza a terma, casino, club de striptease, hospital y torre, y aprueba la trama que se propone sobre ellos.
+
+- **Niveles:** 1 terma (meñique, *Sensei Kage*, maestro de las sombras), 2 casino (anular, *Goro Saitō «el Crupier»*), 3 club **Red Lotus** (corazón, *Madame Ren*, archivo de chantaje), 4 **hospital** con un ala cerrada que fabrica cyborgs (índice, *wakagashira Ishida*) y 5 torre (pulgar, Kuroda). Los dedos siguen el orden del yubitsume real.
+- **Sustituye** en D-100 el mercado de pescado (nivel 3) y la clínica clandestina (nivel 4).
+- **Club:** bailarinas y clientes son civiles que huyen, no objetivos. Tono de cine yakuza, nada explícito.
+- **Epílogo (giro):** el contratista apoya la mano en la luz y le faltan dedos: es el antiguo oyabun que Kuroda derrocó. En la intro su mano puede mostrar ya un dedo de menos.
+- **El texto de la intro no cambia.** Las líneas en inglés de Kuroda y del epílogo son propuestas.
+- Detalle en [CONTRACT_YAKUZA_DESIGN §12](CONTRACT_YAKUZA_DESIGN.md). Solo documentación: no cambia código ni pruebas.
+
+## D-100 · Historia YUBITSUME: el contrato Kuroda en cinco niveles, nueva intro y retrato de códec · 2026-12-24 · APROBADA (pendiente de aprobación visual del retrato)
+
+El creador quiere lanzar en Steam con cinco niveles y sacar después cada contrato como DLC de cinco niveles. Los contratos son independientes entre sí. El sigilo se mantiene. Pide un hilo conductor basado en cine yakuza y boomer shooters, con la terma al inicio y la torre al final.
+
+- **Historia:** YUBITSUME. Cuatro lugartenientes son los dedos de la mano de Kuroda y cada nivel corta uno: terma (maestro ninja, con 5 ninjas arriba), casino (gerente), mercado de pescado del puerto (contrabandista), clínica de implantes (*wakagashira*) y torre (Kuroda). Detalle en [CONTRACT_YAKUZA_DESIGN §11](CONTRACT_YAKUZA_DESIGN.md). Sustituye el casino como planta de la torre.
+- **Intro nueva** (`ContractBriefing.LINES`, en inglés): «Sit. You were recommended…», «Kuroda took the clan last month…», «Four lieutenants. Four fingers…», «Start at the bathhouse…», «When the hand is open…».
+- **Retrato de códec** (`BriefingDialog`, nodo `Portrait`): abajo a la izquierda, cuadrado y de la misma altura que el cuadro de texto, con silueta, un «?» en la cara, líneas de barrido y parpadeo mientras habla. El texto va a su derecha.
+- **Pendiente:** el detalle de cada nivel, uno a uno, empezando por la terma.
+- **Pruebas:** `tests/unit/briefing_portrait_test.gd` (posición del retrato, texto al lado, «?», parpadeo al hablar, texto de la intro). Godot 4.7.2: unit 212 y integration 275 PASS, import y smoke PASS; comprobación estática PASS. Captura real a 1280×720 revisada y borrada.
+
+## D-099 · Dead Eye: retícula de bloqueo cyberpunk en lugar de la X roja · 2026-12-24 · APROBADA (pendiente de aprobación visual)
+
+Al creador no le gusta la X roja tipo hitmarker de Dead Eye y pide un icono más cyberpunk.
+
+- **Marca (`DeadEyeHud._draw_lock`)**: hexágono de aristas partidas en cian que gira despacio, copia fantasma magenta desplazada (efecto glitch; mismo magenta que la Aimbot), cuatro marcas exteriores y un rombo blanco en el centro. Aparece encajando desde el doble de tamaño (0,15 s). Sigue en la capa CRT.
+- **Orden de disparo**: junto a cada marca, «01», «02»… en HomeVideo a 16 px en la capa de textos a resolución completa (`order_tag`).
+- **Disparo (`_draw_burst`)**: el hexágono se abre y se desvanece, cortado por una franja glitch magenta y blanca (0,22 s).
+- Se retiran la X roja y sus colores (`MARK`, `RIM`). El tinte cálido y los textos de D-097 no cambian.
+- **Pruebas:** `tests/unit/ultimate_hud_text_test.gd` añade el orden de disparo. Godot 4.7.2: unit 210 y integration 275 PASS, import y smoke PASS; comprobación estática PASS.
+
+## D-098 · Limpieza del proyecto: fuera evidencias, capturas, sondas e históricos · 2026-12-23 · APROBADA
+
+El creador pide eliminar las imágenes de prueba y dejar lo imprescindible. Elige mantener los tests automáticos y retirar evidencias e imágenes, sondas de captura, prompts e históricos y fuentes de arte.
+
+- **Retirado del árbol:** `validation/` (paquetes B02–B07 con capturas y resultados), `docs/evidence/`, `reports/`, `tools/art/` (sondas y scripts de preparación de arte), `prompts/`, `next_prompt.md`, `ALABARDA_MASTER_PIPELINE_MIGRATION_v2_1.md`, `docs/history/`, `docs/PROMPTS_INDEX.md`, `docs/PIPELINE_MIGRATION_REPORT.md`, `docs/DOCUMENTATION_AUDIT.md`, `docs/GDD_TECNICO_H1.md`, `docs/h02_*.json`, `art_sources/` y las herramientas de `tools/pipeline` que solo comprobaban ese material (manifiestos, checkout, documentos).
+- **Se mantiene:** el juego (`scenes/`, `scripts/`, `resources/`, `assets/`, `addons/`), los tests (`tests/`, gdUnit4, `tools/run_tests.py`, `tools/perf_probe.gd`), `tools/pipeline/check_godot_static.py` y los documentos vigentes.
+- **Recuperable:** todo sigue en Git, commit `3e9880e`. Los enlaces de entradas anteriores a esas rutas apuntan a ese historial.
+- **Desde ahora:** no se guardan capturas ni paquetes de evidencia en el repositorio. Las capturas de revisión son temporales y se borran. Los resultados de los tests se anotan en la decisión correspondiente.
+
+## D-097 · Textos de las ultimates legibles · 2026-12-23 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador dice que el texto de las ultis no se entiende bien. Hay dos causas: (1) los textos de `AimbotHud` y `DeadEyeHud` se dibujaban dentro de la capa CRT de media resolución (D-076/D-083), así que un texto de 16 px se rasterizaba a 8 px sin suavizado, se ampliaba al doble y además lo separaba el desdoble RGB; (2) abreviaturas poco claras.
+
+- **Capa de textos a resolución completa (`Labels`)** encima de la capa CRT, en HomeVideo a 20 px con placa oscura y sombra. Anillo, temporizador, corchetes y X de marca siguen en la capa CRT.
+- **Bloque centrado bajo la mira, igual en las dos ultis:**
+  - Aimbot: «AIMBOT ONLINE» al activarse, luego «AIMBOT 4.2 s» (ámbar en los 2 últimos segundos) y «2 heads inside the ring». En la cabeza fijada: «LOCKED» y la distancia en metros. Se quitan «ASSIST CONE 30», «TGT 03» y los segundos dentro del anillo temporizador.
+  - Dead Eye: «DEAD EYE 4.2 s» o «DEAD EYE - FIRING», «3 targets marked» y «CLICK: mark a target     Q: fire now».
+- **Pruebas:** `tests/unit/ultimate_hud_text_test.gd` (textos y capa fuera del SubViewport, por encima de la CRT). PASS con Godot 4.7.2.
+
+## D-096 · Todas las páginas del PC como webs de los 2000, con publicidad de época · 2026-12-23 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide «acabar todas las páginas del PC» y ponerles «publicidad dos mil era». Las tres opciones que seguían con el panel de texto pasan a ser webs, con el mismo mecanismo que D-093/D-094 (`ShopTerminal.has_web_page` ya devuelve verdadero para las cinco). El panel de texto clásico (`open()` sin ventana) no cambia.
+
+- **Base común (`RetroWebPage`)**: lienzo en unidades de página (800 de ancho), clics registrados al pintar, diálogo OK/Cancel tipo Windows, caja de aviso y huecos de anuncio. Las páginas nuevas la extienden; KAGE ARMS y The Black Ledger no se refactorizan, solo reciben los anuncios.
+- **FIRMWARE · «KAGEWARE.net Firmware Center» (`FirmwarePage`)**: portal de descargas azul, pestañas por rama (REFLEX/ASSAULT/SYSTEM), tabla de archivos (chip, versión y tamaño falsos, precio, botón verde «Download »»). Comprar es la misma transacción que la fila del terminal (`purchase_firmware`): el USB llega a la puerta. Caja «My system» con instalados, USB en camino, valor de reembolso y **Uninstall all...**, que pide confirmación y hace el mismo respec con reembolso exacto (`respec_now`; en la web no se usa R×2).
+- **UPGRADES · «STREET STEEL Performance Parts» (`UpgradesPage`)**: tienda de tuning negra con llamas animadas y logo cromado; lista de armas a la izquierda (gris si no la tienes), tarjetas de pieza con pegatina STAGE, precio y **BUY NOW!** (`purchase_upgrade`). Sin el arma no se puede comprar (LOCKED, «You need this weapon first»). Dyno, Forum y Guestbook dicen «UNDER CONSTRUCTION».
+- **DELIVERIES · «SILENT RUNNER Courier» (`DeliveriesPage`)**: web de seguimiento de paquetes. Tabla con número de seguimiento (`SR-xxxxx-W/U/F`), artículo, estado y progreso en tres pasos (enviado → puerta → banco), historial del paquete seleccionado y estado del servicio. Solo lectura: la cola real de H17 no cambia. Ship/Rates/Locations/Help dicen «unavailable in your area».
+- **Publicidad (`RetroAds`)**: ocho anuncios originales del mundo del juego que parodian los de la época, sin marcas reales: PUNCH THE DRONE, visitante 1.000.000 (brazo cibernético gratis), aviso falso de virus en el implante con barra de escaneo, 5.000 cr a la semana desde casa, synth-noodles en tu zona, tonos para el teléfono-cráneo, smileys gratis y «LOSE 10 KG OF MEAT – go full chrome». Animados (parpadeo, arcoíris, dron que huye de la mira, $ que suben, vapor, notas, smiley que bota) y rotan cada 7 s. Cada página tiene un banner en la cabecera y otro en la columna lateral. Un clic abre un pop-up gris modal con su chiste (OK/x lo cierran); nunca se compra ni se envía nada.
+- **Textos en inglés (D-078).** Webs, marcas y anuncios ficticios y propios.
+- **Pruebas:** nuevo `tests/integration/retro_web_pages_test.gd`: las cinco opciones son webs con anuncios, el pop-up es modal, compra de firmware y desbloqueo del siguiente, desinstalar con cancelar/confirmar y reembolso exacto, mejoras solo de armas propias, cola de entregas real, rotación de anuncios. `weapon_shop_page_test` se actualiza: FIRMWARE ya no es panel de texto. PASS con Godot 4.7.2: 209 unitarias y 275 de integración.
+
+## D-095 · HomeVideo en todo el juego; las webs del PC con fuentes de época · 2026-12-23 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide que «los textos y números del juego» usen HomeVideo, «incluido la de las ultis». Después precisa que las webs **no** deben usar HomeVideo, sino las fuentes que se usaban entonces.
+
+- **Juego:** HomeVideo (A-003) pasa a ser la fuente del proyecto (`gui/theme/custom_font`). La usan el HUD (vida, energía, munición, estado, slots), la línea y los avisos de las ultimates, los rótulos 3D sin fuente propia y cualquier texto nuevo. Sustituye para el HUD la limitación «no imponerla a todo el HUD» de ART_BIBLE/ASSET_REGISTRY (D-020); la legibilidad a cada tamaño sigue pendiente de revisión visual.
+- **Ajustes del HUD por la fuente más ancha:** la columna derecha (sigilo, alarma, progreso, contrato) se ancla al borde derecho y crece hacia la izquierda, así que no se sale de la pantalla. La ayuda F1 se reparte en más líneas (máx. 112 caracteres).
+- **Webs del PC (`WebFonts`):** fuentes «core fonts for the web» de los PC de 2000, leídas del sistema (`SystemFont`), sin copiar archivos al proyecto: Verdana (KAGE ARMS, KAGEWARE, STREET STEEL, SILENT RUNNER); Tahoma para The Black Ledger, como los foros tipo phpBB, con su título en Times New Roman (HTML sin estilo); Courier New para contadores, saldos y números de seguimiento; Impact, Arial Black y Comic Sans MS para logos y anuncios. Cada lista acaba en equivalentes de Linux/macOS; si no hay ninguna, Godot usa la del sistema. El escritorio y el arranque del portátil siguen en HomeVideo.
+- **Pruebas:** en `retro_web_pages_test.gd` (fuente del proyecto en las etiquetas del HUD y la ult, anclaje de la columna derecha, `SystemFont` en las webs). PASS con Godot 4.7.2. Pendiente: los rótulos 3D pequeños del campo de pruebas se leen mal con HomeVideo.
+
+## D-094 · Tablón de contratos estilo dark web: THE BLACK LEDGER · 2026-12-18 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide la página de contratos del escritorio (D-092) con estilo dark web. Sigue el mismo mecanismo que D-093: el terminal muestra la página en lugar de su texto en la ventana CONTRACTS; el panel de texto sin intro no cambia.
+
+- **Rediseño (2026-12-18):** la primera versión (terminal negro con fuente pixel, glitch y bloques de texto) no convenció al creador: «muy poco dark web 2000s» y peor que la tienda de armas. Se rehace como un **mercado oscuro de principios de los 2000** con el mismo oficio que D-093.
+- **Página (`ContractBoardPage`)**: mercado ficticio «The Black Ledger». Fondo negro con mosaico de cuadros oscuros (como un GIF de fondo), letra normal de navegador, tablas con borde gris y filas de cabecera granate degradadas, enlaces azules subrayados (morados una vez visitados), caja de bienvenida con usuario anónimo y saldo, barra de secciones (Home, Listings; Escrow, Forum, FAQ y PGP key dicen «offline (mirror down)»), cinta roja de aviso contra phishing, contador de visitas, pie con versión del foro y huella PGP de adorno, y dirección `.onion` en la barra del navegador (`PcDesktop.url_of`).
+- **Portada:** tabla de anuncios del contrato Yakuza, una fila por dificultad (EASY/NORMAL/HARD) con título enlazado, barra de riesgo, pago base («Escrow pays»), pago máximo, multiplicador de bonus, la dificultad actual marcada («« your level»), «HOT!» parpadeante en HARD y botón **Order »**. Debajo: equipo guardado (P-011: basta un arma), comentarios de compradores (ambientación) e historial de contratos. Columna izquierda: categorías (solo Wetwork tiene anuncios) y ficha del vendedor «kagemori-gumi».
+- **Ficha del anuncio (clic en el título):** descripción del trabajo con las cuatro plantas (`ContractRun.FLOOR_COUNT`) y las reglas de pago, tabla de condiciones (pago, máximo, multiplicador, dureza, daño y rapidez de detección de los guardias de `DifficultyProfile`), objetivos secundarios con su bonus y **Order now »**. Las cifras salen de `ContractConfig` y `DifficultyProfile`.
+- **Aceptar (interpretación de Claude, revisable):** Order abre un diálogo gris tipo Windows «Message from webpage» con **OK** / **Cancel** (y la X), porque aceptar lanza el contrato al momento. CONFIRM hace la misma petición que la fila del terminal (`request_contract` → `contract_requested`). Si se rechaza (sin armas), la página sigue abierta y muestra el motivo.
+- **Textos nuevos en inglés (D-078):** información de las plantas y textos de ambientación. La fila del terminal de texto sigue diciendo «THREE-FLOOR TOWER» (anterior a D-090); no se toca en este encargo.
+- **Pruebas:** nuevo `tests/integration/contract_board_page_test.gd` (tres ofertas, URL `.onion`, confirmar/cancelar el diálogo, ficha del anuncio y vuelta, secciones offline, petición igual que el terminal, rechazo sin armas, formato de multiplicadores). **NOT_RUN**: no hay Godot en este PC. `check_godot_static.py` PASS (0 errores).
+
+## D-093 · Tienda de armas como web de los 2000: KAGE ARMS · 2026-12-18 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide revisar las tiendas una a una, empezando por la de armas: que parezca una web de los años 2000, organizada por categorías, con fotos de cada arma y que al hacer clic se vea su descripción. Se aplica a la ventana WEAPONS del escritorio (D-092); el panel de texto con pestañas sin intro (`pc_intro_enabled = false`) no cambia.
+
+- **Página (`WeaponShopPage`)**: tienda ficticia «KAGE ARMS». Cabecera roja degradada con el saldo en una caja tipo LCD, cinta de texto que se desplaza, columna gris de categorías con enlaces azules subrayados, contador de visitas, sello «128-BIT SECURE», «Best viewed at 800x600» y pie de página. Clic con el ratón en enlaces, tarjetas y botones; ESC/TAB cierran la ventana. El terminal la muestra en lugar de su texto (`ShopTerminal.has_web_page`), así que la sesión, el cierre y las compras siguen siendo los mismos.
+- **Categorías (interpretación de Claude, revisable):** All products, Sidearms (pistola silenciada, revólver), SMGs (Uzi), Rifles (rifle silenciado), Shotguns (escopeta doble) y Melee (katana, espada-sierra). Salen las siete armas; las tres iniciales aparecen como «STANDARD ISSUE · OWNED» y no se venden.
+- **Fotos:** el propio modelo 3D de cada arma (el de mundo de los expositores), renderizado de perfil con el cañón a la derecha en un SubViewport propio, sobre fondo claro. No se añade ningún asset.
+- **Tarjetas:** foto, nombre, precio («1,500 cr»), estado (IN STOCK en verde, en camino en naranja con la etapa de la entrega, OWNED en gris) y un «NEW!» parpadeante en lo que se puede comprar.
+- **Ficha (clic en la tarjeta):** foto grande, nombre, precio, estado, tabla de características leída de `WeaponData` (tipo, daño con perdigones, cargador, alcance o distancia, ruido o munición, botón derecho), descripción y **BUY NOW!**. La compra es la misma transacción que en el terminal (`purchase_weapon`): llega a la puerta y se monta en el banco. Tras comprar, un aviso amarillo muestra el mensaje y el botón pasa a «ON ITS WAY». Enlaces de migas y «« Back to catalog».
+- **Textos nuevos en inglés (D-078):** descripción comercial de cada arma, sin cifras (las cifras salen de la tabla), cinta y pie de página.
+- **Pruebas:** nuevo `tests/integration/weapon_shop_page_test.gd` (página en lugar del panel, una foto por producto, filtro por categorías, ficha y compra, armas iniciales no vendibles, formato de precios y características, ESC). **NOT_RUN**: no hay Godot en este PC. `check_godot_static.py` PASS (0 errores).
+
+## D-092 · Escritorio vintage en el portátil de la guarida · 2026-12-18 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide que, tras el acceso al PC, aparezca un escritorio vintage con su imagen de fondo y varios iconos como programas, uno por opción, que se abran con el ratón como si fueran webs. Sustituye el paso de D-072 en que, tras la carga, se abría directamente el panel D-044 con pestañas.
+
+- **Respuestas del creador (2026-12-18):** usar su imagen como fondo (declara tener derechos, registrada como A-030) y **doble clic** para abrir los iconos.
+- **Escritorio (`PcDesktop`):** ocupa toda la pantalla del portátil en el primer plano. Lleva el fondo A-030 y cinco iconos, uno por opción del terminal: **Firmware.exe, Weapons, Upgrades, Deliveries y Contracts**. Un clic selecciona un icono y el doble clic lo abre. Barra de tareas con botón KAGE (decorativo), la ventana abierta, **SHUT DOWN** y un reloj. Con el teclado: ↑/↓ eligen icono, INTRO/F abren y ESC/TAB apagan. Aspecto genérico propio, sin marcas de sistemas reales.
+- **Ventana «KageNet Navigator»:** barra de título azul con el nombre y una X, barra `Location:` con una URL ficticia (`http://www.kagemori.net/weapons.html`…) y, como página, el terminal D-044 de siempre mostrando **solo esa opción** (`ShopTerminal.open_window`). Las compras, el respec y el contrato funcionan igual.
+- **Cerrar:** ESC/TAB o la X cierran solo la ventana y se vuelve al escritorio (`window_closed`). SHUT DOWN o ESC en el escritorio terminan la sesión (`closed`) y la cámara vuelve como en D-072. Aceptar un contrato sigue cerrando todo. El menú de pausa no se abre mientras se usa el PC.
+- **Sin cambios:** el acceso desde fuera de la intro (`pc_intro_enabled = false`, pruebas de tienda) conserva el panel clásico con pestañas. El mundo sigue congelado (D-075) y no se puede saltar el login (D-072).
+- **Pruebas:** se adapta `pc_access_test.gd` (tras el login ya no se abre el panel, sino el escritorio), con comprobaciones de iconos, selección y doble clic, una opción por ventana, cierre de ventana, X y SHUT DOWN. **NOT_RUN**: no hay Godot en este PC. `check_godot_static.py` PASS (0 errores).
+
+## D-091 · Dead Eye de marcar y disparar, con contorno blanco en los enemigos · 2026-12-18 · APROBADA (pendiente de prueba y aprobación visual)
+
+El creador pide que Dead Eye resalte a los enemigos con un borde blanco en la silueta y que funcione por marcas: el jugador se queda quieto, mueve la mira, marca con el clic izquierdo y, al acabar (tiempo o Q otra vez), el arma dispara a cada marca. Cada clic deja un hit marker donde irá el disparo. **Sustituye la parte de D-009 sobre Dead Eye con arma de fuego**; D-009 sigue vigente para cuerpo a cuerpo.
+
+- **Respuestas del creador (2026-12-18):** (1) con cuerpo a cuerpo o sin arma, ralentización clásica de D-009 (mundo al 50 %, jugador libre); (2) **marcas ilimitadas**; (3) mientras marca, el mundo va al **10 %**; (4) ejecución como **ráfaga rápida**: la cámara salta a cada marca por orden y dispara una vez en cada una.
+- **Interpretación de Claude (revisable):** los disparos de la ráfaga **no gastan balas del cargador** (con marcas ilimitadas no hay que recargar en mitad de la ráfaga). Una recarga en curso al activar se interrumpe y no suma balas (D-005). Si una marca está sobre un objetivo que ya murió en un disparo anterior, se salta; las marcas en paredes o en el aire sí se disparan. La marca va pegada a lo que tocó y sigue al enemigo aunque se mueva.
+- **Fases (`UltimateController`):** `SLOW` (cuerpo a cuerpo), `MARKING` y `EXECUTING`. Duración del marcado: la de siempre (6 s con 100 de energía, 10 s con 150; provisional). La ráfaga no tiene temporizador: dura lo que sus marcas. Si se pulsa Q sin marcas, la ultimate termina. Durante el marcado y la ráfaga, el jugador no se mueve, salta, hace dash, cambia de slot, recarga, cura ni interactúa. Mientras marca, mira con el ratón y puede usar la mira telescópica.
+- **Disparo (`Weapon.ultimate_shot`):** mismo daño, perdigones y señal `fired` (ruido, aviso de HUD) que un disparo normal, apuntado directamente a la marca, fuera de la máquina de estados. Se reproduce solo el aspecto del disparo: clip acelerado, fogonazo, casquillo y sonidos.
+- **Contorno blanco:** casco invertido (`resources/shaders/dead_eye_outline.gdshader`) como `material_overlay` en las mallas de cada objetivo vivo con cabeza (enemigos, jefe, dianas). Sale en las dos modalidades. Las paredes lo tapan (sin wallhack); se quita al morir el objetivo y al acabar la ultimate.
+- **HUD (`DeadEyeHud`):** una X roja con borde claro en cada marca, que estalla al dispararla; tinte cálido con viñeta; segundos restantes, número de marcas y `LMB MARK // Q FIRE`. Pasa por el CRT del HUD, como el de la Aimbot.
+- **Valores PROVISIONAL_VALUE / PENDING_PLAYTEST:** 0,12 s entre disparos, giro de 30 rad/s, tolerancia de 2°, 0,35 s máximo apuntando a cada marca, alcance de 150 m para marcar y grosor del contorno.
+- **Pruebas:** se actualizan tres pruebas de `ultimates_test.gd` que suponían D-009 con la pistola (ahora usan la katana, o comprueban la nueva regla) y se añaden ocho de D-091. **NOT_RUN**: no hay Godot en este PC. `check_godot_static.py` PASS (0 errores).
+
 ## D-090 · Terma Yakuza, piso 1: el contrato empieza en la terma · 2026-12-17 · APROBADA
 
 El creador no encuentra en el contrato la recepcionista, el vestuario ni los baños, y pide pensar cómo se distribuye una terma y hacerla. Es la parte 3 de D-087. Hasta ahora la planta 1 era la de oficinas de la torre; la terma no existía.

@@ -13,12 +13,23 @@ extends Control
 ## Subclasses (ArsenalPanel, H18) reuse rows/cursor/tabs/mouse and override tabs()/_build_rows()/title_text().
 ## H17 · Buying only queues a physical delivery (ENTREGAS tab shows the queue in order). Firmware is
 ## installed only with its delivered USB on the workbench: the B4/H16 provisional USB mode was removed.
+## D-092 · Desktop windows: open_window(tab) shows ONE option (no tab bar) inside a browser window of the
+## laptop desktop (PcDesktop). ESC/TAB or the window's X close only that window (window_closed) and keep
+## the session; close() ends the whole session as before (closed), e.g. on shutdown or contract accepted.
+## D-093 · A window whose option has a web page (WEB_PAGES) shows that page instead of the text panel:
+## WEAPONS is the KAGE ARMS web shop (WeaponShopPage). The page gets the left clicks; ESC/TAB still close.
+## D-094 · CONTRACTS is THE BLACK LEDGER dark-web board (ContractBoardPage).
+## D-096 · The other three options are web pages too: FIRMWARE is KAGEWARE.net (FirmwarePage), UPGRADES
+## is STREET STEEL (UpgradesPage) and DELIVERIES is SILENT RUNNER courier tracking (DeliveriesPage). Every
+## desktop window is now a web page with period ads; the text panel stays for the classic open().
 
 signal opened(mode: String)
 signal closed(effects_changed: bool)
 signal message(text: String)
 ## B6 · The player accepted the Yakuza contract at this difficulty (the game starts it).
 signal contract_requested(difficulty: String)
+## D-092 · A desktop window was closed; the PC session goes on (back to the desktop).
+signal window_closed
 
 const CONTRACT_CONFIG_PATH := "res://resources/progress/contract_yakuza.tres"
 
@@ -51,6 +62,13 @@ var respec_armed := false
 var last_message := ""
 ## Mouse mode this terminal asked for (VISIBLE while open). Kept because headless runs ignore mouse modes.
 var requested_mouse_mode: int = Input.MOUSE_MODE_CAPTURED
+## D-092 · Option shown alone in a desktop window ("" = classic panel with every tab).
+var single_tab := ""
+## D-092 · True from open() until close(): desktop windows reopen inside the same session.
+var session := false
+## D-093 · Web page shown in place of the text panel for the open window (null = text panel).
+var web_page: Control
+var _pages: Dictionary = {}
 var _mouse_before: int = Input.MOUSE_MODE_CAPTURED
 var _first_visible := 0
 var _panel: Panel
@@ -101,6 +119,8 @@ func _ready() -> void:
 func fit_to(rect: Rect2) -> void:
     _fit_rect = rect
     _apply_frame()
+    if web_page != null:
+        web_page.fit_to(rect)
     if visible:
         _render()
 
@@ -132,7 +152,117 @@ func max_columns() -> int:
 
 ## Viewport rectangle the panel covers (scale included).
 func panel_rect() -> Rect2:
+    if web_page != null:
+        return web_page.page_rect()
     return _panel.get_global_rect()
+
+
+## D-093 · Options that open as a web page in the desktop window.
+static func has_web_page(tab_name: String) -> bool:
+    return tab_name in ["FIRMWARE", "WEAPONS", "UPGRADES", "DELIVERIES", "CONTRACTS"]
+
+
+func _new_web_page(tab_name: String) -> Control:
+    match tab_name:
+        "WEAPONS":
+            return WeaponShopPage.new()
+        "CONTRACTS":
+            return ContractBoardPage.new()
+        "FIRMWARE":
+            return FirmwarePage.new()
+        "UPGRADES":
+            return UpgradesPage.new()
+        "DELIVERIES":
+            return DeliveriesPage.new()
+    return null
+
+
+func _show_page() -> void:
+    _hide_page()
+    if not has_web_page(single_tab):
+        return
+    if not _pages.has(single_tab):
+        var page := _new_web_page(single_tab)
+        page.set("terminal", self)
+        add_child(page)
+        _pages[single_tab] = page
+    web_page = _pages[single_tab]
+    web_page.fit_to(_fit_rect if _fit_rect.has_area() else Rect2(PANEL_POS, PANEL_SIZE))
+    web_page.visible = true
+    web_page.open_page()
+    _panel.visible = false
+
+
+func _hide_page() -> void:
+    web_page = null
+    for page in _pages.values():
+        page.visible = false
+    if _panel != null:
+        _panel.visible = true
+
+
+## D-093 · Purchase from a web page: same transaction and message as the text row. Returns the message.
+func purchase_weapon(id: String) -> String:
+    _buy_weapon(id)
+    refresh()
+    return last_message
+
+
+## D-096 · Firmware purchase from a web page: same transaction and message as the text row.
+func purchase_firmware(id: String) -> String:
+    _buy_firmware(id)
+    refresh()
+    return last_message
+
+
+## D-096 · Upgrade purchase from a web page: same transaction and message as the text row.
+func purchase_upgrade(id: String) -> String:
+    _buy_upgrade(id)
+    refresh()
+    return last_message
+
+
+## D-096 · Full firmware respec from a web page (the page asks to confirm first, so no R×2 here).
+## Same transaction, refund and message as the text panel. Returns the message.
+func respec_now() -> String:
+    respec_armed = true
+    var before := tab
+    tab = maxi(tabs().find("FIRMWARE"), 0)
+    request_respec()
+    tab = before
+    return last_message
+
+
+## D-096 · Status line of a firmware perk (bought ones show where their USB is).
+func firmware_status_text(id: String) -> String:
+    var status := game_state.firmware_status(id)
+    if status == SaveData.PURCHASED:
+        return "USB " + _pending_text(SaveData.KIND_FIRMWARE, id, "PENDING")
+    return STATUS_TEXT.get(status, status)
+
+
+## D-096 · Status line of a physical upgrade.
+func upgrade_status_text(id: String) -> String:
+    var status := game_state.upgrade_status(id)
+    if status == GameState.LOCKED:
+        return UPGRADE_LOCKED_TEXT
+    return _pending_text(SaveData.KIND_UPGRADE, id, STATUS_TEXT.get(status, status))
+
+
+## D-094 · Contract request from a web page: same check and signal as the contract row. Returns the
+## message (the refusal reason when it cannot start).
+func request_contract(difficulty: String) -> String:
+    last_message = ""
+    _request_contract(difficulty)
+    if visible:
+        refresh()
+    return last_message
+
+
+## D-093 · Stock line of a catalog weapon, with the delivery stage while it is on its way.
+func weapon_status_text(id: String) -> String:
+    var status := game_state.weapon_shop_status(id)
+    return _pending_text(SaveData.KIND_WEAPON, id, STATUS_TEXT.get(status, status))
 
 
 func _make_label(parent: Control, pos: Vector2, color: Color) -> Label:
@@ -153,6 +283,7 @@ func is_open() -> bool:
 func open(new_mode: String = SHOP) -> bool:
     if visible or game_state == null:
         return false
+    session = true
     mode = new_mode
     tab = 0
     cursor = 0
@@ -170,10 +301,48 @@ func open(new_mode: String = SHOP) -> bool:
     return true
 
 
-func close() -> void:
+## D-092 · Opens one option as a desktop window. The first window starts the session (player input off,
+## mouse shown); later ones reuse it.
+func open_window(tab_name: String) -> bool:
+    if visible or game_state == null or not _shop_tabs().has(tab_name):
+        return false
+    single_tab = tab_name
+    if not session:
+        if not open(SHOP):
+            return false
+        _show_page()
+        return true
+    mode = SHOP
+    tab = 0
+    cursor = 0
+    respec_armed = false
+    last_message = ""
+    visible = true
+    refresh()
+    _show_page()
+    opened.emit(mode)
+    return true
+
+
+## ESC/TAB: a desktop window closes alone (session kept); the classic panel closes the session.
+func close_window() -> void:
+    if single_tab == "":
+        close()
+        return
     if not visible:
         return
     visible = false
+    _hide_page()
+    window_closed.emit()
+
+
+func close() -> void:
+    if not visible and not session:
+        return
+    visible = false
+    session = false
+    single_tab = ""
+    _hide_page()
     if player != null:
         player.input_enabled = true
     # Back to the FPS: recapture the mouse unless it was already free before opening (ESC in game).
@@ -191,10 +360,12 @@ func _set_mouse(new_mode: int) -> void:
 
 
 func title_text() -> String:
-    return "PC · SAFEHOUSE"
+    return "KAGEMORI.NET  //  %s" % single_tab if single_tab != "" else "PC · SAFEHOUSE"
 
 
 func tabs() -> Array[String]:
+    if single_tab != "":
+        return [single_tab]
     return _shop_tabs()
 
 
@@ -374,6 +545,8 @@ func move_cursor(step: int) -> void:
 
 func change_tab(step: int) -> void:
     var count := tabs().size()
+    if count <= 1:
+        return
     select_tab((tab + step + count) % count)
 
 
@@ -457,6 +630,8 @@ func _keys_text() -> String:
 func _render() -> void:
     if _title == null:
         return
+    if web_page != null:
+        web_page.refresh()
     var tab_names := tabs()
     _title.text = "%s   //   CREDITS %d" % [title_text(), game_state.credits()]
     while _tab_labels.size() < tab_names.size():
@@ -536,6 +711,14 @@ func handle_click(viewport_pos: Vector2) -> void:
 func _input(event: InputEvent) -> void:
     if not visible:
         return
+    if web_page != null:  # D-093: the page is mouse driven; ESC/TAB close the window
+        if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+            web_page.handle_click(event.position)
+        elif event is InputEventKey and event.pressed and not event.echo \
+                and (event.keycode == KEY_ESCAPE or event.keycode == KEY_TAB):
+            close_window()
+        get_viewport().set_input_as_handled()
+        return
     if event is InputEventMouseButton and event.pressed:
         match event.button_index:
             MOUSE_BUTTON_LEFT:
@@ -565,6 +748,6 @@ func _input(event: InputEvent) -> void:
             if not event.echo:
                 request_respec()
         KEY_ESCAPE, KEY_TAB:
-            close()
+            close_window()
     # every key is swallowed while the terminal is open (E, 1/2/3, Q... never reach the world)
     get_viewport().set_input_as_handled()
