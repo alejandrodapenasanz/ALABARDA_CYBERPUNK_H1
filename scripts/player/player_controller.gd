@@ -83,6 +83,8 @@ var clock: Callable
 @onready var weapon_slots: WeaponSlots = $WeaponSlots
 @onready var energy: EnergyComponent = $EnergyComponent
 var manual_heal: ManualHeal
+## D-106 · Left hand with the adrenaline syringe shown while healing.
+var heal_syringe: HealSyringe
 @onready var ultimate: UltimateController = $UltimateController
 
 ## Currently equipped weapon, or null when unarmed.
@@ -111,6 +113,8 @@ func _ready() -> void:
         weapon_slots.tactical_reload_s = effects.tactical_reload_s()
     health.died.connect(_on_died)
     manual_heal = ManualHeal.new(health, energy, energy.config)
+    heal_syringe = HealSyringe.new()
+    camera.add_child(heal_syringe)
     ultimate.setup(self, energy.config)
     camera.fov = base_fov
     hitbox.deflector = self
@@ -266,6 +270,7 @@ func _physics_process(delta: float) -> void:
         velocity.y -= config.gravity * delta
     if move_state == MoveState.DISABLED:
         manual_heal.stop()
+        _update_heal_hand(delta)
         velocity.x = move_toward(velocity.x, 0.0, config.acceleration * delta)
         velocity.z = move_toward(velocity.z, 0.0, config.acceleration * delta)
         wall_guard.move_and_slide()
@@ -306,6 +311,19 @@ func _physics_process(delta: float) -> void:
     if unlocked and aiming and Input.is_action_pressed(InputActions.FIRE):
         fire()
     manual_heal.tick(delta, unlocked and Input.is_action_pressed(InputActions.HEAL))
+    _update_heal_hand(delta)
+
+
+## D-106 · Syringe in the left hand while ManualHeal recovers HP; a reload in progress is interrupted
+## (it needs that hand; interrupted reloads add nothing) and a two-handed weapon lets go with the left.
+func _update_heal_hand(delta: float) -> void:
+    var healing := is_healing()
+    if heal_syringe != null:
+        heal_syringe.tick(delta, healing)
+    if weapon != null:
+        if healing and weapon.attack_machine.state == AttackStateMachine.State.RELOAD:
+            weapon.interrupt()
+        weapon.set_support_hand_free(healing)
 
 
 ## Emits a noise of `radius_m` at the player (H11). Returns how many listeners were notified.
@@ -362,28 +380,35 @@ func can_act() -> bool:
 
 ## Starts an attack with the equipped weapon if alive and READY. Cadence comes from its animations.
 func fire() -> bool:
-    if not can_act() or weapon == null:
+    if not can_act() or weapon == null or hands_busy():
         return false
     return weapon.trigger()
 
 
+## D-106 · Reloading needs the left hand, which holds the heal syringe while healing.
 func reload() -> bool:
-    if not can_act() or weapon == null:
+    if not can_act() or weapon == null or is_healing():
         return false
     return weapon.request_reload()
+
+
+## D-106 · The left hand holds the heal syringe: a two-handed weapon can neither attack nor use its
+## right-click action; one-handed weapons (pistols, revolver) keep firing.
+func hands_busy() -> bool:
+    return is_healing() and weapon != null and not weapon.is_one_handed()
 
 
 ## Right click press: shotgun fires both barrels (one if only one shell). Hold actions use
 ## set_secondary_held (scope, katana stance).
 func secondary_fire() -> bool:
-    if not can_act() or weapon == null:
+    if not can_act() or weapon == null or hands_busy():
         return false
     return weapon.secondary_fire()
 
 
 ## Hold state of the right click: rifle scope FOV and katana deflect stance.
 func set_secondary_held(held: bool) -> void:
-    secondary_held = held and (can_act() or ultimate.is_marking()) and weapon != null  # D-091: scope while marking
+    secondary_held = held and (can_act() or ultimate.is_marking()) and weapon != null and not hands_busy()  # D-091: scope while marking
     var scoped := false
     if secondary_held and weapon.data.secondary == WeaponData.Secondary.SCOPE:
         var state := weapon.attack_machine.state

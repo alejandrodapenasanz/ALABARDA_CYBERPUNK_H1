@@ -38,6 +38,7 @@ var _audio: AudioStreamPlayer
 ## D-106 · imported gun without clips (StaticGuns): placed bounds in Model space and its muzzle flash.
 var static_bounds := AABB()
 var _static_flash: Node3D
+var _support_free := false
 
 var damage: float:
     get:
@@ -94,6 +95,33 @@ func _ready() -> void:
 
 func is_firearm() -> bool:
     return data.is_firearm()
+
+
+## D-106 · Held and fired with the right hand only (the left is free for the heal syringe).
+func is_one_handed() -> bool:
+    if data == null:
+        return false
+    return data.id in [&"pistol_suppressed", &"revolver"] or StaticGuns.one_handed(data)
+
+
+## D-106 · While the left hand holds the heal syringe, a two-handed weapon loses its support hand
+## (A-008 left arm folded, rifle left glove hidden). One-handed weapons already have it free.
+func set_support_hand_free(free: bool) -> void:
+    if free == _support_free or not first_person:
+        return
+    _support_free = free
+    if is_one_handed():
+        return
+    for skeleton: Skeleton3D in find_children("*", "Skeleton3D", true, false):
+        var bone := skeleton.find_bone("shoulder.L")
+        if bone >= 0 and not skeleton.get_meta("left_arm_folded", false):
+            skeleton.set_bone_pose_scale(bone, Vector3.ONE * (0.001 if free else 1.0))
+    for mesh: MeshInstance3D in find_children("GloveL", "MeshInstance3D", true, false):
+        mesh.visible = not free
+
+
+func is_support_hand_free() -> bool:
+    return _support_free
 
 
 ## Primary attack. Firearms with an empty magazine start reloading instead (auto reload).
