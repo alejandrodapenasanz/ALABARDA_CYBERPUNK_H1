@@ -75,9 +75,10 @@ func test_every_ground_weapon_is_reachable_with_f_and_equip_selected_slot() -> v
     for node in game.get_children():
         if node is WeaponPickup:
             pickups.append(node)
-    assert_int(pickups.size()).is_equal(WeaponSlots.CATALOG_ORDER.size() + 2)
+    assert_int(pickups.size()).is_equal(WeaponSlots.CATALOG_ORDER.size() + 3)
     var pending := WeaponSlots.CATALOG_ORDER.duplicate()
     pending.append_array(WeaponSlots.extra_range_pistols())
+    pending.append_array(WeaponSlots.RANGE_DEAGLES.keys())  # D-106
     for pickup in pickups:
         var id := pickup.weapon_id
         assert_bool(pending.has(id)).is_true()
@@ -102,6 +103,9 @@ func test_every_ground_weapon_is_reachable_with_f_and_equip_selected_slot() -> v
         if WeaponSlots.RANGE_PISTOLS.has(id):
             assert_str(String(game.player.weapon.data.id)).is_equal("pistol_suppressed")
             assert_str(game.player.weapon.data.pistol_model).is_equal(String(id).to_upper())
+        elif WeaponSlots.RANGE_DEAGLES.has(id):  # D-106 · same deagle, other supplied model
+            assert_str(String(game.player.weapon.data.id)).is_equal("deagle")
+            assert_str(game.player.weapon.data.deagle_model).is_equal("PS1")
         else:
             assert_str(String(game.player.weapon.data.id)).is_equal(String(id))
         await _settle_weapon()

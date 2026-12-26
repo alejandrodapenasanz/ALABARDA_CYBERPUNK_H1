@@ -40,6 +40,8 @@ enum Secondary { NONE, SCOPE, DOUBLE_BARREL, DEFLECT }
 @export_enum("AS_VAL", "VIHR_SR3", "VS_VIN") var rifle_model: String = "AS_VAL"
 ## D-060 · Visual selection shared by the suppressed pistol and its world model.
 @export_enum("BERETTA_M9", "HEAVY_PISTOL", "HUDSON") var pistol_model: String = "BERETTA_M9"
+## D-106 · Two supplied Desert Eagle models; the range offers both until the creator picks one.
+@export_enum("N64", "PS1") var deagle_model: String = "N64"
 
 const B1_PARTS := [
     {"pos": Vector3(0, -0.04, 0), "size": Vector3(0.22, 0.20, 0.44), "color": Color("202932")},

@@ -31,9 +31,11 @@ const CASE_PATH := "res://resources/art_kit/transit_case.glb"
 const HOME_VIDEO := preload("res://resources/art_samples/font/HomeVideo-Regular.ttf")
 ## Arsenal wall layout: two rows of four hooks (catalog order), local positions. D-051 adds the Uzi
 ## as seventh weapon; the eighth hook stays free.
-const WALL_SLOTS: Array[Vector3] = [Vector3(-6.0, 1.95, 8.55), Vector3(-4.4, 1.95, 8.55), Vector3(-2.8, 1.95, 8.55),
-        Vector3(-1.2, 1.95, 8.55), Vector3(-6.0, 1.1, 8.55), Vector3(-4.4, 1.1, 8.55), Vector3(-2.8, 1.1, 8.55),
-        Vector3(-1.2, 1.1, 8.55)]
+## D-106 · three rows of four (eleven weapons since the creator's new guns; one hook left free).
+const WALL_SLOTS: Array[Vector3] = [Vector3(-6.0, 2.2, 8.55), Vector3(-4.4, 2.2, 8.55), Vector3(-2.8, 2.2, 8.55),
+        Vector3(-1.2, 2.2, 8.55), Vector3(-6.0, 1.5, 8.55), Vector3(-4.4, 1.5, 8.55), Vector3(-2.8, 1.5, 8.55),
+        Vector3(-1.2, 1.5, 8.55), Vector3(-6.0, 0.8, 8.55), Vector3(-4.4, 0.8, 8.55), Vector3(-2.8, 0.8, 8.55),
+        Vector3(-1.2, 0.8, 8.55)]
 const WALL_STATUS := {"owned": "OWNED", "pending_delivery": "PENDING ASSEMBLY", "": "NOT BOUGHT"}
 ## H18 · Showcase data (read-only: trophies/flags are written by future rewards, never here).
 const TROPHIES_PATH := "res://resources/progress/trophies.tres"
@@ -257,7 +259,7 @@ func _build_arsenal_wall() -> void:
             panel.rotation.y = PI
             _kit(panel)
     var rack := _mat("metal", profile.metal_color, 0.3, 0.8)
-    for y in [1.55, 0.7]:
+    for y in [1.85, 1.15, 0.45]:
         visual(Vector3(-3.6, y, 8.7), Vector3(6.2, 0.06, 0.3), rack)
     for index in range(WeaponSlots.CATALOG_ORDER.size()):
         var id: StringName = WeaponSlots.CATALOG_ORDER[index]

@@ -63,7 +63,7 @@ func test_weapons_tab_shows_initials_and_buys_without_handing_over() -> void:
     await _press(KEY_RIGHT)
     assert_str(terminal.tabs()[terminal.tab]).is_equal("WEAPONS")
     var listing := "\n".join(terminal.rows.map(func(row): return row.text))
-    for text in ["KATANA", "SUPPRESSED PISTOL", "DOUBLE-BARREL SHOTGUN", "OWNED", "1500 cr", "1200 cr", "1000 cr"]:
+    for text in ["KATANA", "SUPPRESSED PISTOL", "SPAS-12 SHOTGUN", "OWNED", "1500 cr", "1200 cr", "1000 cr"]:
         assert_str(listing).contains(text)
     # first selectable row is the first catalog weapon (initial weapons are not selectable)
     assert_str(terminal.rows[terminal.cursor].text).contains("SUPPRESSED RIFLE")

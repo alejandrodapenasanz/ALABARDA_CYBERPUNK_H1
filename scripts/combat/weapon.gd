@@ -17,6 +17,7 @@ const LOCAL_PISTOL := "res://resources/local_experiments/pistol_suppressed/pisto
 const RevolverViewmodel := preload("res://scripts/combat/revolver_viewmodel.gd")
 const FirstPersonArms := preload("res://scripts/combat/first_person_arms.gd")
 const RiggedViewmodel := preload("res://scripts/combat/rigged_viewmodel.gd")
+const StaticGuns := preload("res://scripts/combat/static_gun_models.gd")
 
 @export var data: WeaponData
 ## Racks and pickups use a static weapon without first-person hands.
@@ -34,6 +35,9 @@ var damage_scale := 1.0
 var _pending_barrels := 1
 var _rig_state := AttackStateMachine.State.READY
 var _audio: AudioStreamPlayer
+## D-106 · imported gun without clips (StaticGuns): placed bounds in Model space and its muzzle flash.
+var static_bounds := AABB()
+var _static_flash: Node3D
 
 var damage: float:
     get:
@@ -50,7 +54,14 @@ func _ready() -> void:
     if data == null:
         data = WeaponData.default_data()
     _build_model()
-    if first_person and rigged_viewmodel == null:
+    if first_person and rigged_viewmodel == null and static_bounds.has_volume():
+        # D-106 · existing grip pose of the closest weapon; pistols keep one hand (left arm folded).
+        FirstPersonArms.attach(model, StaticGuns.spec(data).get("pose", data.id), false)
+        if StaticGuns.one_handed(data):
+            RiggedViewmodel._fold_left_arm(model.get_node("FirstPersonArms"))
+        static_bounds = StaticGuns.fit_to_hand(model, data, static_bounds)
+        _static_flash = StaticGuns.add_effects(self, model, data, static_bounds)
+    elif first_person and rigged_viewmodel == null:
         FirstPersonArms.attach(model, data.id, model.get_meta("local_asset", "") == LOCAL_PISTOL)
     var native_framing: bool = rigged_viewmodel != null and rigged_viewmodel.get("native_framing") == true
     if first_person and not data.viewmodel_offset.is_zero_approx() and not native_framing:
@@ -187,6 +198,8 @@ func ultimate_shot(point: Vector3, playback_s: float = 0.12) -> Dictionary:
         animation_player.play(AttackStateMachine.ANIM_ATTACK, -1, maxf(1.0, length / maxf(playback_s, 0.01)))
     if rigged_viewmodel != null and rigged_viewmodel.has_method("on_fire"):
         rigged_viewmodel.on_fire()
+    if _static_flash != null:
+        _static_flash.fire()
     var result := _fire_pellets(1, point)
     fired.emit(result)
     return result
@@ -195,6 +208,8 @@ func ultimate_shot(point: Vector3, playback_s: float = 0.12) -> Dictionary:
 func _on_hit_frame() -> void:
     if rigged_viewmodel != null and rigged_viewmodel.has_method("on_fire"):
         rigged_viewmodel.on_fire()
+    if _static_flash != null:
+        _static_flash.fire()
     var result := _fire_pellets(_pending_barrels) if is_firearm() else _melee_sweep()
     _pending_barrels = 1
     fired.emit(result)
@@ -310,6 +325,11 @@ func _build_model() -> void:
                 rigged_viewmodel = adapter
                 return
         elif _add_scene_meshes(RiggedViewmodel.world_scene(data)):
+            return
+    # D-106: imported gun placed on the procedural Model (first person) or centred (racks, pickups).
+    if StaticGuns.has_spec(data):
+        static_bounds = StaticGuns.build(model, data, first_person)
+        if static_bounds.has_volume():
             return
     # D-046: optional creator-supplied local visual; existing poses/timings and fallback remain.
     if data.id == &"pistol_suppressed" and ResourceLoader.exists(LOCAL_PISTOL):

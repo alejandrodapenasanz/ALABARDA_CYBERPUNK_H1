@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ShopCatalog" load_steps=21 format=3]
+[gd_resource type="Resource" script_class="ShopCatalog" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/progress/shop_catalog.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/progress/shop_item.gd" id="2"]
@@ -183,6 +183,126 @@ description = "Reload -20%."
 cost = 300
 effects = [{"op": "mul", "stat": "reload_anim_s", "target": "uzi", "value": 0.8}]
 
+[sub_resource type="Resource" id="smg_suppressed"]
+script = ExtResource("2")
+id = "smg_suppressed"
+kind = "weapon"
+weapon_id = "smg_suppressed"
+display_name = "SUPPRESSED SMG"
+description = "Suppressed submachine gun (MP5SD)."
+cost = 1300
+effects = []
+
+[sub_resource type="Resource" id="smg_suppressed_mag"]
+script = ExtResource("2")
+id = "smg_suppressed_mag"
+kind = "upgrade"
+weapon_id = "smg_suppressed"
+display_name = "LONG MAG"
+description = "Magazine 30 → 36."
+cost = 350
+effects = [{"op": "set", "stat": "magazine_size", "target": "smg_suppressed", "value": 36.0}]
+
+[sub_resource type="Resource" id="smg_suppressed_spring"]
+script = ExtResource("2")
+id = "smg_suppressed_spring"
+kind = "upgrade"
+weapon_id = "smg_suppressed"
+display_name = "RELOAD SPRING"
+description = "Reload -20%."
+cost = 300
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "smg_suppressed", "value": 0.8}]
+
+[sub_resource type="Resource" id="tec9"]
+script = ExtResource("2")
+id = "tec9"
+kind = "weapon"
+weapon_id = "tec9"
+display_name = "TEC-9"
+description = "Rapid-fire machine pistol."
+cost = 900
+effects = []
+
+[sub_resource type="Resource" id="tec9_mag"]
+script = ExtResource("2")
+id = "tec9_mag"
+kind = "upgrade"
+weapon_id = "tec9"
+display_name = "LONG MAG"
+description = "Magazine 20 → 32."
+cost = 350
+effects = [{"op": "set", "stat": "magazine_size", "target": "tec9", "value": 32.0}]
+
+[sub_resource type="Resource" id="tec9_spring"]
+script = ExtResource("2")
+id = "tec9_spring"
+kind = "upgrade"
+weapon_id = "tec9"
+display_name = "RELOAD SPRING"
+description = "Reload -20%."
+cost = 300
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "tec9", "value": 0.8}]
+
+[sub_resource type="Resource" id="deagle"]
+script = ExtResource("2")
+id = "deagle"
+kind = "weapon"
+weapon_id = "deagle"
+display_name = "DESERT EAGLE"
+description = "Heavy pistol with laser sight."
+cost = 1100
+effects = []
+
+[sub_resource type="Resource" id="deagle_mag"]
+script = ExtResource("2")
+id = "deagle_mag"
+kind = "upgrade"
+weapon_id = "deagle"
+display_name = "EXTENDED MAG"
+description = "Magazine 7 → 9."
+cost = 350
+effects = [{"op": "set", "stat": "magazine_size", "target": "deagle", "value": 9.0}]
+
+[sub_resource type="Resource" id="deagle_spring"]
+script = ExtResource("2")
+id = "deagle_spring"
+kind = "upgrade"
+weapon_id = "deagle"
+display_name = "RELOAD SPRING"
+description = "Reload -20%."
+cost = 300
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "deagle", "value": 0.8}]
+
+[sub_resource type="Resource" id="mac10"]
+script = ExtResource("2")
+id = "mac10"
+kind = "weapon"
+weapon_id = "mac10"
+display_name = "MAC-10"
+description = "Very high rate SMG."
+cost = 1000
+effects = []
+
+[sub_resource type="Resource" id="mac10_mag"]
+script = ExtResource("2")
+id = "mac10_mag"
+kind = "upgrade"
+weapon_id = "mac10"
+display_name = "LONG MAG"
+description = "Magazine 30 → 40."
+cost = 350
+effects = [{"op": "set", "stat": "magazine_size", "target": "mac10", "value": 40.0}]
+
+[sub_resource type="Resource" id="mac10_spring"]
+script = ExtResource("2")
+id = "mac10_spring"
+kind = "upgrade"
+weapon_id = "mac10"
+display_name = "RELOAD SPRING"
+description = "Reload -20%."
+cost = 300
+effects = [{"op": "mul", "stat": "reload_anim_s", "target": "mac10", "value": 0.8}]
+
 [resource]
 script = ExtResource("1")
-items = [SubResource("rifle_suppressed"), SubResource("chainsword"), SubResource("revolver"), SubResource("uzi"), SubResource("katana_carbon"), SubResource("katana_grip"), SubResource("pistol_mag"), SubResource("pistol_spring"), SubResource("shotgun_choke"), SubResource("shotgun_loader"), SubResource("rifle_bolt"), SubResource("rifle_mag"), SubResource("chainsword_chain"), SubResource("chainsword_motor"), SubResource("revolver_loader"), SubResource("revolver_barrel"), SubResource("uzi_mag"), SubResource("uzi_spring")]
+items = [SubResource("rifle_suppressed"), SubResource("chainsword"), SubResource("revolver"), SubResource("uzi"), SubResource("katana_carbon"), SubResource("katana_grip"), SubResource("pistol_mag"), SubResource("pistol_spring"), SubResource("shotgun_choke"), SubResource("shotgun_loader"), SubResource("rifle_bolt"), SubResource("rifle_mag"), SubResource("chainsword_chain"), SubResource("chainsword_motor"), SubResource("revolver_loader"), SubResource("revolver_barrel"), SubResource("uzi_mag"), SubResource("uzi_spring"), SubResource("smg_suppressed"), SubResource("smg_suppressed_mag"), SubResource("smg_suppressed_spring"), SubResource("tec9"), SubResource("tec9_mag"), SubResource("tec9_spring"), SubResource("deagle"), SubResource("deagle_mag"), SubResource("deagle_spring"), SubResource("mac10"), SubResource("mac10_mag"), SubResource("mac10_spring")]

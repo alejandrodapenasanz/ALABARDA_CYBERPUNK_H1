@@ -30,7 +30,7 @@ func _ready() -> void:
         bounds = box if first else bounds.merge(box)
         first = false
     # Use the centred world mesh of the selected D-059/D-060 variant.
-    var variant := data.id == &"rifle_suppressed" or (
+    var variant := data.id == &"rifle_suppressed" or preview.static_bounds.has_volume() or (
         data.id == &"pistol_suppressed" and data.pistol_model in ["HEAVY_PISTOL", "HUDSON"])
     if variant and preview.model.has_meta("local_asset"):
         var first_mesh := true

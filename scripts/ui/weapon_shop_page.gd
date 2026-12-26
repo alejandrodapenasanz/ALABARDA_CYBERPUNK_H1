@@ -32,6 +32,7 @@ const CATEGORIES: Array[Dictionary] = [
 ]
 const CATEGORY_OF := {
     &"pistol_suppressed": "sidearms", &"revolver": "sidearms", &"uzi": "smgs",
+    &"tec9": "sidearms", &"deagle": "sidearms", &"smg_suppressed": "smgs", &"mac10": "smgs",
     &"rifle_suppressed": "rifles", &"shotgun_double": "shotguns", &"katana": "melee", &"chainsword": "melee",
 }
 const BLURBS := {
@@ -42,6 +43,10 @@ const BLURBS := {
     &"chainsword": "Motorized chain blade. Hits harder than the katana with every swing. Messy, unsubtle and absolutely reliable.",
     &"revolver": "Heavy-calibre six-shooter. Massive damage per round and a report that everyone in the building will hear.",
     &"uzi": "Compact automatic SMG with a large magazine. Spray, reload, repeat.",
+    &"smg_suppressed": "Integrally suppressed submachine gun. Steady automatic fire that stays quiet enough to keep the building asleep.",
+    &"tec9": "Machine pistol with a fast trigger. Not as quick as a real SMG, but it fits in one hand and empties a magazine in a hurry.",
+    &"deagle": "Heavy .50 pistol with an under-barrel laser sight. Seven rounds, each one ends the argument. Loud.",
+    &"mac10": "Tiny SMG with a furious rate of fire. Hard to control, impossible to ignore. The magazine is gone before you blink.",
 }
 const BANNER_ADS := ["drone", "visitor", "money"]
 const SIDE_ADS := ["smileys", "ringtones", "chrome"]

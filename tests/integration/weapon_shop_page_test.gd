@@ -91,8 +91,9 @@ func test_categories_filter_the_grid() -> void:
     assert_bool(page.has_hit("card_katana")).is_true()
     assert_bool(page.has_hit("card_uzi")).is_false()
     await _click(page, "category_sidearms")
-    assert_int(page.products().size()).is_equal(2)
-    assert_bool(page.products().has(&"pistol_suppressed") and page.products().has(&"revolver")).is_true()
+    assert_int(page.products().size()).is_equal(4)  # D-106: + TEC-9 and Desert Eagle
+    for id in [&"pistol_suppressed", &"revolver", &"tec9", &"deagle"]:
+        assert_bool(page.products().has(id)).is_true()
     await _click(page, "crumb_home")
     assert_str(page.category).is_equal("all")
 

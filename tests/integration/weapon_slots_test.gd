@@ -185,6 +185,10 @@ func test_armory_cycles_equipped_slot_without_duplicates() -> void:
     assert_bool(player.cycle_equipped_weapon()).is_true()  # skips shotgun (slot 3)
     assert_str(String(player.weapon.data.id)).is_equal("uzi")
     await _settle()
+    for id in ["smg_suppressed", "tec9", "deagle", "mac10"]:  # D-106
+        assert_bool(player.cycle_equipped_weapon()).is_true()
+        assert_str(String(player.weapon.data.id)).is_equal(id)
+        await _settle()
     assert_bool(player.cycle_equipped_weapon()).is_true()  # skips katana (slot 1)
     assert_str(String(player.weapon.data.id)).is_equal("pistol_suppressed")
 

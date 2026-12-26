@@ -23,9 +23,16 @@ const CATALOG := {
     &"revolver": "res://resources/weapons/revolver.tres",
     &"shotgun_double": "res://resources/weapons/shotgun_double.tres",
     &"uzi": "res://resources/weapons/uzi.tres",
+    # D-106 · creator-supplied guns: suppressed SMG (MP5SD), TEC-9, Desert Eagle (laser), MAC-10.
+    &"smg_suppressed": "res://resources/weapons/smg_suppressed.tres",
+    &"tec9": "res://resources/weapons/tec9.tres",
+    &"deagle": "res://resources/weapons/deagle.tres",
+    &"mac10": "res://resources/weapons/mac10.tres",
 }
 const CATALOG_ORDER: Array[StringName] = [&"katana", &"pistol_suppressed", &"rifle_suppressed",
-        &"chainsword", &"revolver", &"shotgun_double", &"uzi"]
+        &"chainsword", &"revolver", &"shotgun_double", &"uzi", &"smg_suppressed", &"tec9", &"deagle", &"mac10"]
+## D-106 · Range-only variant of the Desert Eagle with the other supplied model, until the creator picks.
+const RANGE_DEAGLES := {&"deagle_ps1": "DESERT EAGLE (PS1)"}
 ## D-061 · Temporary slot keys let the player compare all three models in the range.
 ## Only pistol_suppressed belongs to the shop and save. Its selector chooses the middle pickup.
 const RANGE_PISTOLS := {
@@ -65,6 +72,11 @@ static func data_for(id: StringName) -> WeaponData:
         pistol.pistol_model = String(id).to_upper()
         pistol.display_name = RANGE_PISTOLS[id]
         return pistol
+    if RANGE_DEAGLES.has(id):
+        var deagle := (load(CATALOG[&"deagle"]) as WeaponData).duplicate() as WeaponData
+        deagle.deagle_model = "PS1"
+        deagle.display_name = RANGE_DEAGLES[id]
+        return deagle
     if not CATALOG.has(id):
         return null
     return load(CATALOG[id]) as WeaponData
@@ -150,7 +162,7 @@ func is_busy() -> bool:
 func is_valid_assignment(slot: int, id: StringName) -> bool:
     if slot < 0 or slot >= SLOT_COUNT:
         return false
-    if not CATALOG.has(id) and not extra_range_pistols().has(id):
+    if not CATALOG.has(id) and not extra_range_pistols().has(id) and not RANGE_DEAGLES.has(id):
         return false
     for index in range(loadout.size()):
         if index != slot and loadout[index] == id:

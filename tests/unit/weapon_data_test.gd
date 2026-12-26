@@ -7,10 +7,12 @@ const WeaponScript = preload("res://scripts/combat/weapon.gd")
 const Slots = preload("res://scripts/player/weapon_slots.gd")
 
 
-func test_catalog_has_seven_valid_models() -> void:
-    assert_int(Slots.CATALOG.size()).is_equal(7)
-    assert_int(Slots.CATALOG_ORDER.size()).is_equal(7)
+## D-106 · the creator added the suppressed SMG, TEC-9, Desert Eagle and MAC-10 after the Uzi.
+func test_catalog_has_eleven_valid_models() -> void:
+    assert_int(Slots.CATALOG.size()).is_equal(11)
+    assert_int(Slots.CATALOG_ORDER.size()).is_equal(11)
     assert_str(String(Slots.CATALOG_ORDER[6])).is_equal("uzi")
+    assert_array(Slots.CATALOG_ORDER.slice(7)).is_equal([&"smg_suppressed", &"tec9", &"deagle", &"mac10"])
     for id in Slots.CATALOG_ORDER:
         var data := Slots.data_for(id)
         assert_object(data).is_not_null()
@@ -40,7 +42,11 @@ func test_kinds_magazines_and_secondaries() -> void:
     assert_bool(rifle.suppressed).is_true()
     assert_bool(Slots.data_for(&"pistol_suppressed").suppressed).is_true()
     assert_bool(Slots.data_for(&"uzi").suppressed).is_false()
-    for id in [&"pistol_suppressed", &"rifle_suppressed", &"revolver", &"shotgun_double", &"uzi"]:
+    assert_bool(Slots.data_for(&"smg_suppressed").suppressed).is_true()
+    for id in [&"tec9", &"deagle", &"mac10"]:
+        assert_bool(Slots.data_for(id).suppressed).is_false()
+    for id in [&"pistol_suppressed", &"rifle_suppressed", &"revolver", &"shotgun_double", &"uzi",
+            &"smg_suppressed", &"tec9", &"deagle", &"mac10"]:
         assert_bool(Slots.data_for(id).is_firearm()).is_true()
         assert_int(Slots.data_for(id).magazine_size).is_greater(0)
 
@@ -54,6 +60,25 @@ func test_provisional_damage_matches_balance_table() -> void:
     assert_int(Slots.data_for(&"rifle_suppressed").magazine_size).is_equal(5)
     assert_int(Slots.data_for(&"revolver").magazine_size).is_equal(6)
     assert_int(Slots.data_for(&"uzi").magazine_size).is_equal(32)
+
+
+## D-106 · provisional numbers of the new guns: MAC-10 fires fastest, then the Uzi and the suppressed SMG,
+## then the TEC-9 (fast but slower than any SMG); the Desert Eagle hits hardest of the pistols.
+func test_new_guns_cadence_order_and_heavy_pistol() -> void:
+    var cycle := func(id: StringName) -> float:
+        var d := Slots.data_for(id)
+        return d.attack_anim_s + d.recovery_anim_s
+    assert_float(cycle.call(&"mac10")).is_less(cycle.call(&"uzi"))
+    assert_float(cycle.call(&"uzi")).is_less(cycle.call(&"tec9"))
+    assert_float(cycle.call(&"smg_suppressed")).is_less(cycle.call(&"tec9"))
+    assert_float(cycle.call(&"tec9")).is_less(cycle.call(&"pistol_suppressed"))
+    var deagle := Slots.data_for(&"deagle")
+    assert_float(deagle.damage).is_greater(Slots.data_for(&"pistol_suppressed").damage)
+    assert_int(deagle.magazine_size).is_equal(7)
+    var ps1 := Slots.data_for(&"deagle_ps1")
+    assert_str(ps1.deagle_model).is_equal("PS1")
+    assert_str(String(ps1.id)).is_equal("deagle")
+    assert_str(deagle.deagle_model).is_equal("N64")
 
 
 func test_default_data_is_the_approved_b1_weapon() -> void:

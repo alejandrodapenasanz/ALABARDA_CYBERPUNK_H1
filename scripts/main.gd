@@ -487,6 +487,8 @@ func _setup_weapon_pickups() -> void:
             var extras := WeaponSlots.extra_range_pistols()
             _add_weapon_pickup(extras[0], pos + Vector3.LEFT * 1.5)
             _add_weapon_pickup(extras[1], pos + Vector3.RIGHT * 1.5)
+        elif id == &"deagle":
+            _add_weapon_pickup(&"deagle_ps1", pos + Vector3.LEFT * 1.5)  # D-106 · compare both models
 
 
 func _add_weapon_pickup(id: StringName, pos: Vector3) -> void:
