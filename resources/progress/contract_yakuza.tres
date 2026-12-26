@@ -6,8 +6,8 @@
 [sub_resource type="Resource" id="ghost_floor_1"]
 script = ExtResource("2")
 id = "ghost_floor_1"
-display_name = "GHOST ON FLOOR 1"
-description = "Reach the floor 1 elevator without any guard entering combat or any camera detecting you"
+display_name = "GHOST IN THE BATHHOUSE"
+description = "Leave the bathhouse floor 1 without any guard entering combat or any camera detecting you"
 kind = 0
 bonus = 400
 
@@ -22,8 +22,8 @@ bonus = 300
 [sub_resource type="Resource" id="floor_2_cleared"]
 script = ExtResource("2")
 id = "floor_2_cleared"
-display_name = "FLOOR 2 CLEARED"
-description = "Take down every guard on floor 2 before taking its elevator"
+display_name = "FLOOR CLEARED"
+description = "Take down every guard on the tower's server floor before taking its elevator"
 kind = 1
 bonus = 300
 

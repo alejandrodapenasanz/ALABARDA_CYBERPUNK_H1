@@ -18,6 +18,23 @@ Revisión local de A-018/A-008 a partir de la captura del creador: retirada de d
 
 Reutilización local de A-018 y A-008 por encargo del creador. El conversor Blender separa la malla de brazos en derecha y apoyo izquierdo conservando UV, pesos, materiales y rig. La izquierda solo se muestra durante la recarga; reposo, disparo y sacar/guardar usan la derecha. Se conservan el tamaño D-066, encuadre, 44 huesos y 19 clips. Originales intactos; mismas licencias y permisos registrados. Inventario y hashes en `resources/local_experiments/revolver_eotech/conversion.json`.
 
+## D-088 · A-006 OFFICE en el contrato Yakuza · 2026-12-17
+
+El creador pide usar el pack de oficina en la intro, la terma y el escenario del jefe. A-006 (valsekamerplant, CC0 verificada) ya estaba registrado para la oficina Yakuza; la licencia no cambia.
+
+- **Copias sin cambios** en `resources/art_samples/office/` (SHA-256, 16 primeros caracteres): `desk2_weathered` 719f4d918e04964c, `desk2` 55fd7b7b12b96cd8, `conference_desk` b397dc6ee5f65e07, `office_chair_fancy` 5dade1599c0e4f75, `office_chair_black` f1a786ae69137cc7, `office_chair_grey` b14334a4c172081b, `conference_chair_black` bf3bbd0ee87bd2c3, `desk_phone_with_cable` fdc6c8db6e2da66e, `glass` 8db865237292cf89, `wall_clock` 6a2e89b5acdd068a, `water_cooler_bottle_attached` cf6b27f0e068978c, `coffee_machine` 3f48337e760f4ed7, `whiteboard` 092bc855c08a5eb3, `circular_desklamp` 774c441cd377dc82, `paper_stack` 28d9df107e19e8db, `pen` a28c1cc5a6f06950, `file_binder` 961e8fae4d9fac0f, `books` b6dc71bb86e7b776, `book_case_with_back` fccc16e17c540231, `file_cabinet_largest` b8e5e64e37e2c30c, `file_cabinet_small` 18ae26fd377a44cc, `armchair_red` b2f920af4c63b54e, `couch_red` 0cdfb10a07595b6d, `couch_large_red` c14f7c20f3449338, `couch_pattern` 8d349fc1718a7992, `floor_3x3` f4f5cdfad06a4974, `computer_keyboard` 0851afa1a288ed9c, `divider_wood_low` 9521ddd89ce296d4.
+- **Cambios en el juego:** solo por instancia: posición, giro, escala uniforme y materiales duplicados (más mates, filtro lineal). Las texturas van embebidas en cada GLB; Godot las extrae al importar.
+- **Sin usar todavía:** `conference_chair_black`, `circular_desklamp` y `file_binder`, reservados para la terma y la sala de juego.
+- **D-090:** `file_cabinet_large` (5ac8fc7017677ae7), mueble del televisor en la sala de espera de la terma. La terma usa también `TV`, sofás, sillones, librería, máquina expendedora, dispensador, monitor, teléfono, papeles, silla y archivadores pequeños del pack. Estructura, taquillas, piscinas, mural, figuras y texturas de azulejo, madera y taquilla son propios (primitivas e imágenes generadas por código).
+
+## D-084 · A-029 Vela · 2026-12-17
+
+El creador encarga poner la vela de `assets/PROPS/CANDLE/` en la mesa de la guarida y declara que tiene licencia («Tengo licencia, úsalo»). Se registra esa declaración para el uso local, como A-016 en D-046. No se inventan autor, URL, texto de licencia, atribución ni permisos de distribución o uso comercial, que siguen UNVERIFIED. Hay que documentarlos antes de publicar.
+
+- **A-029 Vela:** fuente `assets/PROPS/CANDLE/source/candle_1.glb`, SHA `01cba7e9624b3fc18b408133d280e83116628b4c53351ad2cb6de7370b32bffd` (Blender glTF I/O 5.2.39, sin datos de autor). Una malla con esqueleto de cinco huesos, material con transparencia y textura emisiva embebidas, y la animación `idle`. Se copia sin cambios en `resources/local_experiments/candle/candle.glb`. En el juego solo cambian por instancia la escala, la posición, el giro y el bucle de la animación. Las texturas sueltas de `assets/PROPS/CANDLE/textures/` no se usan.
+- **D-085:** una segunda instancia del mismo GLB, más pequeña, junto a la primera. Mismas condiciones de uso.
+- **D-086:** el charco de cera es una malla propia que reutiliza la textura del GLB (zona de la cara superior de la cera). Mismas condiciones de uso.
+
 ## D-066 · A-018, A-008 y A-028 · 2026-12-13
 
 Se reutilizan los recursos locales registrados. La captura del creador sirve de referencia para los parámetros de Barras XL. Las miniaturas usan instancias de la misma escena de la mira. Se conservan sin cambios los archivos originales del addon.

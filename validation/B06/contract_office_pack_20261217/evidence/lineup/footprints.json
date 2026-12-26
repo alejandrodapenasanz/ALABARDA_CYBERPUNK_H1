@@ -1,0 +1,172 @@
+{
+  "TV": [
+    0.83,
+    0.91,
+    0.63
+  ],
+  "armchair_red": [
+    1.4,
+    1.19,
+    1.36
+  ],
+  "book_case_with_back": [
+    2.03,
+    2.5,
+    0.5
+  ],
+  "books": [
+    0.75,
+    0.36,
+    0.23
+  ],
+  "circular_desklamp": [
+    0.2,
+    0.38,
+    0.36
+  ],
+  "coffee_machine": [
+    1.25,
+    2.12,
+    1.28
+  ],
+  "computer_keyboard": [
+    0.68,
+    0.04,
+    0.22
+  ],
+  "computer_monitor": [
+    0.6,
+    0.57,
+    0.53
+  ],
+  "computer_tower_alt": [
+    0.26,
+    0.61,
+    0.61
+  ],
+  "conference_chair_black": [
+    0.75,
+    1.01,
+    0.7
+  ],
+  "conference_desk": [
+    4.97,
+    0.88,
+    2.57
+  ],
+  "couch_large_red": [
+    3.16,
+    1.19,
+    1.39
+  ],
+  "couch_pattern": [
+    2.24,
+    1.19,
+    1.36
+  ],
+  "couch_red": [
+    2.24,
+    1.19,
+    1.36
+  ],
+  "desk1_weathered": [
+    2.21,
+    0.89,
+    1.09
+  ],
+  "desk2": [
+    2.21,
+    0.89,
+    1.09
+  ],
+  "desk2_weathered": [
+    2.21,
+    0.89,
+    1.09
+  ],
+  "desk_phone_with_cable": [
+    0.39,
+    0.1,
+    0.4
+  ],
+  "desktop_brick": [
+    0.89,
+    0.48,
+    0.81
+  ],
+  "divider_wood_low": [
+    3.06,
+    1.5,
+    0.52
+  ],
+  "file_binder": [
+    0.09,
+    0.42,
+    0.3
+  ],
+  "file_cabinet_largest": [
+    1.44,
+    1.41,
+    0.7
+  ],
+  "file_cabinet_small": [
+    0.48,
+    1.41,
+    0.52
+  ],
+  "floor_3x3": [
+    3.0,
+    0.0,
+    3.0
+  ],
+  "glass": [
+    0.11,
+    0.17,
+    0.11
+  ],
+  "horizontal_desktop": [
+    0.68,
+    0.2,
+    0.58
+  ],
+  "office_chair_black": [
+    0.94,
+    1.1,
+    0.86
+  ],
+  "office_chair_fancy": [
+    0.99,
+    1.16,
+    0.93
+  ],
+  "office_chair_grey": [
+    0.94,
+    1.1,
+    0.86
+  ],
+  "paper_stack": [
+    0.33,
+    0.03,
+    0.44
+  ],
+  "pen": [
+    0.11,
+    0.06,
+    0.23
+  ],
+  "wall_clock": [
+    0.6,
+    0.6,
+    0.03
+  ],
+  "water_cooler_bottle_attached": [
+    0.78,
+    1.85,
+    0.78
+  ],
+  "whiteboard": [
+    2.15,
+    2.57,
+    0.86
+  ]
+}

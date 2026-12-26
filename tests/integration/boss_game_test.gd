@@ -17,6 +17,7 @@ func before_test() -> void:
     World.release_all()
     WorldClock.reset()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = false  # D-087: these suites start on floor 1, without the intro
     Main.contract_session = {}
     reloads = 0
     save_dir = Fixture.new_dir("boss_game")
@@ -26,6 +27,7 @@ func after_test() -> void:
     World.release_all()
     WorldClock.reset()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = true
     Main.contract_session = {}
     for node in nodes:
         if is_instance_valid(node):
@@ -54,9 +56,9 @@ func _game(in_contract: bool = true) -> Node:
 
 ## Rides to floor 3 and walks the player through the gate into the arena.
 func _enter_arena(game: Node) -> void:
-    game.contract.use_elevator(1)
-    game.contract.use_elevator(2)
-    game.player.global_position = game.contract.floors[2].to_world(Vector3(0, 1.0, 3.0))
+    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+        game.contract.use_elevator(from_floor)
+    game.player.global_position = game.contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
     await _frames(3)
 
 
@@ -72,12 +74,12 @@ func test_fight_starts_only_at_the_arena_gate() -> void:
     var game = await _game()
     var boss: YakuzaBoss = game.contract.boss
     assert_object(boss).is_not_null()
-    game.contract.use_elevator(1)
-    game.contract.use_elevator(2)
+    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+        game.contract.use_elevator(from_floor)
     await _frames(30)  # in the antechamber
     assert_int(boss.state).is_equal(YakuzaBoss.State.INACTIVE)
     assert_bool(game.contract.run.boss_fight_started).is_false()
-    game.player.global_position = game.contract.floors[2].to_world(Vector3(0, 1.0, 3.0))
+    game.player.global_position = game.contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
     await _frames(3)
     assert_bool(boss.is_active()).is_true()
     assert_bool(game.contract.run.boss_fight_started).is_true()
@@ -161,3 +163,29 @@ func test_boss_is_beatable_in_the_three_difficulties() -> void:
         game.free()
     assert_float(hp.easy).is_less(hp.normal)
     assert_float(hp.normal).is_less(hp.hard)
+
+
+## D-089 · The boss health bar appears when the fight starts, follows the boss's health (with the phase-2
+## notch while in phase 1) and goes away when the boss is down.
+func test_boss_health_bar_shows_during_the_fight_only() -> void:
+    var game = await _game()
+    var bar: BossHealthBar = game.boss_bar
+    var boss: YakuzaBoss = game.contract.boss
+    assert_object(bar).is_not_null()
+    assert_object(bar.boss).is_same(boss)
+    await get_tree().process_frame
+    assert_bool(bar.visible).is_false()
+    await _enter_arena(game)
+    await get_tree().process_frame
+    assert_bool(bar.visible).is_true()
+    assert_float(bar.ratio).is_equal_approx(1.0, 0.001)
+    boss.health.apply_damage(DamageInfo.create(boss.health.max_health * 0.3, DamageInfo.HITSCAN, game.player))
+    await get_tree().process_frame
+    assert_float(bar.ratio).is_equal_approx(boss.health.health / boss.health.max_health, 0.001)
+    assert_float(bar.ratio).is_less(0.75)
+    assert_float(bar.trail).is_greater(bar.ratio)  # the trail lags behind the hit
+    var rect: Rect2 = bar.bar_rect()
+    assert_float(rect.get_center().x).is_equal_approx(bar.get_viewport_rect().size.x * 0.5, 1.0)
+    await _kill_boss(game)
+    await get_tree().process_frame
+    assert_bool(bar.visible).is_false()

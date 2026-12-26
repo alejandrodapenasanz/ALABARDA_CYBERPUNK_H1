@@ -1,8 +1,9 @@
 extends GdUnitTestSuite
-## B6 · H19 · Yakuza contract in the real F5 game: session started from the safehouse PC, three closed
-## floors with their own security, elevators only up (P-013, D-055) setting energy 150 without touching HP
+## B6 · H19 · Yakuza contract in the real F5 game: session started from the safehouse PC, closed floors
+## with their own security, elevators only up (P-013, D-055) setting energy 150 without touching HP
 ## (SB-27 on the real elevator), death restarting on floor 1, abandon back to the safehouse, D-003 general
-## alarm carried to later floors, and the three difficulties.
+## alarm carried to later floors of the same building, and the three difficulties. D-090: floor 1 is the
+## bathhouse, the tower follows; floors are named by their ContractRun role constants.
 
 const World = preload("res://tests/support/test_world.gd")
 const Fixture = preload("res://tests/support/save_fixture.gd")
@@ -17,6 +18,7 @@ func before_test() -> void:
     World.release_all()
     WorldClock.reset()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = false  # D-087: these suites start on floor 1, without the intro
     Main.contract_session = {}
     reloads = 0
     save_dir = Fixture.new_dir("contract")
@@ -25,6 +27,7 @@ func before_test() -> void:
 func after_test() -> void:
     World.release_all()
     Main.respawn_in_hideout = false
+    Main.briefing_enabled = true
     Main.contract_session = {}
     for node in nodes:
         if is_instance_valid(node):
@@ -65,29 +68,32 @@ func _stand_facing(game: Node, from: Vector3, target: Vector3) -> void:
     await _frames(3)
 
 
-func test_contract_attempt_builds_three_closed_floors_and_starts_on_floor_1() -> void:
+func test_contract_attempt_builds_closed_floors_and_starts_in_the_bathhouse() -> void:
     var game = await _game()
     var contract: YakuzaContract = game.contract
     assert_object(contract).is_not_null()
-    assert_int(contract.floors.size()).is_equal(3)
+    assert_int(contract.floors.size()).is_equal(ContractRun.FLOOR_COUNT)
     assert_int(contract.run.floor).is_equal(1)
     assert_bool(contract.floors[0].contains(game.player.global_position)).is_true()
     assert_float(game.player.global_position.distance_to(contract.floors[0].spawn_position())).is_less(0.6)
     assert_bool(contract.floors[0].visible).is_true()
-    for i in [1, 2]:
+    for i in range(1, ContractRun.FLOOR_COUNT):
         assert_bool(contract.floors[i].visible).is_false()
         assert_int(contract.floors[i].process_mode).is_equal(Node.PROCESS_MODE_DISABLED)
-    assert_int(contract.floors[0].enemies.size()).is_equal(4)
-    assert_int(contract.floors[1].enemies.size()).is_equal(6)
-    assert_int(contract.floors[2].enemies.size()).is_equal(2)
+    # bathhouse, offices, servers (combat), anteroom (boss)
+    var guards: Array[int] = [5, 4, 6, 2]
+    for i in range(ContractRun.FLOOR_COUNT):
+        assert_int(contract.floors[i].enemies.size()).override_failure_message("floor %d" % (i + 1)).is_equal(guards[i])
     assert_int(contract.floors[0].cameras.size()).is_equal(2)
     assert_int(contract.floors[0].panels.size()).is_equal(2)
-    assert_object(contract.floors[0].elevator).is_not_null()
-    assert_object(contract.floors[1].elevator).is_not_null()
-    assert_object(contract.floors[2].elevator).is_null()  # top floor: no way up, no way down
+    for i in range(ContractRun.FLOOR_COUNT - 1):
+        assert_object(contract.floors[i].elevator).is_not_null()
+    var top: ContractFloor = contract.floor_node(ContractRun.BOSS_FLOOR)
+    assert_object(top.elevator).is_null()  # top floor: no way up, no way down
     # the HUD follows the contract floor and its network
     await get_tree().process_frame
-    assert_str(game.hud_contract.text).contains("FLOOR 1/3")
+    assert_str(game.hud_contract.text).contains("FLOOR 1/%d" % ContractRun.FLOOR_COUNT)
+    assert_str(game.hud_contract.text).contains("BATHHOUSE")
     assert_object(game.active_network()).is_same(contract.floors[0].network)
 
 
@@ -154,11 +160,14 @@ func test_elevators_only_go_up_and_reach_the_boss_floor() -> void:
     assert_bool(contract.use_elevator(2)).is_false()  # floor 2's elevator while on floor 1
     assert_bool(contract.use_elevator(1)).is_true()
     assert_bool(contract.use_elevator(1)).is_false()  # floor 1's elevator is behind: no way back (P-013)
-    assert_bool(contract.use_elevator(2)).is_true()
-    assert_int(contract.run.floor).is_equal(3)
-    assert_bool(contract.use_elevator(3)).is_false()
-    assert_array(contract.run.floor_history).is_equal([1, 2, 3])
-    assert_bool(contract.floors[2].contains(game.player.global_position)).is_true()
+    var expected: Array[int] = [1, 2]
+    for from_floor in range(2, ContractRun.BOSS_FLOOR):
+        assert_bool(contract.use_elevator(from_floor)).is_true()
+        expected.append(from_floor + 1)
+    assert_int(contract.run.floor).is_equal(ContractRun.BOSS_FLOOR)
+    assert_bool(contract.use_elevator(ContractRun.BOSS_FLOOR)).is_false()
+    assert_array(contract.run.floor_history).is_equal(expected)
+    assert_bool(contract.floor_node(ContractRun.BOSS_FLOOR).contains(game.player.global_position)).is_true()
     assert_str(contract.run.objective_status(ContractRun.FLOOR_2_CLEARED)).is_equal("failed")  # guards alive
 
 
@@ -247,19 +256,28 @@ func test_floor_1_detection_fails_the_ghost_objective() -> void:
     assert_str(game.contract.run.objective_status(ContractRun.GHOST_FLOOR_1)).is_equal("failed")
 
 
-## D-003 · a general alarm on floor 1 keeps the next floors on general alarm (stealth not recoverable).
+## D-003 · a general alarm keeps the next floors of the same building on general alarm (stealth not
+## recoverable). D-087 §6 · the tower is another building: it starts calm after a bathhouse alarm, but
+## the no_general_alarm objective is lost for the whole contract.
 func test_general_alarm_follows_the_player_to_the_next_floors() -> void:
     var game = await _game()
-    game.contract.floors[0].network.raise_general_alarm(game.player.global_position)
-    assert_bool(game.contract.run.general_alarm).is_true()
-    game.contract.use_elevator(1)
-    assert_bool(game.contract.floors[1].network.general_alarm).is_true()
+    var contract: YakuzaContract = game.contract
+    contract.floors[0].network.raise_general_alarm(game.player.global_position)
+    assert_bool(contract.run.general_alarm).is_true()
+    contract.use_elevator(1)
+    var offices: ContractFloor = contract.floor_node(ContractRun.OFFICE_FIRST_FLOOR)
+    assert_bool(offices.network.general_alarm).is_false()  # new building, calm
+    assert_str(contract.run.objective_status(ContractRun.NO_GENERAL_ALARM)).is_equal("failed")
+    offices.network.raise_general_alarm(game.player.global_position)
+    contract.use_elevator(ContractRun.OFFICE_FIRST_FLOOR)
+    assert_bool(contract.current_network().general_alarm).is_true()  # same building: carried up
     await get_tree().process_frame
     await get_tree().process_frame
     assert_str(game.hud_stealth.text).contains("LOST")
     var clean = await _game()
     clean.contract.use_elevator(1)
-    assert_bool(clean.contract.floors[1].network.general_alarm).is_false()  # retry = clean security
+    clean.contract.use_elevator(ContractRun.OFFICE_FIRST_FLOOR)
+    assert_bool(clean.contract.current_network().general_alarm).is_false()  # retry = clean security
 
 
 func test_three_difficulties_scale_the_contract_guards() -> void:

@@ -1,0 +1,128 @@
+# Contrato Yakuza v2 — diseño · D-087
+
+**Estado:** APROBADO por el creador el 2026-12-17, con las respuestas de §10 · rama `B6-B7`.
+Sustituye el recorrido del contrato Yakuza de H19 (torre de tres plantas: oficinas, servidores y antesala). Se conservan sus sistemas. El juego conserva el contrato actual hasta que llegue la parte 5.
+
+## 1. Decisiones del creador (2026-12-17)
+
+- El contrato nuevo **sustituye** al actual y sigue siendo el único del MVP.
+- Tiene una **intro y escenarios**. La intro es una **escena de cámara fija** en un despacho.
+- **Escenario 1:** terma Yakuza de dos pisos. Piso 1: recepción, vestuario y baños. Piso 2: sala de seguridad y servidores. Al hackear los servidores se pasa al escenario 2.
+- **Escenario 2:** oficina Yakuza de varias plantas, con el jefe final.
+- **Escenario 3:** de momento no existe.
+- Se entrega **por partes**, cada una con pruebas y capturas, y no se pasa a la siguiente sin el visto bueno del creador.
+
+La captura que aportó el creador sirve solo de referencia de estructura: despacho, figura que da el encargo y cuadro de texto inferior. No se copian su arte, su texto ni su composición.
+
+## 2. Recorrido
+
+```
+CONTRACTS (PC) → INTRO: despacho (cámara fija, texto)
+              → ESC. 1 · TERMA
+                   P1 recepción · vestuario · baños        [infiltración]
+                   ── ascensor de servicio (solo sube, energía 150) ──
+                   P2 seguridad · servidores → HACKEO      [sigilo/combate]
+              ── transición: el hackeo revela el piso franco del jefe ──
+              → ESC. 2 · OFICINA YAKUZA
+                   P1 oficinas                            [infiltración]
+                   P2 planta de combate                   [combate]
+                   P3 antesala + arena del jefe           [jefe de dos fases]
+              → victoria: pago, trofeos, guarida
+```
+
+Son cinco plantas jugables en lugar de tres. Para mantener el objetivo de 15–25 minutos (objetivo de diseño, sin medir), cada planta de la terma será más pequeña que las actuales.
+
+## 3. Intro · el despacho
+
+- **Espacio.** Despacho cerrado, casi a oscuras: paredes desconchadas, suelo de baldosa, una mesa de metal y madera y una puerta de ascensor al fondo. Sin ventanas iluminadas.
+- **Luz.** Un único punto de luz, una lámpara colgante sobre la mesa con un cono estrecho y cálido. No hay luz ambiental que rellene: lo que no cae en el cono queda en negro o casi.
+- **La figura.** Una persona sentada detrás de la mesa, de traje oscuro. El cono le ilumina las manos y el torso, y la cabeza queda por encima, en sombra: se le ve el cuerpo y nunca la cara. Se hace con primitivas propias (el NPC de `assets/NPC` está UNVERIFIED). Movimiento mínimo: respira y mueve una mano.
+- **Cámara.** Fija, a la altura de los ojos del jugador sentado o de pie frente a la mesa. Sin arma ni manos en pantalla. HUD oculto.
+- **Texto.** Cuadro inferior con el estilo del juego (HomeVideo, CRT del HUD). El texto aparece letra a letra; F o clic completa la línea y luego pasa a la siguiente. Esc abre la pausa, como siempre. Todo el texto en inglés (D-078).
+- **Fin.** Tras la última línea, fundido a negro y el jugador aparece en la recepción de la terma.
+
+**Borrador del texto** (propio, para revisar):
+
+1. `Sit. You were recommended, and I do not like recommendations.`
+2. `The Kuroda clan has a new head. He moves between safehouses every night and none of my people can say which one he sleeps in.`
+3. `His men keep the records in a bathhouse in the harbour district. Steam, towels, and a server room nobody is supposed to know about.`
+4. `Get into the bathhouse. Reach the servers. Take the location.`
+5. `Then go to him and finish it. Quietly if you can. Completely either way.`
+
+## 4. Escenario 1 · terma Yakuza
+
+Estilo D-045: azulejo blanco y verde gastado, madera oscura, neones rotos, vapor y luz fluorescente. La estructura (paredes, piscinas, taquillas) es de primitivas; el mobiliario sale del pack OFFICE (A-006) con `OfficeProps` (D-088): mostrador y sillas de recepción, sofás de espera, sala de seguridad con escritorios, monitores y archivadores.
+
+### Piso 1 · recepción, vestuario y baños (infiltración)
+
+- **Recepción.** Mostrador, banco de espera, cortina noren a la entrada, un guardia en el mostrador y una cámara.
+- **Vestuario.** Filas de taquillas que dan cobertura, un pasillo estrecho y patrulla de un guardia.
+- **Baños.** Sala amplia con dos o tres piscinas y vapor. El vapor reduce el alcance de visión de los guardias dentro de esa zona: es una ruta de sigilo, a cambio de pasar cerca de ellos. Dos guardias sentados o de pie y uno que patrulla.
+- **Salida.** Ascensor de servicio detrás de los baños. Solo sube y pone la energía a 150 sin curar (D-024/D-027).
+
+### Piso 2 · sala de seguridad y servidores
+
+- **Sala de seguridad.** Monitores de las cámaras y un guardia. Al neutralizarlo, F en el panel apaga las cámaras del piso. Es una ayuda opcional, no un requisito.
+- **Servidores.** Pasillos de racks con más guardias que en el piso 1 y poca cobertura.
+- **Hackeo.** F en el terminal central inicia una descarga de unos 12 s (valor provisional). Durante ella:
+  - el jugador puede moverse, pero si se aleja más de 2,5 m del terminal, la descarga se pausa;
+  - una barra en el HUD muestra el progreso;
+  - la descarga hace ruido y atrae a los guardias cercanos.
+- Al terminar aparece en pantalla, al estilo hacker, la dirección del piso franco, y se pasa al escenario 2.
+
+## 5. Escenario 2 · oficina Yakuza
+
+Se reutiliza la torre actual de H19/H20 con su jefe de dos fases, su arena y sus ascensores:
+
+- **P1 oficinas:** como ahora, para infiltración.
+- **P2:** sala de juego clandestina (mesas, máquinas y barra), con la misma función de combate que la actual sala de servidores, que repetiría el piso 2 de la terma.
+- **P3 antesala y arena del jefe:** como ahora.
+
+## 6. Reglas entre plantas y escenarios
+
+- **Ascensores.** Solo suben y ponen la energía a 150 sin curar, en los dos escenarios.
+- **Cambio de escenario.** Fundido y aparición en la entrada de la oficina, con la energía a 150 y sin curar, igual que un ascensor.
+- **Alarma general.** Dentro de un edificio se arrastra a sus plantas (D-003). Al pasar de la terma a la oficina, el edificio nuevo empieza tranquilo. Aun así, el objetivo `NO GENERAL ALARM` cuenta para todo el contrato.
+- **Muerte.** Reinicia el contrato desde el piso 1 de la terma (D-011) y conserva el progreso persistente. La intro se repite en cada intento y se puede saltar con una tecla.
+- **Abandonar desde la pausa:** sin pago, como ahora.
+
+## 7. Objetivos y pago
+
+Los ids y las claves de guardado no cambian (D-078). Solo cambian el texto visible y la planta que mide cada objetivo:
+
+| id | Nombre visible (propuesta) | Qué mide |
+|---|---|---|
+| `ghost_floor_1` | GHOST IN THE BATHHOUSE | Salir del piso 1 de la terma sin que ningún guardia entre en combate y sin que te detecte una cámara |
+| `no_general_alarm` | NO GENERAL ALARM | Ninguna alarma general en todo el contrato |
+| `floor_2_cleared` | FLOOR CLEARED | Todos los guardias de la planta de combate de la oficina abatidos antes de su ascensor |
+| `boss_no_heal` | BOSS WITHOUT HEALING | Sin curar con E durante la pelea con el jefe |
+
+El pago base y los bonus de `contract_yakuza.tres` se mantienen (valores provisionales). Como el contrato es más largo, se revisarán en el playtest. Se añade un quinto objetivo, «hackeo sin ser detectado», con id nuevo `hack_undetected` (nombre visible `CLEAN HACK`). Cuenta si ningún guardia entra en combate y ninguna cámara te ve mientras dura la descarga. Bonus provisional: 300.
+
+## 8. Arte, assets y licencias
+
+- **Greybox.** Primitivas propias con la paleta D-045, como las plantas actuales. No se incorpora ningún asset de terceros sin registrarlo antes en ASSET_REGISTRY.
+- **Figura de la intro.** Propia, con primitivas. El NPC de `assets/NPC` (UNVERIFIED) no se usa salvo autorización del creador.
+- **Vapor.** Partículas sencillas, sin ocultar amenazas a la vista del jugador (ART_BIBLE): el vapor dificulta que te vean los guardias, no que los veas tú.
+
+## 9. Entrega por partes
+
+| Parte | Contenido | Pruebas y evidencia |
+|---|---|---|
+| 1 | Este documento y D-087 | Revisión del creador |
+| 2 | Intro: despacho, luz, figura, cuadro de texto y transición · **hecha, aprobación visual pendiente** ([resultados](../validation/B06/contract_v2_intro_20261217/TEST_RESULTS.md)) | Integración y capturas reales |
+| 2b | Mobiliario del pack OFFICE (A-006) en la intro y en la torre (plantas 1 y 3) · **hecha, aprobación visual pendiente** (D-088, [resultados](../validation/B06/contract_office_pack_20261217/TEST_RESULTS.md)) | Integración y capturas reales |
+| 3 | Terma P1: recepción, vestuario, baños, vapor y ascensor · **hecha, aprobación visual pendiente** (D-090, [resultados](../validation/B06/contract_bathhouse_20261217/TEST_RESULTS.md)). El contrato ya empieza en la terma y sigue por la torre (4 plantas) | Integración, sigilo y capturas |
+| 4 | Terma P2: seguridad, servidores, hackeo y paso a la oficina | Integración, hackeo y capturas |
+| 5 | Oficina: P2 nueva, objetivos con texto nuevo, pago, regresiones del contrato y documentación | Batería completa (las 13 + 4 + 4 + 2 pruebas actuales del contrato, adaptadas) |
+
+Cada parte: estático, importación, unitarias, integración, arranque y sonda gráfica. Aprobación visual del creador antes de seguir.
+
+## 10. Respuestas del creador (2026-12-17)
+
+1. Texto de la intro y clan Kuroda: **sí**.
+2. Planta 2 de la oficina: **sala de juego clandestina**.
+3. La oficina **empieza tranquila**: la alarma de la terma no pasa.
+4. Al morir, la intro **se repite y se puede saltar**.
+5. Objetivo «hackeo sin ser detectado»: **sí**.
+6. El vapor reduce la visión de los guardias: **sí, se prueba**.

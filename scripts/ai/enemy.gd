@@ -94,6 +94,8 @@ var _visor_material: StandardMaterial3D
 var _body_material: StandardMaterial3D
 var _telegraph_material: StandardMaterial3D
 var _corpse_check_left := 0.0
+## D-090 · Vision range used on the last perception tick (base range × steam factor).
+var sight_range := 0.0
 
 
 func _ready() -> void:
@@ -190,8 +192,12 @@ func own_rids() -> Array[RID]:
 
 func _perceive(dt: float) -> void:
     var player := target_player()
+    sight_range = archetype.vision_range_m
+    if player != null:
+        # D-090 · bath steam shortens the sight of a guard standing in it or looking into it
+        sight_range *= SteamZone.vision_factor_between(get_tree(), eye_position(), player.global_position)
     var point: Variant = EnemyPerception.visible_player_point(get_world_3d().direct_space_state, eye_position(),
-            forward(), player, archetype.vision_fov_deg, archetype.vision_range_m)
+            forward(), player, archetype.vision_fov_deg, sight_range)
     if point == null:
         brain.tick(dt, false)
         return

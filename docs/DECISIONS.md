@@ -30,6 +30,108 @@ Tras D-084, el creador señala que el pulgar derecho no se ve bien y pide retira
 
 El creador precisa que el revólver se sostiene con una mano. Se conserva el agarre derecho, tamaño y encuadre D-066. La malla izquierda se separa en Blender y queda oculta en reposo, disparo, desenfundado y enfundado; interviene únicamente durante las recargas existentes. Cada clip restablece su visibilidad para que interrumpir una recarga no deje un agarre a dos manos. No cambia munición, tiempos, daño, colisión ni modelos del mundo. Se conservan los 44 huesos y 19 clips del pack. Revisión artística del creador pendiente. Sin merge ni push.
 
+## D-090 · Terma Yakuza, piso 1: el contrato empieza en la terma · 2026-12-17 · APROBADA
+
+El creador no encuentra en el contrato la recepcionista, el vestuario ni los baños, y pide pensar cómo se distribuye una terma y hacerla. Es la parte 3 de D-087. Hasta ahora la planta 1 era la de oficinas de la torre; la terma no existía.
+
+- **Distribución de baño público japonés (sento)**, en `Bathhouse` (`scripts/world/bathhouse.gd`), 40 × 32 m:
+  - **Vestíbulo:** entrada con puertas de cristal, zapateros a los dos lados y cortina noren; mostrador de recepción con la recepcionista detrás (hace una reverencia de vez en cuando); zona de espera con sofá, sillones, televisor, máquina expendedora y dispensador de agua.
+  - **Vestuarios de hombres y de mujeres:** dos filas de taquillas cada uno, tocador con espejos y taburetes a lo largo de la pared, banco, estantería de cestas y sillón de masaje. Entre los dos, la sala del personal, detrás del mostrador, con puertas a ambos vestuarios.
+  - **Baños de hombres y de mujeres:** duchas sentado (taburete, cubo, grifos, espejo) a lo largo de la pared exterior; piscina grande; baño caliente (hombres) o baño frío (mujeres); sauna (mujeres); mural del monte Fuji en la pared del fondo; bañistas en remojo con la toalla en la cabeza; un murete de azulejo entre los dos baños que no llega al techo.
+  - **Salida:** el ascensor de servicio al fondo, entre los dos baños.
+- **Rutas.** Por el lado de hombres, por el de mujeres o cambiando de lado por la sala del personal.
+- **Seguridad.** Cinco guardias, dos cámaras y dos paneles de alarma. Nadie ve la llegada: los zapateros miden 2 m para tapar al guardia de la sala de espera.
+- **Vapor (`SteamZone`).** Si el guardia o el jugador están en el vapor de los baños, la visión del guardia se multiplica por 0,4 (valor provisional, a probar). Las partículas son ligeras y no ocultan al jugador ninguna amenaza.
+- **Civiles.** Recepcionista y bañistas son decoración propia de primitivas: ni enemigos ni objetivos.
+- **Recorrido del contrato.** Cuatro plantas: 1 terma, 2 oficinas, 3 servidores (combate), 4 antesala y jefe. `ContractRun` tiene una constante por función de planta (`GHOST_FLOOR`, `OFFICE_FIRST_FLOOR`, `COMBAT_FLOOR`, `BOSS_FLOOR`), que usan el código y las pruebas. Así el piso 2 de la terma (parte 4) solo cambia números.
+- **Objetivos.** `ghost_floor_1` mide ahora la terma (GHOST IN THE BATHHOUSE) y `floor_2_cleared` la planta de combate de la torre (FLOOR CLEARED). Los ids no cambian.
+- **Alarma general (D-003 y D-087 §6).** Se arrastra a las plantas siguientes del mismo edificio. La torre empieza tranquila tras una alarma en la terma, pero el objetivo `NO GENERAL ALARM` queda perdido.
+- **Pendiente de la parte 4.** Piso 2 de la terma (seguridad, servidores, hackeo) y fundido al cambiar de edificio.
+
+## D-089 · Barra de salud del jefe y Hudson como pistola inicial · 2026-12-17 · APROBADA
+
+El creador pide una barra de salud para el jefe final y que su pistola por defecto sea la Hudson. También pregunta por las «vvv» rojas.
+
+- **Barra del jefe (`BossHealthBar`).** Arriba en el centro: nombre y fase, barra roja con una marca donde empieza la fase 2, y un rastro claro que baja tras cada golpe. Aparece al empezar la pelea y desaparece cuando el jefe cae.
+- **Hudson.** `pistol_suppressed.tres` pasa de `BERETTA_M9` a `HUDSON` (con su láser, D-082). La Beretta y la Heavy siguen en la galería de tiro para comparar.
+- **«vvv» rojas.** No es un fallo: es el indicador de dirección del daño de D-076. «vvv» bajo la mira = te han dado por la espalda; «<<<» y «>>>», por los lados; «^^^», de frente. Sin cambios.
+
+## D-088 · Mobiliario del pack OFFICE en el contrato Yakuza · 2026-12-17 · APROBADA
+
+El creador pide usar los assets de oficina del proyecto en la intro, en la terma y en el escenario del jefe Yakuza. El pack es A-006 OFFICE (valsekamerplant, CC0 verificada), ya registrado para la oficina Yakuza.
+
+- **Copias.** 28 GLB nuevos del pack se copian sin cambios a `resources/art_samples/office/`, junto a los seis que ya usaba la guarida. `assets/` no se importa.
+- **`OfficeProps`.** Coloca un mueble por la base de su huella, con giro y escala uniforme, y le da materiales mates como los de la guarida. Los modelos están en metros y miran a +Z, salvo las sillas, que miran a -Z.
+- **Intro.** La mesa, la silla, la carpeta y las patas de primitivas pasan a ser del pack: `desk2_weathered` a 0,86 (tablero a 0,765 m), `office_chair_fancy`, teléfono, papeles, bolígrafo y vaso. Alrededor, en la penumbra: moqueta, librería, archivadores, sillón de cuero y reloj de pared. La lámpara, la figura, el cenicero y la sala siguen siendo propios. Sigue habiendo una sola luz.
+- **Torre, planta 1 (oficinas).** Mostrador de recepción con dos mesas, terminal, teléfono y silla; sofá de espera; dispensador de agua; escritorios con CRT, teclado y silla; biombos de madera; pizarra; archivadores y librerías en los despachos; sofá largo y máquina expendedora en el vestíbulo.
+- **Torre, planta 3 (jefe).** Sofás de cuero enfrentados, librerías y sillones en la antesala. En la sala del jefe: mesa de reuniones con su sillón, teléfono y papeles detrás del estrado, librerías al fondo y sofás largos en los laterales. Los faroles y pilares se conservan.
+- **Colisión.** Los muebles grandes llevan una caja de colisión de su huella en `WORLD` y entran en la navegación, como los bloques. Sillas y objetos pequeños no tienen colisión, para no cerrar rutas. Las rutas de patrulla y los puntos del jefe no cambian.
+- **Terma.** Se construirá en las partes 3 y 4 con este mismo ayudante. La planta 2 de la torre (servidores) queda sin muebles hasta la parte 5 (sala de juego clandestina).
+
+## D-087 · Contrato Yakuza v2: intro en despacho, terma y oficina · 2026-12-17 · APROBADA
+
+El creador encarga definir y hacer el primer contrato con una intro y escenarios.
+
+- **Sustitución.** Sustituye el recorrido del contrato de H19 y sigue siendo el único del MVP. Se conservan sus sistemas: plantas, seguridad, ascensores, jefe, objetivos y pago.
+- **Recorrido.** Intro en un despacho con cámara fija: una sola luz, figura sin cara y texto en pantalla. Escenario 1, terma Yakuza: piso 1 con recepción, vestuario y baños; piso 2 con seguridad y servidores, donde el hackeo da el paso al escenario 2. Escenario 2: oficina Yakuza de varias plantas con el jefe final. Escenario 3: no, de momento.
+- **Entrega.** Por partes, con capturas y el visto bueno del creador en cada una.
+
+El creador aprueba el [diseño](CONTRACT_YAKUZA_DESIGN.md) y responde a sus seis preguntas:
+
+- texto de la intro y clan Kuroda, aceptados;
+- la planta 2 de la oficina pasa a ser una sala de juego clandestina;
+- la oficina empieza sin la alarma de la terma;
+- la intro se repite en cada intento y se puede saltar;
+- se añade el objetivo `hack_undetected`;
+- el vapor reduce la visión de los guardias, a probar.
+
+El juego conserva el contrato actual hasta la parte 5.
+
+**Parte 2 · intro (2026-12-17).** El despacho es `ContractBriefing` y el cuadro de texto, `BriefingDialog`. Cada intento de contrato empieza con la intro y, al terminar o saltarla, el jugador queda en la planta 1 igual que antes.
+
+- **Sala.** Despacho bajo tierra, lejos del resto, con una sola `SpotLight3D` de 40° sobre la mesa y una cámara fija con entorno propio de relleno oscuro (9 %).
+- **Luces del mundo.** Las direccionales se apagan durante la intro y vuelven al terminar, porque atravesaban el techo.
+- **Figura.** De primitivas, sentada; respira y da golpecitos con una mano. La cabeza queda fuera del cono.
+- **Texto.** Las cinco líneas aprobadas, a 42 caracteres/s. F, clic o Intro avanzan y Espacio salta. Esc abre la pausa.
+- **Mientras dura.** Jugador, plantas, HUD, mira y reloj del contrato en espera.
+- **Pruebas.** `Main.briefing_enabled` permite a las suites que prueban las plantas empezar sin la intro.
+
+[Resultados y capturas](../validation/B06/contract_v2_intro_20261217/TEST_RESULTS.md). Aprobación visual pendiente. La captura de referencia solo aporta estructura; no se copian su arte ni su texto.
+
+## D-086 · Cera derretida bajo la vela pequeña · 2026-12-17 · APROBADA como encargo
+
+El creador pide una mancha blanca de cera derretida bajo la vela pequeña de D-085, con la misma textura que la vela.
+
+- **Forma.** `HideoutWorkstation._wax_puddle()` construye una malla propia: una cúpula baja (4 mm) que se adelgaza hasta la mesa, con el borde lobulado e irregular. Mide unos 4,2 cm de radio desde la base de la vela, desplazada 6 mm en x y 1 cm en z hacia el frente.
+- **Textura.** Usa la textura original de la vela (A-029). Las UV caen en la cara superior de la cera del atlas: el hexágono claro de arriba en el centro, u 0,51–0,80, v 0,18–0,48. La textura se toma del material importado y no del activo, que PsxLook puede haber sustituido ya por un shader.
+- **Material.** Opaco, con el color al 85 %, porque la luz de las velas queda muy cerca y la quemaba. Sin sombra propia.
+- No toca la vela grande ni sale de la mesa.
+
+Prueba de las velas en `hideout_test.gd` ampliada y captura nueva en `tools/art/candle_probe.gd`. Godot 4.7.2: estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. [Resultados y capturas](../validation/B07/candle_20261217/TEST_RESULTS.md). Aprobación visual pendiente.
+
+## D-085 · Segunda vela, más pequeña, junto a la de D-084 · 2026-12-17 · APROBADA como encargo
+
+El creador pide una vela más pequeña al lado de la de D-084. Usa el mismo modelo (A-029).
+
+- **Vela pequeña.** Mide 0,13 m con la llama, frente a 0,20 m de la grande. Su base está centrada en x 1,31, z 0,45 del puesto, un poco por delante y a la izquierda de la grande y sin tocarla. Está girada −0,9 rad.
+- **Llama.** La animación `idle` arranca desfasada un 45 % para que las dos llamas no se muevan a la vez.
+- **Luz.** No se añade una segunda luz: la de D-084 alumbra las dos.
+- `_place_candle()` coloca cada vela; `_candle()` pone las dos.
+
+Prueba de la vela en `hideout_test.gd` ampliada y sonda `tools/art/candle_probe.gd` actualizada. Godot 4.7.2: estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. [Resultados y capturas](../validation/B07/candle_20261217/TEST_RESULTS.md). Aprobación visual pendiente.
+
+## D-084 · Vela en la esquina delantera derecha de la mesa de la guarida · 2026-12-17 · APROBADA como encargo
+
+El creador pide añadir una vela en una esquina de la mesa del PC con el asset de `assets/PROPS/CANDLE/`, y elige la esquina derecha delantera. El asset figuraba como UNVERIFIED (D-050). El creador declara que tiene licencia y autoriza usarlo (A-029, uso local como el Retro Pc de D-046).
+
+- **Modelo.** Copia sin cambios del GLB en `resources/local_experiments/candle/candle.glb`, con su malla con esqueleto, su textura emisiva y su animación `idle`, la llama, que pasa a bucle continuo.
+- **Colocación.** `HideoutWorkstation._candle()` la escala a 0,20 m de alto con la llama, la apoya en el tablero (0,891 m) y la centra en x 1,42, z 0,38 del puesto, entre el CRT «Radar» y el borde. Está girada 0,6 rad. No tiene colisión ni interacción.
+- **Luz.** `OmniLight3D` cálida (`ffb35c`, 0,55, alcance 1,3 m) sobre la llama, con un parpadeo irregular que nunca la apaga. Se detiene con `animations_enabled`.
+- **Medida.** La caja en reposo de la malla con esqueleto mide el doble de alto y está 0,89 unidades por encima de lo que se dibuja, así que con ella la cera quedaba dentro de la mesa. `skinned_bounds()` mide los vértices ya deformados por los huesos.
+- Si falta el archivo local, la mesa queda sin vela. Lo demás no cambia.
+
+Prueba nueva en `hideout_test.gd` y sonda `tools/art/candle_probe.gd`. Godot 4.7.2: estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. [Resultados y capturas](../validation/B07/candle_20261217/TEST_RESULTS.md). Aprobación visual pendiente.
+
 ## D-083 · HUD de la Aimbot: anillo del cono, temporizador y fijación · 2026-12-16 · APROBADA como encargo
 
 El creador pide cambiar el aspecto de la ult Aimbot tomando como referencia la ult de un héroe de otro shooter (imagen en el chat): un círculo donde se apunta a los objetivos, una marca sobre el objetivo elegido y el tiempo restante junto a la mira. Se toma solo esa estructura de interfaz. El dibujo es propio y sigue la estética del juego y el lenguaje «hacker» de D-038; no se copia arte, forma ni colores de la referencia.

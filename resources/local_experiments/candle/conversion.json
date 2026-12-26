@@ -1,0 +1,8 @@
+{
+  "source": "assets/PROPS/CANDLE/source/candle_1.glb",
+  "source_sha256": "01cba7e9624b3fc18b408133d280e83116628b4c53351ad2cb6de7370b32bffd",
+  "output": "resources/local_experiments/candle/candle.glb",
+  "output_sha256": "01cba7e9624b3fc18b408133d280e83116628b4c53351ad2cb6de7370b32bffd",
+  "conversion": "byte-for-byte copy, no changes",
+  "scope": "Creator-declared licence (D-084, A-029); local visual trial, not public redistribution approval"
+}

@@ -7,6 +7,20 @@
 
 **2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
 
+**2026-12-17 · D-090**. Terma Yakuza piso 1 (sento: recepcionista, vestuarios, baños con vapor que reduce la visión de los guardias). El contrato pasa a 4 plantas: terma → oficinas → servidores → jefe, con constantes de planta en `ContractRun`. [Decisión](docs/DECISIONS.md). Pruebas PASS, aprobación visual pendiente.
+
+**2026-12-17 · D-089**. Barra de salud del jefe (arriba, centro) y Hudson como pistola silenciada inicial. Las «vvv» rojas son el indicador de daño por la espalda (D-076). [Decisión](docs/DECISIONS.md).
+
+**2026-12-17 · D-088**. Mobiliario del pack OFFICE (A-006, CC0) en la intro del contrato y en la torre Yakuza (oficinas y sala del jefe) con `OfficeProps`; la terma lo usará al construirse. [Decisión](docs/DECISIONS.md). Pruebas PASS, aprobación visual pendiente.
+
+**2026-12-17 · D-087**. Contrato Yakuza v2 (sustituye el recorrido de H19): intro en despacho con cámara fija → terma (2 pisos, hackeo) → oficina con jefe. Entrega por partes; [diseño](docs/CONTRACT_YAKUZA_DESIGN.md) APROBADO con respuestas del creador. Parte 2 (intro en despacho con cámara fija) hecha, pruebas PASS, aprobación visual pendiente. El juego conserva el contrato actual hasta la parte 5.
+
+**2026-12-17 · D-086**. Mancha de cera derretida bajo la vela pequeña: malla propia baja e irregular con la textura de la cera de la vela. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente.
+
+**2026-12-17 · D-085**. Segunda vela, más pequeña (0,13 m), junto a la de D-084 y con la llama desfasada; la misma luz alumbra las dos. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente.
+
+**2026-12-17 · D-084**. Vela (A-029, licencia declarada por el creador) en la esquina delantera derecha de la mesa de la guarida: llama animada en bucle y luz cálida con parpadeo. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente.
+
 **2026-12-16 · D-083**. HUD de la Aimbot: anillo con el cono real de asistencia, temporizador segmentado alrededor de la mira y marcas de objetivo con LOCK ámbar, a baja resolución con el CRT del HUD. Esqueleto D-038 pendiente. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin commit, merge ni push.
 
 **2026-12-16 · D-082**. Puntero láser en la Hudson H9 (primera persona): módulo bajo el cañón, haz rojo que se desvanece y punto donde cae el disparo. Solo visual. En `B6-B7`. [Decisión](docs/DECISIONS.md). Aprobación visual pendiente. Sin commit, merge ni push.

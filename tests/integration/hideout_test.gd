@@ -299,3 +299,57 @@ func test_restart_requested_inside_respawns_at_the_safehouse_entrance() -> void:
     assert_bool(Main.respawn_in_hideout).is_false()  # consumed once
     var normal = await _game()
     assert_bool(normal.hideout.contains(normal.player.global_position)).is_false()
+
+
+## D-084 · A candle stands on the front-right corner of the desk top, clear of the laptop and the
+## Radar CRT, with its flame animation looping and a small warm light that flickers but never goes dark.
+func test_candle_stands_on_the_front_right_corner_of_the_desk() -> void:
+    var game = await _game()
+    var workstation: HideoutWorkstation = game.hideout.workstation
+    assert_object(workstation.candle_node).is_not_null()
+    var candle := workstation.skinned_bounds(workstation.candle_node)
+    assert_float(candle.position.y).is_equal_approx(HideoutWorkstation.DESK_TOP, 0.005)
+    assert_float(candle.size.y).is_equal_approx(HideoutWorkstation.CANDLE_HEIGHT, 0.005)
+    var desk := workstation._local_bounds(workstation.get_child(0))
+    assert_bool(candle.position.x > 0.9 and candle.end.x < desk.end.x).is_true()
+    assert_bool(candle.position.z > 0.0 and candle.end.z < desk.end.z).is_true()
+    for label in ["Central", "Radar"]:
+        assert_bool(candle.intersects(workstation._local_bounds(workstation.get_node(label)))).is_false()
+    # D-085 · a smaller candle beside it, also on the desk top, touching neither the big one nor the screens.
+    assert_object(workstation.small_candle_node).is_not_null()
+    var small := workstation.skinned_bounds(workstation.small_candle_node)
+    assert_float(small.position.y).is_equal_approx(HideoutWorkstation.DESK_TOP, 0.005)
+    assert_float(small.size.y).is_equal_approx(HideoutWorkstation.SMALL_CANDLE_HEIGHT, 0.005)
+    assert_float(small.size.y).is_less(candle.size.y)
+    assert_bool(small.end.x < desk.end.x and small.end.z < desk.end.z and small.position.x > 0.9).is_true()
+    assert_bool(small.intersects(candle)).is_false()
+    assert_float(Vector2(small.get_center().x - candle.get_center().x, small.get_center().z - candle.get_center().z).length()).is_less(0.2)
+    for label in ["Central", "Radar"]:
+        assert_bool(small.intersects(workstation._local_bounds(workstation.get_node(label)))).is_false()
+    # D-086 · melted wax puddle around the small candle's base, flat on the desk, with the candle's texture.
+    var puddle: MeshInstance3D = workstation.wax_puddle
+    assert_object(puddle).is_not_null()
+    var wax := (workstation.global_transform.affine_inverse() * puddle.global_transform) * puddle.get_aabb()
+    assert_float(wax.position.y).is_between(HideoutWorkstation.DESK_TOP, HideoutWorkstation.DESK_TOP + 0.002)
+    assert_float(wax.size.y).is_less(0.006)
+    assert_bool(wax.position.x < small.position.x and wax.end.x > small.end.x).is_true()
+    assert_bool(wax.position.z < small.position.z and wax.end.z > small.end.z).is_true()
+    assert_bool(wax.end.z < desk.end.z).is_true()
+    assert_bool(wax.intersects(candle)).is_false()
+    var candle_mesh: MeshInstance3D = workstation.small_candle_node.find_children("*", "MeshInstance3D", true, false)[0]
+    var source := candle_mesh.mesh.surface_get_material(0) as BaseMaterial3D
+    assert_object((puddle.material_override as BaseMaterial3D).albedo_texture).is_same(source.albedo_texture)
+    var normals: PackedVector3Array = puddle.mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+    assert_float(normals[0].y).is_greater(0.5)  # faces up (Godot front faces wind clockwise)
+    for node in [workstation.candle_node, workstation.small_candle_node]:
+        var players: Array = node.find_children("*", "AnimationPlayer", true, false)
+        assert_int(players.size()).is_equal(1)
+        assert_str(String(players[0].current_animation)).is_equal("idle")
+        assert_bool(players[0].is_playing()).is_true()
+        assert_int(players[0].get_animation("idle").loop_mode).is_equal(Animation.LOOP_LINEAR)
+    var energies := {}
+    for i in range(20):
+        workstation._process(0.05)
+        energies[snappedf(workstation.candle_light.light_energy, 0.001)] = true
+        assert_float(workstation.candle_light.light_energy).is_greater(0.0)
+    assert_int(energies.size()).is_greater(3)

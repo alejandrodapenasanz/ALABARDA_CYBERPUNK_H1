@@ -7,6 +7,18 @@
 
 **2026-12-18 · D-084/D-085**. Revólver a una mano, pulgar derecho articulado por fuera del agarre y dos discos traseros retirados. Izquierda solo en recarga. C `dfb235f` en `B6-B7`. Estático, importación, 45 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push. [Entrega](../validation/B05/revolver_20261218/TEST_HANDOFF.md). Se conservan los estados de lote; B8 no iniciado.
 
+**2026-12-17 · D-090 y D-089**. Terma piso 1 (`Bathhouse`, `SteamZone`) como planta 1 del contrato (4 plantas, constantes de función en `ContractRun`), barra de salud del jefe (`BossHealthBar`) y Hudson por defecto. Sin commit. [Resultados](../validation/B06/contract_bathhouse_20261217/TEST_RESULTS.md). Estático, importación, 206 unitarias, 247 de integración, arranque y sonda PASS. Aprobación visual pendiente. Siguiente: parte 4 (terma piso 2: seguridad, servidores y hackeo).
+
+**2026-12-17 · D-088**. Mobiliario del pack OFFICE (A-006) en la intro y en las plantas 1 y 3 de la torre, con `OfficeProps` (`scripts/world/office_props.gd`) y `ContractFloor.furniture()`. Sin commit. [Resultados](../validation/B06/contract_office_pack_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 242 de integración, arranque y sondas gráficas PASS. Aprobación visual pendiente. La terma (parte 3) debe amueblarse con el mismo ayudante.
+
+**2026-12-17 · D-087**. Contrato Yakuza v2, parte 1 de 5: [diseño](CONTRACT_YAKUZA_DESIGN.md) APROBADO por el creador con las respuestas de §10. Parte 2 (intro) hecha: `ContractBriefing` y `BriefingDialog`, sin commit. [Resultados](../validation/B06/contract_v2_intro_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 241 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente. Siguiente: parte 3 (terma, piso 1).
+
+**2026-12-17 · D-086**. Cera derretida bajo la vela pequeña (`HideoutWorkstation._wax_puddle()`). En `B6-B7`. [Resultados](../validation/B07/candle_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
+
+**2026-12-17 · D-085**. Segunda vela, más pequeña, junto a la de D-084 (`HideoutWorkstation._place_candle()`). En `B6-B7`. [Resultados](../validation/B07/candle_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
+
+**2026-12-17 · D-084**. Vela en la esquina delantera derecha de la mesa de la guarida (`HideoutWorkstation._candle()`, `resources/local_experiments/candle/`), con su animación de llama y una luz cálida. En `B6-B7`. [Resultados](../validation/B07/candle_20261217/TEST_RESULTS.md). Estático, importación, 205 unitarias, 238 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
+
 **2026-12-16 · D-083**. HUD de la Aimbot (`scripts/ui/aimbot_hud.gd`): anillo del cono, temporizador y fijación; sustituye a los rombos de texto. Sin commit en `B6-B7`. [Resultados](../validation/B07/aimbot_hud_20261216/TEST_RESULTS.md). Estático, importación, 205 unitarias, 237 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.
 
 **2026-12-16 · D-082**. Puntero láser en la Hudson H9: módulo bajo el cañón, haz y punto en el rayo de la cámara. `scripts/combat/laser_sight.gd`, sin commit en `B6-B7`. [Resultados](../validation/B05/laser_20261216/TEST_RESULTS.md). Estático, importación, 205 unitarias, 236 de integración, arranque y sonda gráfica PASS. Aprobación visual pendiente.

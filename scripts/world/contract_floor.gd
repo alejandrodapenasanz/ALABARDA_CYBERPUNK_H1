@@ -168,15 +168,38 @@ func add_sign(text: String, local: Vector3, yaw: float = 0.0, size: int = 44, co
     return label
 
 
-## Desk with a CRT (office floor props). Solid, waist high: cover for a crouching read, not for a body.
-func desk(local: Vector3, yaw: float = 0.0) -> void:
-    var top := block(local + Vector3(0, 0.38, 0), Vector3(1.6, 0.76, 0.8), Color("5a4a3a"))
-    top.rotation.y = yaw
-    var crt := decor(local + Vector3(0, 1.0, -0.05), Vector3(0.5, 0.45, 0.45), Color("c9c2a8"))
-    crt.rotation.y = yaw
-    var screen := decor(local + Vector3(0, 1.02, 0.23).rotated(Vector3.UP, yaw), Vector3(0.38, 0.3, 0.02),
-            Color("3fd0a0"), true)
-    screen.rotation.y = yaw
+## D-088 · Furniture of the OFFICE pack (OfficeProps) with its base centred on `local`. `solid` adds a
+## box collider of its footprint (cover, blocks bodies and joins the navigation bake like any block);
+## chairs and small things stay non-solid so they never close a route.
+func furniture(model: String, local: Vector3, yaw: float = 0.0, size: float = 1.0, solid: bool = true) -> Node3D:
+    var pivot := OfficeProps.spawn(self, model, local, yaw, size)
+    if pivot == null or not solid:
+        return pivot
+    var footprint := OfficeProps.footprint(pivot)
+    var body := StaticBody3D.new()
+    body.name = pivot.name + "Body"
+    body.collision_layer = PhysicsLayers.WORLD
+    body.collision_mask = 0
+    body.position = local + Vector3(0, footprint.y * 0.5, 0)
+    body.rotation.y = yaw
+    body.add_to_group(InfiltrationSector.NAV_GROUP)
+    var shape := BoxShape3D.new()
+    shape.size = footprint
+    var collider := CollisionShape3D.new()
+    collider.shape = shape
+    body.add_child(collider)
+    add_child(body)
+    return pivot
+
+
+## Office desk (D-088: desk1_weathered at 0.85, 1.88 × 0.76 × 0.93) with a CRT, keyboard and chair on the
+## +Z side for yaw 0 (the pack chairs face -Z at yaw 0). Solid, waist high: cover for a crouching read, not for a body.
+func desk(local: Vector3, yaw: float = 0.0, model: String = "desk1_weathered") -> void:
+    var top := 0.89 * 0.85
+    furniture(model, local, yaw, 0.85)
+    furniture("computer_monitor", local + Vector3(0.15, top, -0.12).rotated(Vector3.UP, yaw), yaw, 0.85, false)
+    furniture("computer_keyboard", local + Vector3(0.15, top, 0.25).rotated(Vector3.UP, yaw), yaw, 1.0, false)
+    furniture("office_chair_black", local + Vector3(0.1, 0, 0.95).rotated(Vector3.UP, yaw), yaw + 0.25, 0.9, false)
 
 
 ## Server rack: tall full cover (2.4 m), dark metal with status LEDs.
