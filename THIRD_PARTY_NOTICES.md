@@ -74,3 +74,14 @@ Detalle y hashes en `docs/ASSET_REGISTRY.md` y
 "Ninja Character PSX Style" by vinrax (https://sketchfab.com/vinrax), supplied GLB from https://sketchfab.com/3d-models/ninja-character-psx-style-160f0a294cee42979c782f63c0becb03.
 Licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ (attribution and license recorded in the supplied GLB's asset.extras).
 Changes by ALABARDA, 2026-12-19: bind-pose and scale normalization, Blender rig preparation, original guard, movement, defense, attack, hit and death animations, and Godot integration. No endorsement by the original author is implied. Original supplied model remains unchanged.
+
+## Originales archivados · 2026-12-26
+
+Declaraciones conservadas de los metadatos de los modelos suministrados; sin modificaciones.
+
+- **Desert Eagle N64** ? dactilardesign (https://sketchfab.com/dactilardesign). Fuente: https://sketchfab.com/3d-models/desert-eagle-n64-0ffb11b6938c4ab8a7fd33714cebb9ad. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/GUNS/desert_eagle_n64.glb`.
+- **Lowpoly Tec9 Rigged** ? void (https://sketchfab.com/void22). Fuente: https://sketchfab.com/3d-models/lowpoly-tec9-rigged-573d0a2bbb4143008fdc6afdbaa2c0c9. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/GUNS/lowpoly_tec9_rigged.glb`.
+- **[Retro] MP5SD** ? Firewarden3D (https://sketchfab.com/Firewarden). Fuente: https://sketchfab.com/3d-models/retro-mp5sd-eaf0a97afd4e45c599d769a816490b30. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/GUNS/retro_mp5sd.glb`.
+- **Drug Pack** ? streetpharmacy (https://sketchfab.com/streetpharmacy). Fuente: https://sketchfab.com/3d-models/drug-pack-af40636101a3437786e2998f96b716f4. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/PROPS/drug_pack.glb`.
+- **USB Stick** ? ZwiebelGames (https://sketchfab.com/ZwiebelGames). Fuente: https://sketchfab.com/3d-models/usb-stick-066385e7e4fa4602b9bb6cf799bb8097. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/PROPS/usb_stick.glb`.
+- **Weed Bag Half Full** ? streetpharmacy (https://sketchfab.com/streetpharmacy). Fuente: https://sketchfab.com/3d-models/weed-bag-half-full-c8e17ed670fe4c87b71d977f92f777fb. Licencia declarada en el GLB: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Original sin modificaciones: `assets/PROPS/weed_bag_half_full.glb`.

@@ -1,5 +1,25 @@
 # ASSET_REGISTRY — estado actual y trazabilidad
 
+## Archivo de nuevos assets · 2026-12-26
+
+El creador solicita expresamente subir todos los assets nuevos a B6-B7. Se archivan 13 archivos originales (9 recursos/packs), sin adaptación ni integración nueva en el juego. Se conserva assets/.gdignore. La autorización de subida no aporta licencias documentales a los packs sin metadatos ni aprobación artística. Para los GLB que declaran CC BY 4.0 se conserva autor, fuente, licencia y atribución en THIRD_PARTY_NOTICES; modificación, redistribución y uso comercial sujetos a sus condiciones. Los demás permisos siguen UNVERIFIED. Inspección de metadatos y hashes; Godot/Blender y pruebas jugables NOT_RUN por ser una subida de originales.
+
+| Archivo | SHA-256 | Procedencia / licencia |
+|---|---|---|
+| `assets/GUNS/desert_eagle_n64.glb` | `cd98f267b338dd5451bfabc80633439f2d64cdc44178eefe37142218dfffc97d` | dactilardesign (https://sketchfab.com/dactilardesign); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/desert-eagle-n64-0ffb11b6938c4ab8a7fd33714cebb9ad (metadatos incrustados, sin nueva consulta web). |
+| `assets/GUNS/franchi-spas-12-ps1-style/source/Spas12.glb` | `f1a391a721650f7f7f2581c6adbfb5d9eb1d8874932915c523b74c0e4bd9980b` | Autor, fuente y licencia UNVERIFIED; original suministrado. |
+| `assets/GUNS/franchi-spas-12-ps1-style/textures/Spas12_0.png` | `9ebcf1bbc0a73cb707d3edc350fb78f223a19dc5ed5481a939499f73819d4c35` | Autor, fuente y licencia UNVERIFIED; original suministrado. |
+| `assets/GUNS/franchi-spas-12-ps1-style/textures/internal_ground_ao_texture.jpeg` | `05a64f42de87e5320fcf87ec8d3d041d599640119823051c9bfab4a560578f44` | Autor, fuente y licencia UNVERIFIED; original suministrado. |
+| `assets/GUNS/lowpoly_tec9_rigged.glb` | `be49dd70cc7894b13c4b1791f6a0b5e103289f0c1c576d81106450e74499985b` | void (https://sketchfab.com/void22); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/lowpoly-tec9-rigged-573d0a2bbb4143008fdc6afdbaa2c0c9 (metadatos incrustados, sin nueva consulta web). |
+| `assets/GUNS/psx-mac-10/source/PSX_Mac10.glb` | `debb86680eec6f442a4c0047ac7f98a92eb37dd4b8b75db310e426ff78cbb70c` | Autor, fuente y licencia UNVERIFIED; original suministrado. |
+| `assets/GUNS/psx-mac-10/textures/T_Mac10.png_0.png` | `37f3d3a940425677dd8b960928fa55ba5e60419970e3eda9b3d1fa7d5e0dfbe2` | Autor, fuente y licencia UNVERIFIED; original suministrado. |
+| `assets/GUNS/retro_mp5sd.glb` | `feaa6e0adf8fcc2e931ee637d7b4bdcfb31f74802df1b8506fdc4d5261700081` | Firewarden3D (https://sketchfab.com/Firewarden); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/retro-mp5sd-eaf0a97afd4e45c599d769a816490b30 (metadatos incrustados, sin nueva consulta web). |
+| `assets/PROPS/drug_pack.glb` | `7f75e64936a8d6c0b397c152a0605fc075eef903a797e013fd11e061b2d774ff` | streetpharmacy (https://sketchfab.com/streetpharmacy); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/drug-pack-af40636101a3437786e2998f96b716f4 (metadatos incrustados, sin nueva consulta web). |
+| `assets/PROPS/psx-adrenaline-syringe/source/adrenalin.glb` | `d945ab48b710bd91179b870d7c9864e28dd46579f94366764312bb1de6a56773` | Autor, fuente y licencia UNVERIFIED; original suministrado. |
+| `assets/PROPS/psx-adrenaline-syringe/textures/adrenalin_0.png` | `23d0f6e95b863696847324534b88a306da1e940655ad88308ce127e8f08fe079` | Autor, fuente y licencia UNVERIFIED; original suministrado. |
+| `assets/PROPS/usb_stick.glb` | `5c3c53fd1489343bd5481fd3d465de204f9db686ae4fe2478c15b321bcbf089a` | ZwiebelGames (https://sketchfab.com/ZwiebelGames); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/usb-stick-066385e7e4fa4602b9bb6cf799bb8097 (metadatos incrustados, sin nueva consulta web). |
+| `assets/PROPS/weed_bag_half_full.glb` | `91100a72e2cce3dabd5a51156118bb7f3093c1056b8fb6dd1580b2ae2f5551db` | streetpharmacy (https://sketchfab.com/streetpharmacy); CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/); https://sketchfab.com/3d-models/weed-bag-half-full-c8e17ed670fe4c87b71d977f92f777fb (metadatos incrustados, sin nueva consulta web). |
+
 ## D-095 / D-096 · Fuentes de las webs y publicidad del PC · 2026-12-23
 
 Sin archivos nuevos en el proyecto.
