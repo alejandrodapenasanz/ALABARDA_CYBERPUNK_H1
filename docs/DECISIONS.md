@@ -2,6 +2,17 @@
 
 > **Renumeración 2026-12-26:** estas cuatro entradas se registraron en el otro PC como D-084 a D-087, números ya usados aquí (velas y contrato v2). Pasan a D-102 (revólver), D-103 (pulgar), D-104 (ninja) y D-105 (ragdoll), y el ninja de A-029 (ya era la vela) a A-031. Se conservan sus fechas originales. `weapon_data_test` admite ahora la pista de visibilidad del brazo de apoyo del revólver (D-102), que hacía fallar la batería tras la fusión. Godot 4.7.2: unit 212 y integration 297 PASS, import y smoke PASS; comprobación estática PASS.
 
+## D-108 · Botón rojo en la sala gris para iniciar el contrato · 2026-12-29 · APROBADA como encargo
+
+El creador pide «un botón en la greyroom para iniciar el contrato».
+- **Ubicación:** consola nueva en la fila de consolas de la arena, en (-8, 4), entre el interruptor y la de ultimates. Tiene carcasa negra con franja amarilla, un gran botón rojo luminoso y el rótulo «YAKUZA CONTRACT · F start».
+- **Funcionamiento:** F llama a `start_contract()`, lo mismo que el tablero del PC de la guarida.
+  - Usa la dificultad actual; si hay un nivel guardado (D-107), continúa desde él con su dificultad.
+  - Exige al menos un arma (P-011).
+  - Si se rechaza, lo explica en pantalla.
+- La ayuda F1 lo menciona.
+- **Pruebas:** test de integración nuevo (F real sobre el botón, y rechazo con equipo vacío). Godot 4.7.2: importación, 217 unitarias y arranque PASS; la suite del contrato con el test nuevo PASS (22 casos). La batería de integración completa superó el límite de 10 min del runner con el PC cargado (editor abierto); todas las suites que terminaron, PASS. La repetición se detuvo a petición del creador: integración completa sin confirmar. Comprobación estática PASS. Aprobación visual pendiente.
+
 ## D-107 · Los cinco niveles del contrato diseñados y en greybox jugable; la muerte reinicia el nivel · 2026-12-29 · APROBADA como encargo
 
 **Encargo del creador:** «diseña todos los niveles del contrato teniendo en cuenta que cada nivel debería ser 30 minutos de juego». Respuestas a las preguntas: alcance «Diseño + greybox jugable» y muerte «Reinicia el nivel actual». Diseño completo en [CONTRACT_LEVEL_DESIGN](CONTRACT_LEVEL_DESIGN.md), con principios, mapas y presupuesto de tiempo.

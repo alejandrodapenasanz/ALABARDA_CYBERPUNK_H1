@@ -61,6 +61,8 @@ static var briefing_enabled := true
 var game_state: GameState
 var run_state: RunState
 var difficulty_console: ActionConsole
+## D-108 · Red button of the grey room that starts the Yakuza contract (same rule as the safehouse board).
+var contract_console: ActionConsole
 var terminal: ShopTerminal
 var arsenal: ArsenalPanel
 var hideout: Hideout
@@ -173,6 +175,7 @@ func _ready() -> void:
     difficulty_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     difficulty_label.position = Vector3(0, 1.05, 0)
     difficulty_console.add_child(difficulty_label)
+    _setup_contract_console()
     hideout = Hideout.new()
     hideout.name = "Hideout"
     hideout.game_state = game_state
@@ -392,6 +395,68 @@ func _on_difficulty_console(_actor: Node) -> bool:
     _feedback("DIFFICULTY %s · restarting attempt" % DifficultyProfile.load_profile(target).display_name, 2.0)
     restart_left = 1.5
     return true
+
+
+## D-108 · Grey room shortcut to the contract: F on the red button accepts the Yakuza contract at the current
+## difficulty (or continues the saved level), exactly like the safehouse board (P-011 still applies).
+func _setup_contract_console() -> void:
+    make_block(Vector3(-8, 0.4, 4), Vector3(1.4, 0.8, 1.0), Color("2b3644"))
+    contract_console = CONSOLE_SCRIPT.new()
+    contract_console.name = "ContractConsole"
+    contract_console.prompt = "F  ·  START THE YAKUZA CONTRACT"
+    contract_console.action = _on_contract_console
+    contract_console.size = Vector3(0.9, 0.35, 0.7)  # low housing on the pedestal, the button on top
+    add_child(contract_console)
+    contract_console.global_position = Vector3(-8, 0.975, 4)
+    contract_console._mesh.visible = false  # own look: black and yellow housing, big red button
+    var housing := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = contract_console.size
+    housing.mesh = box
+    var dark := StandardMaterial3D.new()
+    dark.albedo_color = Color("1c1c1e")
+    housing.material_override = dark
+    contract_console.add_child(housing)
+    var stripe := MeshInstance3D.new()
+    var band := BoxMesh.new()
+    band.size = Vector3(0.92, 0.08, 0.72)
+    stripe.mesh = band
+    var yellow := StandardMaterial3D.new()
+    yellow.albedo_color = Color("e8c020")
+    stripe.material_override = yellow
+    stripe.position = Vector3(0, 0.1, 0)
+    contract_console.add_child(stripe)
+    var button := MeshInstance3D.new()
+    var cylinder := CylinderMesh.new()
+    cylinder.top_radius = 0.24
+    cylinder.bottom_radius = 0.28
+    cylinder.height = 0.16
+    button.mesh = cylinder
+    var red := StandardMaterial3D.new()
+    red.albedo_color = Color("d81e2a")
+    red.emission_enabled = true
+    red.emission = Color("ff2a2a")
+    red.emission_energy_multiplier = 0.9
+    button.material_override = red
+    button.name = "ContractButton"
+    button.position = Vector3(0, 0.255, 0)
+    contract_console.add_child(button)
+    var label := Label3D.new()
+    label.text = "YAKUZA CONTRACT\nF · start"
+    label.modulate = Color("ff6a6a")
+    label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    label.position = Vector3(0, 1.0, 0)
+    contract_console.add_child(label)
+
+
+func _on_contract_console(_actor: Node) -> bool:
+    var result := start_contract()
+    if not result.ok:
+        var why: String = {"NO_WEAPONS": "put at least one weapon in your loadout (safehouse arsenal)",
+                "HANDS_FULL": "put the package down first", "CONTRACT_ACTIVE": "a contract is already running"}.get(
+                result.code, result.code)
+        _feedback("CONTRACT NOT STARTED · %s" % why, 2.5)
+    return result.ok
 
 
 func _console_label(target: Node3D, text: String) -> void:
@@ -735,7 +800,8 @@ func _setup_hud() -> void:
             + "1/2/3 slots (repeat = holster)  |  CLICK attack  |  RIGHT CLICK aim / 2 barrels / katana guard  |  R reload\n" \
             + "Q ultimate (DEAD EYE: CLICK mark, Q fire)  |  MOUSE look  |  ESC pause and options\n" \
             + "WEAPONS ON THE FLOOR: F pick up into the selected slot  |  ULTIMATES CONSOLE: F switch / Q activate\n" \
-            + "DIFFICULTY CONSOLE: F change (restarts the attempt)  |  SAFEHOUSE (west door): PC / ARSENAL / WORKBENCH with F\n" \
+            + "DIFFICULTY CONSOLE: F change (restarts the attempt)  |  RED BUTTON: F start the contract\n" \
+            + "SAFEHOUSE (west door): PC / ARSENAL / WORKBENCH with F\n" \
             + "F1 hide this help  |  F10 PSX effect"
     if settings.first_launch:
         # H22 · onboarding while no options file exists (opening the game writes nothing, B4); it goes away

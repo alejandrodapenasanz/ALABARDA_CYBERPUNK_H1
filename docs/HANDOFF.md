@@ -1,5 +1,9 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+## D-108 · Botón del contrato en la sala gris · 2026-12-29
+
+Consola `contract_console` de `main.gd` en (-8, 4), con botón rojo: F inicia o continúa el contrato (`start_contract`). 217 unitarias, suite del contrato y estático PASS; integración completa sin confirmar (detenida a petición del creador).
+
 ## D-107 · Niveles del contrato · 2026-12-29
 
 Cinco niveles en greybox jugable (`scripts/world/levels/`, kit de nivel en `ContractFloor`, `ContractRun` por nivel) y diseño en [CONTRACT_LEVEL_DESIGN](CONTRACT_LEVEL_DESIGN.md). Morir reinicia el nivel; el progreso por nivel se guarda en `contracts.progress`. Godot 4.7.2: 217 unitarias + 313 integración, importación, arranque y estático PASS.

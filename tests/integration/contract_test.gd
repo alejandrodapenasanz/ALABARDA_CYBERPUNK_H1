@@ -248,6 +248,40 @@ func test_death_fails_the_attempt_and_the_next_attempt_restarts_on_floor_1() -> 
     assert_int(retry.game_state.credits()).is_equal(2000)  # nothing paid, nothing lost
 
 
+## D-108 · The red button of the grey room starts the contract with F, like the safehouse board.
+func test_grey_room_red_button_starts_the_contract() -> void:
+    var game = await _game(false)
+    var button: ActionConsole = game.contract_console
+    assert_object(button).is_not_null()
+    assert_object(button.find_child("ContractButton", false, false)).is_not_null()
+    assert_bool(game.hideout.contains(button.global_position)).is_false()  # in the grey room, not the safehouse
+    await _stand_facing(game, button.global_position + Vector3(0, -0.3, 1.6), button.global_position)
+    assert_object(game.player.focused_interactable).is_same(button)
+    await get_tree().process_frame
+    assert_str(game.hud_prompt.text).contains("YAKUZA CONTRACT")
+    Input.parse_input_event(World.key_event(KEY_F, true))
+    Input.flush_buffered_events()
+    await _frames(2)
+    Input.parse_input_event(World.key_event(KEY_F, false))
+    Input.flush_buffered_events()
+    assert_bool(button.last_success).is_true()
+    assert_bool(Main.contract_session.get("active", false)).is_true()
+    assert_int(int(Main.contract_session.level)).is_equal(1)
+    assert_float(game.restart_left).is_greater(0.0)
+    game.restart_left = -1.0
+    var contract_game = await _game()
+    assert_object(contract_game.contract).is_not_null()
+    assert_int(contract_game.contract.run.floor).is_equal(1)
+    # P-011 still applies: an empty loadout is refused and nothing starts
+    contract_game.free()
+    Main.contract_session = {}
+    var empty = await _game(false)
+    assert_bool(empty.game_state.set_loadout(["", "", ""]).ok).is_true()
+    Main.contract_session = {}
+    assert_bool(empty.contract_console.action.call(empty.player)).is_false()
+    assert_bool(Main.contract_session.is_empty()).is_true()
+
+
 func test_abandon_returns_to_the_safehouse_without_reward() -> void:
     var game = await _game()
     assert_bool(game.abandon_contract()).is_true()
