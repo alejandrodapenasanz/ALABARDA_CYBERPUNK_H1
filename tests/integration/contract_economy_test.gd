@@ -42,7 +42,7 @@ func _frames(count: int) -> void:
 
 
 func _game(in_contract: bool = true) -> Node:
-    Main.contract_session = {"active": true} if in_contract else {}
+    Main.contract_session = {"active": true, "level": ContractRun.LEVEL_COUNT} if in_contract else {}  # D-107: the tower
     var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
     var game := scene.instantiate()
     game.capture_mouse_on_start = false
@@ -56,7 +56,7 @@ func _game(in_contract: bool = true) -> Node:
 
 ## Every floor up to the boss (combat-floor guards left alive, so FLOOR CLEARED is lost), arena, boss down.
 func _win(game: Node) -> void:
-    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+    for from_floor in range(ContractRun.TOWER_FIRST_FLOOR, ContractRun.BOSS_FLOOR):
         game.contract.use_elevator(from_floor)
     game.player.global_position = game.contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
     await _frames(3)
@@ -103,9 +103,9 @@ func test_victory_pays_the_breakdown_once_and_shows_it() -> void:
 func test_detection_alarm_and_healing_remove_their_bonus() -> void:
     var game = await _game()
     var run: ContractRun = game.contract.run
-    run.mark_detected(ContractRun.GHOST_FLOOR)
+    run.carry({"ghost_failed": true})  # D-107: the bathhouse (level 1) was not a ghost run
     run.mark_general_alarm()
-    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+    for from_floor in range(ContractRun.TOWER_FIRST_FLOOR, ContractRun.BOSS_FLOOR):
         game.contract.use_elevator(from_floor)
     game.player.global_position = game.contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
     await _frames(3)
@@ -124,7 +124,7 @@ func test_detection_alarm_and_healing_remove_their_bonus() -> void:
 
 func test_defeat_and_abandon_pay_nothing() -> void:
     var game = await _game()
-    game.contract.use_elevator(1)
+    game.contract.use_elevator(ContractRun.TOWER_FIRST_FLOOR)
     game.player.take_damage(500)
     assert_int(game.contract.run.outcome).is_equal(ContractRun.Outcome.FAILED)
     assert_int(game.game_state.credits()).is_equal(2000)

@@ -31,8 +31,8 @@ func after_test() -> void:
     Fixture.cleanup(save_dir)
 
 
-func _game(in_contract: bool) -> Node:
-    Main.contract_session = {"active": true} if in_contract else {}
+func _game(in_contract: bool, level: int = 1) -> Node:
+    Main.contract_session = {"active": true, "level": level} if in_contract else {}
     var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
     var game := scene.instantiate()
     game.capture_mouse_on_start = false
@@ -45,27 +45,34 @@ func _game(in_contract: bool) -> Node:
     return game
 
 
+## D-107 · The bathhouse level is the ninjas' level (2 + 3 + the dojo's 8, Kage apart); the tower keeps the
+## D-106 ninja on each of its old floors.
 func test_ninjas_are_mixed_with_the_guards_on_every_floor() -> void:
-    var game = await _game(true)
-    var contract: YakuzaContract = game.contract
-    var total := 0
-    for floor in contract.floors:
-        var ninjas := floor.enemies.filter(func(e): return e is NinjaEnemy)
-        var guards := floor.enemies.filter(func(e): return not e is NinjaEnemy)
-        assert_int(ninjas.size()).override_failure_message("floor %d has no ninja" % floor.index).is_greater(0)
-        assert_int(guards.size()).override_failure_message("floor %d has no guard" % floor.index).is_greater(0)
-        for ninja in ninjas:
-            assert_str(ninja.archetype.display_name).is_equal("NINJA")
-            assert_bool(floor.network.enemies.has(ninja)).is_true()
-        total += ninjas.size()
-    assert_int(total).is_equal(5)
+    for case in [[1, [2, 3, 8]], [ContractRun.LEVEL_COUNT, [0, 1, 1, 1]]]:
+        var game = await _game(true, case[0])
+        var counts: Array = []
+        for floor in game.contract.floors:
+            var ninjas: Array = floor.enemies.filter(func(e): return e is NinjaEnemy)
+            var guards: Array = floor.enemies.filter(func(e): return not e is NinjaEnemy)
+            assert_int(guards.size()).override_failure_message("floor %d has no guard" % floor.index).is_greater(0)
+            for ninja in ninjas:
+                assert_str(ninja.archetype.display_name).is_equal("NINJA")
+                assert_bool(floor.network.enemies.has(ninja)).is_true()
+            counts.append(ninjas.size())
+        assert_array(counts).is_equal(case[1])
+        game.free()
+        nodes.clear()
 
 
 func test_drug_packs_lie_on_surfaces_of_the_contract_rooms() -> void:
     var game = await _game(true)
     var floors: Array = game.contract.floors
     var counts := floors.map(func(f): return f.find_children("DrugPack*", "Node3D", false, false).size())
-    assert_array(counts).is_equal([5, 2, 0, 4])
+    assert_array(counts).is_equal([5, 2, 0])  # D-107: sento, service floor, dojo
+    var tower = await _game(true, ContractRun.LEVEL_COUNT)
+    var tower_counts: Array = tower.contract.floors.map(func(f): return f.find_children("DrugPack*", "Node3D", false, false).size())
+    assert_array(tower_counts).is_equal([0, 2, 0, 4])  # lobby, offices, servers, boss
+    floors.append_array(tower.contract.floors)
     for floor in floors:
         for pack: Node3D in floor.find_children("DrugPack*", "Node3D", false, false):
             # lying flat: thinner than wide, never below the surface it was put on

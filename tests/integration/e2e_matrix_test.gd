@@ -1,7 +1,8 @@
 extends GdUnitTestSuite
 ## B7 · H22 · End-to-end matrix in the three difficulties, through the real game loop and scene reloads:
-## safehouse → arsenal loadout and ultimate (different per difficulty) → contract board → floor 1 →
-## elevator (energy 150) → floor 2 cleared → floor 3 → boss → payout → back to the safehouse → reopen.
+## safehouse → arsenal loadout and ultimate (different per difficulty) → contract board → level 1 →
+## elevator (energy 150) → each level's target and exit (D-107, one reload per level) → tower: combat
+## floor cleared → boss → payout → back to the safehouse → reopen.
 ## Checks the saved state after every reload and that no step leaves the player stuck (input enabled,
 ## alive, pause menu usable). Difficulty data must stay ordered easy < normal < hard everywhere.
 
@@ -73,6 +74,56 @@ func _kill(target: Node, attacker: Node) -> void:
     target.health.apply_damage(DamageInfo.create(99999, DamageInfo.HITSCAN, attacker))
 
 
+## D-087 · every contract attempt opens with the intro (fixed camera, no control); the player skips it.
+func _skip_briefing(game: Node) -> void:
+    assert_object(game.briefing).is_not_null()
+    assert_bool(game.player.input_enabled).is_false()
+    game.briefing.dialog.skip()
+    for i in range(240):
+        if game.briefing == null:
+            break
+        await get_tree().process_frame
+    assert_object(game.briefing).is_null()
+
+
+## D-107 · Climbs the level, cuts the finger (its target), takes the exit and reloads into the next level.
+func _clear_level(game: Node, difficulty: String) -> Node:
+    var contract: YakuzaContract = game.contract
+    var level := contract.run.level
+    while contract.run.next_floor() != 0:
+        assert_bool(contract.use_elevator(contract.run.floor)).is_true()
+        await _frames(3)
+        await _assert_not_stuck(game, "floor %d %s" % [contract.run.floor, difficulty])
+    if contract.target == null:
+        # the bathhouse: Kage only steps in once three of the dojo's five shadows have fallen
+        for enemy: Enemy in contract.current_floor().enemies.duplicate():
+            if contract.target != null:
+                break
+            if not enemy.is_dead():
+                _kill(enemy, game.player)
+                await _frames(1)
+    assert_object(contract.target).override_failure_message("level %d target" % level).is_not_null()
+    assert_bool(contract.exit_level()).is_false()  # the exit needs the finger first
+    _kill(contract.target, game.player)
+    await _frames(2)
+    assert_bool(contract.run.target_down).is_true()
+    assert_bool(contract.exit_level()).is_true()
+    assert_int(int(game.game_state.contract_progress().get("level", 0))).is_equal(level + 1)
+    assert_str(String(game.game_state.contract_progress().difficulty)).is_equal(difficulty)
+    var before := reloads
+    assert_float(game.restart_left).is_greater(0.0)
+    game.restart_left = 0.01
+    await _frames(3)
+    assert_int(reloads).is_equal(before + 1)
+    var next = await _attempt()
+    assert_int(next.contract.run.level).is_equal(level + 1)
+    assert_int(next.contract.run.floor).is_equal(ContractRun.level_first_floor(level + 1))
+    assert_str(next.contract.run.difficulty_id).is_equal(difficulty)
+    await _skip_briefing(next)
+    await _assert_not_stuck(next, "level %d %s" % [level + 1, difficulty])
+    return next
+
+
 func test_full_loop_in_the_three_difficulties() -> void:
     var config: ContractConfig = load(YakuzaContract.CONFIG_PATH)
     var expected_credits := SaveData.STARTING_CREDITS
@@ -112,23 +163,20 @@ func test_full_loop_in_the_three_difficulties() -> void:
         assert_int(contract.run.floor).is_equal(1)
         assert_str(String(game.player.weapon_slots.loadout[completed % 3])).is_equal(loadout[completed % 3])
         assert_str(String(game.player.ultimate.equipped)).is_equal(ultimates[difficulty])
-        # D-087 · every contract attempt opens with the intro (fixed camera, no control); the player skips it
-        assert_object(game.briefing).is_not_null()
-        assert_bool(game.player.input_enabled).is_false()
-        game.briefing.dialog.skip()
-        for i in range(240):
-            if game.briefing == null:
-                break
-            await get_tree().process_frame
-        assert_object(game.briefing).is_null()
+        await _skip_briefing(game)
         await _assert_not_stuck(game, "floor 1 " + difficulty)
         game.player.energy.set_energy(10.0)
         assert_bool(contract.use_elevator(1)).is_true()
         assert_float(game.player.energy.energy).is_equal(150.0)
         await _frames(3)
         await _assert_not_stuck(game, "floor 2 " + difficulty)
-        # D-090 · bathhouse (floor 1) → tower: offices, then the combat floor cleared, then the boss
-        for from_floor in range(2, ContractRun.COMBAT_FLOOR):
+        # D-107 · levels 1-4: climb, cut the finger, take the exit; the next level is the next attempt
+        for level in range(1, ContractRun.LEVEL_COUNT):
+            game = await _clear_level(game, difficulty)
+        contract = game.contract
+        assert_int(contract.run.level).is_equal(ContractRun.LEVEL_COUNT)
+        # the tower: lobby and offices, then the combat floor cleared, then the boss
+        for from_floor in range(ContractRun.TOWER_FIRST_FLOOR, ContractRun.COMBAT_FLOOR):
             assert_bool(contract.use_elevator(from_floor)).is_true()
             await _frames(3)
             await _assert_not_stuck(game, "floor %d %s" % [from_floor + 1, difficulty])
@@ -162,6 +210,7 @@ func test_full_loop_in_the_three_difficulties() -> void:
         game.result_panel.continue_requested.emit()
         assert_bool(Main.contract_session.is_empty()).is_true()
         assert_bool(Main.respawn_in_hideout).is_true()
+        assert_dict(game.game_state.contract_progress()).is_empty()  # the finished contract leaves no level saved
     # 4 · reopen: everything persisted
     Main.respawn_in_hideout = false
     var reopened = await _attempt()
@@ -173,7 +222,7 @@ func test_full_loop_in_the_three_difficulties() -> void:
     assert_bool(state.has_trophy("yakuza_boss")).is_true()
     assert_int(state.data.trophies.size()).is_equal(2)
     assert_str(state.saved_ultimate()).is_equal("dead_eye")
-    assert_int(reloads).is_equal(6)  # accept + return, three times
+    assert_int(reloads).is_equal(18)  # accept + four level exits + return, three times
     await _assert_not_stuck(reopened, "reopen")
 
 

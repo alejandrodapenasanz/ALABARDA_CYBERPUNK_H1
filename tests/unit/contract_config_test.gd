@@ -77,8 +77,15 @@ func test_invalid_configs_are_detected() -> void:
 
 
 func test_all_objectives_can_be_achieved_in_one_run() -> void:
-    var run := ContractRun.start("normal", "one-run")
-    for to_floor in range(2, ContractRun.BOSS_FLOOR + 1):
+    # D-107 · the contract is five attempts: the bathhouse (ghost) carried into the tower
+    var bath := ContractRun.start("normal", "one-run")
+    for to_floor in range(2, ContractRun.level_last_floor(1) + 1):
+        assert_bool(bath.ride_elevator(to_floor, 0)).is_true()
+    bath.mark_target_down()
+    assert_bool(bath.complete_level()).is_true()
+    var run := ContractRun.start("normal", "one-run-tower", ContractRun.LEVEL_COUNT)
+    run.carry(bath.progress_after_level())
+    for to_floor in range(ContractRun.TOWER_FIRST_FLOOR + 1, ContractRun.BOSS_FLOOR + 1):
         assert_bool(run.ride_elevator(to_floor, 0)).is_true()  # combat floor left cleared
     run.start_boss_fight()
     assert_bool(run.win()).is_true()
@@ -95,13 +102,14 @@ func test_only_a_victory_has_objectives_to_pay() -> void:
     var abandoned := ContractRun.start("hard", "a")
     abandoned.abandon()
     assert_array(abandoned.completed_objectives()).is_empty()
-    var stained := ContractRun.start("easy", "s")
-    stained.mark_detected(1)
+    var stained := ContractRun.start("easy", "s", ContractRun.LEVEL_COUNT)
+    stained.carry({"ghost_failed": true})  # D-107: spotted in the bathhouse, three levels ago
     stained.mark_general_alarm()
-    stained.ride_elevator(2)
-    stained.ride_elevator(3, 2)
+    stained.ride_elevator(ContractRun.TOWER_FIRST_FLOOR + 1)
+    stained.ride_elevator(ContractRun.COMBAT_FLOOR)
+    stained.ride_elevator(ContractRun.BOSS_FLOOR, 2)
     stained.start_boss_fight()
     stained.mark_boss_heal()
-    stained.win()
+    assert_bool(stained.win()).is_true()
     assert_array(stained.completed_objectives()).is_empty()
     assert_dict(_config().payout("easy", stained.completed_objectives())).is_equal({"base": 800, "bonuses": [], "total": 800})

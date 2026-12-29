@@ -42,7 +42,7 @@ func _frames(count: int) -> void:
 
 
 func _game(in_contract: bool = true) -> Node:
-    Main.contract_session = {"active": true} if in_contract else {}
+    Main.contract_session = {"active": true, "level": ContractRun.LEVEL_COUNT} if in_contract else {}  # D-107: the tower
     var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
     var game := scene.instantiate()
     game.capture_mouse_on_start = false
@@ -56,7 +56,7 @@ func _game(in_contract: bool = true) -> Node:
 
 ## Rides to floor 3 and walks the player through the gate into the arena.
 func _enter_arena(game: Node) -> void:
-    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+    for from_floor in range(ContractRun.TOWER_FIRST_FLOOR, ContractRun.BOSS_FLOOR):
         game.contract.use_elevator(from_floor)
     game.player.global_position = game.contract.floor_node(ContractRun.BOSS_FLOOR).to_world(Vector3(0, 1.0, 3.0))
     await _frames(3)
@@ -74,7 +74,7 @@ func test_fight_starts_only_at_the_arena_gate() -> void:
     var game = await _game()
     var boss: YakuzaBoss = game.contract.boss
     assert_object(boss).is_not_null()
-    for from_floor in range(1, ContractRun.BOSS_FLOOR):
+    for from_floor in range(ContractRun.TOWER_FIRST_FLOOR, ContractRun.BOSS_FLOOR):
         game.contract.use_elevator(from_floor)
     await _frames(30)  # in the antechamber
     assert_int(boss.state).is_equal(YakuzaBoss.State.INACTIVE)
@@ -144,7 +144,7 @@ func test_defeat_records_nothing_and_the_retry_boss_is_clean() -> void:
     assert_int(fresh.state).is_equal(YakuzaBoss.State.INACTIVE)
     assert_int(fresh.phase).is_equal(1)
     assert_float(fresh.health.health).is_equal(fresh.health.max_health)
-    assert_int(retry.contract.run.floor).is_equal(1)
+    assert_int(retry.contract.run.floor).is_equal(ContractRun.TOWER_FIRST_FLOOR)  # D-107: the tower restarts
 
 
 func test_boss_is_beatable_in_the_three_difficulties() -> void:

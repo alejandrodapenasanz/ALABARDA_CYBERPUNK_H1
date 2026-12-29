@@ -40,8 +40,8 @@ func _frames(count: int) -> void:
         await get_tree().process_frame
 
 
-func _game() -> Node:
-    Main.contract_session = {"active": true}
+func _game(level: int = 1) -> Node:
+    Main.contract_session = {"active": true, "level": level}
     var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
     var game := scene.instantiate()
     game.capture_mouse_on_start = false
@@ -171,8 +171,10 @@ func test_office_pack_furnishes_the_intro_and_the_tower() -> void:
     assert_float(briefing.chair.position.z).is_less(briefing.HEAD.z)
     assert_int(briefing.find_children("*", "Light3D", true, false).size()).is_equal(1)
     var contract: YakuzaContract = game.contract
+    var tower: Node = await _game(ContractRun.LEVEL_COUNT)  # D-107: the tower is level 5
+    var tower_contract: YakuzaContract = tower.contract
     for index in [1, ContractRun.OFFICE_FIRST_FLOOR, ContractRun.BOSS_FLOOR]:
-        var floor_node := contract.floor_node(index)
+        var floor_node := contract.floor_node(index) if index == 1 else tower_contract.floor_node(index)
         var pieces := 0
         for child in floor_node.get_children():
             if child.has_meta("model"):
@@ -184,6 +186,6 @@ func test_office_pack_furnishes_the_intro_and_the_tower() -> void:
         assert_int(pieces).is_greater(10)
     for model in ["conference_desk", "office_chair_fancy", "couch_red", "book_case_with_back"]:
         var found := false
-        for child in contract.floor_node(ContractRun.BOSS_FLOOR).get_children():
+        for child in tower_contract.floor_node(ContractRun.BOSS_FLOOR).get_children():
             found = found or (child.has_meta("model") and child.get_meta("model") == model)
         assert_bool(found).override_failure_message("boss floor lacks " + model).is_true()
