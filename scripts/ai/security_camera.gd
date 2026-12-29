@@ -166,6 +166,8 @@ func step(delta: float) -> void:
     var player := _target_player()
     var point: Variant = EnemyPerception.visible_player_point(get_world_3d().direct_space_state, lens_position(),
             view_forward(), player, config.camera_fov_deg, config.camera_range_m)
+    if point != null and PublicZone.blends_in(get_tree(), player):
+        point = null  # D-107 · customers on the public floor are not suspects
     sees_player = point != null
     if sees_player:
         var distance := lens_position().distance_to(point)

@@ -20,16 +20,29 @@ extends RefCounted
 ##   boss_no_heal      boss defeated without manual healing (E) during the boss fight
 ## They are compatible with each other (stealth in the bathhouse, combat in the tower): no contradictory
 ## pairs. Ids never change (save keys, D-078); only the floor each one measures.
+##
+## D-107 · Five levels of about 30 minutes (CONTRACT_LEVEL_DESIGN): bathhouse, casino, Red Lotus club,
+## hospital and tower. Floors keep one global number across the contract (1..FLOOR_COUNT) and each level
+## owns a consecutive block of them. An attempt is ONE level: it starts on that level's first floor, the
+## elevators only climb inside the level and the level's last floor has an exit that opens once the level
+## target (the lieutenant, a finger of Kuroda's hand) is down. A death restarts the level, never the whole
+## contract; a completed level is saved (GameState contract progress) and carries the contract-wide
+## objective state (`carried_*`) into the next level's attempt. The tower (level 5) ends with the boss.
 
-enum Outcome { ACTIVE, WON, FAILED, ABANDONED }
+enum Outcome { ACTIVE, WON, FAILED, ABANDONED, LEVEL_COMPLETE }
 
-const FLOOR_COUNT := 4
+const LEVEL_COUNT := 5
+## Floors of each level, in order: bathhouse 3, casino 3, Red Lotus 3, hospital 3, tower 4.
+const LEVEL_FLOORS: Array[int] = [3, 3, 3, 3, 4]
+const FLOOR_COUNT := 16
 ## Floor measured by ghost_floor_1: the first floor of the bathhouse.
 const GHOST_FLOOR := 1
-## First floor of the office tower: arriving there is a change of building (D-087 §6, it starts calm).
-const OFFICE_FIRST_FLOOR := 2
-## Floor measured by floor_2_cleared (the tower's combat floor).
-const COMBAT_FLOOR := 3
+## First floor of the tower (level 5): the attempt of the last level starts there.
+const TOWER_FIRST_FLOOR := 13
+## First floor of the office tower kept for the briefing and older callers: the tower's offices.
+const OFFICE_FIRST_FLOOR := 14
+## Floor measured by floor_2_cleared (the tower's combat floor, the servers).
+const COMBAT_FLOOR := 15
 ## Antechamber and arena of the boss: always the last floor.
 const BOSS_FLOOR := FLOOR_COUNT
 const GHOST_FLOOR_1 := "ghost_floor_1"
@@ -53,16 +66,100 @@ var floor_2_cleared := false
 var boss_fight_started := false
 var boss_fight_healed := false
 var kills := 0
-## Order of floor arrivals (1, 2, 3, 4): proves no floor was skipped or revisited.
+## Order of floor arrivals inside the level: proves no floor was skipped or revisited.
 var floor_history: Array[int] = [1]
+## D-107 · Level of this attempt (1..LEVEL_COUNT).
+var level := 1
+## Keys picked up in this attempt (id → true): keycards that open doors and elevators.
+var keys: Dictionary = {}
+## Optional intel files read in this attempt (id → true).
+var intel: Dictionary = {}
+## The level target (lieutenant) is down: the level exit opens.
+var target_down := false
+## Contract-wide objective state carried from the levels already completed (saved progress).
+var carried_general_alarm := false
+var carried_ghost_failed := false
+var carried_kills := 0
+var carried_seconds := 0.0
 
 
-static func start(difficulty: String, id: String = "") -> ContractRun:
+static func start(difficulty: String, id: String = "", start_level: int = 1) -> ContractRun:
     var run := ContractRun.new()
     run.difficulty_id = difficulty if SaveData.DIFFICULTIES.has(difficulty) else SaveData.DEFAULT_DIFFICULTY
     run.started_msec = Time.get_ticks_msec()
     run.attempt_id = id if id != "" else "%d-%d-%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec(), randi()]
+    run.level = clampi(start_level, 1, LEVEL_COUNT)
+    run.floor = level_first_floor(run.level)
+    run.floor_history = [run.floor]
     return run
+
+
+static func level_first_floor(level_index: int) -> int:
+    var first := 1
+    for i in range(clampi(level_index, 1, LEVEL_COUNT) - 1):
+        first += LEVEL_FLOORS[i]
+    return first
+
+
+static func level_last_floor(level_index: int) -> int:
+    return level_first_floor(level_index) + LEVEL_FLOORS[clampi(level_index, 1, LEVEL_COUNT) - 1] - 1
+
+
+static func level_of(floor_index: int) -> int:
+    for level_index in range(1, LEVEL_COUNT + 1):
+        if floor_index <= level_last_floor(level_index):
+            return level_index
+    return LEVEL_COUNT
+
+
+## Applies the saved progress of the contract (levels already completed) to this attempt.
+func carry(progress: Dictionary) -> void:
+    carried_general_alarm = bool(progress.get("general_alarm", false))
+    carried_ghost_failed = bool(progress.get("ghost_failed", false))
+    carried_kills = int(progress.get("kills", 0))
+    carried_seconds = float(progress.get("seconds", 0.0))
+
+
+## Progress to save when this level is complete: the next level and the contract-wide state so far.
+func progress_after_level() -> Dictionary:
+    return {"level": level + 1, "difficulty": difficulty_id,
+            "general_alarm": general_alarm or carried_general_alarm,
+            "ghost_failed": carried_ghost_failed or (level == level_of(GHOST_FLOOR) and floor_1_detected),
+            "kills": carried_kills + kills, "seconds": carried_seconds + elapsed_s()}
+
+
+func is_last_floor_of_level() -> bool:
+    return floor == level_last_floor(level)
+
+
+## The exit of the level's last floor (not the tower: the boss ends it). Needs the target down.
+func complete_level() -> bool:
+    if not is_active() or level >= LEVEL_COUNT or not is_last_floor_of_level() or not target_down:
+        return false
+    outcome = Outcome.LEVEL_COMPLETE
+    ended_msec = Time.get_ticks_msec()
+    return true
+
+
+func mark_target_down() -> void:
+    if is_active():
+        target_down = true
+
+
+func has_key(id: String) -> bool:
+    return keys.has(id)
+
+
+func add_key(id: String) -> void:
+    if is_active():
+        keys[id] = true
+
+
+func add_intel(id: String) -> bool:
+    if not is_active() or intel.has(id):
+        return false
+    intel[id] = true
+    return true
 
 
 func is_active() -> bool:
@@ -71,7 +168,7 @@ func is_active() -> bool:
 
 ## Next floor reachable by the elevator of the current floor (0 = none: the last floor has no elevator up).
 func next_floor() -> int:
-    return floor + 1 if floor < FLOOR_COUNT else 0
+    return floor + 1 if floor < level_last_floor(level) else 0
 
 
 ## Elevator ride: only to the next floor up (P-013, D-055). Returns false (nothing changes) otherwise.
@@ -160,11 +257,11 @@ func resume_clock() -> void:
 func objective_status(id: String) -> String:
     match id:
         GHOST_FLOOR_1:
-            if floor_1_detected:
+            if floor_1_detected or carried_ghost_failed:
                 return "failed"
             return "done" if floor > GHOST_FLOOR else "pending"
         NO_GENERAL_ALARM:
-            if general_alarm:
+            if general_alarm or carried_general_alarm:
                 return "failed"
             return "done" if outcome == Outcome.WON else "pending"
         FLOOR_2_CLEARED:

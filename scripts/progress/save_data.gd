@@ -21,6 +21,9 @@ extends RefCounted
 ## B6 (H20/H21) · schema 3 adds `contracts`: {completed, by_difficulty{easy,normal,hard}, last{}} — the
 ## record of won contracts (the last breakdown is shown on the PC). Rewards themselves are the trophies,
 ## flags and credits written by GameState.complete_contract in the same transaction.
+## D-107 · optional `contracts.progress` {level, difficulty, general_alarm, ghost_failed, kills, seconds}: the
+## next level of the contract in progress (levels completed so far are kept between sessions). Absent = no
+## contract in progress. An invalid entry is dropped with a repair notice, never rejecting the whole save.
 
 const SCHEMA_VERSION := 3
 const STARTING_CREDITS := 2000
@@ -383,6 +386,12 @@ static func _from_current(dict: Dictionary) -> Dictionary:
     data.contracts = {"completed": int(record.completed), "by_difficulty": {}, "last": (record.last as Dictionary).duplicate(true)}
     for difficulty in DIFFICULTIES:
         data.contracts.by_difficulty[difficulty] = int(record.by_difficulty.get(difficulty, 0))
+    if record.has("progress"):
+        var progress := normalized_progress(record.progress)
+        if progress.is_empty():
+            data.repairs.append("REPAIRED contract progress (invalid, dropped)")
+        else:
+            data.contracts.progress = progress
     # The three initial weapons can never be lost: guarantees the game stays playable without credits.
     for id in initial_weapon_ids():
         if data.item_state(data.weapons, id) != OWNED:
@@ -419,6 +428,24 @@ static func _check_contracts(record: Variant) -> String:
     if not record.get("last") is Dictionary:
         return "last must be an object"
     return ""
+
+
+## D-107 · Validated copy of a contract progress entry ({} when it is not valid).
+static func normalized_progress(value: Variant) -> Dictionary:
+    if not value is Dictionary:
+        return {}
+    var entry: Dictionary = value
+    if not _is_whole(entry.get("level")) or int(entry.level) < 2 or int(entry.level) > 5:
+        return {}
+    if not DIFFICULTIES.has(entry.get("difficulty")):
+        return {}
+    var kills: Variant = entry.get("kills", 0)
+    var seconds: Variant = entry.get("seconds", 0.0)
+    if not _is_whole(kills) or int(kills) < 0 or not (seconds is float or seconds is int) or float(seconds) < 0.0:
+        return {}
+    return {"level": int(entry.level), "difficulty": String(entry.difficulty),
+            "general_alarm": bool(entry.get("general_alarm", false)), "ghost_failed": bool(entry.get("ghost_failed", false)),
+            "kills": int(kills), "seconds": float(seconds)}
 
 
 static func _is_whole(value: Variant) -> bool:

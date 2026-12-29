@@ -44,7 +44,7 @@ static func build_floor_1(f: ContractFloor) -> void:
         _changing_room(f, side)
         _bath_hall(f, side)
     _staff_room(f)
-    f.elevator_cabin(Vector3(0, 0, -14.4), Vector3(0, 0, 1), true, 2)
+    f.elevator_cabin(Vector3(0, 0, -14.4), Vector3(0, 0, 1), true, 2, "staff_card")  # D-107 · staff keycard
     f.add_sign("STAFF ONLY", Vector3(0, 3.35, -12.85), 0.0, 30, Color("ffcf6a"))
     _security(f)
 
@@ -387,7 +387,8 @@ static func _security(f: ContractFloor) -> void:
     f.spawn_enemy(InfiltrationSector.TANK, [Vector3(-14, 0, 6.8), Vector3(-14, 0, -1.8), Vector3(-7, 0, -1.8),
             Vector3(-7, 0, 6.8)])
     f.spawn_enemy(InfiltrationSector.RANGED, [Vector3(-17.2, 0, -6.0), Vector3(-17.2, 0, -5.0)])
-    f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(17.0, 0, -10.5), Vector3(17.0, 0, -11.5)])
+    # D-107 · between the women's pool and the back wall (the D-106 spot by the sauna had no navigation path)
+    f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(4.0, 0, -14.4), Vector3(12.5, 0, -14.4)])
     f.spawn_enemy(InfiltrationSector.NINJA, [Vector3(-11, 0, -4.5), Vector3(-3, 0, -12.0), Vector3(3, 0, -12.0),
             Vector3(11, 0, -4.5)])
     var lobby_panel := f.add_panel(Vector3(-6.0, 1.2, LOBBY_Z + 0.4), Vector3.BACK)

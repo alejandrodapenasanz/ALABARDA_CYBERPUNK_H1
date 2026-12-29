@@ -573,6 +573,7 @@ func complete_contract(attempt_id: String, difficulty: String, breakdown: Dictio
             if not draft.trophies.has(trophy):
                 draft.trophies.append(trophy)
         draft.flags[SHURIKEN_FLAG] = true
+        draft.contracts.erase("progress")  # D-107 · the contract is over: no level left in progress
         draft.credits += total
         draft.contracts.completed = int(draft.contracts.completed) + 1
         draft.contracts.by_difficulty[difficulty] = int(draft.contracts.by_difficulty.get(difficulty, 0)) + 1
@@ -580,6 +581,22 @@ func complete_contract(attempt_id: String, difficulty: String, breakdown: Dictio
                 "base": int(breakdown.get("base", 0)), "bonuses": (breakdown.get("bonuses", []) as Array).duplicate(true),
                 "total": total, "seconds": int(info.get("seconds", 0)), "kills": int(info.get("kills", 0))}
         return {"ok": true, "delta": total, "code": "FIRST_BOSS" if first_boss else "OK"})
+
+
+## D-107 · A level of the contract is complete: saves the next level and the contract-wide state, keyed by
+## the attempt id (idempotent). The contract can be left and continued later from that level.
+func save_contract_progress(attempt_id: String, progress: Dictionary) -> Dictionary:
+    var clean := SaveData.normalized_progress(progress)
+    if attempt_id == "" or clean.is_empty():
+        return _result(false, "INVALID_PROGRESS")
+    return transact("contract-level-" + attempt_id, "contract_level", "level_%d" % clean.level, func(draft: SaveData) -> Dictionary:
+        draft.contracts.progress = clean
+        return {"ok": true, "delta": 0})
+
+
+## D-107 · Saved progress of the contract in progress ({} = none: it starts at level 1).
+func contract_progress() -> Dictionary:
+    return (data.contracts.get("progress", {}) as Dictionary).duplicate()
 
 
 func contracts_completed() -> int:

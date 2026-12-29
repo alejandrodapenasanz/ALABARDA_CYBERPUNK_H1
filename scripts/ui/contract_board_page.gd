@@ -46,11 +46,13 @@ const LISTING_TITLES := {
 	"normal": "Kagemori tower job (standard)",
 	"hard": "Kagemori tower job (full alert)",
 }
-const FLOOR_INTEL := {
-	ContractRun.GHOST_FLOOR: "Bathhouse. Guards, cameras, lots of steam.",
-	ContractRun.OFFICE_FIRST_FLOOR: "Clan offices. Quiet, if you are.",
-	ContractRun.COMBAT_FLOOR: "Server floor. They will be waiting.",
-	ContractRun.BOSS_FLOOR: "Top floor. The boss. That is the job.",
+## D-107 · one line per level of the contract (each level is a checkpoint of three or four floors).
+const LEVEL_INTEL := {
+	1: "Bathhouse. Steam, a dojo and five ninjas.",
+	2: "Casino. Keep your gun away on the floor.",
+	3: "Red Lotus club. Her cameras never sleep.",
+	4: "Central Hospital. Steel under the skin.",
+	5: "The tower. The boss. That is the job.",
 }
 const FEEDBACK: Array[Array] = [
 	["ronin_x", "+1", "paid in full, escrow released same nite. A+++ would do again"],
@@ -386,7 +388,7 @@ func _draw_home() -> void:
 				"listing_%s" % difficulty, _bold)
 		if difficulty == "hard" and int(_time * 2.0) % 2 == 0:
 			_hot_badge(row.position + Vector2(10 + width, 5))
-		var sub := "kagemori-gumi - 4 floors - bonus %s" % scale_text(float(config.bonus_scale.get(difficulty, 1.0)))
+		var sub := "kagemori-gumi - 5 levels - bonus %s" % scale_text(float(config.bonus_scale.get(difficulty, 1.0)))
 		_txt(row.position + Vector2(6, 28), sub, 9, MUTED)
 		if difficulty == current:
 			_txt(row.position + Vector2(cols[1] - 70, 28), "« your level", 9, HOT)
@@ -437,12 +439,12 @@ func _draw_listing(difficulty: String) -> void:
 	var lx := left.position.x + 8
 	var ly := left.position.y + 34
 	_txt(Vector2(lx, ly), "Target: the clan boss, top floor of the tower.", 10, TEXT)
-	for level in range(1, ContractRun.FLOOR_COUNT + 1):
-		_txt(Vector2(lx, ly + level * 14), "Floor %d:" % level, 10, TEXT, _bold)
-		_fit_txt(Vector2(lx + 56, ly + level * 14), FLOOR_INTEL.get(level, "?"), left.size.x - 70.0, 10, MUTED)
-	var rules_y := ly + (ContractRun.FLOOR_COUNT + 1) * 14 + 6
+	for level in range(1, ContractRun.LEVEL_COUNT + 1):
+		_txt(Vector2(lx, ly + level * 14), "Level %d:" % level, 10, TEXT, _bold)
+		_fit_txt(Vector2(lx + 56, ly + level * 14), LEVEL_INTEL.get(level, "?"), left.size.x - 70.0, 10, MUTED)
+	var rules_y := ly + (ContractRun.LEVEL_COUNT + 1) * 14 + 6
 	_fit_txt(Vector2(lx, rules_y), "Only a finished job pays. Die or walk away and you get nothing.", left.size.x - 16.0, 9, WARN)
-	_fit_txt(Vector2(lx, rules_y + 12), "Dying sends you back to floor 1. Every new win pays again.", left.size.x - 16.0, 9, MUTED)
+	_fit_txt(Vector2(lx, rules_y + 12), "Dying restarts the level. Finished levels are saved.", left.size.x - 16.0, 9, MUTED)
 	# Terms on the right.
 	var right := Rect2(MAIN_X + 350, top + 32, MAIN_W - 350, 150)
 	var terms := [
@@ -557,7 +559,7 @@ func _draw_dialog(h: float) -> void:
 	var profile := DifficultyProfile.load_profile(pending)
 	_txt(Vector2(tx, box.position.y + 44), "Order: %s (%s)" % [config.display_name, profile.display_name], 10, Color.BLACK, _bold)
 	_txt(Vector2(tx, box.position.y + 60), "Escrow holds the payment until the job is done.", 10, Color.BLACK)
-	_txt(Vector2(tx, box.position.y + 74), "You start on floor 1. No refunds. Continue?", 10, Color.BLACK)
+	_txt(Vector2(tx, box.position.y + 74), "You start on level %d. No refunds. Continue?" % int(terminal.game_state.contract_progress().get("level", 1)), 10, Color.BLACK)
 	var ok := Rect2(box.get_center().x - 84, box.end.y - 32, 76, 22)
 	_bevel(ok, Color("c0c0c0"))
 	_canvas.draw_rect(ok.grow(-3.0), Color.BLACK, false, 1.0)  # default button focus

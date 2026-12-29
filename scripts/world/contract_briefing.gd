@@ -44,6 +44,8 @@ const LINES: Array[String] = [
     "When the hand is open, go to the tower and take what is inside.",
 ]
 const SPEAKER := "THE CLIENT"
+## D-107 · Lines of this call (the client calls before every level); empty = the level-1 intro (LINES).
+var lines: Array[String] = []
 
 var camera: Camera3D
 var lamp: SpotLight3D
@@ -80,7 +82,7 @@ func _ready() -> void:
     add_child(layer)
     dialog = BriefingDialog.new()
     dialog.speaker = SPEAKER
-    dialog.lines = LINES
+    dialog.lines = lines if not lines.is_empty() else LINES
     layer.add_child(dialog)
     dialog.completed.connect(func(): _end(false))
     dialog.skip_requested.connect(func(): _end(true))

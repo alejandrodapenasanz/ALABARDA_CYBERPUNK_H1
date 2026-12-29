@@ -109,8 +109,12 @@ func display_name(id: StringName = equipped) -> String:
     return NAMES.get(id, String(id).to_upper())
 
 
+## D-107 · Set every frame by the contract while a jammer (counter-hacker) is near: no ultimate can start.
+var jammed := false
+
+
 func can_activate() -> bool:
-    return player != null and not is_active() and not player.is_dead() \
+    return player != null and not is_active() and not player.is_dead() and not jammed \
             and player.energy.has_at_least(config.ultimate_activation_min)
 
 

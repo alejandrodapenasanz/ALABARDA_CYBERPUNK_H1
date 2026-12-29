@@ -12,8 +12,10 @@ extends Node3D
 ## installed) respawns the player at the safehouse entrance.
 ## D-053 · PsxLook gives the whole game the PlayStation look requested by the creator (F10 toggles).
 ## B6 · H19 · The safehouse computer (CONTRATOS) starts the Yakuza contract: `contract_session` survives the
-## scene reload, so the next attempt builds the three-floor YakuzaContract and spawns the player on floor 1.
-## Dying inside restarts the contract on floor 1 (D-011); abandoning (or finishing) returns to the safehouse.
+## scene reload, so the next attempt builds the YakuzaContract of the session level and spawns the player on
+## its first floor. D-107 · five levels: dying restarts the current level; finishing a level saves the progress
+## and the next attempt is the next level; abandoning (or finishing the contract) returns to the safehouse,
+## and a contract left halfway continues from its saved level next time.
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const SWITCH_SCRIPT := preload("res://scripts/interaction/interactable_switch.gd")
@@ -22,6 +24,26 @@ const Hazards := preload("res://scripts/world/environment_hazards.gd")
 const RESTART_AFTER_DEATH_S := 3.0
 ## B6 · Seconds the victory breakdown stays on screen before returning to the safehouse (F skips).
 const RETURN_AFTER_WIN_S := 8.0
+## D-107 · Seconds between finishing a level (exit used, progress saved) and the next level's attempt.
+const LEVEL_ADVANCE_S := 4.0
+## D-107 · The client's call before each level (D-078: English). Level 1 keeps the D-100 intro.
+const LEVEL_BRIEFINGS := {
+    2: ["One finger. Kage's phone was still ringing when you left.",
+        "The casino on Kabuki Street launders every yen the clan makes. Goro Saito runs the tables.",
+        "Walk in as a customer. Keep your weapon away and nobody looks twice.",
+        "His count room is under the floor. Take his ring finger."],
+    3: ["Saito paid the Red Lotus for 'archive services'. Madame Ren keeps the clan's secrets on tape.",
+        "Police, judges, doctors. Half the city dances to her music.",
+        "The club is loud and full of customers. The music covers you; her cameras do not.",
+        "She knows you are coming. Make her regret knowing."],
+    4: ["Ren's tapes name the director of Central Hospital. A whole wing closed 'for works'.",
+        "That is where Ishida builds Kuroda's army. Steel under the skin.",
+        "Their netrunners can lock your tricks. Kill them first.",
+        "Ishida is the index finger. The one that points."],
+    5: ["The hand is open. Ishida's chip carries the tower codes.",
+        "Kuroda waits at the top, behind everything he has left.",
+        "Take the thumb, and this hand closes for good."],
+}
 
 ## B5 · Set right before a restart issued from the safehouse; read (and cleared) by the next attempt.
 static var respawn_in_hideout := false
@@ -204,7 +226,7 @@ func _ready() -> void:
     if not game_state.notices.is_empty():
         _feedback("SAVE · " + " · ".join(game_state.notices), 8.0)
     elif contract != null:
-        _feedback("YAKUZA CONTRACT · FLOOR 1 · %s" % DifficultyProfile.load_profile(run_state.difficulty_id).display_name, 3.0)
+        _feedback(_level_banner(), 3.0)
     elif resumed_in_hideout:
         _feedback("ATTEMPT RESTARTED IN THE SAFEHOUSE · changes applied", 2.5)
     if contract != null and briefing_enabled:
@@ -216,6 +238,7 @@ func _ready() -> void:
 ## floor 1 exactly as without the intro.
 func _start_briefing() -> void:
     briefing = ContractBriefing.new()
+    briefing.lines.assign(LEVEL_BRIEFINGS.get(contract.run.level, []))
     add_child(briefing)
     contract.hold(true)
     player.input_enabled = false
@@ -242,13 +265,22 @@ func _on_briefing_finished(_skipped: bool) -> void:
     briefing.queue_free()
     briefing = null
     _on_pc_view_changed(false)
-    _feedback("YAKUZA CONTRACT · FLOOR 1 · %s" % DifficultyProfile.load_profile(run_state.difficulty_id).display_name, 3.0)
+    _feedback(_level_banner(), 3.0)
 
 
-## B6 · H19 · Builds the contract tower for this attempt and puts the player on floor 1.
+## D-107 · "YAKUZA CONTRACT · LEVEL 2/5 · THE CASINO · NORMAL".
+func _level_banner() -> String:
+    return "YAKUZA CONTRACT · LEVEL %d/%d · %s · %s" % [contract.run.level, ContractRun.LEVEL_COUNT, contract.level_name(),
+            DifficultyProfile.load_profile(contract.run.difficulty_id).display_name]
+
+
+## B6 · H19 · Builds the contract level of this attempt and puts the player on its first floor (D-107).
 func _setup_contract() -> void:
     contract = YakuzaContract.new()
-    contract.run = ContractRun.start(run_state.difficulty_id)
+    var progress: Dictionary = contract_session.get("progress", {})
+    var difficulty := String(progress.get("difficulty", run_state.difficulty_id))
+    contract.run = ContractRun.start(difficulty, "", int(contract_session.get("level", 1)))
+    contract.run.carry(progress)
     contract.effects = run_state.effects
     contract.player = player
     add_child(contract)
@@ -260,8 +292,13 @@ func _setup_contract() -> void:
     contract.objective_failed.connect(func(id: String):
         _feedback("OBJECTIVE LOST: %s" % contract.objective_name(id), 2.5))
     contract.boss_fight_started.connect(func(): _feedback("BOSS ROOM · %s" % contract.boss.config.display_name, 2.0))
-    contract.boss.phase_changed.connect(func(_phase: int): _feedback("THE BOSS CHANGES PHASE!", 2.0))
+    if contract.boss != null:
+        contract.boss.phase_changed.connect(func(_phase: int): _feedback("THE BOSS CHANGES PHASE!", 2.0))
     contract.won.connect(_on_contract_won)
+    contract.notice.connect(func(text: String):
+        if text != "":
+            _feedback(text, 4.0))
+    contract.level_completed.connect(_on_level_completed)
     player.kill_confirmed.connect(func(_victim: HealthComponent, _gained: float): contract.run.add_kill())
 
 
@@ -280,9 +317,17 @@ func start_contract(difficulty: String = "") -> Dictionary:
         var changed := game_state.set_difficulty(difficulty)
         if not changed.ok:
             return {"ok": false, "code": changed.code}
-    contract_session = {"active": true}
+    # D-107 · a contract left halfway continues from its saved level, at the difficulty it was started with
+    var progress := game_state.contract_progress()
+    if not progress.is_empty() and progress.difficulty != game_state.data.difficulty:
+        game_state.set_difficulty(progress.difficulty)  # the attempt's effects use the saved setting
+    contract_session = {"active": true, "level": int(progress.get("level", 1)), "progress": progress}
     respawn_in_hideout = false
-    _feedback("YAKUZA CONTRACT ACCEPTED · %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name, 2.0)
+    if progress.is_empty():
+        _feedback("YAKUZA CONTRACT ACCEPTED · %s" % DifficultyProfile.load_profile(game_state.data.difficulty).display_name, 2.0)
+    else:
+        _feedback("YAKUZA CONTRACT · CONTINUING AT LEVEL %d · %s" % [progress.level,
+                DifficultyProfile.load_profile(progress.difficulty).display_name], 2.5)
     restart_left = 1.0
     return {"ok": true, "code": "OK"}
 
@@ -292,7 +337,7 @@ func start_contract(difficulty: String = "") -> Dictionary:
 func _on_contract_won(run: ContractRun) -> void:
     var breakdown := contract_breakdown(run)
     contract_result = game_state.complete_contract(run.attempt_id, run.difficulty_id, breakdown,
-            {"seconds": int(run.elapsed_s()), "kills": run.kills})
+            {"seconds": int(run.elapsed_s() + run.carried_seconds), "kills": run.kills + run.carried_kills})
     contract_result["breakdown"] = breakdown
     if contract_result.ok:
         _feedback("CONTRACT COMPLETE · TROPHY AND SHURIKENS (future weapon) UNLOCKED · +%d cr" % contract_result.delta, RETURN_AFTER_WIN_S)
@@ -300,6 +345,18 @@ func _on_contract_won(run: ContractRun) -> void:
         _feedback("CONTRACT COMPLETE · SAVE FAILED (%s)" % contract_result.code, RETURN_AFTER_WIN_S)
     contract_return_left = RETURN_AFTER_WIN_S
     result_panel.show_result(run, contract.config, breakdown, game_state.credits(), contract_result.ok)
+
+
+## D-107 · Level exit used with the target down: the progress is saved (next level, contract-wide state) and
+## the next attempt starts the next level.
+func _on_level_completed(run: ContractRun) -> void:
+    var progress := run.progress_after_level()
+    var saved := game_state.save_contract_progress(run.attempt_id, progress)
+    contract_session = {"active": true, "level": int(progress.level), "progress": SaveData.normalized_progress(progress)}
+    var next_name: String = YakuzaContract.LEVEL_NAMES[int(progress.level) - 1]
+    _feedback("LEVEL COMPLETE · %s CUT · NEXT: %s%s" % [YakuzaContract.FINGERS[run.level - 1], next_name,
+            "" if saved.ok else " · SAVE FAILED (%s)" % saved.code], LEVEL_ADVANCE_S + 1.0)
+    restart_left = LEVEL_ADVANCE_S
 
 
 ## H21 · Payout of a won run: base of its difficulty + bonuses of the objectives achieved in THIS attempt
@@ -795,7 +852,7 @@ func _on_player_died() -> void:
     crosshair.hide()
     if contract != null and not contract.run.fail():
         return  # the contract was already won (or left): its own flow returns to the safehouse
-    var where := "  //  the contract returns to FLOOR 1" if contract != null else ""
+    var where := "  //  LEVEL %d restarts" % contract.run.level if contract != null else ""
     _feedback("YOU DIED%s  //  restart in %d s" % [where, int(RESTART_AFTER_DEATH_S)], RESTART_AFTER_DEATH_S + 1.0)
     restart_left = RESTART_AFTER_DEATH_S
 

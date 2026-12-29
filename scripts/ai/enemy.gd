@@ -198,6 +198,9 @@ func _perceive(dt: float) -> void:
         sight_range *= SteamZone.vision_factor_between(get_tree(), eye_position(), player.global_position)
     var point: Variant = EnemyPerception.visible_player_point(get_world_3d().direct_space_state, eye_position(),
             forward(), player, archetype.vision_fov_deg, sight_range)
+    # D-107 · a holstered player in a public area (casino, club) passes for a customer until a fight starts
+    if point != null and brain.state != EnemyBrain.State.COMBAT and PublicZone.blends_in(get_tree(), player):
+        point = null
     if point == null:
         brain.tick(dt, false)
         return
