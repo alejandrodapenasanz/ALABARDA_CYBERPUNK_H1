@@ -1,5 +1,13 @@
 # HANDOFF — B6 y B7 INTEGRATION_READY en la rama B6-B7 (B5 INTEGRATION_READY en B4-B5)
 
+## D-107 · Niveles del contrato · 2026-12-29
+
+Cinco niveles en greybox jugable (`scripts/world/levels/`, kit de nivel en `ContractFloor`, `ContractRun` por nivel) y diseño en [CONTRACT_LEVEL_DESIGN](CONTRACT_LEVEL_DESIGN.md). Morir reinicia el nivel; el progreso por nivel se guarda en `contracts.progress`. Godot 4.7.2: 217 unitarias + 313 integración, importación, arranque y estático PASS.
+
+**Pendiente del creador:** jugar cada nivel, medir la duración (objetivo de 30 min), y aprobar el aspecto y el balance de los arquetipos nuevos (portero, escolta, ciborg, netrunner, Kage, Saitō, Ren e Ishida).
+
+**Siguiente paso posible:** IA de civiles, aspecto propio de los tenientes, música y neón, y el epílogo.
+
 ## D-106 · Integración de los assets nuevos · 2026-12-26
 
 Ninjas en el contrato, drug packs, USB, MP5SD, TEC-9, Desert Eagle (N64 por defecto; PS1 en la arena para elegir), MAC-10, modelo SPAS-12 y jeringuilla con E. Commits `cf058be`…`f75b238` más documentación. Godot 4.7.2: 213 unitarias + 305 integración, importación, arranque y estático PASS. Pendiente del creador: elegir Desert Eagle, decidir si la SPAS-12 pasa a corredera, aprobar agarres (sin Blender) y valores provisionales. Keypad no hecho. Detalle en DECISIONS D-106.

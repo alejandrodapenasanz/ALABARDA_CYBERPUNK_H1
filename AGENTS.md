@@ -1,5 +1,7 @@
 # ALABARDA STUDIOS — Instrucciones permanentes para Claude y Codex
 
+**2026-12-29 · D-107**. Los cinco niveles del contrato, de unos 30 minutos cada uno, diseñados ([CONTRACT_LEVEL_DESIGN](docs/CONTRACT_LEVEL_DESIGN.md)) y construidos en greybox jugable: terma, casino, Red Lotus, hospital y torre, con 16 plantas. Morir reinicia el nivel actual y el nivel superado se guarda (continuar desde el tablero). Hay puertas con llave o hackeo, zonas públicas, set pieces, tenientes y netrunners que bloquean la ultimate. Valores provisionales, sin medir. Godot 4.7.2: 217 unitarias + 313 integración, importación, arranque y estático PASS. Aprobación visual y de jugabilidad pendiente. [Decisión](docs/DECISIONS.md).
+
 **2026-12-26 · D-106**. Ninjas mezclados en el contrato (5), drug packs en salas, USB en firmware y guarida, MP5SD silenciado, TEC-9, Desert Eagle con láser (N64 y PS1 para elegir), MAC-10, modelo SPAS-12 en la escopeta y jeringuilla de curación con E (dos manos: no dispara). Valores provisionales. 213 + 305 PASS. Aprobación visual pendiente. [Decisión](docs/DECISIONS.md).
 
 **2026-12-22 · D-105**. Ragdoll del ninja, tres arquetipos y jefe: caída desde la pose actual, límites articulares, reacción al impacto y katana que se suelta. Pausa/Dead Eye, cadáveres, recompensa y victoria conservados. C `6be0920`; estático, importación, 147 regresiones, arranque y dos sondas gráficas PASS. Aprobación visual pendiente. Sin merge ni push; estados de lote intactos y B8 no iniciado. [Entrega](validation/B07/ragdoll_20261222/TEST_HANDOFF.md).

@@ -2,6 +2,66 @@
 
 > **Renumeración 2026-12-26:** estas cuatro entradas se registraron en el otro PC como D-084 a D-087, números ya usados aquí (velas y contrato v2). Pasan a D-102 (revólver), D-103 (pulgar), D-104 (ninja) y D-105 (ragdoll), y el ninja de A-029 (ya era la vela) a A-031. Se conservan sus fechas originales. `weapon_data_test` admite ahora la pista de visibilidad del brazo de apoyo del revólver (D-102), que hacía fallar la batería tras la fusión. Godot 4.7.2: unit 212 y integration 297 PASS, import y smoke PASS; comprobación estática PASS.
 
+## D-107 · Los cinco niveles del contrato diseñados y en greybox jugable; la muerte reinicia el nivel · 2026-12-29 · APROBADA como encargo
+
+**Encargo del creador:** «diseña todos los niveles del contrato teniendo en cuenta que cada nivel debería ser 30 minutos de juego». Respuestas a las preguntas: alcance «Diseño + greybox jugable» y muerte «Reinicia el nivel actual». Diseño completo en [CONTRACT_LEVEL_DESIGN](CONTRACT_LEVEL_DESIGN.md), con principios, mapas y presupuesto de tiempo.
+
+**Estructura:**
+- 5 niveles y 16 plantas (`ContractRun.LEVEL_FLOORS = [3, 3, 3, 3, 4]`): terma 1–3, casino 4–6, Red Lotus 7–9, hospital 10–12 y torre 13–16.
+- Cada intento construye solo las plantas de su nivel (`Levels.build`, un archivo por nivel en `scripts/world/levels/`).
+- Los ascensores suben dentro del nivel. La última planta tiene una salida que exige el teniente muerto. La torre acaba con el jefe (H20).
+
+**Muerte y checkpoint (sustituye a D-011 para el contrato):**
+- Morir reinicia el nivel actual.
+- Superar un nivel guarda `SaveData.contracts.progress = {level, difficulty, general_alarm, ghost_failed, kills, seconds}` (validado por `normalized_progress`).
+- El tablero continúa desde ahí, con la dificultad guardada. Al completar el contrato se borra el progreso. Abandonar vuelve a la guarida sin borrarlo.
+- Los objetivos de todo el contrato (fantasma en la terma, sin alarma general) se arrastran entre niveles. Tiempo y bajas se suman en el registro final.
+
+**Kit de nivel (`ContractFloor`):**
+- paredes con huecos;
+- puertas cerradas con llave o abiertas desde fuera, y llaves en superficies o soltadas por guardias;
+- `HackTerminal`: mantener cerca, ruido periódico;
+- intel (2 por planta, 6 por nivel);
+- salida de nivel y triggers;
+- oleadas sin alarma general;
+- persianas y apagón;
+- `PublicZone`: con el arma guardada, guardias y cámaras no reaccionan salvo en COMBAT;
+- zonas de penumbra (`SteamZone` sin partículas);
+- civiles decorativos.
+
+**Arquetipos nuevos** (provisionales, a partir de los existentes):
+- `bouncer`, `bodyguard`, `cyborg`;
+- `netrunner`: mientras vive bloquea la ultimate a menos de 22 m (`UltimateController.jammed`);
+- `kage`;
+- tenientes `saito`, `ren` e `ishida`.
+
+**Niveles nuevos** (los niveles 1, 4 y 5 sustituyen o amplían las plantas de D-090; la planta 1 de la terma se conserva):
+- **terma:** piso de servicio con puerta del dojo (llave o hackeo); dojo con cierre, cinco ninjas y Kage;
+- **casino:** sala de juego pública, trastienda con cámara acorazada (tarjeta o cerradura temporal) y cierre con dos oleadas y Saitō;
+- **Red Lotus:** club público con reservados en penumbra, bastidores con cinco cámaras y archivo con apagón, seis escoltas y Ren;
+- **hospital:** urgencias (tarjeta del médico), plantas en anillo (tarjeta del director o hackeo del archivo, primer netrunner) y ala cerrada con cápsulas e Ishida;
+- **torre:** vestíbulo y garaje nuevos (control con hackeo o rampa ruidosa) más las plantas H19/H20 reforzadas con ciborgs, netrunner y escolta.
+
+**Ajustes:**
+- El ninja D-106 de la terma (este) no tenía camino de navegación: ahora patrulla al sur de la sauna.
+- El tablero de contratos muestra los 5 niveles.
+- El HUD muestra nivel, planta, objetivo, llaves, intel, hackeo e interferencia.
+
+**Valores:** todo es PROVISIONAL_VALUE / PENDING_PLAYTEST: los 30 minutos no se han medido, ni la vida de los arquetipos ni los segundos de los hackeos.
+
+**Pruebas (Godot 4.7.2):**
+- Sonda de alcance de navegación en las 16 plantas: todo alcanzable. Los mapas cenitales se revisaron y se borraron (D-098).
+- Godot 4.7.2: versión, importación, 217 unitarias, 313 de integración y arranque PASS (`tools/run_tests.py`); comprobación estática PASS.
+- Tests nuevos o reescritos: progresión y guardado por nivel, salida que exige objetivo, muerte que reinicia el nivel, continuar desde el tablero, llaves y hackeo, zona pública, netrunner, navegación de cada planta, intel y objetivo por nivel, y e2e completo por los 5 niveles en las tres dificultades.
+
+**Pendiente:**
+- IA de civiles;
+- aspecto propio de cada teniente;
+- música y neón;
+- epílogo;
+- medición real de la duración;
+- aprobación visual y de jugabilidad del creador.
+
 ## D-106 · Ninjas en el contrato, attrezzo, cuatro armas nuevas, SPAS-12 y jeringuilla de curación · 2026-12-26 · APROBADA como encargo
 
 El creador pide poner los ninjas de D-104 como enemigos («mezclados en el contrato») e integrar los assets nuevos. Licencias de MAC-10, SPAS-12 y jeringuilla declaradas por él («Los declaro yo»); el keypad no se hace («no hagas nada»). Registro A-032…A-040.

@@ -186,3 +186,7 @@ Cada parte: estático, importación, unitarias, integración, arranque y sonda g
 **Epílogo (giro).** Vuelta al despacho de la intro: misma luz, misma figura sin cara. Esta vez apoya la mano en el cono de luz y le faltan dedos. Es el antiguo oyabun al que Kuroda derrocó, que se cortó los dedos como penitencia ante él. Última línea (propuesta): `Now the hand is mine again.` Para sembrarlo, en la intro su mano puede mostrar ya un dedo de menos sin llamar la atención.
 
 **Pendiente:** el detalle jugable de cada nivel, uno a uno, empezando por la terma.
+
+## 13. Diseño jugable de los cinco niveles · D-107 (2026-12-29)
+
+Cada nivel dura unos 30 minutos y tiene tres plantas (cuatro en la torre). Cada nivel es un checkpoint: la muerte reinicia el nivel actual, y el nivel superado se guarda. Hay puertas con dos soluciones (llave o hackeo), zonas públicas, set pieces y lugartenientes. El detalle por planta, los mapas y los principios están en [CONTRACT_LEVEL_DESIGN](CONTRACT_LEVEL_DESIGN.md). Esto resuelve el «pendiente» de §12.
